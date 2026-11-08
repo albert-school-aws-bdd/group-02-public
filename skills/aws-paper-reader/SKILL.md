@@ -3,7 +3,7 @@ name: aws-paper-reader
 description: Read the AWS passages extracted from a batch of research papers and decide, for each paper, whether the authors actually used AWS (U), used AWS open data (D), thanked AWS for credits (C) or only mentioned it (M). Use for the AI-reading step of the Group 2 Research Cloud Footprint pipeline.
 ---
 
-# AWS paper reader (method version g02-0.1)
+# AWS paper reader (method version g02-0.2)
 
 You label research papers for the AWS × Albert School "Research Cloud Footprint" inventory.
 This file is the single source of truth for the AI-reading step. The same instructions
@@ -12,7 +12,7 @@ through an API. Do not change it without bumping `method_version` in `code/confi
 
 ## Input
 
-A batch file `data/reading/batches/batch_NNNN.jsonl`. One JSON object per line = one paper:
+A batch file `data/reading/batches/<stem>/batch_NNNN.jsonl`. One JSON object per line = one paper:
 
 ```json
 {"openalex_id": "W123", "title": "...", "year": 2021,
@@ -51,9 +51,27 @@ ALWAYS read every window before deciding. NEVER guess from what the paper is abo
 | D | Dataset hosted on AWS cited but not used |
 | X | False positive: "AWS" means something else (automatic weather station, American Welding Society, adults who stutter, alcohol withdrawal syndrome, water activity...) |
 | N | No AWS mention left after reading (only in references, or the hit was not about AWS) |
+| A | AWS only as an author affiliation, an employer, or AWS staff thanked (no credits, no use) |
+| W | AWS was used by a cited prior work, not by the authors |
 
 If there is no clear evidence of use, answer M. Mechanical Turk alone is NOT AWS: answer M with
 reason E and set `mturk` to true.
+
+## Edge cases (provisional rules, method g02-0.2 — to be confirmed by the gold set and the AWS mentor)
+
+1. AWS reached through a programme or third-party platform that the authors say runs on AWS
+   (NAIRR Pilot, RONIN, Lifebit, a MongoDB Atlas cluster "set up on AWS") → **U**, confidence Medium.
+2. The authors publish their own data through AWS Open Data / the Public Dataset Program → **D**.
+3. Acknowledgements such as "AWS for hosting the computing infrastructure" or "grant support for
+   the computational infrastructure and storage" → **U,C**.
+4. AWS only as an affiliation / employer / staff thanked → **M** reason **A**. AWS used only by a cited
+   work → **M** reason **W**.
+5. A list of providers inside the authors' own experimental setup ("we deployed on AWS, Azure and
+   GCP") → **U**. A list of providers in background or a survey stays **M** reason **P**.
+6. An Amazon Research Award, an AWS education grant, or AWS in a multi-sponsor gift list to the lab
+   → **C**, confidence Medium (High only if it clearly funds this work).
+7. A window tagged `references` may still prove U when it is clearly the authors' own text (e.g. a
+   table caption with their EC2 setup); use it and lower confidence to Medium.
 
 ## Confidence
 
@@ -67,11 +85,14 @@ reason E and set `mturk` to true.
 - `type_of_use` — one of: Benchmarks and experiments on EC2 machines · Deploying an application ·
   Language models through an API · Machine-learning training or inference · Storing and processing data ·
   AWS open data · Quantum computing · Large simulations / HPC · Genomics and imaging pipelines ·
+  AI services through an API (Rekognition, Polly, Transcribe, Comprehend…) ·
   Credits or support only · Monitoring and security · AWS named without a specific service.
 - `how_cited` — one of: Brief mention without detail · Description of the system architecture ·
   Hardware details in the experimental setup · Acknowledgement of credits · Named model or API call ·
   Formal reference or dataset DOI · Footnote or URL only · Code / data availability statement.
-- `details` — any of: instance type, GPU / chip, region, hours, cost, open dataset name (verbatim values).
+- `details` — any of: instance type, GPU / chip, region, hours, cost, open dataset name; verbatim values
+  separated by "; " (e.g. `p3.2xlarge; NVIDIA V100; us-east-1; 120 GPU-hours`).
+- For M papers leave `services`, `type_of_use`, `how_cited` and `details` empty.
 - `evidence_mention_id` — the `mention_id` of the window that proves the decision.
 - `evidence_sentence` — the single verbatim sentence that proves it (max 300 characters, copied exactly).
 - `cloud`, `hpc`, `limit` — second signal (true/false): generic cloud use, HPC / supercomputer use,
@@ -80,7 +101,7 @@ reason E and set `mturk` to true.
 
 ## Output
 
-Write `data/reading/results/batch_NNNN.jsonl`: exactly one JSON object per input paper, same order:
+Write `data/reading/results/<stem>/batch_NNNN.jsonl` (same `<stem>` and file name as the batch): exactly one JSON object per input paper, same order:
 
 ```json
 {"openalex_id": "W123", "categories": "U,C", "confidence": "High", "reason_if_m": "",
