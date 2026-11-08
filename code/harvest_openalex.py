@@ -6,7 +6,7 @@ Three query families, each run year by year (2016-2026):
   aws_bare     random sample (~2,000) of works with the bare acronym "AWS" only,
                false friends excluded: used to measure what the phrases miss
   aws_funder   works that OpenAlex lists as funded by Amazon Web Services
-  mturk        full-text search on Mechanical Turk (kept in a separate column)
+  mturk        Mechanical Turk (NOT run by default; only flagged in AWS candidates)
 
 Usage:
     python code/harvest_openalex.py --sample 20     # test run: 20 random works per year and query
@@ -171,7 +171,9 @@ def main() -> None:
     g.add_argument("--full", action="store_true", help="complete harvest")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--years", nargs="*", type=int, default=config.YEARS)
-    p.add_argument("--queries", nargs="*", default=list(QUERIES))
+    # "mturk" is not harvested by default (team decision): Mechanical Turk is only
+    # flagged inside AWS candidates. Add it with --queries ... mturk if needed.
+    p.add_argument("--queries", nargs="*", default=[q for q in QUERIES if q != "mturk"])
     a = p.parse_args()
 
     if not config.API_KEY:
