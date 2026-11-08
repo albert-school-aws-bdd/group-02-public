@@ -41,3 +41,29 @@ CORE_PHRASES = [
     "AWS Open Data", "AWS Cloud Credits", "Amazon Braket", "Amazon Redshift",
     "Amazon EMR", "Elastic MapReduce", "Amazon Athena", "AWS Batch",
 ]
+
+# Expressions supplémentaires : anciens noms, autres services, programmes.
+EXTRA_PHRASES = [
+    "Elastic Compute Cloud", "Simple Storage Service", "EC2 instance", "S3 bucket",
+    "Amazon DynamoDB", "Amazon Kinesis", "Amazon Rekognition", "Amazon Comprehend",
+    "AWS Glue", "Elastic Beanstalk", "Amazon Elasticsearch Service",
+    "Amazon OpenSearch", "Amazon Machine Learning", "Amazon Research Award",
+    "AWS Fargate", "Amazon ECS", "Amazon EKS", "AWS Trainium", "AWS Inferentia",
+    "Amazon Nova", "Amazon Titan", "AWS HealthOmics", "AWS ParallelCluster",
+    "AWS IoT", "AWS Greengrass", "Amazon CloudFront", "Amazon RDS", "Amazon Aurora",
+    "Amazon SQS", "AWS Step Functions", "Amazon Transcribe", "Amazon Polly",
+    "Amazon Textract", "Amazon Translate", "Amazon Lex", "Amazon QuickSight",
+    "Amazon Lightsail", "opendata.aws", "Open Data Sponsorship Program",
+]
+
+ALL_PHRASES = CORE_PHRASES + EXTRA_PHRASES
+
+# Le sigle seul : recherché pour ne rien rater, filtré ensuite (faux amis).
+BARE_ACRONYM = "AWS"
+
+# Mechanical Turk : collecté dans une requête et une colonne à part
+# (décision de l'équipe), jamais mélangé aux comptages AWS.
+MTURK_PHRASES = ["Mechanical Turk", "MTurk"]
+
+# Financeur « Amazon Web Services » dans OpenAlex (Crossref Funder ID 100008536).
+AWS_FUNDER_IDS = ["F4320310598"]

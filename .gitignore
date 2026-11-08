@@ -10,3 +10,4 @@ data/raw/
 __pycache__/
 *.pyc
 .venv/
+data/interim/

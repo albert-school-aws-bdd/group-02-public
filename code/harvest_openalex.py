@@ -1,0 +1,181 @@
+"""Step 1: find candidate papers in OpenAlex.
+
+Three query families, each run year by year (2016-2026):
+  aws_phrases  full-text search on all AWS phrases + the bare acronym "AWS"
+  aws_funder   works that OpenAlex lists as funded by Amazon Web Services
+  mturk        full-text search on Mechanical Turk (kept in a separate column)
+
+Usage:
+    python code/harvest_openalex.py --sample 20     # test run: 20 random works per year and query
+    python code/harvest_openalex.py --full          # complete harvest (cursor paging, resumable)
+
+Outputs:
+    data/raw/openalex/<query>/<year>.jsonl.gz   raw records (not versioned)
+    data/interim/candidates.parquet             one row per work, flattened
+"""
+
+import argparse
+import datetime as dt
+import gzip
+import json
+import time
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+import config
+
+API = "https://api.openalex.org/works"
+TYPES = "type:article|preprint"
+RAW = config.DATA / "raw" / "openalex"
+OUT = config.DATA / "interim" / "candidates.parquet"
+
+
+def quoted(phrases):
+    return "|".join(f'"{p}"' for p in phrases)
+
+
+QUERIES = {
+    "aws_phrases": "fulltext.search:" + quoted(config.ALL_PHRASES + [config.BARE_ACRONYM]),
+    "aws_funder": "funders.id:" + "|".join(config.AWS_FUNDER_IDS),
+    "mturk": "fulltext.search:" + quoted(config.MTURK_PHRASES),
+}
+
+
+def get(params: dict) -> dict:
+    params = {**params, "api_key": config.API_KEY, "mailto": config.MAILTO}
+    for attempt in range(6):
+        r = requests.get(API, params=params, headers={"User-Agent": config.USER_AGENT}, timeout=120)
+        if r.status_code in (429, 500, 502, 503):
+            time.sleep(min(60, 2 ** attempt))
+            continue
+        r.raise_for_status()
+        return r.json()
+    raise RuntimeError(f"OpenAlex failed repeatedly: {r.status_code} {r.text[:200]}")
+
+
+def harvest_year(query: str, year: int, sample: int | None, seed: int) -> Path:
+    out = RAW / query / f"{year}{'_sample' if sample else ''}.jsonl.gz"
+    if out.exists():  # resumable: a finished year is never fetched twice
+        return out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix(".part")
+    flt = f"{QUERIES[query]},publication_year:{year},{TYPES}"
+    n = 0
+    with gzip.open(tmp, "wt", encoding="utf-8") as f:
+        if sample:
+            data = get({"filter": flt, "sample": sample, "seed": seed, "per-page": 200})
+            for w in data["results"]:
+                f.write(json.dumps(w) + "\n")
+                n += 1
+        else:
+            cursor = "*"
+            while cursor:
+                data = get({"filter": flt, "cursor": cursor, "per-page": 200})
+                for w in data["results"]:
+                    f.write(json.dumps(w) + "\n")
+                    n += 1
+                cursor = data["meta"].get("next_cursor")
+                time.sleep(0.2)
+    tmp.rename(out)
+    print(f"{query:12s} {year}: {n:>6,} works")
+    return out
+
+
+def flatten(w: dict, query: str) -> dict:
+    auth = w.get("authorships") or []
+    first = next((a for a in auth if a.get("author_position") == "first"), auth[0] if auth else {})
+    last = next((a for a in auth if a.get("author_position") == "last"), auth[-1] if auth else {})
+
+    def insts(a, key):
+        vals = [i.get(key) for i in (a.get("institutions") or [])[:2] if i.get(key)]
+        return "; ".join(dict.fromkeys(vals))
+
+    topic = w.get("primary_topic") or {}
+    src = ((w.get("primary_location") or {}).get("source")) or {}
+    locs = w.get("locations") or []
+    ids = w.get("ids") or {}
+    names = [(a.get("author") or {}).get("display_name") for a in auth]
+    return {
+        "openalex_id": w["id"].rsplit("/", 1)[-1],
+        "doi": w.get("doi"),
+        "title": w.get("title"),
+        "publication_date": w.get("publication_date"),
+        "year": w.get("publication_year"),
+        "type": w.get("type"),
+        "language": w.get("language"),
+        "first_author": (first.get("author") or {}).get("display_name"),
+        "first_author_affiliation": insts(first, "display_name"),
+        "first_author_country": insts(first, "country_code"),
+        "first_author_institution_type": insts(first, "type"),
+        "first_author_ror": insts(first, "ror"),
+        "last_author": (last.get("author") or {}).get("display_name"),
+        "last_author_affiliation": insts(last, "display_name"),
+        "last_author_country": insts(last, "country_code"),
+        "last_author_institution_type": insts(last, "type"),
+        "authors": "; ".join(n for n in names[:15] if n) + (" …" if len(names) > 15 else ""),
+        "field": " > ".join(
+            (topic.get(k) or {}).get("display_name", "") for k in ("domain", "field", "subfield")
+        ) if topic else None,
+        "funders": "; ".join(f.get("display_name", "") for f in (w.get("funders") or [])),
+        "funder_ids": "; ".join(f.get("id", "").rsplit("/", 1)[-1] for f in (w.get("funders") or [])),
+        "venue": src.get("display_name"),
+        "venue_type": src.get("type"),
+        "publisher": src.get("host_organization_name"),
+        "also_on_preprint_server": any(
+            ((l.get("source") or {}).get("type") == "repository") for l in locs
+        ) and src.get("type") != "repository",
+        "oa_status": (w.get("open_access") or {}).get("oa_status"),
+        "pmid": ids.get("pmid"),
+        "pmcid": ids.get("pmcid"),
+        "pdf_urls": json.dumps([l["pdf_url"] for l in locs if l.get("pdf_url")]),
+        "landing_urls": json.dumps([l["landing_page_url"] for l in locs if l.get("landing_page_url")]),
+        "openalex_has_fulltext": w.get("has_fulltext"),
+        "found_with": query,
+    }
+
+
+def build_table(sample: bool) -> pd.DataFrame:
+    rows = []
+    suffix = "_sample.jsonl.gz" if sample else ".jsonl.gz"
+    for query in QUERIES:
+        for path in sorted((RAW / query).glob(f"*{suffix}")):
+            if not sample and path.name.endswith("_sample.jsonl.gz"):
+                continue
+            with gzip.open(path, "rt", encoding="utf-8") as f:
+                rows += [flatten(json.loads(line), query) for line in f]
+    df = pd.DataFrame(rows)
+    # One row per work; keep every query family that found it.
+    found = df.groupby("openalex_id")["found_with"].agg(lambda s: "; ".join(sorted(set(s))))
+    df = df.drop_duplicates("openalex_id").drop(columns="found_with").merge(found, on="openalex_id")
+    df["date_retrieved"] = dt.date.today().isoformat()
+    df["method_version"] = config.METHOD_VERSION
+    return df
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--sample", type=int, help="random works per year and query (test run)")
+    g.add_argument("--full", action="store_true", help="complete harvest")
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--years", nargs="*", type=int, default=config.YEARS)
+    p.add_argument("--queries", nargs="*", default=list(QUERIES))
+    a = p.parse_args()
+
+    if not config.API_KEY:
+        raise SystemExit("Set OPENALEX_API_KEY in .env")
+    for query in a.queries:
+        for year in a.years:
+            harvest_year(query, year, a.sample, a.seed)
+
+    df = build_table(sample=bool(a.sample))
+    out = OUT.with_name("candidates_sample.parquet") if a.sample else OUT
+    out.parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(out, index=False)
+    print(f"{len(df):,} unique works -> {out}")
+
+
+if __name__ == "__main__":
+    main()
