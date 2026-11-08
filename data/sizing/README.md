@@ -2,6 +2,12 @@
 
 Mesuré le 8 novembre 2026 via l'API OpenAlex (`/works`, `group_by=publication_year`).
 
+> **Provenance et limites de `sondeo_2016_2026.csv`**
+>
+> - **Une mesure provisoire.** Ce fichier a été produit à la main, par des requêtes envoyées depuis un navigateur, car l'environnement de développement n'avait pas encore accès à OpenAlex. Il n'est donc pas reproductible tel quel.
+> - **Un dénominateur à corriger.** Sa colonne `all_works_with_fulltext` compte tous les types de travaux, alors que les numérateurs ne comptent que les articles et les prépublications.
+> - **La version de référence.** Ce sera la sortie de `python code/sondeo_tamano.py` (`sondeo_<date>.csv`). Elle applique le même filtre de types au dénominateur, ajoute des taux pour 10 000 travaux indexés et vérifie la cohérence de la requête combinée.
+
 - Filtre commun : `publication_year:2016-2026` et `type:article|preprint`.
 - Chaque colonne compte les articles dont le texte intégral contient l'expression, via le filtre `fulltext.search`.
 - `all_works_with_fulltext` sert de dénominateur : c'est le nombre de travaux dont OpenAlex indexe le texte intégral (`has_fulltext:true`), tous types confondus.
