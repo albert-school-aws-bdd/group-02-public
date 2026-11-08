@@ -54,12 +54,17 @@ EXTRA_PHRASES = [
     "Amazon SQS", "AWS Step Functions", "Amazon Transcribe", "Amazon Polly",
     "Amazon Textract", "Amazon Translate", "Amazon Lex", "Amazon QuickSight",
     "Amazon Lightsail", "opendata.aws", "Open Data Sponsorship Program",
-    # « AWS + mot » : attrapent les vraies utilisations écrites avec le sigle seul.
-    "AWS EC2", "AWS S3", "AWS Redshift", "AWS cloud", "AWS instance", "AWS instances",
-    "AWS region", "AWS account", "AWS credits", "on AWS",
 ]
 
 ALL_PHRASES = CORE_PHRASES + EXTRA_PHRASES
+
+# « AWS + mot » : attrapent les vraies utilisations écrites avec le sigle.
+# Recherche EXACTE obligatoire : en recherche approximative, OpenAlex ignore
+# « on » et « on AWS » devient « AWS » (81 135 résultats au lieu de 7 483).
+EXACT_PHRASES = [
+    "AWS EC2", "AWS S3", "AWS Redshift", "AWS cloud", "AWS instance", "AWS instances",
+    "AWS region", "AWS account", "AWS credits", "on AWS",
+]
 
 # Le sigle seul : seulement un échantillon (option « c »), pour mesurer ce que
 # les expressions ratent. Les faux amis les plus fréquents sont exclus.

@@ -1,7 +1,8 @@
 """Step 1: find candidate papers in OpenAlex.
 
 Three query families, each run year by year (2016-2026):
-  aws_phrases  full-text search on all AWS phrases (incl. "AWS + word" phrases)
+  aws_phrases        full-text search (stemmed) on AWS service / programme phrases
+  aws_phrases_exact  exact search on "AWS + word" phrases ("on AWS", "AWS cloud"...)
   aws_bare     random sample (~2,000) of works with the bare acronym "AWS" only,
                false friends excluded: used to measure what the phrases miss
   aws_funder   works that OpenAlex lists as funded by Amazon Web Services
@@ -41,11 +42,13 @@ def any_of(phrases):
 QUERIES = {
     # Full harvest.
     "aws_phrases": "fulltext.search:" + any_of(config.ALL_PHRASES),
+    "aws_phrases_exact": "fulltext.search.exact:" + any_of(config.EXACT_PHRASES),
     "aws_funder": "funders.id:" + "|".join(config.AWS_FUNDER_IDS),
     "mturk": "fulltext.search:" + any_of(config.MTURK_PHRASES),
     # Sample only: bare "AWS" in works that no AWS phrase found, minus common false friends.
-    "aws_bare": (f'fulltext.search:"{config.BARE_ACRONYM}" AND NOT {any_of(config.ALL_PHRASES)}'
-                 f" AND NOT {any_of(config.BARE_EXCLUDE)}"),
+    "aws_bare": (f'fulltext.search.exact:"{config.BARE_ACRONYM}"'
+                 f" AND NOT {any_of(config.BARE_EXCLUDE)} AND NOT {any_of(config.EXACT_PHRASES)},"
+                 f"fulltext.search:NOT {any_of(config.ALL_PHRASES)}"),
 }
 SAMPLE_ONLY = {"aws_bare": config.BARE_SAMPLE_PER_YEAR}
 
