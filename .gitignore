@@ -1,0 +1,12 @@
+# Secrets
+.env
+
+# Les PDF ne doivent jamais être partagés (règles du challenge)
+*.pdf
+!docs/*.pdf
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
