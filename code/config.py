@@ -54,12 +54,21 @@ EXTRA_PHRASES = [
     "Amazon SQS", "AWS Step Functions", "Amazon Transcribe", "Amazon Polly",
     "Amazon Textract", "Amazon Translate", "Amazon Lex", "Amazon QuickSight",
     "Amazon Lightsail", "opendata.aws", "Open Data Sponsorship Program",
+    # « AWS + mot » : attrapent les vraies utilisations écrites avec le sigle seul.
+    "AWS EC2", "AWS S3", "AWS Redshift", "AWS cloud", "AWS instance", "AWS instances",
+    "AWS region", "AWS account", "AWS credits", "on AWS",
 ]
 
 ALL_PHRASES = CORE_PHRASES + EXTRA_PHRASES
 
-# Le sigle seul : recherché pour ne rien rater, filtré ensuite (faux amis).
+# Le sigle seul : seulement un échantillon (option « c »), pour mesurer ce que
+# les expressions ratent. Les faux amis les plus fréquents sont exclus.
 BARE_ACRONYM = "AWS"
+BARE_EXCLUDE = [
+    "weather station", "weather stations", "automatic weather", "American Welding Society",
+    "welding", "who stutter", "alcohol withdrawal", "wind speed",
+]
+BARE_SAMPLE_PER_YEAR = 182  # ≈ 2 000 au total sur 2016-2026
 
 # Mechanical Turk : collecté dans une requête et une colonne à part
 # (décision de l'équipe), jamais mélangé aux comptages AWS.

@@ -1,7 +1,9 @@
 """Step 1: find candidate papers in OpenAlex.
 
 Three query families, each run year by year (2016-2026):
-  aws_phrases  full-text search on all AWS phrases + the bare acronym "AWS"
+  aws_phrases  full-text search on all AWS phrases (incl. "AWS + word" phrases)
+  aws_bare     random sample (~2,000) of works with the bare acronym "AWS" only,
+               false friends excluded: used to measure what the phrases miss
   aws_funder   works that OpenAlex lists as funded by Amazon Web Services
   mturk        full-text search on Mechanical Turk (kept in a separate column)
 
@@ -32,15 +34,20 @@ RAW = config.DATA / "raw" / "openalex"
 OUT = config.DATA / "interim" / "candidates.parquet"
 
 
-def quoted(phrases):
-    return "|".join(f'"{p}"' for p in phrases)
+def any_of(phrases):
+    return "(" + " OR ".join(f'"{p}"' for p in phrases) + ")"
 
 
 QUERIES = {
-    "aws_phrases": "fulltext.search:" + quoted(config.ALL_PHRASES + [config.BARE_ACRONYM]),
+    # Full harvest.
+    "aws_phrases": "fulltext.search:" + any_of(config.ALL_PHRASES),
     "aws_funder": "funders.id:" + "|".join(config.AWS_FUNDER_IDS),
-    "mturk": "fulltext.search:" + quoted(config.MTURK_PHRASES),
+    "mturk": "fulltext.search:" + any_of(config.MTURK_PHRASES),
+    # Sample only: bare "AWS" in works that no AWS phrase found, minus common false friends.
+    "aws_bare": (f'fulltext.search:"{config.BARE_ACRONYM}" AND NOT {any_of(config.ALL_PHRASES)}'
+                 f" AND NOT {any_of(config.BARE_EXCLUDE)}"),
 }
+SAMPLE_ONLY = {"aws_bare": config.BARE_SAMPLE_PER_YEAR}
 
 
 def get(params: dict) -> dict:
@@ -168,7 +175,10 @@ def main() -> None:
         raise SystemExit("Set OPENALEX_API_KEY in .env")
     for query in a.queries:
         for year in a.years:
-            harvest_year(query, year, a.sample, a.seed)
+            if query in SAMPLE_ONLY:  # always a fixed random sample, even in --full
+                harvest_year(query, year, SAMPLE_ONLY[query], a.seed)
+            else:
+                harvest_year(query, year, a.sample, a.seed)
 
     df = build_table(sample=bool(a.sample))
     out = OUT.with_name("candidates_sample.parquet") if a.sample else OUT
