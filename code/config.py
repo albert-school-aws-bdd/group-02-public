@@ -27,6 +27,7 @@ if _env.exists():
 
 MAILTO = os.environ.get("OPENALEX_MAILTO", "")
 CORE_API_KEY = os.environ.get("CORE_API_KEY", "")  # optional: second pass on failures
+SPRINGER_OA_API_KEY = os.environ.get("SPRINGER_OA_API_KEY", "")  # optional: Springer Nature open access
 API_KEY = os.environ.get("OPENALEX_API_KEY", "")
 
 USER_AGENT = (

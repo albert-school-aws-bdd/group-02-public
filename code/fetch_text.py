@@ -3,7 +3,8 @@
 Sources tried for one work, in order (first text that really mentions AWS/Amazon wins):
   1. PMC open-access XML from the AWS Open Data bucket pmc-oa-opendata (PMCID from OpenAlex,
      or from a batch DOI->PMCID lookup with the NCBI ID converter); Europe PMC as fallback
-  2. Open-access PDF links listed by OpenAlex (up to 3)
+  2. Springer Nature Open Access API (JATS XML, free key) for Springer / Nature / BMC DOIs
+     then open-access PDF links listed by OpenAlex (up to 3)
   3. Unpaywall: every open-access PDF location (by DOI)
   4. Semantic Scholar openAccessPdf (by DOI)
   5. Landing pages (OpenAlex locations): the citation_pdf_url meta tag, if robots allow
@@ -254,6 +255,25 @@ def src_europepmc(row):
         yield "europepmc", url, None, "no_fulltext_xml" if r is not None else why
 
 
+# DOI prefixes published by Springer Nature (Springer, Nature, BMC, Palgrave, Scientific Reports...).
+SPRINGER_PREFIXES = ("10.1007/", "10.1038/", "10.1186/", "10.1140/", "10.1057/", "10.1023/", "10.1365/",
+                     "10.1617/", "10.1245/", "10.1208/", "10.1134/", "10.1361/", "10.1186/")
+
+
+def src_springer(row):
+    """Springer Nature Open Access API: full JATS XML for its open-access articles (free key)."""
+    doi = bare_doi(row)
+    if not (config.SPRINGER_OA_API_KEY and doi and doi.lower().startswith(SPRINGER_PREFIXES)):
+        return
+    url = f"https://api.springernature.com/openaccess/jats?q=doi:{quote(doi)}&api_key={config.SPRINGER_OA_API_KEY}"
+    r, why = polite_get(url)
+    if r is not None and r.status_code == 200 and b"<body" in r.content:
+        public = f"https://doi.org/{doi}"  # never log the key-bearing URL
+        yield "springer_oa", public, xml_to_text(r.content.decode("utf-8", "ignore")), "ok"
+    else:
+        yield "springer_oa", f"https://doi.org/{doi}", None, why if r is None else f"http_{r.status_code}_or_not_oa"
+
+
 def src_openalex_pdfs(row):
     for u in [u for u in json.loads(row.pdf_urls) if "arxiv.org" not in u][:3]:
         yield ("oa_pdf", u, *try_pdf(u))
@@ -300,7 +320,7 @@ def src_landing_pages(row):
 
 
 ARXIV_MODE = "include"
-SOURCES = [src_europepmc, src_openalex_pdfs, src_unpaywall, src_semantic_scholar, src_landing_pages]
+SOURCES = [src_europepmc, src_springer, src_openalex_pdfs, src_unpaywall, src_semantic_scholar, src_landing_pages]
 
 
 # ---------------------------------------------------------------- one work
