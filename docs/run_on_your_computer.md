@@ -25,7 +25,21 @@ The e-mail is sent to the sites we download from, as the challenge rules ask (ho
 ## If something blocks
 - **"git" or "python3" not found (Mac):** macOS offers to install the developer tools. Click Install, wait, then paste your line again. Python can also be installed from python.org.
 - **"Repository not found" or GitHub asks for a password:** the Terminal is not connected to your GitHub account. Do the "Once, before your first run" step above, then paste your line again.
-- **Windows:** these lines do not work as is. Tell Léo-Paul, who will send a Windows version.
+- **Windows:** use the "Windows" section below instead.
+
+## Windows (PowerShell)
+**Once, before your first run:**
+1. Install **Git for Windows** from **git-scm.com** (keep the default options). The first time git talks to GitHub, a browser window opens: sign in with the GitHub account that has access to `albert-school-aws-bdd`.
+2. Install **Python 3** from **python.org**. On the first installer screen, tick **"Add python.exe to PATH"**.
+3. Plug in the charger. In Settings > System > Power, set "When plugged in, put my device to sleep after" to **Never** for the duration of the run (the script also asks Windows to stay awake).
+
+**Then:** open **PowerShell** (Start menu, type "PowerShell") and paste your line:
+
+| Person | Command | What it does |
+|---|---|---|
+| Cristian | `cd ~; if (-not (Test-Path group-02)) { git clone https://github.com/albert-school-aws-bdd/group-02.git }; cd group-02; git pull -q; powershell -ExecutionPolicy Bypass -File scripts\run_slice.ps1 5 6 you@albertschool.com` | Same as the Mac line: downloads or updates the repository, installs the Python packages, downloads slice 5 of 6 (about 9,500 works, 3-4 h), then pushes the short passages and the log to GitHub. |
+
+Anyone else on Windows: same line with your own slice number and e-mail. `-ExecutionPolicy Bypass` only applies to this one script; it changes no setting on your computer. If something blocks, send a screenshot of the PowerShell window to Léo-Paul.
 
 ## What you should see
 1. `Cloning into 'group-02'...` (first time only), then a pip notice you can ignore.

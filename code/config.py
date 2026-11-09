@@ -21,7 +21,7 @@ YEARS = list(range(2016, 2027))
 # Minimal .env loader, no extra dependency.
 _env = ROOT / ".env"
 if _env.exists():
-    for line in _env.read_text(encoding="utf-8").splitlines():
+    for line in _env.read_text(encoding="utf-8-sig").splitlines():
         if "=" in line and not line.lstrip().startswith("#"):
             key, value = line.split("=", 1)
             os.environ.setdefault(key.strip(), value.strip())
