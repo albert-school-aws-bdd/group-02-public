@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Unbounded, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import Tour from "@/components/Tour";
 import { SITE_URL } from "@/lib/site";
 
 const unbounded = Unbounded({ subsets: ["latin"], weight: ["300", "500"], variable: "--font-title", display: "swap" });
@@ -21,7 +22,10 @@ export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${unbounded.variable} ${manrope.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Tour />
+      </body>
     </html>
   );
 }

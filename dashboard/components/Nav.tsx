@@ -107,6 +107,7 @@ export default function Nav({
         <Link className="sheet-link" href={methodHref} onClick={() => setMenu(false)}>Method</Link>
         <button type="button" className="sheet-link" onClick={go(onExport)}>Data</button>
         <button type="button" className="sheet-link" onClick={go(onMcp)}>MCP</button>
+        <button type="button" className="sheet-link" onClick={go(() => window.dispatchEvent(new CustomEvent("cf:tour")))}>Take the 60-second tour</button>
         <button type="button" className="sheet-link" onClick={go(onSaved)}>
           Saved <span className="nav-count">{savedCount}</span>
         </button>

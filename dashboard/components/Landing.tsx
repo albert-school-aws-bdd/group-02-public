@@ -243,6 +243,9 @@ export default function Landing({
                 <Link className="tl" href="/compare">
                   Compare
                 </Link>
+                <button type="button" className="tl" onClick={() => window.dispatchEvent(new CustomEvent("cf:tour"))}>
+                  Take the 60-second tour
+                </button>
               </div>
               <div className="chips">
                 <span className="chips-l">Try:</span>
