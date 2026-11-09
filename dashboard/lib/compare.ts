@@ -1,4 +1,5 @@
 // Compare two of the same kind: two fields, two countries, two services or two year ranges.
+import type { T } from "./i18n";
 import { countBy, fmt, pct, type Filters, type Paper } from "./explore";
 
 export type Dim = "fl" | "c" | "s" | "y";
@@ -26,12 +27,12 @@ export function sidePatch(by: Dim, val: string): Partial<Omit<Filters, "x">> {
   const m = /^(\d{4})-(\d{4})$/.exec(val);
   return m ? { y0: +m[1], y1: +m[2] } : {};
 }
-export const sideLabel = (by: Dim, val: string, dataYear: number, mon: string) => {
+export const sideLabel = (by: Dim, val: string, dataYear: number, mon: string, t?: T) => {
   if (by !== "y") return val;
   const m = /^(\d{4})-(\d{4})$/.exec(val);
   if (!m) return val;
   const lab = m[1] === m[2] ? m[1] : `${m[1]}-${m[2]}`;
-  return +m[2] >= dataYear ? `${lab} (to ${mon})` : lab;
+  return +m[2] >= dataYear ? `${lab} (${t ? t("to {mon}", { mon }) : `to ${mon}`})` : lab;
 };
 
 /** Two sides to start from: the two largest of that kind, or the first and the second half of the years. */
@@ -66,11 +67,11 @@ export function statsOf(label: string, fp: Paper[]): SideStats {
 }
 
 /** A computed sentence: the sizes, the share that used AWS, and the biggest gap in the services named. Every share carries its denominator. */
-export function takeCompare(a: SideStats, b: SideStats, fa: Paper[], fb: Paper[]): string {
-  if (!a.n && !b.n) return "No confirmed paper matches either side.";
-  if (!a.n || !b.n) return `${a.n ? a.label : b.label} has ${fmt(a.n || b.n)} confirmed papers; ${a.n ? b.label : a.label} has none, so there is nothing to compare.`;
-  const out: string[] = [`${a.label}: ${fmt(a.n)} confirmed papers. ${b.label}: ${fmt(b.n)}.`];
-  out.push(`The share that used AWS itself is ${pct(a.used, a.n)}% (${fmt(a.used)} of ${fmt(a.n)}) against ${pct(b.used, b.n)}% (${fmt(b.used)} of ${fmt(b.n)}).`);
+export function takeCompare(a: SideStats, b: SideStats, fa: Paper[], fb: Paper[], t: T): string {
+  if (!a.n && !b.n) return t("No confirmed paper matches either side.");
+  if (!a.n || !b.n) return t("{a} has {n} confirmed papers; {b} has none, so there is nothing to compare.", { a: a.n ? a.label : b.label, n: fmt(a.n || b.n), b: a.n ? b.label : a.label });
+  const out: string[] = [t("{a}: {na} confirmed papers. {b}: {nb}.", { a: a.label, na: fmt(a.n), b: b.label, nb: fmt(b.n) })];
+  out.push(t("The share that used AWS itself is {pa}% ({ua} of {na}) against {pb}% ({ub} of {nb}).", { pa: pct(a.used, a.n), ua: fmt(a.used), na: fmt(a.n), pb: pct(b.used, b.n), ub: fmt(b.used), nb: fmt(b.n) }));
   const names = new Set([...a.svc.slice(0, 8), ...b.svc.slice(0, 8)].map((x) => x.key));
   const ca = new Map(a.svc.map((x) => [x.key, x.n]));
   const cb = new Map(b.svc.map((x) => [x.key, x.n]));
@@ -82,8 +83,8 @@ export function takeCompare(a: SideStats, b: SideStats, fa: Paper[], fb: Paper[]
     if (!best || d > best.d) best = { k, pa, pb, d };
   }
   if (best && best.d >= 5)
-    out.push(`The widest gap is ${best.k}: named in ${Math.round(best.pa)}% of the papers of ${a.label} (${fmt(ca.get(best.k) || 0)} of ${fmt(a.n)}) against ${Math.round(best.pb)}% for ${b.label} (${fmt(cb.get(best.k) || 0)} of ${fmt(b.n)}).`);
-  else out.push("The services named are used in similar proportions on both sides.");
+    out.push(t("The widest gap is {k}: named in {pa}% of the papers of {a} ({ca} of {na}) against {pb}% for {b} ({cb} of {nb}).", { k: best.k, pa: Math.round(best.pa), a: a.label, ca: fmt(ca.get(best.k) || 0), na: fmt(a.n), pb: Math.round(best.pb), b: b.label, cb: fmt(cb.get(best.k) || 0), nb: fmt(b.n) }));
+  else out.push(t("The services named are used in similar proportions on both sides."));
   void fa;
   void fb;
   return out.join(" ");

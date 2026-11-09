@@ -7,15 +7,18 @@ import { useScreen } from "./Shell";
 import { Block, HBars, Section } from "../explore/ui";
 import { YearBars, yearSeries } from "../explore/Story3";
 import { DIMS, defaultSides, isDim, sideFilters, sideLabel, sidePatch, statsOf, takeCompare, type Dim, type SideStats } from "@/lib/compare";
+import { useT } from "@/lib/i18n/react";
+import type { Key, T } from "@/lib/i18n";
 import { countBy, fmt, matches, plural, toParams, years, type Paper } from "@/lib/explore";
 
-const CAT_ROWS: { key: "U" | "D" | "C"; label: string }[] = [
+const CAT_ROWS: { key: "U" | "D" | "C"; label: Key }[] = [
   { key: "U", label: "Used AWS" },
   { key: "D", label: "Used AWS open data" },
   { key: "C", label: "Received AWS credits" },
 ];
 
 export function CompareScreen() {
+  const t = useT();
   const s = useScreen();
   const router = useRouter();
   const pathname = usePathname();
@@ -56,10 +59,10 @@ export function CompareScreen() {
   );
   const go = (next: { by?: Dim; a?: string; b?: string }) => router.replace(url(next), { scroll: false });
 
-  if (!papers) return <p className="empty">{s.failed ? "The papers could not be loaded. Reload the page to try again." : "Loading the papers…"}</p>;
+  if (!papers) return <p className="empty">{s.failed ? t("The papers could not be loaded. Reload the page to try again.") : t("Loading the papers…")}</p>;
 
   const options: string[] = by === "fl" ? opts.fields : by === "c" ? opts.countries : by === "s" ? opts.services : [];
-  const labelOf = (v: string) => sideLabel(by, v, dataYear, mon);
+  const labelOf = (v: string) => (by === "y" ? sideLabel(by, v, dataYear, mon, t) : t.d(v));
   const fa = papers.filter((p) => matches(p, sideFilters(base, by, a)));
   const fb = papers.filter((p) => matches(p, sideFilters(base, by, b)));
   const A = statsOf(labelOf(a), fa);
@@ -68,11 +71,11 @@ export function CompareScreen() {
 
   return (
     <div className="cmp">
-      <p className="cmp-lede">Put two of the same kind side by side: the same charts, the same scales, each number with the papers it comes from. Click any bar to list the papers behind it.</p>
-      <div className="cmp-kind" role="group" aria-label="What to compare">
+      <p className="cmp-lede">{t("Put two of the same kind side by side: the same charts, the same scales, each number with the papers it comes from. Click any bar to list the papers behind it.")}</p>
+      <div className="cmp-kind" role="group" aria-label={t("What to compare")}>
         {DIMS.map((d) => (
           <button key={d.key} type="button" aria-pressed={by === d.key} onClick={() => go({ by: d.key })}>
-            {d.label}
+            {t(d.label as Key)}
           </button>
         ))}
       </div>
@@ -80,14 +83,14 @@ export function CompareScreen() {
         {(["a", "b"] as const).map((side) => {
           const v = side === "a" ? a : b;
           return by === "y" ? (
-            <YearPick key={side} side={side} value={v} y0={y0} y1={y1} onChange={(nv) => go({ [side]: nv })} />
+            <YearPick key={side} t={t} side={side} value={v} y0={y0} y1={y1} onChange={(nv) => go({ [side]: nv })} />
           ) : (
             <label key={side} className="cmp-sel">
-              <span>{side === "a" ? "First" : "Second"} {DIMS.find((d) => d.key === by)!.noun}</span>
+              <span>{t((`${side === "a" ? "First" : "Second"} ${DIMS.find((d) => d.key === by)!.noun}`) as Key)}</span>
               <select value={v} onChange={(e) => go({ [side]: e.target.value })}>
                 {(options.includes(v) || !v ? options : [v, ...options]).map((o) => (
                   <option key={o} value={o}>
-                    {o}
+                    {t.d(o)}
                   </option>
                 ))}
               </select>
@@ -95,32 +98,32 @@ export function CompareScreen() {
           );
         })}
       </div>
-      {sameSide ? <p className="empty">Pick two different {DIMS.find((d) => d.key === by)!.noun === "country" ? "countries" : DIMS.find((d) => d.key === by)!.noun + "s"} to compare.</p> : null}
-      <Section id="compare" takeaway={takeCompare(A, B, fa, fb)}>
-        <Panels by={by} a={a} b={b} fa={fa} fb={fb} A={A} B={B} ctx={ctx} dataYear={dataYear} />
+      {sameSide ? <p className="empty">{t("Pick two different {things} to compare.", { things: t((by === "fl" ? "fields" : by === "c" ? "countries" : by === "s" ? "services" : "year ranges") as Key) })}</p> : null}
+      <Section id="compare" takeaway={takeCompare(A, B, fa, fb, t)}>
+        <Panels t={t} by={by} a={a} b={b} fa={fa} fb={fb} A={A} B={B} ctx={ctx} dataYear={dataYear} />
       </Section>
     </div>
   );
 }
 
-function YearPick({ side, value, y0, y1, onChange }: { side: "a" | "b"; value: string; y0: number; y1: number; onChange: (v: string) => void }) {
+function YearPick({ t, side, value, y0, y1, onChange }: { t: T; side: "a" | "b"; value: string; y0: number; y1: number; onChange: (v: string) => void }) {
   const m = /^(\d{4})-(\d{4})$/.exec(value) || [null, String(y0), String(y1)];
   const from = +m[1]!;
   const to = +m[2]!;
   const ys = years(y0, y1);
   return (
     <div className="cmp-sel cmp-years">
-      <span>{side === "a" ? "First" : "Second"} year range</span>
+      <span>{t(side === "a" ? "First year range" : "Second year range")}</span>
       <span className="cmp-yrs">
-        <select aria-label={`${side === "a" ? "First" : "Second"} range, from`} value={from} onChange={(e) => onChange(`${+e.target.value}-${Math.max(+e.target.value, to)}`)}>
+        <select aria-label={t(side === "a" ? "First range, from" : "Second range, from")} value={from} onChange={(e) => onChange(`${+e.target.value}-${Math.max(+e.target.value, to)}`)}>
           {ys.map((y) => (
             <option key={y} value={y}>
               {y}
             </option>
           ))}
         </select>
-        <span aria-hidden="true">to</span>
-        <select aria-label={`${side === "a" ? "First" : "Second"} range, to`} value={to} onChange={(e) => onChange(`${Math.min(from, +e.target.value)}-${+e.target.value}`)}>
+        <span aria-hidden="true">{t("to")}</span>
+        <select aria-label={t(side === "a" ? "First range, to" : "Second range, to")} value={to} onChange={(e) => onChange(`${Math.min(from, +e.target.value)}-${+e.target.value}`)}>
           {ys.map((y) => (
             <option key={y} value={y}>
               {y}
@@ -132,7 +135,7 @@ function YearPick({ side, value, y0, y1, onChange }: { side: "a" | "b"; value: s
   );
 }
 
-function Panels({ by, a, b, fa, fb, A, B, ctx, dataYear }: { by: Dim; a: string; b: string; fa: Paper[]; fb: Paper[]; A: SideStats; B: SideStats; ctx: ReturnType<typeof useScreen>["ctx"]; dataYear: number }) {
+function Panels({ t, by, a, b, fa, fb, A, B, ctx, dataYear }: { t: T; by: Dim; a: string; b: string; fa: Paper[]; fb: Paper[]; A: SideStats; B: SideStats; ctx: ReturnType<typeof useScreen>["ctx"]; dataYear: number }) {
   const { pick } = ctx;
   // shared scales: counts per year use the largest bar of both sides, lists use the largest share of both
   const rowsFor = (fp: Paper[], v: string) => {
@@ -157,32 +160,32 @@ function Panels({ by, a, b, fa, fb, A, B, ctx, dataYear }: { by: Dim; a: string;
         <header className="cmp-h">
           <h2 className="cmp-t">{S.label}</h2>
           <p className="cmp-n">
-            <b>{fmt(S.n)}</b> confirmed {S.n === 1 ? "paper" : "papers"}
-            {by === "y" && v.split("-")[1] && +v.split("-")[1] >= dataYear ? <span> (the last year is partial)</span> : null}
+            <b>{fmt(S.n)}</b> {t(S.n === 1 ? "confirmed paper" : "confirmed papers")}
+            {by === "y" && v.split("-")[1] && +v.split("-")[1] >= dataYear ? <span> {t("(the last year is partial)")}</span> : null}
           </p>
           <Link className="cmp-all" href={hrefFor(ctx, patch)}>
-            See all {fmt(S.n)} papers
+            {t("See all {n} papers of this side", { n: fmt(S.n) })}
           </Link>
         </header>
-        <Block title="Papers per year" note={`${fmt(S.n)} confirmed papers. Same scale on both sides.`} dl>
+        <Block title={t("Papers per year")} note={t("{n} confirmed papers. Same scale on both sides.", { n: fmt(S.n) })} dl>
           <YearBars rows={rows} ctx={ctx} max={yMax} what={`are ${S.label}`} name={S.label} onBar={(y) => p2({ y0: y, y1: y })} />
         </Block>
-        <Block title="What they did with AWS" note={`Share of the ${fmt(S.n)} papers of ${S.label}. One paper can be in several rows.`} dl>
+        <Block title={t("What they did with AWS")} note={t("Share of the {n} papers of {label}. One paper can be in several rows.", { n: fmt(S.n), label: S.label })} dl>
           <HBars
             max={S.n}
-            rows={CAT_ROWS.map((c) => ({ key: c.key, label: c.label, n: c.key === "U" ? S.used : c.key === "D" ? S.od : S.cr }))}
+            rows={CAT_ROWS.map((c) => ({ key: c.key, label: t(c.label), n: c.key === "U" ? S.used : c.key === "D" ? S.od : S.cr }))}
             total={S.n}
             onPick={(k) => p2({ cat: k as "U" | "D" | "C" })}
           />
         </Block>
-        <Block title="Top services" note={`Share of the ${fmt(S.n)} papers of ${S.label}. Same scale on both sides.`} dl>
-          {sc.length ? <HBars max={shareMax * S.n} rows={sc.map((r) => ({ key: r.key, label: r.key, n: r.n }))} total={S.n} onPick={(k) => p2({ svc: k })} /> : <p className="empty">No service named.</p>}
+        <Block title={t("Top services")} note={t("Share of the {n} papers of {label}. Same scale on both sides.", { n: fmt(S.n), label: S.label })} dl>
+          {sc.length ? <HBars max={shareMax * S.n} rows={sc.map((r) => ({ key: r.key, label: r.key, n: r.n }))} total={S.n} onPick={(k) => p2({ svc: k })} /> : <p className="empty">{t("No service named.")}</p>}
         </Block>
-        <Block title={sec === "fld" ? "Top fields" : "Top countries of the first author"} note={`Share of the ${plural(den, "paper")} with ${sec === "fld" ? "a field" : "a country"}. Same scale on both sides.`} dl>
+        <Block title={t(sec === "fld" ? "Top fields" : "Top countries of the first author")} note={t(sec === "fld" ? "Share of the {n} papers with a field. Same scale on both sides." : "Share of the {n} papers with a country. Same scale on both sides.", { n: fmt(den) })} dl>
           {secOf(fp).length ? (
             <HBars max={secShareMax * den} rows={secOf(fp).map((r) => ({ key: r.key, label: r.key, n: r.n }))} total={den} onPick={(k) => p2(sec === "fld" ? { fld: k } : { cty: k })} />
           ) : (
-            <p className="empty">Nothing recorded.</p>
+            <p className="empty">{t("Nothing recorded.")}</p>
           )}
         </Block>
       </div>
