@@ -36,8 +36,13 @@ def manifest(kind: str) -> dict:
 
 
 def make(stem: str) -> None:
-    m = pd.read_parquet(config.DATA / "interim" / f"mentions_{stem}.parquet")
-    c = pd.read_parquet(config.DATA / "interim" / f"{stem}.parquet")
+    if stem == "all":  # the merged team tables built by code/build_tables.py (long passages already cut)
+        m = pd.read_parquet(config.DATA / "mentions.parquet").rename(columns={"sentence": "window"})
+        m["is_mturk"] = m.kind.eq("Mechanical Turk")
+        c = pd.read_parquet(config.DATA / "candidates" / "candidates_2016_2026.parquet")
+    else:
+        m = pd.read_parquet(config.DATA / "interim" / f"mentions_{stem}.parquet")
+        c = pd.read_parquet(config.DATA / "interim" / f"{stem}.parquet")
     aws = m[~m.is_mturk]
     # MTurk windows only for papers that also mention AWS, and never twice the same passage.
     mt = m[m.is_mturk & m.openalex_id.isin(aws.openalex_id)]
@@ -67,12 +72,18 @@ def make(stem: str) -> None:
 
     out = READ / "batches" / stem
     out.mkdir(parents=True, exist_ok=True)
+    # Incremental: papers already in a batch are never batched again (new texts arrive day by day).
+    old = sorted(out.glob("batch_*.jsonl"))
+    seen = {json.loads(x)["openalex_id"] for f in old for x in f.open(encoding="utf-8") if x.strip()}
+    cards = [cd for cd in cards if cd["openalex_id"] not in seen]
+    start = int(old[-1].stem.split("_")[1]) + 1 if old else 0
     for i in range(0, len(cards), BATCH_SIZE):
-        with (out / f"batch_{i // BATCH_SIZE:04d}.jsonl").open("w", encoding="utf-8") as f:
+        with (out / f"batch_{start + i // BATCH_SIZE:04d}.jsonl").open("w", encoding="utf-8") as f:
             for card in cards[i:i + BATCH_SIZE]:
                 f.write(json.dumps(card, ensure_ascii=False) + "\n")
     (out / "manifest.json").write_text(json.dumps(manifest("batches"), indent=1))
-    print(f"{len(cards)} papers -> {(len(cards) - 1) // BATCH_SIZE + 1} batches in {out}")
+    n = (len(cards) + BATCH_SIZE - 1) // BATCH_SIZE
+    print(f"{len(cards)} new papers -> {n} new batches (batch_{start:04d}..) in {out}")
 
 
 def load(stem: str) -> None:

@@ -406,15 +406,25 @@ def fetch_arxiv(row, aid, reasons, fallback) -> dict:
 
 # ---------------------------------------------------------------- second pass: CORE
 
-def core_pass(df: pd.DataFrame, batch: int = 10) -> None:
+def all_logs() -> pd.DataFrame:
+    """Every fetch log we have: this computer's logs and the logs shared by the team (data/shared/*/)."""
+    files = sorted((config.DATA / "interim").glob("fetch_log*.jsonl")) + sorted((config.DATA / "shared").glob("*/fetch_log.jsonl"))
+    rows = [json.loads(x) for f in files for x in f.open(encoding="utf-8") if x.strip()]
+    return pd.DataFrame(rows, columns=None if rows else ["openalex_id", "status", "date_read"])
+
+
+def core_pass(df: pd.DataFrame, batch: int = 10, log: pd.DataFrame | None = None) -> None:
     """Works whose last status is a failure: look them up in CORE by DOI (10 per request)
     and keep CORE's full text when it is long enough and names AWS / Amazon."""
     if not config.CORE_API_KEY:
         print("CORE pass skipped: no CORE_API_KEY in .env")
         return
-    log = read_log()
+    log = read_log() if log is None else log
     if not len(log):
         return
+    log = log[log.status != "pending_arxiv"]
+    if "date_read" in log:  # several logs: the latest reading of each work wins
+        log = log.sort_values("date_read", kind="stable")
     last = log.drop_duplicates("openalex_id", keep="last").set_index("openalex_id").status
     failed = df[df.openalex_id.map(last).isin(["download_failed", "no_open_fulltext", "error"])]
     failed = failed[failed.doi.notna()]
@@ -475,7 +485,12 @@ def main() -> None:
     p.add_argument("--arxiv", choices=["include", "skip", "only"], default="include",
                    help="arXiv allows ONE connection: run it on a single computer ('include' or 'only'); "
                         "every other computer uses 'skip'")
+    p.add_argument("--core-from-shared", action="store_true",
+                   help="only run the CORE second pass, on every failure found in the team's shared logs")
     a = p.parse_args()
+    if a.core_from_shared:
+        core_pass(pd.read_parquet(a.input), log=all_logs())
+        return
     global ARXIV_MODE
     ARXIV_MODE = a.arxiv
 

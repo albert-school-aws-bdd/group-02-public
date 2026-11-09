@@ -2,3 +2,4 @@ requests==2.34.2
 pandas==3.0.5
 pyarrow==26.0.1
 pymupdf==2.1
+pycountry==26.2.16

@@ -1,0 +1,756 @@
+openalex_id,doi,title,year,type,duplicate_of,match
+W2584323226,https://doi.org/10.1109/hipc.2016.036,A Low-Cost Multi-failure Resilient Replication Scheme for High Data Availability in Cloud Storage,2016,conference-paper,W3109047411,same group
+W2515219388,https://doi.org/10.1109/icdcs.2016.36,Minimum-Cost Cloud Storage Service Across Multiple Cloud Providers,2016,conference-paper,W2608848920,same group
+W2464523369,https://doi.org/10.1016/j.procs.2016.05.454,Biomedical Big Data Training Collaborative (BBDTC): An Effort to Bridge the Talent Gap in Biomedical Science and Research,2016,conference-paper,W2597830139,same group
+W2952898857,https://doi.org/10.48550/arxiv.1612.06347,On-demand or Spot? Selling the cloud to risk-averse customers,2016,preprint,W2560202379,same title and first author
+W2710326730,https://doi.org/10.5555/3021955.3022010,A Risk Calculus Extension to the XACML Language,2016,conference-paper,W4239114199,same title and first author
+W2575289530,https://doi.org/10.1109/cloud.2016.0054,Migrating GIS Big Data Computing from Hadoop to Spark: An Exemplary Study Using Twitter,2016,conference-paper,W7138941061,same group
+W2491661528,https://doi.org/10.1109/infocom.2016.7524629,An economical and SLO-guaranteed cloud storage service across multiple cloud service providers,2016,conference-paper,W2594477028,same group
+W2567593495,https://doi.org/10.5555/3021385.3021402,Investigating Timing Channel in IaaS,2016,conference-paper,W4238924567,same title and first author
+W2520874694,https://doi.org/10.48550/arxiv.1609.02434,Incremental Consistency Guarantees for Replicated Objects,2016,preprint,W2963257872,same title and first author
+W2574218643,https://doi.org/10.1109/cloud.2016.0037,Towards Deadline Guaranteed Cloud Storage Services,2016,conference-paper,W2797088306,same group
+W7217089220,,Computing skylines over encrypted data in cloud environments,2016,conference-paper,W2575460263,same title and first author
+W4254255714,https://doi.org/10.12688/f1000research.8406.2,Lovastatin lactone may improve irritable bowel syndrome with constipation (IBS-C) by inhibiting enzymes in the archaeal methanogenesis pathway,2016,article,W2314897080,same title and first author
+W2312462828,https://doi.org/10.1101/040352,Kronos: a workflow assembler for genome analytics and informatics,2016,preprint,W2951685627,same group
+W2326407631,https://doi.org/10.4108/eai.14-12-2015.2262718,CloudTUI-FTS: a user-friendly and powerful tool to manage Cloud Computing Platforms,2016,conference-paper,W2793591241,same title and first author
+W2949310062,https://doi.org/10.48550/arxiv.1610.01221,Seer: Empowering Software Defined Networking with Data Analytics,2016,preprint,W2529446457,same title and first author
+W2912334237,https://doi.org/10.33107/ubt-ic.2016.56,Cloud Computing and Enterprise Data Reliability,2016,conference-paper,W4252092630,same title and first author
+W4298405541,https://doi.org/10.5281/zenodo.58678,The Advantage Of Genetic Algorithm In Energy-Efficient Scheduling For Heterogeneous Cloud Computing,2016,article,W3117951428,same title and first author
+W2949214280,https://doi.org/10.48550/arxiv.1611.05346,File Synchronization Systems Survey,2016,preprint,W2528072657,same title and first author
+W2950445835,https://doi.org/10.48550/arxiv.1604.08330,Server Consolidation for Internet Applications in Virtualized Data Centers,2016,preprint,W2345179651,same group
+W2953239894,https://doi.org/10.48550/arxiv.1603.07796,Approximate Personalized PageRank on Dynamic Graphs,2016,preprint,W2311742723,same title and first author
+W2950952059,https://doi.org/10.48550/arxiv.1605.05436,Parallel Algorithms for Summing Floating-Point Numbers,2016,preprint,W2406909156,same title and first author
+W2536639940,https://doi.org/10.1145/2983990.2984012,Scalable verification of border gateway protocol configurations with an SMT solver,2016,conference-paper,W4247833568,same group
+W2318252042,https://doi.org/10.3897/rio.2.e10600,"Data Management Plan for PhD Thesis ""Climatic Limitation of Alien Weeds in New Zealand: Enhancing Species Distribution Models with Field Data""",2016,article,W4229870417,same group
+W4308251410,https://doi.org/10.48550/arxiv.1604.02533,Joint Data Purchasing and Data Placement in a Geo-Distributed Data Market,2016,preprint,W2949738412,same title and first author
+W4307680172,https://doi.org/10.48550/arxiv.1611.02758,ZeroTouch Provisioning (ZTP) Model and Infrastructure Components for Multi-provider Cloud Services Provisioning,2016,preprint,W2505533491,same title and first author
+W4244961776,https://doi.org/10.1145/3084448,Using Burstable Instances in the Public Cloud,2017,article,W3004379491,same group
+W2725816565,https://doi.org/10.1109/ccgrid.2017.39,Performance Modelling and Verification of Cloud-Based Auto-Scaling Policies,2017,conference-paper,W2782622643,same group
+W2951122278,https://doi.org/10.48550/arxiv.1703.10105,Exploiting Data Reduction Principles in Cloud-Based Data Management for Cryo-Image Data,2017,preprint,W2604122164,same group
+W2605895369,https://doi.org/10.1145/3030207.3030210,An Empirical Analysis of Amazon EC2 Spot Instance Features Affecting Cost-effective Resource Procurement,2017,conference-paper,W2793556652,same group
+W2952264179,https://doi.org/10.48550/arxiv.1704.03319,Speeding up Consensus by Chasing Fast Decisions,2017,preprint,W2609142371,same title and first author
+W2626931523,https://doi.org/10.1145/3062341.3062382,Gradual synthesis for static parallelization of single-pass array-processing programs,2017,conference-paper,W4251036225,same group
+W2745136502,https://doi.org/10.1109/icac.2017.36,Wide-Area Spark Streaming: Automated Routing and Batch Sizing,2017,conference-paper,W2899824649,same group
+W2609137883,https://doi.org/10.1145/3033274.3085122,Optimal Multi-Unit Mechanisms with Private Demands,2017,conference-paper,W2952441527,same group
+W2764122222,https://doi.org/10.1109/infocom.2017.8056949,Scheduling jobs across geo-distributed datacenters with max-min fairness,2017,conference-paper,W2791456077,same group
+W2763301459,https://doi.org/10.1109/infocom.2017.8057115,Online auction for IaaS clouds: Towards elastic user demands and weighted heterogeneous VMs,2017,conference-paper,W2790497167,same group
+W2601366465,https://doi.org/10.1145/3050748.3050765,Designing Locality and NUMA Aware MPI Runtime for Nested Virtualization based HPC Cloud with SR-IOV Enabled InfiniBand,2017,conference-paper,W4233791052,same group
+W2770391438,https://doi.org/10.1007/978-3-319-71045-7_3,Practical Homomorphic Encryption Over the Integers for Secure Computation in the Cloud,2017,conference-paper,W4247233426,same group
+W2610956211,https://doi.org/10.1145/3078505.3078511,Portfolio-driven Resource Management for Transient Cloud Servers,2017,conference-paper,W2952587181,same title and first author
+W2963120839,https://doi.org/10.48550/arxiv.1709.06560,Deep Reinforcement Learning that Matters,2017,preprint,W2754517384,same group
+W2770694895,https://doi.org/10.1007/978-3-319-71924-5_22,Simple Pricing Schemes for the Cloud,2017,conference-paper,W2963344811,same group
+W2757662681,https://doi.org/10.1007/978-3-319-68474-1_3,ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms,2017,conference-paper,W2949985202,same group
+W3023375254,https://doi.org/10.3390/ecsa-4-04899,Integration of Autonomous Wireless Sensor Networks in Academic School Gardens,2017,conference-paper,W2770549600,same group
+W2605178034,https://doi.org/10.1145/3037697.3037707,Dynamic Resource Management for Efficient Utilization of Multitasking GPUs,2017,conference-paper,W4236138620,same group
+W2963654963,https://doi.org/10.48550/arxiv.1706.02794,Rapid Randomized Restarts for Multi-Agent Path Finding Solvers,2017,preprint,W2622453669,same group
+W2594741923,https://doi.org/10.1101/113498,SV 2 : Accurate Structural Variation Genotyping and De Novo Mutation Detection from Whole Genomes,2017,preprint,W2779603631,same title and first author
+W2953028665,https://doi.org/10.48550/arxiv.1703.02014,SoK: Cryptographically Protected Database Search,2017,preprint,W2592789682,same title and first author
+W2624192543,https://doi.org/10.1101/148015,pulse2percept: A Python-based simulation framework for bionic vision,2017,preprint,W2949900478,same title and first author
+W2626846295,https://doi.org/10.1145/3079856.3080213,Redundant Memory Array Architecture for Efficient Selective Protection,2017,conference-paper,W4251906404,same group
+W2950813035,https://doi.org/10.48550/arxiv.1706.01449,To Index or Not to Index: Optimizing Exact Maximum Inner Product Search,2017,preprint,W2886950694,same group
+W2885901398,https://doi.org/10.1109/iccomm.2018.8430126,Effective Prediction in Amazon Web Service Based Clustered Data Using Artificial Neural Networks,2018,conference-paper,W2888620609,same title and first author
+W4297481962,https://doi.org/10.48550/arxiv.1810.08293,CURE-OR: Challenging Unreal and Real Environments for Object Recognition,2018,preprint,W2897009419,same title and first author
+W4297506785,https://doi.org/10.48550/arxiv.1804.10331,Rateless Codes for Near-Perfect Load Balancing in Distributed Matrix-Vector Multiplication,2018,preprint,W2798525132,same group
+W4298798705,https://doi.org/10.7287/peerj.preprints.27005v1,A mixed-method empirical study of Function-as-a-Service software development in industrial practice,2018,preprint,W2887739100,same title and first author
+W2904644023,https://doi.org/10.7287/peerj.preprints.27005,A mixed-method empirical study of Function-as-a-Service software development in industrial practice,2018,preprint,W2887739100,same title and first author
+W2883971886,https://doi.org/10.1007/978-3-319-96142-2_28,Model Checking Boot Code from AWS Data Centers,2018,conference-paper,W4250014270,same group
+W4237862175,https://doi.org/10.1109/cloudcom2018.2018.00032,Systematic and Recomputable Comparison of Multi-cloud Management Platforms,2018,conference-paper,W2907438741,same group
+W2787779818,https://doi.org/10.1145/3178487.3178510,Efficient shuffle management with SCache for DAG computing frameworks,2018,conference-paper,W3010415500,same group
+W2893393195,https://doi.org/10.1109/icicct.2018.8472982,Comparison of Approaches of Distributed Satellite Image Edge Detection on Hadoop,2018,conference-paper,W2900218078,same group
+W2745846413,https://doi.org/10.1088/1742-6596/1085/3/032027,Federating distributed storage for clouds in ATLAS,2018,conference-paper,W3106272347,same title and first author
+W2922873903,https://doi.org/10.1109/ladc.2018.00017,Using Weaker Consistency Models with Monitoring and Recovery for Improving Performance of Key-Value Stores,2018,conference-paper,W2972185552,same group
+W2776048895,https://doi.org/10.12688/f1000research.13049.2,"RSEQREP: RNA-Seq Reports, an open-source cloud-enabled framework for reproducible RNA-Seq data processing, analysis, and result reporting",2018,article,W4239699492,same title and first author
+W4249804868,https://doi.org/10.12688/f1000research.13204.2,META-pipe cloud setup and execution,2018,article,W2769967879,same title and first author
+W2952672730,https://doi.org/10.48550/arxiv.1809.02318,Scaling Video Analytics Systems to Large Camera Deployments,2018,preprint,W2890579984,same group
+W7217071722,,Cloud Computing Advantages and Challenges for Developing Nations,2018,article,W2908081392,same title and first author
+W2798482398,https://doi.org/10.1145/3192366.3192379,Spatial: a language and compiler for application accelerators,2018,conference-paper,W4242052194,same title and first author
+W2808604898,https://doi.org/10.1145/3192366.3192414,Modularity for decidability of deductive verification with applications to distributed systems,2018,conference-paper,W4245852955,same group
+W2951156256,https://doi.org/10.48550/arxiv.1808.06254,SABRE: Protecting Bitcoin against Routing Attacks,2018,preprint,W2886902508,same group
+W2900816704,https://doi.org/10.1145/3267120,Using remote cache service for bazel,2018,article,W3137484923,same group
+W2949635733,https://doi.org/10.48550/arxiv.1805.05995,Data Analytics Service Composition and Deployment on Edge Devices,2018,preprint,W2887062652,same title and first author
+W2798708357,https://doi.org/10.48550/arxiv.1804.10202,Sounding Board: A User-Centric and Content-Driven Social Chatbot,2018,preprint,W2962821719,same title and first author
+W2951693967,https://doi.org/10.48550/arxiv.1806.04508,Characterizing Departures from Linearity in Word Translation,2018,preprint,W2798938673,same title and first author
+W2757609746,https://doi.org/10.1609/aaai.v32i1.11775,OptionGAN: Learning Joint Reward-Policy Options Using Generative Adversarial Inverse Reinforcement Learning,2018,conference-paper,W2962845991,same DOI
+W2952676795,https://doi.org/10.48550/arxiv.1810.06755,Discovering Fair Representations in the Data Domain,2018,preprint,W2937229771,same group
+W4319723371,https://doi.org/10.58809/jaqr9891,Building to Last: Experiences & Best Practices from a Long-Standing ETD Program,2018,conference-paper,W2909352205,same group
+W2971325325,https://doi.org/10.48550/arxiv.1805.00065,A General Framework for Counterfactual Learning-to-Rank,2018,preprint,W2955421345,same group
+W7213259570,https://doi.org/10.67929/ecgi-fin-582-2018,Investment Returns and Distribution Policies of Non-Profit Endowment Funds,2018,preprint,W3122564521,same group
+W2950135462,https://doi.org/10.48550/arxiv.1808.08493,Contextual Parameter Generation for Universal Neural Machine Translation,2018,preprint,W2888456631,same title and first author
+W2898172397,https://doi.org/10.1101/453035,A model of ganglion axon pathways accounts for percepts elicited by retinal implants,2018,preprint,W2953775847,same group
+W2946139570,https://doi.org/10.1145/3305160.3305181,Security and Cost Optimization Auditing for Amazon Web Services,2019,conference-paper,W3177209897,same group
+W2985580374,https://doi.org/10.1145/3319535.3354261,Neural Network Inversion in Adversarial Setting via Background Knowledge Alignment,2019,conference-paper,W3194007350,same group
+W3164821253,,A Comparative Study on Google App Engine Amazon Web Services and Microsoft Windows Azure,2019,preprint,W3001280891,same title and first author
+W4297270822,https://doi.org/10.48550/arxiv.1907.08818,Hierarchical Coded Matrix Multiplication,2019,preprint,W2995947286,same title and first author
+W4311038312,,Chaining your Virtual Private Clouds with Segment Routing,2019,conference-paper,W2975081564,same title and first author
+W2920436898,https://doi.org/10.1109/infocom.2019.8737399,HyCloud: Tweaking Hybrid Cloud Storage Services for Cost-Efficient Filesystem Hosting,2019,conference-paper,W3084562540,same group
+W2904905194,https://doi.org/10.1145/3323679.3326628,Network Utility Maximization under Maximum Delay Constraints and Throughput Requirements,2019,conference-paper,W3044855967,same group
+W3201879389,,Dragonblood: Analyzing the Dragonfly Handshake of WPA3 and EAP-pwd,2019,preprint,W3016124431,same group
+W2979434725,https://doi.org/10.1109/iccsp.2019.8698029,Artificial Intelligence based Network Intrusion Detection with Hyper-Parameter Optimization Tuning on the Realistic Cyber Dataset CSE-CIC-IDS2018 using Cloud Computing,2019,conference-paper,W4242552899,same title and first author
+W3127363065,https://doi.org/10.1145/3376930.3376960,Optimizing the Cost of Executing Mixed Interactive and Batch Workloads on Transient VMs,2019,article,W4240686306,same title and first author
+W2950598990,https://doi.org/10.1145/3309697.3331489,Optimizing the Cost of Executing Mixed Interactive and Batch Workloads on Transient VMs,2019,conference-paper,W4240686306,same title and first author
+W2953155972,https://doi.org/10.48550/arxiv.1901.09782,Optimal and Automated Deployment for Microservices,2019,preprint,W2913040870,same title and first author
+W3217418122,https://doi.org/10.22201/ia.14052059p.2021.53.20,DECam-GROWTH search for the faint and distant binary neutron star and neutron star-black hole mergers in O3a,2019,conference-paper,W3010702010,same group
+W2962918443,https://doi.org/10.15607/rss.2019.xv.035,Robot Packing with Known Items and Nondeterministic Arrival Order,2019,conference-paper,W3087791475,same group
+W2946286809,https://doi.org/10.1109/icoin.2019.8718166,Distributed Key-Value Storage for Edge Computing and its Explicit Data Distribution Method,2019,conference-paper,W2966161551,same title and first author
+W2962035055,https://doi.org/10.1101/704320,"XPRESSyourself: Enhancing, Standardizing, and Automating Ribosome Profiling Computational Analyses Yields Improved Insight into Data",2019,preprint,W3003407840,same group
+W2951001304,https://doi.org/10.48550/arxiv.1902.01937,Virtually the Same: Comparing Physical and Virtual Testbeds,2019,preprint,W2912363368,same title and first author
+W2973939822,https://doi.org/10.1051/epjconf/201921403050,BigPanDA: PanDA Workload Management System and its Applications beyond ATLAS,2019,conference-paper,W4310711501,same group
+W2940589930,https://doi.org/10.29007/b8zr,Numerical Verification of Affine Systems with up to a Billion Dimensions,2019,preprint,W2796083356,same title and first author
+W4297509421,https://doi.org/10.48550/arxiv.1901.08166,Fundamental Limits of Approximate Gradient Coding,2019,preprint,W2913243214,same title and first author
+W2972034672,https://doi.org/10.48550/arxiv.1909.02480,FlowSeq: Non-Autoregressive Conditional Sequence Generation with Generative Flow,2019,preprint,W2970832665,same title and first author
+W2971975772,https://doi.org/10.1109/asap.2019.000-6,Towards Real Time Radiotherapy Simulation,2019,conference-paper,W3037945254,same group
+W2951072361,https://doi.org/10.48550/arxiv.1903.04101,Large Scale Learning of Agent Rationality in Two-Player Zero-Sum Games,2019,preprint,W2904170485,same title and first author
+W3124440704,https://doi.org/10.2139/ssrn.3404007,Co-Evolutionary Coupling via a Digital-bio Ecosystem – A Suggestion for a New R&D Model in the Digital Economy,2019,preprint,W2948321489,same group
+W2994976034,https://doi.org/10.1101/2019.12.19.882936,From village to globe: A dynamic real-time map of African fields through PlantVillage,2019,preprint,W3159977299,same group
+W2950405263,https://doi.org/10.48550/arxiv.1904.08223,Estimating Cardinalities with Deep Sketches,2019,preprint,W2939293933,same title and first author
+W4245160583,https://doi.org/10.1108/sl-11-2019-179,Leadership and strategy in the news,2019,article,W4236120972,same title and first author
+W2986871710,https://doi.org/10.48550/arxiv.1911.02073,OtoMechanic: Auditory Automobile Diagnostics via Query-by-Example,2019,preprint,W2982662945,same title and first author
+W2953199126,https://doi.org/10.48550/arxiv.1903.09848,Competence-based Curriculum Learning for Neural Machine Translation,2019,preprint,W2923622379,same title and first author
+W2947452190,https://doi.org/10.1101/650366,Feasibility of Automated Deep Learning Design for Medical Image Classification by Healthcare Professionals with Limited Coding Experience,2019,preprint,W3123775215,same title and first author
+W2972807749,https://doi.org/10.48550/arxiv.1909.05355,Let's Ask Again: Refine Network for Automatic Question Generation,2019,preprint,W2970168687,same title and first author
+W4241847449,https://doi.org/10.15407/eip2019.01.051,Budget support for digitization within the E-government in Ukraine,2019,article,W2941755224,same title and first author
+W2989813990,https://doi.org/10.55056/ceur-ws.org/vol-2433/paper06.pdf,Theoretical and methodical aspects of the organization of students' independent study activities together with the use of ICT and tools,2019,conference-paper,W4294527285,same title and first author
+W3122689624,,Machine Learning et nouvelles sources de données pour le scoring de crédit,2019,preprint,W2992374539,same group
+W3185575724,https://doi.org/10.1186/s42162-019-0098-7,Sector Coupling with Optimization: A comparison between single buildings and combined quarters,2019,conference-paper,W3132074812,same DOI
+W3131299405,https://doi.org/10.1186/s42162-019-0098-7,Modeling Approach for Thermal Dependencies in Complex Industrial Energy Supply System,2019,article,W3132074812,same DOI
+W3026409641,https://doi.org/10.1186/s42162-019-0098-7,"Funergy, a hybrid game for energy awareness",2019,article,W3132074812,same DOI
+W4230342918,https://doi.org/10.36227/techrxiv.12090516,Next Generation Smart Fridge System using IoT,2020,preprint,W3031174819,same group
+W4245225978,https://doi.org/10.20944/preprints202009.0142.v2,Real-Time Plant Health Assessment via implementing Cloud-Based Scalable Transfer Learning on AWS DeepLens,2020,preprint,W3083395297,same title and first author
+W3049688938,https://doi.org/10.1109/lagirs48042.2020.9165649,Using Remote Sensing Images and Cloud Services on Aws to Improve Land Use and Cover Monitoring,2020,conference-paper,W4239911261,same title and first author
+W4241997862,https://doi.org/10.20944/preprints202009.0142.v1,Real-Time Plant Health Assessment via implementing Cloud-Based Scalable Transfer Learning on A.W.S. DeepLens,2020,preprint,W3083395297,same title and first author
+W3124897526,https://doi.org/10.20944/preprints202009.0142.v3,Real-Time Plant Health Assessment via implementing Cloud-Based Scalable Transfer Learning on AWS DeepLens,2020,preprint,W3083395297,same title and first author
+W3006186528,https://doi.org/10.1051/epjconf/202024507059,Characterizing network paths in and out of the clouds,2020,conference-paper,W3100321640,same title and first author
+W7127286941,https://doi.org/10.5281/zenodo.18467346,A Survey Of Infrastructure-as-Code Tools For Large-Scale Cloud And Network Automation,2020,article,W7127076513,same group
+W3037434277,https://doi.org/10.36227/techrxiv.12562730.v1,Using AWS Cloud resources in Operating Systems undergraduate class during the pandemic: a case study,2020,preprint,W4256075278,same title and first author
+W2995994861,https://doi.org/10.1145/3393691.3394214,Rateless Codes for Near-Perfect Load Balancing in Distributed Matrix-Vector Multiplication,2020,conference-paper,W2798525132,same title and first author
+W3087976054,https://doi.org/10.1145/3410048.3410104,Rateless Codes for Near-Perfect Load Balancing in Distributed Matrix-Vector Multiplication,2020,article,W2798525132,same title and first author
+W4254734537,https://doi.org/10.36227/techrxiv.11971383.v1,Unified Framework for Vision Inference on the Edge,2020,preprint,W4250639656,same title and first author
+W3007519747,https://doi.org/10.20944/preprints202002.0326.v2,Serverless GEO Labels for the Semantic Sensor Web,2020,preprint,W3126045020,same title and first author
+W2997487383,https://doi.org/10.1101/2020.01.05.895003,Dense cellular segmentation for EM using 2D-3D neural network ensembles,2020,preprint,W3125178388,same group
+W7171612477,https://doi.org/10.5281/zenodo.21689558,CI/CD Pipeline Optimization - Enhancing Deployment Speed and Reliability with AI and GitHub Actions,2020,article,W4408074196,same group
+W3112278957,,358-02 Data Modeling and Management,2020,article,W7209801768,same title and first author
+W3043601850,https://doi.org/10.48550/arxiv.2007.08061,Fast Distributed Bandits for Online Recommendation Systems,2020,preprint,W3038620866,same title and first author
+W3119267017,https://doi.org/10.48550/arxiv.2011.13470,AutoNLU: An On-demand Cloud-based Natural Language Understanding System for Enterprises,2020,preprint,W3106708785,same title and first author
+W2989865248,https://doi.org/10.1609/aaai.v34i02.5529,Constructing Minimal Perfect Hash Functions Using SAT Technology,2020,conference-paper,W2998461763,same DOI
+W3174872509,https://doi.org/10.20944/preprints202001.0378.v1,Approaches for Containerized Scientific Workflows in Cloud Environments with Applications in Life Science,2020,preprint,W2913217867,same group
+W3016963359,https://doi.org/10.48550/arxiv.2004.08440,Parallelization Techniques for Verifying Neural Networks,2020,preprint,W4287814287,same group
+W4287898370,https://doi.org/10.5281/zenodo.3647792,A WEB REPOSITORY SYSTEM FOR DATA MINING IN DRUG DISCOVERY,2020,article,W3005651510,same title and first author
+W3142934627,https://doi.org/10.48550/arxiv.2011.03626,Inverse design and flexible parameterization of meta-optics using algorithmic differentiation,2020,preprint,W3141864938,same group
+W3203162668,https://doi.org/10.26434/chemrxiv.12661214.v1,Natures Therapy for COVID-19: Targeting the Vital Non-Structural Proteins (NSP) from SARS-CoV-2 with Phytochemicals from Indian Medicinal Plants,2020,preprint,W3091456655,same title and first author
+W4236111444,https://doi.org/10.26434/chemrxiv.12661214,Natures Therapy for COVID-19: Targeting the Vital Non-Structural Proteins (NSP) from SARS-CoV-2 with Phytochemicals from Indian Medicinal Plants,2020,preprint,W3091456655,same title and first author
+W3162783905,https://doi.org/10.48550/arxiv.2009.06693,Accelerating Graph Sampling for Graph Machine Learning using GPUs,2020,preprint,W3159894882,same group
+W4287665490,https://doi.org/10.5281/zenodo.4034318,SCALABLE LOCAL COMMUNITY DETECTION WITH MAPREDUCE FOR LARGE NETWORKS,2020,article,W2606858599,same title and first author
+W2991308675,https://doi.org/10.1609/aaai.v34i06.6572,Low-Variance Black-Box Gradient Estimates for the Plackett-Luce Distribution,2020,conference-paper,W2997859687,same DOI
+W2995204566,https://doi.org/10.1609/aaai.v34i06.6601,That and There: Judging the Intent of Pointing Actions with Robotic Arms,2020,conference-paper,W2998435435,same DOI
+W2978065038,https://doi.org/10.1609/aaai.v34i04.5996,Synthesizing Action Sequences for Modifying Model Decisions,2020,conference-paper,W2997692228,same DOI
+W4229573626,https://doi.org/10.5594/jmi.2020.3032329,Update from the Standards Vice President: Cloud,2020,article,W2805784634,same title and first author
+W3004208641,https://doi.org/10.1609/aaai.v34i09.7101,PulseSatellite: A Tool Using Human-AI Feedback Loops for Satellite Image Analysis in Humanitarian Contexts,2020,conference-paper,W3037046004,same DOI
+W3015330671,https://doi.org/10.36227/techrxiv.12115596.v2,Key Applications of State-of-the-Art Technologies to Mitigate and Eliminate COVID-19,2020,preprint,W4205458357,same title and first author
+W3024313287,https://doi.org/10.1101/2020.05.15.098533,BioViz Connect : Web application linking CyVerse cloud resources to genomic visualization in the Integrated Genome Browser,2020,preprint,W4281294627,same group
+W3018131598,https://doi.org/10.1051/e3sconf/202016610015,Personalization of learning through adaptive technologies in the context of sustainable development of teachers’ education,2020,conference-paper,W3100609876,same group
+W2946765615,https://doi.org/10.1609/aaai.v34i04.5721,Learning to Optimize Computational Resources: Frugal Training with Generalization Guarantees,2020,conference-paper,W2997029305,same DOI
+W3048856091,https://doi.org/10.36227/techrxiv.12798410.v2,Analysis and optimization of DC supply range for the ESP32 development board,2020,preprint,W4230598689,same title and first author
+W4244535556,https://doi.org/10.36227/techrxiv.12798410.v3,Analysis and Optimization of DC Supply Range for the ESP32 Development Board,2020,preprint,W4230598689,same title and first author
+W4235522464,https://doi.org/10.36227/techrxiv.12570926,Anomaly Detection via Mining Numerical Workflow Relations from Logs,2020,preprint,W4252743043,same title and first author
+W3175957141,https://doi.org/10.48550/arxiv.2010.09954,Improving Dialog Systems for Negotiation with Personality Modeling,2020,preprint,W3173710861,same group
+W4242322326,https://doi.org/10.1108/sl-01-2020-183,Leadership and strategy in the news,2020,article,W4236120972,same title and first author
+W4287612606,https://doi.org/10.5281/zenodo.4191985,Contemporary Business Transformation Trends and Opportunities in Corporate Companies in the Global Economy,2020,article,W3094644639,same title and first author
+W3214481561,https://doi.org/10.48550/arxiv.2011.08558,On the Transferability of Adversarial Attacksagainst Neural Text Classifier,2020,preprint,W3200185163,same group
+W3041582350,https://doi.org/10.1088/1742-6596/1525/1/012035,Design Pattern for Analysis Automation on Distributed Resources using Luigi Analysis Workflows,2020,conference-paper,W3104491667,same title and first author
+W3102409909,https://doi.org/10.1051/epjconf/202024507041,"Increasing interoperability for research clouds: CS3APIs for connecting sync&share storage, applications and science environments",2020,conference-paper,W4287596131,same group
+W3004449213,https://doi.org/10.22214/ijraset.2020.32221,Distributed Energy Monitoring System for Smart Homes,2020,article,W4205389737,same title and first author
+W4312506095,https://doi.org/10.1609/icaps.v30i1.6677,Multi-Agent Path Finding with Mutex Propagation,2020,conference-paper,W3038106444,same group
+W3092007373,https://doi.org/10.48550/arxiv.2010.02600,Converting the Point of View of Messages Spoken to Virtual Assistants,2020,preprint,W3105510767,same group
+W3034182572,https://doi.org/10.48550/arxiv.2006.05365,Vocal markers from sustained phonation in Huntington's Disease,2020,preprint,W3096736841,same title and first author
+W3080097507,https://doi.org/10.1101/2020.08.25.265983,PFRED: A computational platform for siRNA and antisense oligonucleotides design,2020,preprint,W3124383508,same group
+W2997224115,https://doi.org/10.1609/aaai.v34i01.5387,On Identifying Hashtags in Disaster Twitter Data,2020,conference-paper,W3033369204,same DOI
+W3000128834,https://doi.org/10.1101/2020.01.13.904664,How quickly can we predict trimethoprim resistance using alchemical free energy methods?,2020,preprint,W3093712011,same group
+W4251838787,https://doi.org/10.36227/techrxiv.12895352,"Storage, Indexing, Query Processing, and Benchmarking in Centralized and Distributed RDF Engines: A Survey",2020,preprint,W4231517184,same group
+W3027923487,https://doi.org/10.36227/techrxiv.12813698.v2,"Storage, Indexing, Query Processing, and Benchmarking in Centralized and Distributed RDF Engines: A Survey",2020,preprint,W4231517184,same title and first author
+W4286799596,https://doi.org/10.48550/arxiv.2009.10331,"Storage, Indexing, Query Processing, and Benchmarking in Centralized and Distributed RDF Engines: A Survey",2020,preprint,W4231517184,same title and first author
+W4255089779,https://doi.org/10.36227/techrxiv.12813698.v1,"Storage, Indexing, Query Processing, and Benchmarking in Centralized and Distributed RDF Engines: A Survey",2020,preprint,W4231517184,same title and first author
+W7213292664,https://doi.org/10.67929/ecgi-fin-687-2020,Board Dynamics Over the Startup Life Cycle,2020,preprint,W3142090782,same group
+W4238352085,https://doi.org/10.20944/preprints202005.0360.v2,"Storage, Indexing, Query Processing, and Benchmarking in Centralized and Distributed RDF Engines: A Survey",2020,preprint,W4231517184,same title and first author
+W3034145774,https://doi.org/10.1101/2020.06.08.140533,DotMotif: An open-source tool for connectome subgraph isomorphism search and graph queries,2020,preprint,W3174465650,same group
+W7171730357,https://doi.org/10.5281/zenodo.21686054,Detailed Study of Cloud Storage Services on Aws Cloud (Amazon Web Services),2021,article,W4205348214,same title and first author
+W3215451786,https://doi.org/10.48550/arxiv.2110.12090,Towards Demystifying Intra-Function Parallelism in Serverless Computing,2021,preprint,W3209846933,same title and first author
+W4200364271,https://doi.org/10.14293/s2199-1006.1.sor-.pptdbks.v2,Serverless Architecture For Bulk Email Management,2021,preprint,W4200479832,same title and first author
+W3215029732,https://doi.org/10.1109/itw48936.2021.9611400,A Unified Treatment of Partial Stragglers and Sparse Matrices in Coded Matrix Computation,2021,conference-paper,W3204863860,same group
+W3181739887,https://doi.org/10.1109/iccworkshops50388.2021.9473539,B5G: Predictive Container Auto-Scaling for Cellular Evolved Packet Core,2021,conference-paper,W3214130872,same title and first author
+W7171172998,https://doi.org/10.5281/zenodo.21558791,The Cloud-Based Health Tracking and Monitoring System With AWS,2021,article,W7171098748,same title and first author
+W7168369770,https://doi.org/10.5281/zenodo.21383543,Achieving High Availability with Amazon Elastic Kubernetes Service,2021,article,W7168420430,same group
+W3212812396,https://doi.org/10.21203/rs.3.rs-899714/v1,Improving Datacenter Utilization Through Containerized Service-Based Architecture,2021,preprint,W4296131395,same group
+W4232246745,https://doi.org/10.36227/techrxiv.16755457.v1,"Stegomalware: A Systematic Survey of Malware Hiding and Detection in Images, Machine Learning Models and Research Challenges",2021,preprint,W4286909529,same title and first author
+W4287111245,https://doi.org/10.48550/arxiv.2107.03327,Design an IT Policy Implementation Plan,2021,preprint,W3162332150,same title and first author
+W3184798749,https://doi.org/10.22214/ijraset.2021.36465,Sign Language Recognition using Smart Glove,2021,article,W4206404711,same group
+W3164925474,https://doi.org/10.21203/rs.3.rs-191237/v1,Agent-based Multi-tier SLA Negotiation for Intercloud,2021,preprint,W4283657093,same group
+W4252222092,https://doi.org/10.21203/rs.3.rs-191237/v2,Agent-based Multi-tier SLA Negotiation for Intercloud,2021,preprint,W4283657093,same title and first author
+W3152161408,https://doi.org/10.1101/2021.03.26.437258,Functional selectivity for social interaction perception in the human superior temporal sulcus during natural viewing,2021,preprint,W3198690800,same title and first author
+W4226465165,https://doi.org/10.21203/rs.3.rs-637136/v2,Annotation and Classification of Graphs of Property Values Reported in Material Science Literature,2021,preprint,W3174040574,same title and first author
+W4200196300,https://doi.org/10.36227/techrxiv.17198702.v2,Quantum Computing for Healthcare: A Review,2021,preprint,W4205997061,same group
+W3203002808,https://doi.org/10.1109/works54523.2021.00016,A Community Roadmap for Scientific Workflows Research and Development,2021,conference-paper,W4286880873,same group
+W4255693880,https://doi.org/10.17762/itii.v9i1.186,"THE STUDY OF MOBILE CLOUD COMPUTING:DESIGN, USES, AND METHODS",2021,article,W3136277224,same group
+W4394665111,https://doi.org/10.48550/arxiv.2109.13228,PASS: An ImageNet replacement for self-supervised pretraining without humans,2021,preprint,W7225223083,same group
+W3213353818,https://doi.org/10.36227/techrxiv.16995043.v1,IoT framework and requirement for intelligent industrial pyrolysis process to recycle CFRP composite wastes: application study,2021,preprint,W4225576042,same title and first author
+W4213272365,https://doi.org/10.36227/techrxiv.13642850,Multi-Cloud: A Comprehensive Review,2021,preprint,W3125598632,same title and first author
+W4248506131,https://doi.org/10.1101/2021.02.10.430678,"TemplateFlow: FAIR-sharing of multi-scale, multi-species brain models",2021,preprint,W4310496844,same group
+W4411653662,https://doi.org/10.54660/.jfmr.2021.2.1.185-195,Developing a Risk-Based Surveillance Model for Ensuring Patient Record Accuracy in High-Volume Hospitals,2021,article,W4411621859,same title and first author
+W4237804204,https://doi.org/10.31223/x5462g,"Pangeo Forge: Crowdsourcing Analysis-Ready, Cloud Optimized Data Production",2021,preprint,W3202105317,same group
+W3193459333,https://doi.org/10.21203/rs.3.rs-264855/v2,"TemplateFlow: FAIR-sharing of multi-scale, multi-species brain models",2021,preprint,W4310496844,same title and first author
+W4226432820,https://doi.org/10.33774/chemrxiv-2021-q4319-v2,PASSer2.0: Accurate Prediction of Protein Allosteric Sites Through Automated Machine Learning,2021,preprint,W4285009335,same group
+W3197676407,https://doi.org/10.48550/arxiv.2108.12214,Machine Learning for Performance Prediction of Spark Cloud Applications,2021,preprint,W2970442534,same title and first author
+W4250504104,https://doi.org/10.21203/rs.3.rs-264855/v3,"TemplateFlow: FAIR-sharing of multi-scale, multi-species brain models",2021,preprint,W4310496844,same title and first author
+W3000677656,https://doi.org/10.1609/aaai.v35i8.16861,Using Hindsight to Anchor Past Knowledge in Continual Learning,2021,conference-paper,W3175169560,same title and first author
+W3094049233,https://doi.org/10.1609/aaai.v35i13.17371,Amnesiac Machine Learning,2021,conference-paper,W3174532363,same DOI
+W3122591675,https://doi.org/10.1017/s1551929520001583,cloudEMAPS: A Cloud Computing Environment for Electron Microscopy Application Simulations,2021,article,W3046355237,same title and first author
+W4206008181,https://doi.org/10.5151/siintec2021-208750,STATISTICAL ANALYSIS OF FACTORS RELATED TO SUICIDE RECORDS IN THE WORLD BETWEEN 1985 AND 2020,2021,conference-paper,W3217378105,same title and first author
+W3195038671,https://doi.org/10.1101/2021.08.16.456499,scFlow: A Scalable and Reproducible Analysis Pipeline for Single-Cell RNA Sequencing Data,2021,preprint,W4253246131,same group
+W3170724489,https://doi.org/10.48550/arxiv.2105.14669,Memory-Efficient Differentiable Transformer Architecture Search,2021,preprint,W3176602224,same title and first author
+W4205240266,https://doi.org/10.22214/ijraset.2021.36278,Profit Maximization for Cloud Broker in Cloud Computing,2021,article,W4285478353,same group
+W3194760870,https://doi.org/10.1051/epjconf/202125102012,"Archival, anonymization and presentation of HTCondor logs with GlideinMonitor",2021,conference-paper,W4287324489,same title and first author
+W4286857167,https://doi.org/10.48550/arxiv.2111.11207,Improved Sample Complexity Bounds for Branch-and-Cut,2021,preprint,W7223724734,same group
+W4389010699,https://doi.org/10.48550/arxiv.2109.01518,Biomedical Data-to-Text Generation via Fine-Tuning Transformers,2021,preprint,W3197404587,same title and first author
+W4252261780,https://doi.org/10.21203/rs.3.rs-522847/v1,mapMECFS: a portal to enhance data discovery across biological disciplines and collaborative sites,2021,preprint,W3162789769,same title and first author
+W4241572373,https://doi.org/10.12688/f1000research.72890.2,Improving the data access control using blockchain for healthcare domain,2021,article,W3197647192,same group
+W4388895364,https://doi.org/10.46254/ap01.20210108,"Let's Go Phishing: A Phishing Awareness Campaign Using Smishing, Email Phishing, and Social Media Phishing Tools",2021,conference-paper,W4388484877,same title and first author
+W3162705735,https://doi.org/10.36227/techrxiv.14573754.v2,Blockchain and Internet of Things: A Survey,2021,preprint,W4206606836,same group
+W4234247887,https://doi.org/10.20944/preprints202106.0164.v1,Blockchain and Internet of Things: A Survey,2021,preprint,W4206606836,same title and first author
+W3111617249,https://doi.org/10.1609/aaai.v35i13.17417,Minimax Regret Optimisation for Robust Planning in Uncertain Markov Decision Processes,2021,conference-paper,W3176362036,same DOI
+W3212018921,https://doi.org/10.48550/arxiv.2111.03642,Grounded Graph Decoding Improves Compositional Generalization in Question Answering,2021,preprint,W3211883455,same title and first author
+W3197712168,https://doi.org/10.24132/csrn.2021.3101.29,Service-based Processing of Gigapixel Images,2021,conference-paper,W4251185018,same title and first author
+W3114917398,https://doi.org/10.1609/aaai.v35i14.17451,Generalization in Portfolio-Based Algorithm Selection,2021,conference-paper,W3174261977,same DOI
+W3206344584,https://doi.org/10.48550/arxiv.2109.08930,Regular Sequential Serializability and Regular Sequential Consistency,2021,preprint,W3201115701,same title and first author
+W3109017192,https://doi.org/10.1609/aaai.v35i8.16884,Sample-Efficient L0-L2 Constrained Structure Learning of Sparse Ising Models,2021,conference-paper,W3175065841,same DOI
+W3212747844,https://doi.org/10.48550/arxiv.2109.12174,Leveraging Pretrained Models for Automatic Summarization of Doctor-Patient Conversations,2021,preprint,W3201710275,same title and first author
+W4287244650,https://doi.org/10.48550/arxiv.2103.16953,Mitigating Bias in Algorithmic Systems -- A Fish-Eye View,2021,preprint,W4283730241,same title and first author
+W7171628948,https://doi.org/10.5281/zenodo.21686009,Study of Mobile App Development Industry,2021,article,W4205723239,same title and first author
+W4285546112,https://doi.org/10.48550/arxiv.2108.03492,Clio: A Hardware-Software Co-Designed Disaggregated Memory System,2021,preprint,W3190496320,same group
+W3127348495,https://doi.org/10.48550/arxiv.2101.12588,No-Regret Caching via Online Mirror Descent,2021,preprint,W4287077593,same group
+W3214097675,https://doi.org/10.20944/preprints202104.0199.v1,A Survey of RDF Stores & SPARQL Engines for Querying Knowledge Graphs,2021,preprint,W3133319183,same title and first author
+W3118572431,https://doi.org/10.1101/2021.01.10.426142,Computationally scalable regression modeling for ultrahigh-dimensional omics data with ParProx,2021,preprint,W3183109983,same title and first author
+W3163990482,https://doi.org/10.1101/2021.05.26.445798,The complete sequence of a human genome,2021,preprint,W4220999759,same group
+W4286904057,https://doi.org/10.48550/arxiv.2110.07150,Cross-Lingual Open-Domain Question Answering with Answer Sentence Generation,2021,preprint,W4404752308,same group
+W4368355474,https://doi.org/10.5281/zenodo.7893808,"BUSINESS INTELLIGENCE: TOMADA DE DECISÃO PARA MICROEMPRESÁRIOS, UMA IDEIA REVOLUCIONÁRIA PARA ALCANÇAR O SUCESSO",2021,article,W4285552303,same title and first author
+W4246170664,https://doi.org/10.33774/chemrxiv-2021-hr1r0,Free and Open Source Software for Computational Chemistry Education,2021,preprint,W4220831522,same group
+W3172661459,,Story Comprehension Using Crowdsourced Commonsense Knowledge,2021,article,W4386909083,same title and first author
+W4403730025,https://doi.org/10.51473/rcmos.v1i1.2021.662,A importância da governança corporativa para a gestão financeira das organizações empresariais: uma ideia revolucionária para alcançar o sucesso,2021,article,W4285545038,same title and first author
+W3193706531,https://doi.org/10.1007/978-3-031-06156-1_6,Continuous Self-adaptation of Control Policies in Automatic Cloud Management,2022,conference-paper,W4307859682,same title and first author
+W4285411964,https://doi.org/10.2139/ssrn.4157642,Partial Cloud Dependent Hosting Performance Measurement and Analysis,2022,preprint,W4285192841,same title and first author
+W4307849730,https://doi.org/10.36227/techrxiv.21428007,"A comparative study in Cloudera, Azure and AWS",2022,preprint,W4307849774,same group
+W4310086132,https://doi.org/10.36227/techrxiv.21587538,Cloud Computing Services For Mobile Applications,2022,preprint,W4310086131,same title and first author
+W7143498575,https://doi.org/10.5281/zenodo.19325691,The Application of Adapter Container Pattern in Containerized Systems,2022,article,W7143382053,same title and first author
+W4412465885,https://doi.org/10.54660/.ijmrge.2022.3.2.843-858,"A Conceptual Model for Cost-Efficient Data Warehouse Management in AWS, GCP, and Azure Environments",2022,article,W4411616161,same title and first author
+W4289104057,https://doi.org/10.1007/978-3-031-10769-6_17,Actions over Core-Closed Knowledge Bases,2022,conference-paper,W4226264224,same group
+W4223914477,https://doi.org/10.22214/ijraset.2022.41208,Agribuzz-Agriculture Management System,2022,article,W4225579345,same title and first author
+W4313477830,https://doi.org/10.1145/3570522,Distributed Latency Profiling through Critical Path Tracing,2022,article,W4221094996,same group
+W4229460405,https://doi.org/10.36227/techrxiv.16939192.v3,Practices and Infrastructures for ML Systems -- An Interview Study in Finnish Organizations,2022,preprint,W4214901648,same group
+W4226405594,https://doi.org/10.18653/v1/2022.naacl-srw.3,ExtraPhrase: Efficient Data Augmentation for Abstractive Summarization,2022,conference-paper,W4380569327,same group
+W4226443437,https://doi.org/10.1145/3524298,Rateless codes for near-perfect load balancing in distributed matrix-vector multiplication,2022,article,W2798525132,same title and first author
+W4408689960,https://doi.org/10.47363/jaicc/2022(1)e265,Leveraging Serverless Computing for Scalable and Cost-Effective Architectures,2022,article,W4408335177,same group
+W4293089153,https://doi.org/10.48550/arxiv.2203.03550,When BERT Meets Quantum Temporal Convolution Learning for Text Classification in Heterogeneous Computing,2022,preprint,W4221167764,same title and first author
+W4293790988,https://doi.org/10.48550/arxiv.2208.13005,MyMigrationBot: A Cloud-based Facebook Social Chatbot for Migrant Populations,2022,preprint,W4298137442,same group
+W4282572930,https://doi.org/10.36227/techrxiv.17198702.v3,Quantum Computing for Healthcare: A Review,2022,preprint,W4205997061,same title and first author
+W4291003816,https://doi.org/10.36227/techrxiv.20237202.v4,A Prototype For Quantum Database in Hybrid Quantum,2022,preprint,W4285386898,same title and first author
+W4306898286,https://doi.org/10.21203/rs.3.rs-2156463/v2,A Prototype For Quantum Database In Hybrid Quantum: A Complete Ecosystem,2022,preprint,W4306734942,same group
+W4293279440,https://doi.org/10.36227/techrxiv.20237202.v5,A Prototype For Quantum Database in Hybrid Quantum,2022,preprint,W4285386898,same title and first author
+W4311187392,https://doi.org/10.36227/techrxiv.20237202.v6,A Prototype For Quantum Database in Hybrid Quantum,2022,preprint,W4285386898,same title and first author
+W4311315016,https://doi.org/10.21203/rs.3.rs-2156463/v3,A Prototype For Quantum Database In Hybrid Quantum: A Complete Ecosystem,2022,preprint,W4306734942,same title and first author
+W4293702893,https://doi.org/10.21203/rs.3.rs-1725753/v2,A heuristic-based package-aware function scheduling approach for creating a trade-off between cold-start time and cost in FaaS computing environments,2022,preprint,W4283265821,same title and first author
+W4411207533,https://doi.org/10.34218/ijrcait_05_01_005,QUANTUM COMPUTING AND CLOUD SECURITY: FUTURE-PROOFING HEALTHCARE DATA PROTECTION,2022,article,W4416258037,same title and first author
+W4307932800,https://doi.org/10.48550/arxiv.2210.17037,FrozenQubits: Boosting Fidelity of QAOA by Skipping Hotspot Nodes,2022,preprint,W4318541624,same group
+W4411278902,https://doi.org/10.54660/.ijmrge.2022.3.2.746-753,Constructing Workforce Alignment Models for Cross-Functional Delivery Teams in Infrastructure Projects,2022,article,W4411348269,same title and first author
+W4308709911,https://doi.org/10.21203/rs.3.rs-2252963/v1,FrozenQubits: Boosting Fidelity of QAOA by Skipping Hotspot Nodes,2022,preprint,W4318541624,same title and first author
+W4225316881,https://doi.org/10.36227/techrxiv.19412546,3D Adapted Random Forest Vision (3DARFV) for Untangling Heterogeneous-Fabric Exceeding Deep Learning Semantic Segmentation Efficiency at the Utmost Accuracy,2022,preprint,W4220710197,same title and first author
+W4293047736,https://doi.org/10.21203/rs.3.rs-993027/v2,Security Enhancement and PaaS platform Authentication in Cloud Computing based On SBA,2022,preprint,W4200581903,same title and first author
+W4285595427,https://doi.org/10.48550/arxiv.2207.06875,Open Tracing Tools: Overview and Critical Comparison,2022,preprint,W4288785527,same title and first author
+W4225078895,https://doi.org/10.1101/2022.01.28.478131,"TissUUmaps 3: Improvements in interactive visualization, exploration, and quality assessment of large-scale spatial omics data",2022,preprint,W4366134602,same group
+W4282586845,https://doi.org/10.14293/s2199-1006.1.sor-.ppkhxnd.v1,Machine Learning in Production: From Experimented ML Model to System,2022,preprint,W4281749795,same group
+W4307763719,https://doi.org/10.36647/ijercse/09.09.art009,Forensic Data Analysis using the Case Studies on Anti Forensic Devices,2022,article,W4312602778,same title and first author
+W4312091899,https://doi.org/10.48550/arxiv.2212.10558,On-the-fly Denoising for Data Augmentation in Natural Language Understanding,2022,preprint,W7126428855,same group
+W4220859166,https://doi.org/10.36227/techrxiv.19390766.v1,Sustainability in 6G Networks: Vision and Directions,2022,preprint,W4221046970,same title and first author
+W4311212906,https://doi.org/10.1145/3527152,Mitigating Bias in Algorithmic Systems—A Fish-eye View,2022,article,W4283730241,same title and first author
+W4290802849,https://doi.org/10.48550/arxiv.2208.04873,Kill Chaos with Kindness: Agreeableness Improves Team Performance Under Uncertainty,2022,preprint,W4322768636,same group
+W4297399756,https://doi.org/10.21203/rs.3.rs-1999341/v2,A New Chaos-based Text Encryption/Decryption to Secure Cloud Computing,2022,preprint,W4293785263,same group
+W4205749693,https://doi.org/10.36227/techrxiv.18058682.v1,Exploring a Bilingual Next Word Predictor for a Federated Learning Mobile Application,2022,preprint,W4206610915,same title and first author
+W4280563786,https://doi.org/10.21203/rs.3.rs-1523696/v2,Accelerating Minimap2 for accurate long read alignment on GPUs,2022,preprint,W4225283745,same group
+W4283589802,https://doi.org/10.31256/hsmr2022.22,A Temporal Learning Approach to Inpainting Endoscopic Specularities and Its effect on Image Correspondence,2022,conference-paper,W4387345843,same group
+W4280527244,https://doi.org/10.21203/rs.3.rs-1549180/v2,Whole-embryonic identification of maternal microchimeric cell types in mouse using single-cell RNA sequencing,2022,preprint,W4308205126,same title and first author
+W4224903273,https://doi.org/10.21203/rs.3.rs-1549180/v1,Whole-embryonic identification of maternal microchimeric cell types in mouse using single-cell RNA sequencing,2022,preprint,W4308205126,same title and first author
+W4308757902,https://doi.org/10.48550/arxiv.2211.04746,Novelty in news search: a longitudinal study of the 2020 US elections,2022,preprint,W4385810682,same group
+W4306381736,https://doi.org/10.48550/arxiv.2205.01523,ElitePLM: An Empirical Study on General Language Ability Evaluation of Pretrained Language Models,2022,preprint,W4229023828,same group
+W4409391288,https://doi.org/10.31219/osf.io/sjrkh_v1,"Bayesian Deep Multi-Agent Multimodal Reinforcement Learning for Embedded Systems in Games, Natural Language Processing and Robotics",2022,preprint,W4296990004,same title and first author
+W4386154988,https://doi.org/10.2139/ssrn.4540668,Let Us Create an Alexa Skill for Our IoT Device Inside the AWS Cloud,2023,preprint,W4378470767,same title and first author
+W4364323061,https://doi.org/10.2139/ssrn.4400278,Let Us Create an IoT Inside the AWS Cloud,2023,preprint,W4327757678,same title and first author
+W4389456164,https://doi.org/10.1109/csitss60515.2023.10334190,Deploy a Private Blockchain Network with a Power of Authority (PoA) Consensus Model Using GoEtherium in Amazon EC2,2023,conference-paper,W4411463929,same group
+W4386156852,https://doi.org/10.47992/ijcsbe.2581.6942.0299,IoT-Based Switch Board for Kids Using ESP Module And AWS,2023,article,W4386191029,same title and first author
+W4387681163,https://doi.org/10.2139/ssrn.4575721,IoT-Based Switch Board for Kids Using ESP Module And AWS,2023,preprint,W4386191029,same title and first author
+W4387128770,https://doi.org/10.2139/ssrn.4562442,"IoT-Based Industrial Debug Message Display Using AWS, ESP8266 And C#",2023,preprint,W4386162593,same title and first author
+W4387544210,https://doi.org/10.1109/icdcs57875.2023.00058,Edge-Assisted Adaptive Configuration for Serverless-Based Video Analytics,2023,conference-paper,W4407950356,same group
+W4387571248,https://doi.org/10.1007/978-981-99-2602-2_55,Securing a SaaS Application on AWS Cloud,2023,conference-paper,W4399433421,same title and first author
+W4360990596,https://doi.org/10.1016/j.pdpdt.2023.103437,Scalable and accessible personalized photodynamic therapy optimization with FullMonte and PDT-SPACE,2023,article,W4226052196,same title and first author
+W4386230730,https://doi.org/10.2139/ssrn.4541216,"Let Us Create Our Desktop IoT Soft-Switchboard Using AWS, ESP32 and C#",2023,preprint,W4385809219,same title and first author
+W4376456996,https://doi.org/10.2139/ssrn.4431206,"Let Us Create Multiple IoT Device Controller Using AWS, ESP32 And C#",2023,preprint,W4367325790,same title and first author
+W4323355953,https://doi.org/10.36227/techrxiv.22225891,Comprehensive Study of The Cloud Computing Service Providers,2023,preprint,W4323355951,same title and first author
+W7143337610,https://doi.org/10.5281/zenodo.19331084,The Application of Adapter Container Pattern in Containerized Systems,2023,article,W7143382053,same title and first author
+W4315702782,https://doi.org/10.21203/rs.3.rs-2222605/v2,Using Semi-Automatically Annotation System on Medical Entity Recognition,2023,preprint,W4307826307,same title and first author
+W4386066745,https://doi.org/10.1109/isit54713.2023.10206445,Distributed Matrix Computations with Low-weight Encodings,2023,conference-paper,W4386280900,same group
+W4385532442,https://doi.org/10.1109/sera57763.2023.10197705,Cloud-based Digital Twins Storage in Emergency Healthcare,2023,conference-paper,W4386203678,same title and first author
+W4384526340,https://doi.org/10.32388/ozopc1.2,Cloud Computing Paradigm in Academics,2023,preprint,W4382724567,same title and first author
+W4385488535,https://doi.org/10.1145/3604930.3605722,An Agile Pathway Towards Carbon-aware Clouds,2023,conference-paper,W4402967585,same group
+W4386452881,https://doi.org/10.21203/rs.3.rs-2621894/v2,A Distributed Virtual-Machine Placement and Migration Approach Based on Modern Portfolio Theory,2023,preprint,W4388270257,same group
+W4366984707,https://doi.org/10.36227/techrxiv.22649725.v1,ESTIMATING THE SUSTAINABILITY OF AI MODELS BASED ON THEORETICAL MODELS AND EXPERIMENTAL DATA,2023,preprint,W4317932776,same group
+W4378379342,https://doi.org/10.47992/ijcsbe.2581.6942.0268,Competitive Digital Strategic Model of Amazon - A Case Study Analysis,2023,article,W4378448415,same group
+W4387639963,https://doi.org/10.14419/ijet.v12i2.32335,Data integration: “Seamless data harmony: The art and science of effective data integration”,2023,article,W3179425832,same DOI
+W4387559735,https://doi.org/10.48550/arxiv.2310.05126,UReader: Universal OCR-free Visually-situated Language Understanding with Multimodal Large Language Model,2023,preprint,W4389519972,same group
+W4319792480,https://doi.org/10.21203/rs.3.rs-2518096/v1,Should Users Trust Their Android Devices? A Scoring System for Assessing Security and Privacy Risks of Pre-Installed Applications,2023,preprint,W4221162083,same title and first author
+W4379510744,https://doi.org/10.36227/techrxiv.23276279,A Reference Architecture for Quantum Computing as a Service,2023,preprint,W4399942646,same group
+W4385248565,https://doi.org/10.15276/hait.06.2023.11,Development of an automated online proctoring system,2023,article,W4385831996,same group
+W7217709949,,USE OF CLOUD TECHNOLOGIES IN THE EDUCATIONAL PROCESS,2023,article,W7222789048,same group
+W4386360561,https://doi.org/10.36688/ewtec-2023-466,Enabling the Ocean Internet of Things with Renewable Marine Energy,2023,conference-paper,W4411340596,same group
+W4385682125,https://doi.org/10.48550/arxiv.2308.03671,SemOpenAlex: The Scientific Landscape in 26 Billion RDF Triples,2023,preprint,W4388144113,same title and first author
+W4382929884,https://doi.org/10.20944/preprints202202.0057.v2,Can Artificial Intelligence be Used to Improve Productivity by Automating Elements of the User Experience Design Processes?,2023,preprint,W4210472898,same title and first author
+W4386083982,,OpenProteinSet: Training data for structural biology at scale.,2023,preprint,W4385774716,same title and first author
+W4385970846,https://doi.org/10.21203/rs.3.rs-3245756/v1,GAPiM: Discovering Genetic Variations on a Real Processing-in-Memory System,2023,preprint,W4385382236,same title and first author
+W4319870549,https://doi.org/10.1145/3543622.3573184,CSAIL2019 Crypto-Puzzle Solver Architecture,2023,conference-paper,W4390400552,same title and first author
+W4387089699,https://doi.org/10.48009/4_iis_2023_129,ARTIFICIAL INTELLIGENCE (AI) BIAS IMPACTS: CLASSIFICATION FRAMEWORK FOR EFFECTIVE MITIGATION,2023,article,W4387068163,same title and first author
+W7124262594,https://doi.org/10.62225/2583049x.2023.3.6.5420,Developing a Real-Time Analytics and Decision Intelligence Model for Amazon Fulfillment Center Operations,2023,article,W7127344657,same title and first author
+W4385221049,https://doi.org/10.36227/techrxiv.23682072.v1,PIPELINE-GENERATED CONTINUOUS INTEGRATION AND DEPLOYMENT METHOD FOR AGILE SOFTWARE DEVELOPMENT,2023,preprint,W4385210101,same title and first author
+W4385637538,https://doi.org/10.36227/techrxiv.23682072.v2,PIPELINE-GENERATED CONTINUOUS INTEGRATION AND DEPLOYMENT METHOD FOR AGILE SOFTWARE DEVELOPMENT,2023,preprint,W4385210101,same title and first author
+W4385775283,https://doi.org/10.48550/arxiv.2308.05735,A high black hole to host mass ratio in a lensed AGN in the early Universe,2023,preprint,W4391823713,same group
+W4383820582,https://doi.org/10.36227/techrxiv.23604495.v1,Security Aspects of Autonomous Connected Vehicles,2023,preprint,W4383722690,same title and first author
+W4317861988,https://doi.org/10.36227/techrxiv.17198702.v4,Quantum Computing for Healthcare: A Review,2023,preprint,W4205997061,same title and first author
+W4385837472,https://doi.org/10.31730/osf.io/fsw24,Hybrid Quantum Algorithms and Quantum Software Development Frameworks,2023,preprint,W4386899158,same title and first author
+W4320915736,https://doi.org/10.1088/1742-6596/2438/1/012034,Evaluating query languages and systems for high-energy physics data,2023,conference-paper,W3159853465,same title and first author
+W4380875276,https://doi.org/10.5753/sbsi_estendido.2023.229199,Análise de Vulnerabilidades dos Portais Web das Câmaras Municipais Alagoanas,2023,conference-paper,W4385287719,same title and first author
+W4287603860,https://doi.org/10.48550/arxiv.2011.03626,Inverse design and flexible parameterization of meta-optics using algorithmic differentiation,2023,preprint,W3141864938,same DOI
+W4383620437,https://doi.org/10.48185/jitc.v4i1.725,Quality challenges in Deep Learning Data Collection in perspective of Artificial Intelligence,2023,article,W4360620361,same group
+W4382198877,https://doi.org/10.1145/3606376.3593543,FuncPipe: A Pipelined Serverless Framework for Fast and Cost-efficient Training of Deep Learning Models,2023,article,W4311080316,same title and first author
+W4380669400,https://doi.org/10.1145/3578338.3593543,FuncPipe: A Pipelined Serverless Framework for Fast and Cost-efficient Training of Deep Learning Models,2023,conference-paper,W4311080316,same title and first author
+W4385895679,https://doi.org/10.48550/arxiv.2308.04178,Assistive Chatbots for healthcare: a succinct review,2023,preprint,W4385403525,same group
+W4405702242,https://doi.org/10.47363/jaicc/2023(2)e246,AI-Based Threat Prioritization for Automated Security Posture Correction,2023,article,W4405140906,same title and first author
+W4388789617,https://doi.org/10.31235/osf.io/6dfk3,Moderating Model Marketplaces: Platform Governance Puzzles for AI Intermediaries,2023,preprint,W4402390209,same group
+W4388750257,https://doi.org/10.1145/3617580,How Flexible Is CXL's Memory Protection?,2023,article,W4383219045,same title and first author
+W4386050419,https://doi.org/10.36227/techrxiv.23976048,A Survey on Exploring the Evolution and Trends of Web Development,2023,preprint,W4386050420,same title and first author
+W4388460207,https://doi.org/10.31219/osf.io/dmkha,A Comprehensive Review of Performance Testing Methodologies and Best Practices: Software Quality Engineering,2023,preprint,W4388044882,same title and first author
+W4317607572,https://doi.org/10.31224/2792,Effects of Voice-Based Synthetic Assistant on Performance of Emergency Care Provider in Training,2023,preprint,W2792257803,same title and first author
+W4386804666,https://doi.org/10.1007/978-3-031-43415-0,Machine Learning and Knowledge Discovery in Databases: Research Track,2023,conference-paper,W4386804229,same title and first author
+W4386811929,https://doi.org/10.1007/978-3-031-43424-2,Machine Learning and Knowledge Discovery in Databases: Research Track,2023,conference-paper,W4386804229,same title and first author
+W4378465203,https://doi.org/10.48550/arxiv.2305.14982,LAraBench: Benchmarking Arabic AI with Large Language Models,2023,preprint,W4411630323,same group
+W4365515964,https://doi.org/10.31219/osf.io/z9t8v,Managing Cold-start in The Serverless Cloud with Temporal Convolutional Networks,2023,preprint,W4362598314,same title and first author
+W4366982520,https://doi.org/10.21203/rs.3.rs-2428533/v2,Online dynamic container rescheduling for improved application service time,2023,preprint,W4386244779,same title and first author
+W4386811934,https://doi.org/10.1007/978-3-031-43421-1,Machine Learning and Knowledge Discovery in Databases: Research Track,2023,conference-paper,W4386804229,same title and first author
+W4381853996,https://doi.org/10.1007/978-3-031-36007-7_9,Reconfigurable Framework for Data Extraction Using Interoperable Brokers in Manufacturing,2023,conference-paper,W4401639846,same group
+W4386798086,https://doi.org/10.1007/978-3-031-43412-9,Machine Learning and Knowledge Discovery in Databases: Research Track,2023,conference-paper,W4386804229,same title and first author
+W4389072368,https://doi.org/10.48550/arxiv.2311.13981,Overview of the distributed image processing infrastructure to produce the Legacy Survey of Space and Time,2023,preprint,W4396681701,same group
+W4381571085,https://doi.org/10.1007/s10009-023-00703-4,First three years of the international verification of neural networks competition (VNN-COMP),2023,article,W4317437650,same group
+W4386798317,https://doi.org/10.1007/978-3-031-43427-3,Machine Learning and Knowledge Discovery in Databases: Applied Data Science and Demo Track,2023,conference-paper,W4386806337,same title and first author
+W4385701322,https://doi.org/10.1007/978-3-031-40247-0_6,Universal First-Order Quantification over Automata,2023,conference-paper,W4405949281,same group
+W4382722247,https://doi.org/10.5753/ctd.2023.230102,Dynamic allocation of microservices for virtual reality content delivery to provide quality of experience support in a fog computing architecture,2023,conference-paper,W4382248152,same title and first author
+W4383533372,https://doi.org/10.1145/3580507.3597699,Pandora's Problem with Combinatorial Cost,2023,conference-paper,W4405512051,same group
+W4389284147,https://doi.org/10.52783/tjjpt.v44.i4.1561,Demonstrating The Payroll Reviews Based On Data Visualization For Financial Services,2023,article,W4389284094,same title and first author
+W7117544445,https://doi.org/10.30574/wjarr.2023.17.2.0290,Air Quality Monitoring System Using IoT,2023,article,W7117695055,same title and first author
+W4318830621,https://doi.org/10.36227/techrxiv.10279193.v3,Adapting Agile DevOps for Strategic Information Systems Development,2023,preprint,W4250412205,same title and first author
+W4387644441,https://doi.org/10.14419/ijet.v12i1.32332,"Big data: ""Navigating the Hadoop ecosystem: Unraveling the potential of big data”",2023,article,W3171372736,same DOI
+W4387360566,https://doi.org/10.36227/techrxiv.24241225.v1,Digital Transformation through Cloud Computing in the Organization: System Dynamics Modeling Approach,2023,preprint,W4387360603,same title and first author
+W4360603897,https://doi.org/10.1145/3583119,OSS Supply-Chain Security: What Will It Take?,2023,article,W4309135084,same title and first author
+W4378832623,https://doi.org/10.36227/techrxiv.23204669.v1,Continuous Internal Penetration Testing (CIPT),2023,preprint,W4378833835,same title and first author
+W4319323165,https://doi.org/10.48550/arxiv.2302.01337,Comprehensive and user-analytics-friendly cancer patient database for physicians and researchers,2023,preprint,W4320506771,same title and first author
+W4319653588,https://doi.org/10.48550/arxiv.2302.03222,Bringing the State-of-the-Art to Customers: A Neural Agent Assistant Framework for Customer Service Support,2023,preprint,W4385574234,same title and first author
+W4389448448,https://doi.org/10.26434/chemrxiv-2023-8bmjg-v2,Experimental design of blending samples to increase precision of 1H NMR urine metabolomics,2023,preprint,W4389386228,same title and first author
+W4376122564,https://doi.org/10.48550/arxiv.2305.05055,CPMA: An Efficient Batch-Parallel Compressed Set Without Pointers,2023,preprint,W4391952029,same group
+W4321203765,https://doi.org/10.36227/techrxiv.22097942,A Review of Generative AI from Historical Perspectives,2023,preprint,W4321204504,same title and first author
+W4386307279,https://doi.org/10.36227/techrxiv.24045954.v1,"SatNet: A Low-Cost, Neural-Network based Algorithm Utilizing Publicly Available Data for Disease Hotspot Detection",2023,preprint,W4386325725,same title and first author
+W4383472650,https://doi.org/10.48550/arxiv.2307.01933,Concept2Box: Joint Geometric Embeddings for Learning Two-View Knowledge Graphs,2023,preprint,W4385570720,same title and first author
+W4396707150,https://doi.org/10.4230/lipics.wabi.2023.17,Compression Algorithm for Colored de Bruijn Graphs,2023,conference-paper,W4399027736,same group
+W4376876264,https://doi.org/10.26434/chemrxiv-2023-zdl2n-v2,Interpretable Data-Driven Modeling Reveals Complexity of Battery Aging,2023,preprint,W4367680911,same group
+W7124277786,https://doi.org/10.62225/2583049x.2023.3.6.5412,Building a Tableau-Driven Decision Analytics Framework for Real-Time IT Performance and Operations Management,2023,article,W7125943497,same title and first author
+W4387869175,https://doi.org/10.7554/elife.91979,Expansion-assisted selective plane illumination microscopy for nanoscale imaging of centimeter-scale tissues,2023,preprint,W4380342582,same group
+W4389599097,https://doi.org/10.48550/arxiv.2312.04684,LaRS: Latent Reasoning Skills for Chain-of-Thought Reasoning,2023,preprint,W4404782001,same group
+W4323835297,https://doi.org/10.21203/rs.3.rs-2120496/v2,InSpectra – A Platform for Identifying Emerging Chemical Threats,2023,preprint,W4366824858,same title and first author
+W4360885585,https://doi.org/10.48550/arxiv.2303.12939,"Managing Cyber Risk, a Science in the Making",2023,preprint,W4320912403,same title and first author
+W4322753864,https://doi.org/10.36227/techrxiv.22155182,Use of Federated Learning and Blockchain towards Securing Financial Services,2023,preprint,W4360885597,same title and first author
+W4387893206,https://doi.org/10.48550/arxiv.2310.04317,A perspective on neuroscience data standardization with Neurodata Without Borders,2023,preprint,W4402661476,same group
+W4386465361,https://doi.org/10.36227/techrxiv.24081582.v1,S1S2-Water: A global dataset for semantic segmentation of water bodies from Sentinel-1 and Sentinel-2 satellite images,2023,preprint,W4388756958,same title and first author
+W4386465589,https://doi.org/10.36227/techrxiv.24081582,S1S2-Water: A global dataset for semantic segmentation of water bodies from Sentinel-1 and Sentinel-2 satellite images,2023,preprint,W4388756958,same title and first author
+W4391790748,https://doi.org/10.2139/ssrn.4695840,"Let Us Create an Alexa-Enabled IoT Device Using C#, AWS Lambda and ESP Module",2024,preprint,W4386160302,same title and first author
+W4402295497,https://doi.org/10.2139/ssrn.4914165,Advancing Artificial Intelligence with AWS Machine Learning: A Comprehensive Overview,2024,preprint,W4399467803,same title and first author
+W4395661153,https://doi.org/10.2139/ssrn.4770755,"Smart Magnetic Door Lock for Elderly People Using AWS Alexa, IoT, Lambda and ESP Module",2024,preprint,W4390699527,same title and first author
+W7171308748,https://doi.org/10.5281/zenodo.21580607,AWS Cloud Architecture and Data Platform Engineering,2024,article,W7153307170,same title and first author
+W4401402849,https://doi.org/10.55041/ijsrem36979,"Comparative Security and Compliance Analysis of Serverless Computing Platforms: AWS Lambda, Azure Functions, and Google Cloud Functions",2024,article,W4401766743,same group
+W4402185393,https://doi.org/10.2139/ssrn.4908406,Containerization vs. Serverless Architectures for Data Pipelines,2024,preprint,W4400979174,same title and first author
+W4404376456,https://doi.org/10.55524/ijircst.2024.12.5.17,Enhancing Personalized Search with AI: A Hybrid Approach Integrating Deep Learning and Cloud Computing,2024,article,W4405773689,same title and first author
+W4391277820,https://doi.org/10.1504/ijcc.2024.136289,Amazon EC2 spot price prediction using LSTM time series prediction model,2024,article,W4292259495,same title and first author
+W4404670902,https://doi.org/10.30574/ijsra.2024.13.2.2306,DevSecOps in AWS: Embedding security into the heart of DevOps practices,2024,article,W4403779898,same title and first author
+W4400034955,https://doi.org/10.1007/s44380-024-0038-7,Eine Migration in die Cloud ist nicht leicht,2024,article,W4400034957,same title and first author
+W4394880157,https://doi.org/10.1007/978-981-99-9486-1_3,Penetration Testing for the Cloud-Based Web Application,2024,conference-paper,W4386246100,same title and first author
+W4403512880,https://doi.org/10.69557/ujrra.v3i1.115,A PEER-TO-PEER AIR QUALITY MONITORING SYSTEM USING IOT SENSORS AND CLOUD PLATFORMS,2024,article,W4403078834,same title and first author
+W4400463405,https://doi.org/10.26434/chemrxiv-2024-tr710-v2,"Rapid, Accurate, Ranking of Protein-Ligand Binding Affinities with VM2, the 2nd –Generation Mining Minima Method",2024,preprint,W4393318157,same title and first author
+W4400503817,https://doi.org/10.26434/chemrxiv-2024-tr710-v3,"Rapid, Accurate, Ranking of Protein-Ligand Binding Affinities with VM2, the 2nd –Generation Mining Minima Method",2024,preprint,W4393318157,same title and first author
+W7171308793,https://doi.org/10.5281/zenodo.21580609,From Observability to AIOps : The Evolution of the Self-Healing Banking Cloud,2024,article,W7161485193,same title and first author
+W4403230137,https://doi.org/10.31039/plic.2024.11.240,Examination of AI Enhanced Distributed Systems and its Effects on Software Engineering,2024,conference-paper,W4407279569,same group
+W4405954663,https://doi.org/10.61173/ew9aj793,Research Progress in the Field of MapReduce Framework Based on Serverless Computing,2024,article,W7125643071,same title and first author
+W4403863087,https://doi.org/10.61173/56xcq441,The role of big data technology in project schedule management: the case of Amazon,2024,article,W7125603745,same title and first author
+W4405929428,https://doi.org/10.61173/5fbdmc76,Implementation of High Level Matrix Arithmetic Based on Serverless Platform,2024,article,W7125633076,same group
+W4395048635,https://doi.org/10.52783/jes.2545,"Next-Generation Threat Detection and Mitigation in 6G Wireless Networks Using IAM, ZTNA and Advanced Security Mechanisms",2024,article,W4395048795,same title and first author
+W4402307187,https://doi.org/10.36676/irt.v10.i3.1473,Innovative Approaches to Full-Text Search with Solr and Lucene,2024,article,W4402029871,same title and first author
+W4406377190,https://doi.org/10.57041/vol76iss02pp363-395,IOT AND CLOUD COMPUTING SOLUTIONS FOR NEXT-GENERATION AGRICULTURE AND ANIMAL HUSBANDRY,2024,article,W4406377191,same title and first author
+W4403578045,https://doi.org/10.48550/arxiv.2410.12311,Open Domain Question Answering with Conflicting Contexts,2024,preprint,W4411113206,same group
+W4402335111,https://doi.org/10.36676/jrps.v15.i3.1497,Defense in Depth Strategies for Zero Trust Security Models,2024,article,W4402089527,same title and first author
+W4403023865,https://doi.org/10.1109/lad62341.2024.10691720,LLM-Aided Compilation for Tensor Accelerators,2024,conference-paper,W4403024132,same title and first author
+W4403305367,https://doi.org/10.9790/9622-1406229252,"Analysis of Cybercrimes, Major Cyber Security Attacks and the Overall Economic Impact on Nigeria",2024,article,W4406596747,same title and first author
+W4393335957,https://doi.org/10.48550/arxiv.2403.19340,"Dataverse: Open-Source ETL (Extract, Transform, Load) Pipeline for Large Language Models",2024,preprint,W4411119553,same group
+W4402809763,https://doi.org/10.55041/ijsrem37422,Design And Implementation of Blockchain-Based Security Solutions for Electronic Health Records (EHRS): Enhancing Data Integrity and Privacy,2024,article,W4408766866,same group
+W4402335227,https://doi.org/10.36676/girt.v12.i2.117,The Role of Leadership in Transforming Retail Technology Infrastructure with DevOps,2024,article,W4402078631,same title and first author
+W4404341072,https://doi.org/10.48550/arxiv.2410.21784,MARCO: Multi-Agent Real-time Chat Orchestration,2024,preprint,W4404783229,same title and first author
+W4391530025,https://doi.org/10.31224/3522,Internet of Things (IoT) as Sustainable Development Goals (SDG) Enabling Technology towards Smart Readiness Indicators (SRI) for University Buildings,2024,preprint,W3179223069,same title and first author
+W4403231034,https://doi.org/10.31039/plic.2024.11.239,"Secure Data Sharing in Decentralized Networks: Encryption Techniques, Access Control Mechanisms, and Data Integrity Verification",2024,conference-paper,W4407289181,same group
+W4393064022,https://doi.org/10.48550/arxiv.2403.12980,"Containerization in Multi-Cloud Environment: Roles, Strategies, Challenges, and Solutions for Effective Implementation",2024,preprint,W4412628207,same group
+W4403853084,https://doi.org/10.61173/yh4jv209,An Overview of the Future of Memory Cells: Advances in SSD Technology,2024,article,W7125630804,same title and first author
+W7220369331,https://doi.org/10.30811/tektro.v8i1.5972,RANCANG BANGUN SISTEM BUKA KUNCI PINTU BERBASIS TELEGRAM MENGGUNAKAN ESP8266,2024,article,W7220454585,same title and first author
+W4407575304,https://doi.org/10.1109/wetice64632.2024.00024,RADIANCE: A CASE Tool For Green Software Design,2024,conference-paper,W7214324743,same group
+W4402348531,https://doi.org/10.22541/au.172591429.94433734/v1,Prompt-Response (PnR) Cloud Computing -Intentions and Context,2024,preprint,W4404437141,same group
+W4405825938,https://doi.org/10.48047/ijiemr/v13/issue12/89,International Journal for Innovative Engineering and Management Research,2024,article,W4403880313,same title and first author
+W4399688045,https://doi.org/10.1145/3673660.3655048,CarbonScaler: Leveraging Cloud Workload Elasticity for Optimizing Carbon-Efficiency,2024,article,W4321392480,same title and first author
+W7162552805,https://doi.org/10.34218/ijare_07_01_003,CONFIDENTIAL COMPUTING ARCHITECTURES FOR SECURE BIOMEDICAL AND GOVERNMENT CLOUD ENVIRONMENTS,2024,article,W7161112149,same group
+W4403556049,https://doi.org/10.48550/arxiv.2409.03219,Content Moderation by LLM: From Accuracy to Legitimacy,2024,preprint,W4412962348,same group
+W4395109703,https://doi.org/10.31039/plic.2024.9.199,Evolution of digital transformations in IT companies,2024,conference-paper,W4405778443,same title and first author
+W4391522117,https://doi.org/10.22541/au.170708954.46172530/v1,Parallel Computation of Shallow Water Flows Using Hybrid MPI/OpenACC,2024,preprint,W4391400210,same title and first author
+W4401609376,https://doi.org/10.61173/4sbm0324,Research on Investment Portfolio Strategy Under the Background of the COVID-19,2024,article,W7125609248,same group
+W4391577197,https://doi.org/10.36227/techrxiv.170723137.75506234/v1,Parallel Computation of Shallow Water Flows Using Hybrid MPI/OpenACC,2024,preprint,W4391400210,same title and first author
+W4399110859,https://doi.org/10.2139/ssrn.4826613,"Debunking Robot Rights Metaphysically, Ethically, and Legally",2024,preprint,W4394806299,same title and first author
+W4405030199,https://doi.org/10.48550/arxiv.2411.19301,Structured Object Language Modeling (SoLM): Native Structured Objects Generation Conforming to Complex Schemas with Self-Supervised Denoising,2024,preprint,W4404784000,same title and first author
+W4402560381,https://doi.org/10.48550/arxiv.2408.07452,CMU's IWSLT 2024 Simultaneous Speech Translation System,2024,preprint,W4402669706,same title and first author
+W4394007622,https://doi.org/10.48550/arxiv.2404.03555,From News to Summaries: Building a Hungarian Corpus for Extractive and Abstractive Summarization,2024,preprint,W7131789013,same group
+W4402427358,https://doi.org/10.48550/arxiv.2408.06983,Optimization-Based Model Checking and Trace Synthesis for Complex STL Specifications,2024,preprint,W4400995447,same title and first author
+W4403995437,https://doi.org/10.48550/arxiv.2410.14026,Generating Signed Language Instructions in Large-Scale Dialogue Systems,2024,preprint,W4401044173,same title and first author
+W4403897040,https://doi.org/10.14293/pr2199.000729.v2,Security Challenges and Solutions in SD-WAN Deployments,2024,preprint,W4392747938,same title and first author
+W4391053222,https://doi.org/10.31235/osf.io/y2a5e,"Quantifying Lifetime Productivity Changes: A Longitudinal Study of 320,000 Late-Career Scientists",2024,preprint,W4413008803,same group
+W4405355491,https://doi.org/10.48550/arxiv.2412.09572,Rethinking LLM Uncertainty: A Multi-Agent Approach to Estimating Black-Box Model Uncertainty,2024,preprint,W4416034953,same group
+W4391294031,https://doi.org/10.31234/osf.io/dr5hg,Creating Diverse and Inclusive Scientific Practices for Research Datasets and Dissemination,2024,preprint,W4399765279,same group
+W4396495464,https://doi.org/10.48550/arxiv.2404.16835,"Quantifying Lifetime Productivity Changes: A Longitudinal Study of 320,000 Late-Career Scientists",2024,preprint,W4413008803,same title and first author
+W4404389177,https://doi.org/10.48550/arxiv.2411.05088,Findings of the IWSLT 2024 Evaluation Campaign,2024,preprint,W4402670203,same group
+W4396219290,https://doi.org/10.12688/f1000research.140624.3,Creating cloud platforms for supporting FAIR data management in biomedical research projects.,2024,article,W4390538418,same title and first author
+W4404518646,https://doi.org/10.1609/aies.v7i1.31677,Acceptable Use Policies for Foundation Models,2024,conference-paper,W4408690334,same title and first author
+W4400288178,https://doi.org/10.36227/techrxiv.171925731.16789355/v1,A Survey of Machine Learning Approaches to Cyber Data Breach Detection: Current Challenges and Future Research Directions,2024,preprint,W4399726165,same group
+W4400181807,https://doi.org/10.36227/techrxiv.171769139.99464428/v2,Foundation Models for Video Understanding: A Survey,2024,preprint,W4396813518,same title and first author
+W4394996172,https://doi.org/10.2139/ssrn.4802760,"The Digital Economy, Global Tax Reforms and Developing Countries – an Evaluation of Pillar I and Art. 12b Un Model",2024,preprint,W4394828654,same title and first author
+W7125217217,https://doi.org/10.5281/zenodo.18325016,Serverless Data Pipelines for Scalable Financial ML Systems on AWS,2025,article,W7114927701,same title and first author
+W7115906535,https://doi.org/10.2139/ssrn.5743608,Leveraging AWS Analytics for Optimized Natural Disaster Response and Effective Resource Allocation,2025,preprint,W4415686156,same group
+W7105733705,https://doi.org/10.5281/zenodo.17610915,Optimizing Real-Time Decision-Making Workflows Using AWS Lambda and Step Functions,2025,article,W7104020386,same title and first author
+W7104666264,https://doi.org/10.5281/zenodo.17575812,Optimizing Real-Time Decision-Making Workflows Using AWS Lambda and Step Functions,2025,article,W7104020386,same title and first author
+W4416163604,https://doi.org/10.63282/3050-9416.ijaibdcms-v6i4p104,Encryption Strategies for Secure Big Data Storage: A Study of AWS S3 and Redshift Clusters,2025,article,W4416165643,same title and first author
+W4416225130,https://doi.org/10.22541/au.173679843.38529245/v2,AWS Master Class Chapter 03: Storage,2025,preprint,W4406311706,same group
+W4410035400,https://doi.org/10.38124/ijisrt/25apr1261,Predicting Genetic Disorders: Implementation and Deployment on EC2 instances in AWS,2025,article,W4409838453,same title and first author
+W7172099790,https://doi.org/10.5281/zenodo.21752667,Hybrid Cloud Database Architecture: Integrating Oracle On-Premise with Amazon RDS and Microsoft Azure for Enterprise Resilience,2025,article,W7164924877,same title and first author
+W4416225026,https://doi.org/10.22541/au.173679847.75192569/v2,AWS Master Class Chapter 11: Analytics and Machine Learning,2025,preprint,W4406311606,same group
+W4416224899,https://doi.org/10.22541/au.173679849.92631174/v2,AWS Master Class Chapter 14: AWS Well-Architected Framework,2025,preprint,W4406311592,same group
+W4416212367,https://doi.org/10.22541/au.173679843.35260782/v2,AWS Master Class Chapter 02: Compute,2025,preprint,W4406311622,same group
+W4416890655,https://doi.org/10.22541/au.176463814.43517852/v1,NeuronMM: High-Performance Matrix Multiplication for LLM Inference on AWS Trainium,2025,preprint,W4416300862,same title and first author
+W4416225084,https://doi.org/10.22541/au.173679846.60274144/v2,AWS Master Class Chapter 08: Developer Tools and DevOps - Part 2,2025,preprint,W4406311624,same group
+W4414070185,https://doi.org/10.1051/itmconf/20257803010,Serveless-Based High-Dimensional Matrix Operations and Their Financial Applications,2025,conference-paper,W4410586664,same title and first author
+W4414917678,https://doi.org/10.1051/epjconf/202533701334,"S3 Compatibility: Enabling seamless integration with EOS, CERN’s Large Scale Disk Storage System",2025,conference-paper,W7127134795,same group
+W4411506443,https://doi.org/10.2139/ssrn.5283553,A Blockchain-Based Generic and Reusable Ticket Booking Framework: Scalable Implementation Using AWS Cloud Infrastructure,2025,preprint,W4409676444,same title and first author
+W4408509577,https://doi.org/10.2139/ssrn.5182397,The Ephemeral Devops Pipeline: Building for Self-Destruction (a Chaossecops Approach),2025,preprint,W4408318626,same title and first author
+W4416225135,https://doi.org/10.22541/au.173679844.41369387/v2,AWS Master Class Chapter 04: Content Delivery Network,2025,preprint,W4406311662,same title and first author
+W4416212342,https://doi.org/10.22541/au.173679843.32142784/v2,AWS Master Class Chapter 01: Introduction to AWS Architecture,2025,preprint,W4406311660,same title and first author
+W4416225073,https://doi.org/10.22541/au.173679847.70922546/v2,AWS Master Class Chapter 10: Applications for Business,2025,preprint,W4406311630,same group
+W4416225086,https://doi.org/10.22541/au.173679845.56069145/v3,AWS Master Class Chapter 07: Developer Tools and DevOps - Part 1,2025,preprint,W4406311655,same title and first author
+W4406364847,https://doi.org/10.22541/au.173679845.56069145/v2,AWS Master Class Chapter 07: Developer Tools and DevOps - Part 1,2025,preprint,W4406311655,same title and first author
+W4416225087,https://doi.org/10.22541/au.173679844.46985684/v2,AWS Master Class Chapter 06: Database,2025,preprint,W4406311679,same group
+W4416225007,https://doi.org/10.22541/au.173679848.85679645/v2,AWS Master Class Chapter 13: Migration and Transfer,2025,preprint,W4406311553,same title and first author
+W4416225125,https://doi.org/10.22541/au.173679844.43942646/v2,"AWS Master Class Chapter 05: Security, Identity and Compliance",2025,preprint,W4406311676,same group
+W4410887135,https://doi.org/10.1109/icsa-c65153.2025.00016,Comparative Analysis of Three IoT Data Storage System Architectures on AWS Cloud,2025,conference-paper,W7200048371,same title and first author
+W4414882564,https://doi.org/10.1051/epjconf/202533701053,Using S3 storage with XRootD vs Dynafed,2025,conference-paper,W7127105581,same group
+W4416225078,https://doi.org/10.22541/au.173679846.64445736/v2,"AWS Master Class Chapter 09: End User, Front End and Mobile",2025,preprint,W4406311621,same title and first author
+W7104644512,https://doi.org/10.5281/zenodo.17575870,Cost-Efficient Decision Intelligence Systems Leveraging AWS Event-Driven Serverless Services,2025,article,W7104010708,same group
+W4411521993,https://doi.org/10.2139/ssrn.5285033,Integrating Cloud-Based E-Commerce Logistics Platforms while Ensuring Data Privacy: A Technical Review,2025,preprint,W4410477966,same title and first author
+W4407435873,https://doi.org/10.2139/ssrn.5081992,Accelerated Cloud Infrastructure Development Using Terraform,2025,preprint,W4406321975,same title and first author
+W7104621266,https://doi.org/10.5281/zenodo.17575777,Cost-Efficient Decision Intelligence Systems Leveraging AWS Event-Driven Serverless Services,2025,article,W7104010708,same title and first author
+W4416212334,https://doi.org/10.22541/au.173679847.79164500/v2,AWS Master Class Chapter 12: Management and Governance,2025,preprint,W4406311597,same title and first author
+W7105763050,https://doi.org/10.5281/zenodo.17610843,Enhancing AI-Powered Decisioning with Serverless Microservices on AWS,2025,article,W7104044624,same title and first author
+W4411248597,https://doi.org/10.2139/ssrn.5282881,Strengthening Data Governance and Privacy: Utilizing Amazon AWS Cloud Solutions for Optimal Results,2025,preprint,W4412001036,same title and first author
+W7104602172,https://doi.org/10.5281/zenodo.17575803,Enhancing AI-Powered Decisioning with Serverless Microservices on AWS,2025,article,W7104044624,same title and first author
+W7105759944,https://doi.org/10.5281/zenodo.17610944,Cost-Efficient Decision Intelligence Systems Leveraging AWS Event-Driven Serverless Services,2025,article,W7104010708,same title and first author
+W4416258065,https://doi.org/10.36948/ijfmr.2025.v07i03.61015,AI-Driven Threat Detection and Response for Healthcare: Securing Patient Data in Cloud Environments,2025,article,W4409966571,same group
+W7171320743,https://doi.org/10.5281/zenodo.21578782,Multi-Cloud Enterprise Architecture: A Comprehensive Framework for Hybrid Cloud Orchestration,2025,article,W7104293932,same title and first author
+W4415087562,https://doi.org/10.48550/arxiv.2509.10971,PHLoRA: data-free Post-hoc Low-Rank Adapter extraction from full-rank checkpoint,2025,preprint,W7138217178,same group
+W4407686941,https://doi.org/10.22541/essoar.173834702.29875040/v2,Storage Optimization for NASA’s Massive Archive of Earth Imagery and Visualized Data – NASA’s Global Imagery Browse Services,2025,preprint,W4407025305,same title and first author
+W4406156450,https://doi.org/10.2139/ssrn.5018252,Real-Time Data Governance and Compliance in Cloud-Native Robotics Systems,2025,preprint,W4404276673,same title and first author
+W4410229266,https://doi.org/10.1109/iatmsi64286.2025.10985159,User Preference Based Cumulative Trust (UPBCT) Computation Model,2025,conference-paper,W4409495777,same title and first author
+W4412762276,https://doi.org/10.35629/3795-1106113133,Designing Scalable and Maintainable Cloud-Native Applications Using the 12-Factor App Methodology,2025,article,W4412652479,same title and first author
+W4416399405,https://doi.org/10.1051/epjconf/202534101039,Advancing Cloud Security Optimization for Scalable Integration of Big Data Analytics and Io T Workloads in Modern Cloud Computing Infrastructures,2025,conference-paper,W7111049161,same group
+W4411459130,https://doi.org/10.35629/3795-11062336,Analysis of Virtual Machine Allocation Strategies and Development of a Novel Policy,2025,article,W4411185394,same title and first author
+W7125829904,https://doi.org/10.48550/arxiv.2601.16984,TelcoAI: Advancing 3GPP Technical Specification Search through Agentic Multi-Modal Retrieval-Augmented Generation,2025,preprint,W7138386275,same title and first author
+W4415307805,https://doi.org/10.48550/arxiv.2504.17674,Energy Considerations of Large Language Model Inference and Efficiency Optimizations,2025,preprint,W4412889635,same title and first author
+W4409919351,https://doi.org/10.1145/3733620.3733631,CausalMesh: A Causal Cache for Stateful Serverless Computing,2025,article,W4407695128,same title and first author
+W4412518869,https://doi.org/10.34185/1562-9945-5-160-2025-01,Analysis of existing architectures for the development of an information system of air quality assessment,2025,article,W4394890692,same title and first author
+W4417011589,https://doi.org/10.48550/arxiv.2512.03024,TokenPowerBench: Benchmarking the Power Consumption of LLM Inference,2025,preprint,W7138433923,same group
+W4415945529,https://doi.org/10.48550/arxiv.2511.01142,DEEP: A Discourse Evolution Engine for Predictions about Social Movements,2025,preprint,W7138935836,same group
+W4410082276,https://doi.org/10.20944/preprints202505.0070.v1,Review of Gen AI Models for Financial Risk Management: Architectural Frameworks and Implementation Strategies,2025,preprint,W4411106511,same group
+W4414564940,https://doi.org/10.48550/arxiv.2503.06680,FEA-Bench: A Benchmark for Evaluating Repository-Level Code Generation for Feature Implementation,2025,preprint,W4412945055,same group
+W4406946784,https://doi.org/10.32388/b1lxnv,WeAudit: Scaffolding User Auditors and AI Practitioners in Auditing Generative AI,2025,preprint,W4406033465,same title and first author
+W4417063335,https://doi.org/10.48550/arxiv.2508.15474,Subjective Behaviors and Preferences in LLM: Language of Browsing,2025,preprint,W4416035669,same group
+W4409344717,https://doi.org/10.47363/jaicc/2025(4)434,Automated Cloud Security in Healthcare: Ensuring HIPAA Compliance with AI and DevOps,2025,article,W4416258007,same title and first author
+W4407759629,https://doi.org/10.48550/arxiv.2502.12658,R.R.: Unveiling LLM Training Privacy through Recollection and Ranking,2025,preprint,W4412888184,same group
+W4407589536,https://doi.org/10.20944/preprints202411.1211.v4,Code Revival: Fluid Motion in a Curved Pipe,2025,preprint,W4406185216,same group
+W4415247659,https://doi.org/10.48550/arxiv.2505.03214,DocSpiral: A Platform for Integrated Assistive Document Annotation through Human-in-the-Spiral,2025,preprint,W4412887094,same title and first author
+W4416299565,https://doi.org/10.30574/wjarr.2025.26.1.1140,Zero Trust for Multi-Cloud and Hybrid Environments in Healthcare: Protecting Patient Engagement Applications,2025,article,W4410012841,same group
+W4417009996,https://doi.org/10.48550/arxiv.2512.02840,"promptolution: A Unified, Modular Framework for Prompt Optimization",2025,preprint,W7140120597,same group
+W7108998782,https://doi.org/10.48550/arxiv.2512.04838,DAMASHA: Detecting AI in Mixed Adversarial Texts via Segmentation with Human-interpretable Attribution,2025,preprint,W7140117928,same group
+W4410144650,https://doi.org/10.31219/osf.io/yrzj5_v1,AI-Based Crypto Tokens: The Illusion of Decentralized AI?,2025,preprint,W4411527690,same group
+W7118249736,https://doi.org/10.63468/jpsa.3.4.84,Zero Trust and ABAC-based Framework for University Management Systems,2025,article,W7119512027,same group
+W7108600782,https://doi.org/10.1051/bioconf/202519901002,SolarFertigation: A Unified Cloud Platform for Smart Fertigation and Agrivoltaic System Integration,2025,conference-paper,W7113897831,same group
+W7225204400,https://doi.org/10.58812/esiscs.v3i01.1298,Cloud-Based Smart Retail System Using AI-Driven Recommendations,2025,article,W7155163756,same title and first author
+W7127072109,https://doi.org/10.48550/arxiv.2507.21472,GlideinBenchmark: collecting resource information to optimize provisioning,2025,preprint,W4414918098,same group
+W4411945585,https://doi.org/10.22541/au.175148337.76000289/v1,Comparative Analysis of Distributed Architecture-Based Big Data Storage Solutions,2025,preprint,W4411870525,same title and first author
+W4416042272,https://doi.org/10.48550/arxiv.2502.15097,LUME: LLM Unlearning with Multitask Evaluations,2025,preprint,W4416034763,same group
+W4416235814,https://doi.org/10.56238/1stcongresssevenmultidisciplinarystudies-295,"Artificial intelligence and socioeconomic inequalities: Algorithmic bias, labor market impacts, and governance agendas for emerging economies",2025,conference-paper,W4415824233,same title and first author
+W7128047044,https://doi.org/10.32628/ijsrst25126489,Engineering Productivity at Scale: Designing Internal Developer Platforms for Cloud-Native Java Teams,2025,article,W7125834624,same title and first author
+W4417308452,https://doi.org/10.48550/arxiv.2506.09559,Identity and Access Management for the Computing Continuum,2025,preprint,W4409727762,same group
+W4410000318,https://doi.org/10.31219/osf.io/fmdzt_v2,Request for Proposal for OSF Open Source Community POSE Work,2025,preprint,W4412664331,same group
+W4411222778,https://doi.org/10.36227/techrxiv.174844025.53393001/v2,AI-Assisted Scheduling of OTA Updates Based on Vehicle Usage Patterns and Idle Time Prediction,2025,preprint,W4410822633,same title and first author
+W4416245968,https://doi.org/10.48550/arxiv.2510.19003,$Δ$t-Mamba3D: A Time-Aware Spatio-Temporal State-Space Model for Breast Cancer Risk Prediction,2025,preprint,W7138308805,same group
+W4414758421,https://doi.org/10.48550/arxiv.2509.04508,ProST: Progressive Sub-task Training for Pareto-Optimal Multi-agent Systems Using Small Language Models,2025,preprint,W7138281465,same group
+W4412993358,https://doi.org/10.33774/apsa-2025-8lqpt-v3,Beyond Borders: Exploring Data Embassies as a Strategy for Digital Sovereignty in Africa,2025,preprint,W4412697729,same group
+W4414578215,https://doi.org/10.56238/1stcongresssevenmultidisciplinarystudies-197,A dupla hélice da Inteligência Artificial Generativa: Vetor e antídoto para a desinformação no Brasil,2025,conference-paper,W4414370223,same group
+W4416378474,https://doi.org/10.48550/arxiv.2511.12817,Assessing Automated Fact-Checking for Medical LLM Responses with Knowledge Graphs,2025,preprint,W7138898833,same group
+W7155712951,https://doi.org/10.60087/jaigs.v8i02.465,AI Optimized Parallel Storage Orchestration for High Performance Computing Workloads in Hybrid Cloud Environments,2025,article,W7155718523,same title and first author
+W4406244002,https://doi.org/10.32388/6mks9w,Drift-Cyclotron Loss-Cone Instability in 3D Simulations of a Sloshing-Ion Simple Mirror,2025,preprint,W4411004751,same group
+W4408014819,https://doi.org/10.22152/programming-journal.org/2026/10/1,Monk: Opportunistic Scheduling to Delay Horizontal Scaling,2025,article,W4408108815,same title and first author
+W7118001322,https://doi.org/10.20944/preprints202510.1054.v2,Evaluating Edge-Termination Buffer Effects for Real-Time AV1 over MPEG2-TS over HTTP/3 QUIC,2025,preprint,W4415213738,same title and first author
+W4408834605,https://doi.org/10.1051/itmconf/20257603008,Secure Multi-Cloud Storage Systems Techniques for Data Integrity and Availability,2025,conference-paper,W7127198491,same group
+W4413853082,https://doi.org/10.22271/27078043.2025.v6.i3a.97,Development of a smart inventory management system using IOT and Kanban techniques in mid-scale manufacturing,2025,article,W4415419221,same title and first author
+W4414883407,https://doi.org/10.48550/arxiv.2503.04992,Wanda++: Pruning Large Language Models via Regional Gradients,2025,preprint,W4412888769,same group
+W4406456966,https://doi.org/10.20944/preprints202501.1153.v1,Intelligent Cloud Systems: AI-Driven Enhancements in Scalability and Predictive Resource Management,2025,preprint,W4405707224,same title and first author
+W4412009264,https://doi.org/10.1051/shsconf/202521803029,Impact of Artificial Intelligence on Traditional Accounting - An Overview of Opportunities and Challenges,2025,conference-paper,W7118534732,same group
+W4407362148,https://doi.org/10.36227/techrxiv.173603544.46532226/v2,SINCLAIR Spatial Immersion Neural Computing Learning Adaptation Intelligent Reinforcement,2025,preprint,W4406061699,same group
+W4407690501,https://doi.org/10.48550/arxiv.2502.11187,TituLLMs: A Family of Bangla LLMs with Comprehensive Benchmarking,2025,preprint,W4412944651,same group
+W4416659920,https://doi.org/10.22541/au.176281895.51363805/v2,Development of an AI-assisted Web Application For Detecting and Classifying Brain Tumours In Scanned Images,2025,preprint,W4416141680,same group
+W4410576945,https://doi.org/10.56238/iicongresssevenappliedsocialsciences-002,"INTELIGÊNCIA ARTIFICIAL: CONTEXTOS, EVOLUÇÕES TECNOLÓGICAS E O POTENCIAL TRANSFORMADOR DA IA PARA ARQUITETURA, URBANISMO E DESIGN",2025,conference-paper,W4404416928,same title and first author
+W4414854601,https://doi.org/10.48550/arxiv.2503.04378,HelpSteer3: Human-Annotated Feedback and Edit Data to Empower Inference-Time Scaling in Open-Ended General-Domain Tasks,2025,preprint,W4412889962,same group
+W4409729216,https://doi.org/10.32620/ict.25.t3,Current directions of development of information and communication technologies and control tools,2025,conference-paper,W4394973784,same title and first author
+W4416529434,https://doi.org/10.48550/arxiv.2504.05747,SEA-LION: Southeast Asian Languages in One Network,2025,preprint,W7138431744,same group
+W4410164322,https://doi.org/10.48047/ijiemr/v10/i05/65,International Journal For Innovative Engineering and Management Research,2025,article,W4403880313,same title and first author
+W4415058547,https://doi.org/10.48550/arxiv.2507.12103,DeepShade: Enable Shade Simulation by Text-conditioned Image Generation,2025,preprint,W4414360361,same group
+W7117252524,https://doi.org/10.48550/arxiv.2512.20182,FaithLens: Detecting and Explaining Faithfulness Hallucination,2025,preprint,W7166841377,same group
+W4407418221,https://doi.org/10.1093/ehjci/jeae265,"Highlights of the Cardiovascular Magnetic Resonance 2024 Conference: the first joint European Association of Cardiovascular Imaging, European Society of Cardiovascular Radiology, and Society for Cardiovascular Magnetic Resonance conference",2025,article,W4407417485,same title and first author
+W4411357626,https://doi.org/10.20944/preprints202506.1151.v1,Intelligent Automation for FDI Facilitation: Optimizing Tariff Exemption Processes with OCR And Large Language Models,2025,preprint,W4411288217,same title and first author
+W4410775605,https://doi.org/10.1007/s10009-025-00789-y,Containers for specification in SPARK,2025,article,W4362639018,same title and first author
+W4411295331,https://doi.org/10.21203/rs.3.rs-6878190/v1,Intelligent Automation for Fdi Facilitation: Optimizing Tariff Exemption Processes With OCR and Large Language Models,2025,preprint,W4411288217,same title and first author
+W4416713956,https://doi.org/10.36227/techrxiv.175735299.97215847/v3,Responsible Agentic Reasoning and AI Agents: A Critical Survey,2025,preprint,W4416082371,same group
+W4406441605,https://doi.org/10.31234/osf.io/qd3um,Fabla: A voice-based ecological assessment method for securely collecting spoken responses to researcher questions,2025,preprint,W4413110673,same title and first author
+W4410132924,https://doi.org/10.21203/rs.3.rs-5462510/v1,Genetic Contributions to Alzheimer's Disease and Frontotemporal Dementia in Admixed Latin American Populations,2025,preprint,W7125152637,same group
+W4409449521,https://doi.org/10.31219/osf.io/69und_v2,Gender Bias in Nepali-English Machine Translation: A Comparison of LLMs and Existing MT Systems,2025,preprint,W4412944356,same title and first author
+W4412796376,https://doi.org/10.33774/apsa-2025-8lqpt-v2,Beyond Borders: Exploring Data Embassies as a Strategy for Digital Sovereignty in Africa,2025,preprint,W4412697729,same title and first author
+W4416098799,https://doi.org/10.48550/arxiv.2505.05292,QUIC-Exfil: Exploiting QUIC's Server Preferred Address Feature to Perform Data Exfiltration Attacks,2025,preprint,W4413176055,same title and first author
+W7202181538,https://doi.org/10.1016/j.hydroa.2026.100223,Precipitation-driven typology of storms in the Alps,2025,preprint,W4413377440,same group
+W4411344267,https://doi.org/10.31234/osf.io/rynbz_v2,Retinotopic scaffolding of high-level vision,2025,preprint,W4411300413,same group
+W4408171659,https://doi.org/10.3998/jep.7482,Greenwashing at Elsevier: A political ecology of corporate publishing,2025,article,W4406832792,same title and first author
+W4414194455,https://doi.org/10.31234/osf.io/9rdux_v4,Text Psychometrics: Assessing Psychological Constructs in Text Using Natural Language Processing,2025,preprint,W4412730440,same group
+W4412730518,https://doi.org/10.31234/osf.io/9rdux_v1,Text Psychometrics: Assessing Psychological Constructs in Text Using Natural Language Processing,2025,preprint,W4412730440,same title and first author
+W4416179662,https://doi.org/10.31224/5802,"Tracing the Evolution of Artificial Intelligence: A Review of Tools, Frameworks, and Technologies (1950–2025)",2025,preprint,W4416231750,same title and first author
+W4416234039,https://doi.org/10.24108/preprints-3113898,"Tracing the Evolution of Artificial Intelligence: A Review of Tools, Frameworks, and Technologies (1950–2025)",2025,preprint,W4416231750,same title and first author
+W7134976678,https://doi.org/10.5281/zenodo.18948035,Amazon AWS Certified Data Analytics - Specialty PDF,2026,article,W7134822436,same title and first author
+W7151047315,https://doi.org/10.5281/zenodo.19439342,An AWS-Driven Intelligent Framework For Scalable Data Deduplication And Storage Optimization,2026,article,W7151101081,same title and first author
+W7171086299,https://doi.org/10.5281/zenodo.21578040,"AI-Driven Cloud Infrastructure Management on Amazon Web Services (AWS): Intelligent Resource Provisioning, Predictive Scaling, and Cost Optimization Using SageMaker and CloudFormation",2026,article,W7160172333,same group
+W7140814734,https://doi.org/10.2139/ssrn.6207598,"Secure Cloud-Native Data Integration on AWS Using Microservices, IoT, and Transparent Data Encryption",2026,preprint,W7127563201,same title and first author
+W7167921774,https://doi.org/10.5281/zenodo.21291914,Secure and Scalable Educational Data Management Using Amazon S3 Bucket in Cloud Computing,2026,article,W7168101423,same title and first author
+W7166676577,https://doi.org/10.1051/itmconf/20268701007,Automated Exam Room Allotment Using Cloud-Serverless Computing,2026,conference-paper,W7167069606,same group
+W7123253123,https://doi.org/10.5281/zenodo.18222832,Large-Scale SAP HANA Database Backup and Restoration on AWS Cloud Infrastructure,2026,article,W7120175850,same title and first author
+W7132832929,https://doi.org/10.5281/zenodo.18816185,Automated Cloud-Native PLM Deployment Architecture: AWS Cloudformation And Chef Integration Framework,2026,article,W7132831003,same title and first author
+W7171135360,https://doi.org/10.5281/zenodo.21578409,Migrating Traditional Systems to Cloud-Native Microservices at Item Master,2026,article,W7128923751,same title and first author
+W7171167239,https://doi.org/10.5281/zenodo.21577786,Cloud Computing and Security Challenges: A Comprehensive Review of Modern Amazon Web Services Solutions,2026,article,W7162403553,same title and first author
+W7203954723,https://doi.org/10.5281/zenodo.22037995,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same group
+W7203496246,https://doi.org/10.5281/zenodo.21932232,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7152701804,https://doi.org/10.5281/zenodo.19485776,Enterprise Framework for Standardizing Platform Engineering Across Multi-Cloud Environments: Architectural Harmonization of Amazon Web Services and Microsoft Azure,2026,article,W7152131878,same title and first author
+W7128683286,https://doi.org/10.22541/au.170870563.33825684/v2,Visualize deforestation levels with geospatial images & Amazon SageMaker using Sentinel-2 dataset from ASDI,2026,preprint,W4392096539,same title and first author
+W7169758924,https://doi.org/10.5281/zenodo.21454507,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7213578241,https://doi.org/10.5281/zenodo.22826459,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7203627684,https://doi.org/10.5281/zenodo.21977333,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7222544323,https://doi.org/10.5281/zenodo.23412209,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7216290435,https://doi.org/10.5281/zenodo.23098809,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7214385809,https://doi.org/10.5281/zenodo.22954358,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7208704922,https://doi.org/10.5281/zenodo.22298401,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7225080465,https://doi.org/10.5281/zenodo.23892936,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7172406038,https://doi.org/10.5281/zenodo.21784162,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7201857394,https://doi.org/10.5281/zenodo.21832773,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7212244606,https://doi.org/10.5281/zenodo.22704238,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7162763828,https://doi.org/10.5281/zenodo.20441671,"Implementing DevSecOps in CI/CD Pipelines for 3-Tier Web Applications: A Security-First Approach Using Jenkins, SonarQube, Trivy, and Kubernetes",2026,preprint,W7162808685,same title and first author
+W7172433030,https://doi.org/10.5281/zenodo.21790398,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7223396724,https://doi.org/10.5281/zenodo.23589839,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7203458800,https://doi.org/10.5281/zenodo.21928409,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7204575790,https://doi.org/10.5281/zenodo.22146366,Data Mesh Implementation: Why Platform Thinking Fails,2026,article,W7169630217,same title and first author
+W7213317749,https://doi.org/10.63345/jqst.v3i3.434,Serverless Guardian: An Integrated Intrusion Detection and Automated Response Framework for Cloud-Native Security,2026,article,W7213347942,same title and first author
+W7125674608,https://doi.org/10.2139/ssrn.5926642,Scalable Multi Cloud Data Engineering with Airflow Orchestration and Iceberg Driven Governance,2026,preprint,W7111235241,same title and first author
+W7135029457,https://doi.org/10.2139/ssrn.6170626,Cost-Performance Trade-offs in Large-Scale ETL Workloads: Evidence from Cloud-Native Data Platforms,2026,preprint,W7154451831,same title and first author
+W7127087318,https://doi.org/10.2139/ssrn.6080106,Research on a Lightweight Full-Stack Edge Execution Optimization Framework Based on Serverless and WebAssembly,2026,preprint,W7140174137,same title and first author
+W7125235535,https://doi.org/10.20944/preprints202601.1311.v1,Research on a Lightweight Full-Stack Edge Execution Optimization Framework Based on Serverless and WebAssembly,2026,preprint,W7140174137,same title and first author
+W7134922694,https://doi.org/10.5281/zenodo.18948039,Amazon AWS Certified Data Engineer - Associate PDF,2026,article,W7134828033,same group
+W7134815479,https://doi.org/10.5281/zenodo.18945150,Amazon Amazon AWS Certified Developer - Associate PDF,2026,article,W7134811751,same title and first author
+W7134845657,https://doi.org/10.5281/zenodo.18942113,Amazon AWS Certified Developer - Associate (AWS-Developer Korean Version) PDF,2026,article,W7134817961,same title and first author
+W7134824794,https://doi.org/10.5281/zenodo.18942334,Amazon AWS Certified Solutions Architect - Associate SAA-C02 PDF,2026,article,W7134813132,same title and first author
+W7134975276,https://doi.org/10.5281/zenodo.18948007,Amazon Amazon AWS Certified Cloud Practitioner PDF,2026,article,W7134820657,same title and first author
+W7134815775,https://doi.org/10.5281/zenodo.18945117,Amazon Amazon AWS Certified Cloud Practitioner PDF,2026,article,W7134820657,same title and first author
+W7134900987,https://doi.org/10.5281/zenodo.18948005,Amazon Amazon AWS Certified Data Engineer - Associate PDF,2026,article,W7134848920,same title and first author
+W7134844972,https://doi.org/10.5281/zenodo.18945125,Amazon AWS Certified Data Engineer - Associate PDF,2026,article,W7134828033,same title and first author
+W7134822142,https://doi.org/10.5281/zenodo.18942111,Amazon AWS Certified Developer - Associate (AWS-Developer日本語版) PDF,2026,article,W7134830493,same title and first author
+W7134902543,https://doi.org/10.5281/zenodo.18948027,Amazon Amazon AWS Certified Solutions Architect - Cloud Practitioner (AWS-Certified-Cloud-Practitioner Korean Version) PDF,2026,article,W7134805410,same group
+W7221101847,https://doi.org/10.5281/zenodo.23257182,Amazon Amazon AWS Certified Advanced Networking Specialty PDF,2026,article,W7134850889,same title and first author
+W7171055008,https://doi.org/10.5281/zenodo.21577788,An Innovative Security and Privacy Algorithm for AWS Cloud Computing,2026,article,W7162402745,same title and first author
+W7164743147,https://doi.org/10.5281/zenodo.20673455,"Case Study: Louisa County — The First Overlay, the Amazon Retreat, and the $17 Billion Bet",2026,preprint,W7202200661,same group
+W7214756442,https://doi.org/10.2139/ssrn.7540221,Gatekeepers Without Gates? Cloud Computing and the Limits of Qualitative Designation Under the Digital Markets Act,2026,preprint,W7214779223,same title and first author
+W7134821762,https://doi.org/10.5281/zenodo.18942377,Amazon AWS Certified Solutions Architect - Associate (SAA-C02) (AWS-Solutions-Associate Korean Version) PDF,2026,article,W7134809724,same title and first author
+W7134971310,https://doi.org/10.5281/zenodo.18948003,Amazon AWS Certified SysOps Administrator (SOA-C01) PDF,2026,article,W7134849436,same title and first author
+W7134913582,https://doi.org/10.5281/zenodo.18948031,Amazon Amazon AWS Certified Cloud Practitioner PDF,2026,article,W7134820657,same title and first author
+W7134956915,https://doi.org/10.5281/zenodo.18948071,Amazon AWS Certified Solutions Architect - Associate (SAA-C01日本語版) PDF,2026,article,W7134808754,same group
+W7134915418,https://doi.org/10.5281/zenodo.18948019,Amazon Amazon AWS Certified Solutions Architect - Cloud Practitioner (AWS-Certified-Cloud-Practitioner日本語版) PDF,2026,article,W7134829548,same group
+W7134980123,https://doi.org/10.5281/zenodo.18948057,Amazon Amazon AWS Certified Developer - Associate PDF,2026,article,W7134811751,same title and first author
+W7134839749,https://doi.org/10.5281/zenodo.18945139,Amazon Amazon AWS Certified Developer - Associate Exam PDF,2026,article,W7134845877,same title and first author
+W7134819711,https://doi.org/10.5281/zenodo.18945109,Amazon Amazon AWS Certified Cloud Practitioner PDF,2026,article,W7134820657,same title and first author
+W7134820096,https://doi.org/10.5281/zenodo.18942359,Amazon AWS Certified Solutions Architect - Associate (SAA-C02) PDF,2026,article,W7134813132,same title and first author
+W7134848730,https://doi.org/10.5281/zenodo.18945113,Amazon Amazon AWS Certified Solutions Architect - Cloud Practitioner (AWS-Certified-Cloud-Practitioner Korean Version) PDF,2026,article,W7134805410,same title and first author
+W7134852809,https://doi.org/10.5281/zenodo.18945097,Amazon AWS Certified SysOps Administrator (SOA-C01) PDF,2026,article,W7134849436,same title and first author
+W7134840296,https://doi.org/10.5281/zenodo.18945101,Amazon Amazon AWS Certified Cloud Practitioner PDF,2026,article,W7134820657,same title and first author
+W7134813434,https://doi.org/10.5281/zenodo.18942093,Amazon Amazon AWS Certified Solutions Architect - Cloud Practitioner (AWS-Certified-Cloud-Practitioner Korean Version) PDF,2026,article,W7134805410,same title and first author
+W7134825797,https://doi.org/10.5281/zenodo.18945131,Amazon Amazon AWS Certified DevOps Engineer - Professional PDF,2026,article,W7134809889,same title and first author
+W7134841068,https://doi.org/10.5281/zenodo.18945127,Amazon AWS Certified Data Analytics - Specialty PDF,2026,article,W7134822436,same title and first author
+W7134841740,https://doi.org/10.5281/zenodo.18945115,Amazon Amazon AWS Certified Solutions Architect - Cloud Practitioner (AWS-Certified-Cloud-Practitioner日本語版) PDF,2026,article,W7134829548,same title and first author
+W7134841614,https://doi.org/10.5281/zenodo.18945103,Amazon Amazon AWS Certified Data Engineer - Associate PDF,2026,article,W7134848920,same title and first author
+W7134946464,https://doi.org/10.5281/zenodo.18948045,Amazon AWS Certified DevOps Engineer - Professional PDF,2026,article,W7134825646,same title and first author
+W7134851681,https://doi.org/10.5281/zenodo.18942091,Amazon Amazon AWS Certified Solutions Architect - Cloud Practitioner (AWS-Certified-Cloud-Practitioner日本語版) PDF,2026,article,W7134829548,same title and first author
+W7134933156,https://doi.org/10.5281/zenodo.18948053,Amazon Amazon AWS Certified Developer - Associate Exam PDF,2026,article,W7134845877,same title and first author
+W7123317487,https://doi.org/10.5281/zenodo.18222890,"Modernizing Insurance Systems with Java, Spring Boot, AWS, and AI: A Comprehensive Technical Framework",2026,article,W7119912465,same title and first author
+W7134815246,https://doi.org/10.5281/zenodo.18942375,Amazon AWS Certified Solutions Architect - Associate (SAA-C02) (AWS-Solutions-Associate日本語版) PDF,2026,article,W7134849102,same title and first author
+W7134893018,https://doi.org/10.5281/zenodo.18948047,Amazon Amazon AWS Certified DevOps Engineer - Professional PDF,2026,article,W7134809889,same title and first author
+W7171694467,https://doi.org/10.2139/ssrn.7113019,Analyzing Amazon's Ascendancy Through Neo-Institutional Economics and Property Theory,2026,preprint,W7171728615,same title and first author
+W7134854576,https://doi.org/10.5281/zenodo.18945142,Amazon AWS Certified DevOps Engineer - Professional PDF,2026,article,W7134825646,same title and first author
+W7128278075,https://doi.org/10.17605/osf.io/936by,Analysis of Brown Adipose Tissue (BAT) Activation and Citrus Flavonoids 2026,2026,preprint,W7131117396,same DOI
+W7154746649,https://doi.org/10.5281/zenodo.19622304,AI-Driven Autonomous Optimization of Apache Kafka on AWS MSK for High-Volume Financial Systems,2026,preprint,W7141268316,same group
+W7163670785,https://doi.org/10.5281/zenodo.20551973,SUSTAINABLE ENERGY CHALLENGES AND FUTURE VISION FOR AI-DRIVEN CENTERS,2026,article,W7163402852,same group
+W7164687633,https://doi.org/10.5281/zenodo.20682520,FailFast-Fargate: Predictive Container Restart Policies for SLO-Driven ECS/Fargate Services,2026,preprint,W7164683273,same title and first author
+W7164814462,https://doi.org/10.5281/zenodo.20695999,"Zero Tolerance Cloud Infrastructure Security: A Unified Framework for Zero Trust Architecture, Identity-Centric Access Control, and Automated Threat Response",2026,article,W7165023026,same title and first author
+W7223224610,https://doi.org/10.21203/rs.3.rs-10319770/v2,"An Open, Reproducible Implementation of the CMS Hospital-Wide Readmission Measure on MIMIC-IV",2026,preprint,W7168150831,same title and first author
+W7224155620,https://doi.org/10.58578/ijecs.v4i3.11634,"L'accent cleaning par l'intelligence artificielle: Enjeux éthiques, responsabilité épistémique et reproduction des hiérarchies linguistiques dans les technologies vocales",2026,article,W7204843881,same title and first author
+W7196958574,https://doi.org/10.2139/ssrn.7192340,Long-Horizon Load Stability Testing and Degradation Forecasting for High-Concurrency Cloud Storage,2026,preprint,W7212123924,same title and first author
+W7214797394,https://doi.org/10.1109/tic68483.2026.11702842,Edge-to-Cloud Time-Bar Analytics: An Ignition-and AWS-Based Industry 4.0 System for Real-Time Production Visibility and Supply Chain Optimization,2026,conference-paper,W7214718677,same title and first author
+W7171775905,https://doi.org/10.2139/ssrn.7115859,Long-Horizon Load Stability Testing and Degradation Forecasting for High-Concurrency Cloud Storage,2026,preprint,W7212123924,same title and first author
+W7213649219,https://doi.org/10.6084/m9.figshare.33941032,Can AI Understand Capability Beyond Keywords? An Agentic RAG Architecture with Privacy Controls for NeuroJobs.ai and NeuroRecruiter.ai,2026,preprint,W7213497700,same group
+W7163818210,https://doi.org/10.5281/zenodo.20582715,Significance of Artificial Intelligence in Harmonizing Enterprise Resource Planning Systems,2026,article,W7162809374,same group
+W7162774635,https://doi.org/10.2139/ssrn.6760098,Hybrid Cloud Architecture for Enterprise SAP Workloads: A Reference Model for Public-Sector Digital Transformation,2026,preprint,W7160887498,same group
+W7171314124,https://doi.org/10.5281/zenodo.21603002,AI-Augmented Cloud Security Posture Management for Securing Enterprise AI Workloads,2026,article,W7164148310,same title and first author
+W7133256090,https://doi.org/10.48550/arxiv.2602.23481,IDP Accelerator: Agentic Document Intelligence from Extraction to Compliance Validation,2026,preprint,W7166879012,same group
+W7134174595,https://doi.org/10.56726/irjmets84650,Video Management System: An AI-Driven Video System for Students,2026,article,W7134193093,same group
+W7127654217,https://doi.org/10.1051/itmconf/20268203016,"Real time drone surveillance system –for detection, distance estimation and automatic target lock using YOLO",2026,conference-paper,W7128063432,same group
+W7131648904,https://doi.org/10.4236/jdaip.2026.141008,Best Practices of CI/CD Adoption in Java Cloud Environments: A Review,2026,article,W4417459415,same title and first author
+W7154150558,https://doi.org/10.21203/rs.3.rs-8418255/v1,Interplay of Confinement and Localization in a Programmable Rydberg Atom Chain,2026,preprint,W7117162506,same title and first author
+W7172308076,https://doi.org/10.1051/epjconf/202638002004,Intelligent VM Scheduling in Cloud Computing: Survey of Existing Methods and Proposal of a New Hybrid Heuristic-ML Framework,2026,conference-paper,W7172500202,same title and first author
+W7160419137,https://doi.org/10.64898/2026.05.01.722176,Reduced-Precision Stochastic Simulation For Mathematical Biology,2026,preprint,W7160069011,same group
+W7171516905,https://doi.org/10.48550/arxiv.2607.24372,Randomness in large language models: What researchers need to know (and report),2026,preprint,W7196936588,same group
+W7123359347,https://doi.org/10.20944/preprints202601.0630.v2,LLM-Enhanced Intelligent Fault Diagnosis and Self-Healing Framework for Cloud Computing Systems,2026,preprint,W7119501548,same title and first author
+W7127358730,https://doi.org/10.7554/elife.110170,Efficient and reproducible pipelines for spike sorting large-scale electrophysiology data,2026,preprint,W7127455905,same title and first author
+W7171306623,https://doi.org/10.5281/zenodo.21603536,Inscription and Ancient Script Recognition Using OCR,2026,article,W7133225066,same title and first author
+W7160835192,https://doi.org/10.48550/arxiv.2605.06703,EMRGF: A Practitioner Framework for Governance-Driven Enterprise Technology Modernization,2026,preprint,W7171720626,same group
+W4403663594,https://doi.org/10.1145/3810900.3810902,DPconv: Super-Polynomially Faster Join Ordering,2026,article,W4405623305,same title and first author
+W7171293314,https://doi.org/10.5281/zenodo.21603257,Inscription and Ancient Script Recognition Using OCR,2026,article,W7133225066,same title and first author
+W7164675028,https://doi.org/10.52783/dxjb.v38.377,Next-Generation Enterprise Cloud Computing for Enhanced Efficiency and Productivity by Integrating AI Machine Learning Method,2026,article,W7165038362,same title and first author
+W7133485423,https://doi.org/10.20944/preprints202602.1908.v2,"Artificial Intelligence Adoption and Governance in New Jersey: A Comprehensive Framework for Public Sector Innovation, Ethical Implementation, and Economic Development",2026,preprint,W7131877944,same title and first author
+W7126413383,https://doi.org/10.56238/sevenviiimulti2026-041,"FLUXO DIGITAL INTELIGENTE: TRIAGEM, PORTAL DO PACIENTE E ACOMPANHAMENTO REMOTO NO ATENDIMENTO DE URGÊNCIA E EMERGÊNCIA",2026,conference-paper,W7110992499,same title and first author
+W7128293528,https://doi.org/10.36227/techrxiv.177042286.69041772/v1,GRACE: an Agentic AI for Particle Physics Experiment Design and Simulation,2026,preprint,W7130324431,same title and first author
+W7131662537,https://doi.org/10.48550/arxiv.2602.21857,Distill and Align Decomposition for Enhanced Claim Verification,2026,preprint,W7140130396,same title and first author
+W7155991537,https://doi.org/10.48550/arxiv.2604.22291,Train in Vain: Functionality-Preserving Poisoning to Prevent Unauthorized Use of Code Datasets,2026,preprint,W7166834471,same group
+W7165193987,https://doi.org/10.21203/rs.3.rs-9984869/v1,Zero Touch Predictive Orchestration: Automating Time-Series Models for the Cloud-Edge Continuum,2026,preprint,W7163990238,same group
+W7158960860,https://doi.org/10.48550/arxiv.2604.26209,Breaking the Autoregressive Chain: Hyper-Parallel Decoding for Efficient LLM-Based Attribute Value Extraction,2026,preprint,W7166842676,same title and first author
+W7221892452,https://doi.org/10.18178/joebm.2026.14.3.955,Coordination and Conflict: Environmental Sustainability Goals vs. Capitalist Development Goals in Amazon’s 2021– 2022 Reports,2026,article,W4417500035,same title and first author
+W7161790753,https://doi.org/10.5281/zenodo.20265929,Certified Intersection of Commutative Regular Expressions as Solutions of Systems of Linear Diophantine Equations,2026,conference-paper,W7168865663,same group
+W7163718343,https://doi.org/10.1051/itmconf/20268601016,Speaking to the Self: An Audio-First Journaling Platform for Private Emotional Processing,2026,conference-paper,W7163904008,same title and first author
+W7225294607,https://doi.org/10.59992/ijci.2026.v5n11p1,Post-Quantum Lattice-Based Cryptographic Schemes for Long-Term Data-at-Rest Protection in Enterprise Database Systems,2026,article,W7225177419,same group
+W7167228093,https://doi.org/10.48550/arxiv.2607.01243,STRUCTSURVEY: Structured Agentic Retrieval for Automated Survey Paper Generation,2026,preprint,W7166870266,same group
+W7127883747,https://doi.org/10.48550/arxiv.2602.05599,BhashaSetu: Cross-Lingual Knowledge Transfer from High-Resource to Extreme Low-Resource Languages,2026,preprint,W7138155260,same title and first author
+W7154959295,https://doi.org/10.48550/arxiv.2604.15687,Preference Estimation via Opponent Modeling in Multi-Agent Negotiation,2026,preprint,W7166870025,same group
+W7163828351,https://doi.org/10.64751/ajmimc.2026.v5.n2(2).348,Design and Implementation of an AI-Based Vulnerability Management Dashboard for Cybersecurity Operations,2026,article,W7163826577,same title and first author
+W7196966397,https://doi.org/10.51483/ijaiml.6.6s.2026.119-130,AI-Driven Intrusion Detection And Mitigation Techniques For Cybersecurity In Cloud Computing,2026,article,W7171793392,same title and first author
+W7212422783,https://doi.org/10.2139/ssrn.7423638,"The Strategic Infrastructure Stack: How Peripheral States Leverage Energy, Data and Logistics to Become Regional Hubs of Resilience and Influence",2026,preprint,W7214095411,same title and first author
+W7170252338,https://doi.org/10.48550/arxiv.2607.20961,Dynamic Cloud Service-Capacity Deployment with Costly Response Readiness,2026,preprint,W7172384569,same title and first author
+W7172430234,https://doi.org/10.48550/arxiv.2608.00903,PeCA: Palette Context Assisted Inference for Test-Time Paint-Bucket Colourisation on Animation Videos,2026,preprint,W7167308677,same title and first author
+W7167692236,https://doi.org/10.1051/e3sconf/202672303007,An Integrated Lakehouse Architecture with Data Quality Management Framework for Smart Grid Sensor Data,2026,conference-paper,W7168142915,same group
+W7148997966,https://doi.org/10.48550/arxiv.2604.01922,Understanding Intrinsic Loss in Thin-Film Lithium Niobate Ring Resonators via Adiabatic Coupling,2026,preprint,W7202143819,same group
+W7131618096,https://doi.org/10.48550/arxiv.2602.22085,SocialPulse: On-Device Detection of Social Interactions in Naturalistic Settings Using Smartwatch Sensing,2026,preprint,W7214923580,same group
+W7125786010,https://doi.org/10.48550/arxiv.2601.17329,Conformal Feedback Alignment: Quantifying Answer-Level Reliability for Robust LLM Alignment,2026,preprint,W7140094780,same group
+W7172492312,https://doi.org/10.62762/tacs.2025.879079,"Optimizing Cloud-Native Lakehouse Architectures for Real-Time Semiconductor Analytics: Balancing Performance, Cost, and Energy Efficiency",2026,article,W7127578515,same title and first author
+W7220439292,https://doi.org/10.26434/chemrxiv.15009342/v3,Assessing the state of the art in ADMET prediction: Lessons from the OpenADMET-ExpansionRx community blind challenge,2026,preprint,W7214098325,same title and first author
+W7215843764,https://doi.org/10.26434/chemrxiv.15009342/v2,Assessing the state of the art in ADMET prediction: Lessons from the OpenADMET-ExpansionRx community blind challenge,2026,preprint,W7214098325,same title and first author
+W7154608633,https://doi.org/10.48550/arxiv.2604.13071,EVE: A Domain-Specific LLM Framework for Earth Intelligence,2026,preprint,W7166814841,same group
+W7133228118,https://doi.org/10.1051/epjconf/202635404001,From PC to AI Through Digital Twins - A glance into the Race for Technological Ideology,2026,conference-paper,W7134165622,same group
+W7223209909,https://doi.org/10.2139/ssrn.7656478,Challenging Merger Control: The Gravitational Pull Of Digital Ecosystems And The Promise Of Entrenchment Theory,2026,preprint,W7225318376,same group
+W7153025782,https://doi.org/10.1007/978-3-032-22723-2,Programming Languages and Systems,2026,conference-paper,W7152621525,same title and first author
+W2963546667,https://doi.org/10.48550/arxiv.1708.05122,Evaluating Visual Conversational Agents via Cooperative Human-AI Games,2017,preprint,W2747206248,same title and first author
+W2949118787,https://doi.org/10.48550/arxiv.1805.12096,Marian: Cost-effective High-Quality Neural Machine Translation in C++,2018,preprint,W2805493160,same title and first author
+W4289298591,https://doi.org/10.48550/arxiv.1910.13299,Findings of the Third Workshop on Neural Generation and Translation,2019,preprint,W2982616332,same title and first author
+W4287751154,https://doi.org/10.48550/arxiv.2006.15481,Fast and Low-cost Search for Efficient Cloud Configurations for HPC Workloads,2020,preprint,W3037504542,same group
+W4287633675,https://doi.org/10.48550/arxiv.2010.14233,Align-Refine: Non-Autoregressive Speech Recognition via Iterative Realignment,2020,preprint,W3097224945,same group
+W3043163893,https://doi.org/10.1145/3395352.3402625,Generalized wireless adversarial deep learning,2020,conference-paper,W4293479199,same group
+W3211483953,https://doi.org/10.48550/arxiv.2010.12251,A scalable framework for learning from implicit user feedback to improve natural language understanding in large-scale conversational AI systems,2020,preprint,W3093793648,same group
+W4249956326,https://doi.org/10.26434/chemrxiv.12155523,In Silico Molecular Dynamics Docking of Drugs to the Inhibitory Active Site of SARS-CoV-2 Protease and Their Predicted Toxicology and ADME,2020,preprint,W3217755809,same title and first author
+W7171307559,https://doi.org/10.5281/zenodo.21583984,Subdomain Takeover : A Challenge as Web App Vulnerability or Server-Side Vulnerability,2021,article,W3163798455,same title and first author
+W3162614264,https://doi.org/10.48550/arxiv.2105.03315,Learning Models for Suicide Prediction from Social Media Posts,2021,preprint,W3171423388,same title and first author
+W3200626878,https://doi.org/10.48550/arxiv.2109.08008,The NiuTrans System for WNGT 2020 Efficiency Task,2021,preprint,W3045952831,same title and first author
+W4225919414,https://doi.org/10.2139/ssrn.4059930,Mas-Cloud+: A Multiagent Architecture for Optimized Cloud Resource Management,2022,preprint,W4295708984,same title and first author
+W4310746846,https://doi.org/10.48550/arxiv.2212.01340,Moving Beyond Downstream Task Accuracy for Information Retrieval Benchmarking,2022,preprint,W4385571022,same group
+W4226096198,https://doi.org/10.36347/sjet.2022.v10i03.001,Rethinking Robustness in Machine Learning: Use of Generative Adversarial Networks for Enhanced Robustness,2022,article,W4313124070,same title and first author
+W4320351008,https://doi.org/10.48550/arxiv.2205.06618,The Devil is in the Details: On the Pitfalls of Vocabulary Selection in Neural Machine Translation,2022,preprint,W4287887285,same title and first author
+W4226054079,https://doi.org/10.48550/arxiv.2204.01906,Dynatask: A Framework for Creating Dynamic AI Benchmark Tasks,2022,preprint,W4285293606,same title and first author
+W4298212560,https://doi.org/10.48550/arxiv.2208.04376,On Taking Advantage of Opportunistic Meta-knowledge to Reduce Configuration Spaces for Automated Machine Learning,2022,preprint,W4293212322,same title and first author
+W4308613523,https://doi.org/10.3929/ethz-b-000661676,RUBICON: A Framework for Designing Efficient Deep Learning-Based Genomic Basecallers,2022,preprint,W4391883412,same group
+W4281781382,https://doi.org/10.22214/ijraset.2022.42647,Detection of VPNs using Machine Learning,2022,article,W4293108140,same title and first author
+W7171305095,https://doi.org/10.5281/zenodo.21581430,A Governed Data Sharing Methodology for Multi-Domain Public Health Data Modernization on a Cloud Warehouse Platform,2023,article,W7169732068,same title and first author
+W4386555419,https://doi.org/10.48550/arxiv.2309.03796,Systematic Mapping of Monolithic Applications to Microservices Architecture,2023,preprint,W4293242936,same title and first author
+W4388747876,https://doi.org/10.48550/arxiv.2311.08593,Summarization-Based Document IDs for Generative Retrieval with Language Models,2023,preprint,W4404780690,same group
+W4396680204,https://doi.org/10.1051/epjconf/202429508014,Scalable training on scalable infrastructures for programmable hardware,2024,conference-paper,W4388274032,same title and first author
+W4414391933,https://doi.org/10.15680/ijircce.2024.1207002,SAP S/4HANA Cloud: The Future of Enterprise Resource Planning,2024,article,W4414016724,same title and first author
+W7160506851,https://doi.org/10.52783/jes.9597,Cyber Resilience and DevOps in Operating Rooms: Securing Connected Embedded Medical Devices in High Risk Clinical Environments,2024,article,W7160239578,same title and first author
+W4401609095,https://doi.org/10.23919/ifipnetworking62109.2024.10619877,"How Mature is 5G Deployment? A Cross-Sectional, Year-Long Study of 5G Uplink Performance",2024,conference-paper,W4409300270,same title and first author
+W4391732918,https://doi.org/10.2218/ijdc.v18i1.743,Selecting Efficient and Reliable Preservation Strategies:,2024,article,W3090607156,same title and first author
+W7125409049,https://doi.org/10.5281/zenodo.18334183,Hybrid sigma-to-transformer pipeline for Cloud IDS in AWS Workloads,2025,article,W4417348567,same title and first author
+W7143290903,https://doi.org/10.47363/jaicc/icaicc/2025(4)41,Optimizing Microservices Management: Integrating Kong Service Mesh with Kubernetes on AWS Using Infrastructure as Code,2025,article,W4401223546,same title and first author
+W4408021017,https://doi.org/10.34218/ijaret_16_01_017,SAP S/4HANA CLOUD: THE FUTURE OF ENTERPRISE RESOURCE PLANNING,2025,article,W4414016724,same title and first author
+W4412005019,https://doi.org/10.29322/ijsrp.15.05.2025.p16137,Artificial Intelligence Based Structural Health Monitoring Of Bridges,2025,article,W4410454277,same group
+W4416046605,https://doi.org/10.58578/ajstea.v3i6.7506,Development of a Web-Based Platform Utilizing a Hybrid CNN Architecture for Real-Time Fecal Image Classification,2025,article,W7137964518,same group
+W4416164004,https://doi.org/10.63282/3050-9246/icrtcsit-114,Holistic virtualization strategy for balancing risks and costs - Executive and practitioner combined approach,2025,conference-paper,W4416491955,same title and first author
+W4414059535,https://doi.org/10.31224/5313,5G-Enabled IoT Mesh for Real-Time Control and Predictive Maintenance,2025,preprint,W4412747559,same title and first author
+W4409277856,https://doi.org/10.63332/joph.v5i1.604,A Study of Virtual Reality (VR) Experience by Implementation of VR Based Web Application: Development of Web Application,2025,article,W4413265036,same title and first author
+W4413289065,https://doi.org/10.26434/chemrxiv-2025-wsw0l-v2,Ab initio Simulations of Dynamics of EMI-BF4 Ionic Liquid Propellant Used in Electrospray Thrusters for Nanosatellite Applications,2025,preprint,W4410480121,same group
+W4413003690,https://doi.org/10.35629/3795-1106134136,AI-Powered Data Pipelines: Leveraging Machine Learning for ETL Optimization,2025,article,W4412652488,same group
+W7225170597,https://doi.org/10.21590/ijhit.07.03.33,Scalable Pipeline Orchestration Through Intelligent Dependency-Aware Recovery and Performance Optimization,2025,article,W7214178814,same title and first author
+W4415262446,https://doi.org/10.37082/ijirmps.v13.i5.232621,Securing Non-Human Identities (NHIs) in Cloud-Native Healthcare Systems,2025,article,W7117467685,same title and first author
+W4415249746,https://doi.org/10.48550/arxiv.2502.16272,Privacy-Aware White and Black List Searching for Fraud Analysis,2025,preprint,W4414475891,same title and first author
+W7103900515,https://doi.org/10.13140/rg.2.2.11235.00806,Castle: Causal Cascade Updates in Relational Databases with Large Language Models,2025,preprint,W4416035317,same title and first author
+W7117134235,https://doi.org/10.48550/arxiv.2512.18601,On Finding Inconsistencies in Documents,2025,preprint,W7166880668,same group
+W7134899920,https://doi.org/10.2139/ssrn.6321878,Policy-Driven Automation in Cloud Backbones: A Network Slicing Approach Using AWS Cloud WAN,2026,preprint,W7164004784,same title and first author
+W7204911249,https://doi.org/10.5281/zenodo.22237446,AWS Cloud Security Detection: A Comparative Evaluation of Rule-Based and Machine Learning Methods,2026,preprint,W7204873276,same title and first author
+W7128959125,https://doi.org/10.5281/zenodo.18651096,Evaluating the Effectiveness of CSPM Tools in Detecting Cloud Misconfigurations,2026,preprint,W7150809593,same group
+W7170146976,https://doi.org/10.5281/zenodo.21513721,Cloud Integrated Deep Learning System for Real-Time Road Hazard Detection and Geo-Spatial Localization,2026,article,W7162457389,same title and first author
+W7214379256,https://doi.org/10.5281/zenodo.22963402,Big Data Management in the Modern Era: Application of Statistical Tools for Large-Scale Data Analysis,2026,preprint,W7214316856,same title and first author
+W7131088522,https://doi.org/10.5281/zenodo.18736638,Covert Cyber Warfare: Firmware-Persistent macOS Compromise and Steganographic Active Defense,2026,article,W7131106708,same title and first author
+W7130710942,https://doi.org/10.36227/techrxiv.177162139.97797546/v1,Evaluating the Effectiveness of CSPM Tools in Detecting Cloud Misconfigurations,2026,preprint,W7150809593,same title and first author
+W7162573706,https://doi.org/10.1109/menacomm69507.2026.11532843,Cross-Layer AI Optimization of Signaling and Media Planes in Cloud-Based Contact Center Architectures,2026,conference-paper,W7166233807,same group
+W7163337041,https://doi.org/10.3929/ethz-c-000800292,Limix: Limiting Lamport Exposure to Distant Failures in Globally-Managed Distributed Systems,2026,conference-paper,W7138844489,same title and first author
+W7160211381,https://doi.org/10.5281/zenodo.20024459,Smart Flood Water Evacuation System In Urban Areas,2026,article,W7155085178,same title and first author
+W7201865084,https://doi.org/10.7554/elife.111930,Accumulation of neural state transitions in dorsomedial striatum predicts patch foraging decisions,2026,preprint,W4414697637,same title and first author
+W7201910038,https://doi.org/10.7554/elife.111930.1,Accumulation of neural state transitions in dorsomedial striatum predicts patch foraging decisions,2026,preprint,W4414697637,same title and first author
+W7155091852,https://doi.org/10.48550/arxiv.2604.18240,AJ-Bench: Benchmarking Agent-as-a-Judge for Environment-Aware Evaluation,2026,preprint,W7166852417,same group
+W7155029617,https://doi.org/10.48550/arxiv.2604.16950,AutoPKG: An Automated Framework for Dynamic E-commerce Product-Attribute Knowledge Graph Construction,2026,preprint,W7166796164,same group
+W2804726947,https://doi.org/10.1609/aaai.v33i01.33016128,Learning to Teach in Cooperative Multiagent Reinforcement Learning,2019,conference-paper,W2963390684,same DOI
+W4230556746,https://doi.org/10.26434/chemrxiv.12301457,Potential Non-Covalent SARS-CoV-2 3C-like Protease Inhibitors Designed Using Generative Deep Learning Approaches and Reviewed by Human Medicinal Chemist in Virtual Reality,2020,preprint,W3089967636,same title and first author
+W3010872634,https://doi.org/10.1101/2020.03.13.991182,Evolutionary divergence of novel open reading frames in cichlids speciation,2020,preprint,W3110721314,same title and first author
+W4284879674,https://doi.org/10.1145/3547353.3522658,Robustness and Consistency in Linear Quadratic Control with Untrusted Predictions,2022,article,W4214744206,same title and first author
+W4281678267,https://doi.org/10.1145/3489048.3522658,Robustness and Consistency in Linear Quadratic Control with Untrusted Predictions,2022,conference-paper,W4214744206,same title and first author
+W4281660580,https://doi.org/10.1145/3489048.3522657,Online Optimization with Feedback Delay and Nonlinear Switching Cost,2022,conference-paper,W3208305611,same title and first author
+W4284895369,https://doi.org/10.1145/3547353.3522657,Online Optimization with Feedback Delay and Nonlinear Switching Cost,2022,article,W3208305611,same title and first author
+W4386853627,https://doi.org/10.22541/au.169471129.99174363/v2,Genomic insights into a critically endangered island endemic songbird provide a roadmap for preventing extinction,2023,preprint,W4386738939,same title and first author
+W7139008325,https://doi.org/10.1016/j.cell.2026.03.015,Contextual computation by competitive protein dimerization networks,2026,article,W4407741984,same title and first author
+W2798836490,https://doi.org/10.1145/3192366.3192395,Symbolic reasoning for automatic signal placement,2018,conference-paper,W4243246193,same group
+W3030553796,https://doi.org/10.1145/3393691.3394215,Set the Configuration for the Heart of the OS,2020,conference-paper,W3047868298,same title and first author
+W4411019917,https://doi.org/10.1145/3726854.3727321,"Tiered Cloud Routing: Methodology, Latency, and Improvement",2025,conference-paper,W4411411538,same title and first author
+W2963862167,,Efficient Ranking And Selection In Parallel Computing Environments,2016,dissertation,W644179976,same title and first author
+W3161881428,https://doi.org/10.1109/jiot.2022.3147478,Decentralised location-based reputation management system in IOT using blockchain,2021,dissertation,W4210655826,same DOI
+W7144011866,https://doi.org/10.20776/doctor-k7803,Machine-learning model for predicting oliguria in critically ill patients,2025,dissertation,W4390745124,same title and first author

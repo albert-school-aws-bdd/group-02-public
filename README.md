@@ -17,7 +17,8 @@
 | Full-text download | Tested on a 636-work sample (72% of core works read); full run in progress on the team's computers |
 | Passage extraction + AI reading | Tested on the sample (323 papers read, `data/reading/`) |
 | Human gold set | Labelling page ready (`gold_set/`), labels in progress |
-| Inventory, quality report, dashboard, insights | To do |
+| Inventory + mentions table | Script ready (`code/build_tables.py` -> `data/papers.parquet`, `data/mentions.parquet`, CSV per year in `data/csv/`, `data/data_dictionary.md`); rebuilt as the team's results arrive |
+| Quality report, dashboard, insights | To do |
 
 ## Repository layout
 ```
@@ -52,7 +53,13 @@ python code/extract_mentions.py --input data/candidates/candidates_2016_2026.par
 python code/reading_batches.py make --stem candidates_2016_2026
 python code/reading_batches.py load --stem candidates_2016_2026
 
-# 5. Gold set: draw, label on the labelling page, score
+# 5. Merge everything into the deliverable tables (papers + mentions; long passages are cut around their hits)
+python code/build_tables.py
+#    AI reading of the merged table, in batches of 40 (incremental: never re-reads a paper)
+python code/reading_batches.py make --stem all
+python code/reading_batches.py load --stem all && python code/build_tables.py
+
+# 6. Gold set: draw, label on the labelling page, score
 python code/gold_set.py draw --stem candidates_sample --n 323 --annotators Susanna Lena Leo-Paul Victor Cristian Esteban
 python code/make_labelling_app.py
 python code/gold_set.py score --stem candidates_sample
