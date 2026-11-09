@@ -223,6 +223,17 @@ export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[];
               </span>
             </Link>
           </li>
+          <li className="card-li">
+            <Link className="card card-check" href="/compare">
+              <h3 className="card-t">Compare</h3>
+              <p className="card-take">Two fields, two countries, two services or two periods side by side, with the same charts and the same scales.</p>
+              <span className="card-pv card-lines" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </Link>
+          </li>
           <li className="card-li card-wide">
             <Link className="card card-papers" href="/papers">
               <h3 className="card-t">Browse all papers</h3>

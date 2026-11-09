@@ -28,6 +28,7 @@ export function YearBars({
   onBar,
   compact,
   name,
+  max,
 }: {
   rows: YearRow[];
   ctx: Ctx;
@@ -36,9 +37,11 @@ export function YearBars({
   onBar: (y: number) => void;
   compact?: boolean;
   name?: string;
+  /** A scale shared with another chart (the largest value of both). */
+  max?: number;
 }) {
   const { dataYear, mon } = ctx;
-  const peak = Math.max(1, ...rows.map((r) => r.n));
+  const peak = Math.max(1, max ?? 0, ...rows.map((r) => r.n));
   const ticks = compact ? [] : niceTicks(peak);
   const top = compact ? peak : ticks[ticks.length - 1] || peak;
   const ylab = (y: number) => (y === dataYear ? `${y} (to ${mon})` : String(y));

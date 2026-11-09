@@ -307,7 +307,7 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
           ) : (
             <ScreenBar title={title} f={f} set={set} opts={opts} y0={y0} y1={y1} method={isMethod} papersScreen={pathname === "/papers"} count={papers ? fp.length : null} total={papers ? papers.length : null} />
           )}
-          {!isPaperPage && !isReleases && !isTool && (pathname === "/papers" || !isDefault(f, y0, y1)) ? <ShareBar title={title} count={papers ? fp.length : null} /> : null}
+          {!isPaperPage && !isReleases && (pathname === "/papers" || pathname === "/compare" || (!isTool && !isDefault(f, y0, y1))) ? <ShareBar title={title} count={papers ? fp.length : null} /> : null}
           <main className="col screen">{children}</main>
           <PaperPanel paper={paper} onClose={closePaper} pageHref={pageHref} />
           <div ref={tip} className="tip" role="tooltip" aria-hidden="true" />
@@ -390,11 +390,19 @@ function ShareBar({ title, count }: { title: string; count: number | null }) {
 
 /** The active filters as removable chips, in plain words. */
 function buildChips(f: Filters, y0: number, y1: number, datasets: Opts["datasets"], papersScreen: boolean) {
-  const chips: { k: string; label: string; clear: Patch }[] = [];
-  if (f.y0 !== y0 || f.y1 !== y1) chips.push({ k: "y", label: f.y0 === f.y1 ? String(f.y0) : `${f.y0}-${f.y1}`, clear: { y0, y1 } });
-  if (f.fld) chips.push({ k: "fld", label: f.fld, clear: { fld: "" } });
-  if (f.cty) chips.push({ k: "cty", label: f.cty, clear: { cty: "" } });
-  if (f.svc) chips.push({ k: "svc", label: f.svc, clear: { svc: "" } });
+  const chips: { k: string; label: string; clear: Patch; cmp?: string }[] = [];
+  // "Compare with...": this value becomes the first side, the other filters are shared
+  const cmp = (by: string, a: string, drop: Patch) => {
+    const q = toParams({ ...f, ...drop, x: { ...f.x } }, y0, y1);
+    q.set("by", by);
+    q.set("a", a);
+    return `/compare?${q.toString()}`;
+  };
+  const yv = `${f.y0}-${f.y1}`;
+  if (f.y0 !== y0 || f.y1 !== y1) chips.push({ k: "y", label: f.y0 === f.y1 ? String(f.y0) : `${f.y0}-${f.y1}`, clear: { y0, y1 }, cmp: f.y0 === f.y1 ? undefined : cmp("y", yv, { y0, y1 }) });
+  if (f.fld) chips.push({ k: "fld", label: f.fld, clear: { fld: "" }, cmp: cmp("fl", f.fld, { fld: "" }) });
+  if (f.cty) chips.push({ k: "cty", label: f.cty, clear: { cty: "" }, cmp: cmp("c", f.cty, { cty: "" }) });
+  if (f.svc) chips.push({ k: "svc", label: f.svc, clear: { svc: "" }, cmp: cmp("s", f.svc, { svc: "" }) });
   if (f.svc2) chips.push({ k: "svc2", label: `Also names: ${f.svc2}`, clear: { svc2: "" } });
   if (f.od) chips.push({ k: "od", label: `Open dataset: ${datasets.find((d) => d.slug === f.od)?.name || f.od}`, clear: { od: "" } });
   if (f.oc) chips.push({ k: "oc", label: f.oc === "any" ? "Names another cloud" : `Also names: ${f.oc}`, clear: { oc: "" } });
@@ -469,13 +477,18 @@ function ScreenBar({
             <span className="chipsx-l">Filters:</span>
             <ul className="chipsx" aria-label="Active filters">
               {chips.map((c) => (
-                <li key={c.k}>
+                <li key={c.k} className="chipsx-li">
                   <button type="button" onClick={() => set(c.clear)} aria-label={`Remove filter ${c.label}`}>
                     {c.label}
                     <svg width="9" height="9" viewBox="0 0 14 14" aria-hidden="true">
                       <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" strokeWidth="2" fill="none" />
                     </svg>
                   </button>
+                  {c.cmp ? (
+                    <Link className="chip-cmp" href={c.cmp} aria-label={`Compare ${c.label} with another`}>
+                      Compare with…
+                    </Link>
+                  ) : null}
                 </li>
               ))}
             </ul>

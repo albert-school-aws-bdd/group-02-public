@@ -13,7 +13,7 @@ export async function GET(req: Request) {
   const v = viewOf(screen, spFrom(Object.fromEntries(u.searchParams.entries())));
   const max = Math.max(1, ...v.chart.rows.map((r) => r.n));
   const words = v.filters.length ? v.filters.join("  ·  ") : "All confirmed papers, 2016-2026";
-  const big = v.count.toLocaleString("en-US");
+  const big = v.headline ?? v.count.toLocaleString("en-US");
 
   const chart =
     v.chart.kind === "years" ? (
@@ -63,8 +63,8 @@ export async function GET(req: Request) {
         <div style={{ display: "flex", flex: 1, marginTop: 28 }}>
           <div style={{ display: "flex", flexDirection: "column", width: 560, justifyContent: "center", paddingRight: 36 }}>
             <div style={{ display: "flex", fontSize: 28, color: "#bbb" }}>{v.title}</div>
-            <div style={{ display: "flex", fontSize: big.length > 5 ? 120 : 150, fontWeight: 700, letterSpacing: -4, lineHeight: 1.05, marginTop: 6 }}>{big}</div>
-            <div style={{ display: "flex", fontSize: 30, marginTop: 4 }}>{v.count === 1 ? "confirmed paper" : "confirmed papers"}</div>
+            <div style={{ display: "flex", fontSize: big.length > 12 ? 64 : big.length > 5 ? 100 : 150, fontWeight: 700, letterSpacing: -4, lineHeight: 1.05, marginTop: 6 }}>{big}</div>
+            <div style={{ display: "flex", fontSize: 30, marginTop: 4 }}>{v.unit ?? (v.count === 1 ? "confirmed paper" : "confirmed papers")}</div>
             <div style={{ display: "flex", fontSize: 26, color: "#bbb", marginTop: 22, lineHeight: 1.35 }}>{words.length > 150 ? words.slice(0, 149) + "…" : words}</div>
           </div>
           <div style={{ display: "flex", width: 520, border: "2px solid #555", padding: 28 }}>{chart}</div>

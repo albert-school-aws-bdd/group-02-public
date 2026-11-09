@@ -138,14 +138,17 @@ export function HBars({
   onPick,
   noun = "papers",
   label,
+  max: scaleMax,
 }: {
   rows: BarRow[];
   total: number;
   onPick?: (key: string) => void;
   noun?: string;
   label?: string;
+  /** A scale shared with another chart. */
+  max?: number;
 }) {
-  const max = Math.max(1, ...rows.map((r) => r.n));
+  const max = Math.max(1, scaleMax ?? 0, ...rows.map((r) => r.n));
   return (
     <ul className="hb" aria-label={label}>
       {rows.map((r, i) => {
