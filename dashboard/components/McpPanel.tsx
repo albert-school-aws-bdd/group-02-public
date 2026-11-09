@@ -46,9 +46,24 @@ const TABS: Tab[] = [
     label: "Claude",
     steps: (
       <ol className="steps">
-        <li>Open <b>Settings</b>, then <b>Connectors</b>.</li>
-        <li>Choose <b>Add custom connector</b>.</li>
-        <li>Name it Cloud Footprint, paste the URL above and save. No login is needed.</li>
+        <li>Open <b>Settings</b>, then <b>Connectors</b>, and choose <b>Add custom connector</b>.</li>
+        <li>Name it Cloud Footprint, paste the URL above and click <b>Add</b>. Leave the advanced settings empty: there is no login.</li>
+        <li>Click <b>Connect</b> next to Cloud Footprint. This is needed once per person, even when an organisation admin has already added the connector. Without it, Claude reports that the connector &ldquo;needs authentication&rdquo;.</li>
+        <li>Start a <b>new conversation</b>: connectors load when a chat starts. If needed, switch Cloud Footprint on in the tools menu of the chat box.</li>
+        <li>Ask your question and name the connector, e.g. &ldquo;use Cloud Footprint&rdquo;.</li>
+      </ol>
+    ),
+  },
+  {
+    id: "chatgpt",
+    label: "ChatGPT",
+    steps: (
+      <ol className="steps">
+        <li>Paid plan needed (Plus, Pro, Business, Enterprise or Edu). On a work account, an admin may have to allow custom connectors first.</li>
+        <li>Open <b>Settings</b>, then <b>Apps &amp; Connectors</b>, then <b>Advanced settings</b>, and turn on <b>Developer mode</b>.</li>
+        <li>Back in <b>Apps &amp; Connectors</b>, choose <b>Create</b>. Name: Cloud Footprint. URL: the one above. Authentication: <b>None</b>. Tick the confirmation box and click <b>Create</b>.</li>
+        <li>In a <b>new chat</b>, open the <b>+</b> menu, choose <b>Developer mode</b> and select Cloud Footprint.</li>
+        <li>Ask your question and name the connector. Menu names change often: if one has moved, check OpenAI&rsquo;s help centre.</li>
       </ol>
     ),
   },
@@ -69,6 +84,19 @@ const TABS: Tab[] = [
     label: "Cursor",
     steps: <p className="exp-note">Add this to <code>~/.cursor/mcp.json</code> (or <code>.cursor/mcp.json</code> in a project) and reload Cursor.</p>,
     code: { text: JSON_CFG, file: "~/.cursor/mcp.json" },
+  },
+  {
+    id: "other",
+    label: "Other",
+    steps: (
+      <ol className="steps">
+        <li>Any assistant that accepts a <b>remote MCP server</b> works (Le Chat, VS Code, Windsurf, Zed&hellip;). Look for &ldquo;connectors&rdquo;, &ldquo;MCP servers&rdquo; or &ldquo;tools&rdquo; in its settings.</li>
+        <li>Give it the URL above. Transport: <b>Streamable HTTP</b>. Authentication: <b>none</b>.</li>
+        <li>If it asks for a config file, use the JSON below. Then start a new chat so the tools load.</li>
+        <li>Assistants without MCP (free ChatGPT, Gemini&hellip;) cannot connect: use <b>Export</b> and attach the file instead.</li>
+      </ol>
+    ),
+    code: { text: JSON_CFG, file: "mcp.json" },
   },
 ];
 
