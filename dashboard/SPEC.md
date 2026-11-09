@@ -98,6 +98,18 @@ Honest numbers:
 - Paper page / panel: always show the date read and the AI model, and a confidence badge.
 - Performance: load papers.json once and cache (or split per year) for the route-based screens.
 
+## Pass 6: Export, MCP server, small fixes
+- Hub card "Countries and institutions": the preview is a **mini world map** (same projection and grey shading as /countries), not bars.
+- **Export panel** (navbar "Data" and the Export button): choose dataset (confirmed papers / evidence sentences only / current filtered view from the query string), format (CSV with UTF-8 BOM / JSON), columns (sensible default set + "all fields"); live count; Download button builds the file client-side from papers.json (Blob + object URL; on Vercel this is our own site, downloads are allowed). Footer note: full inventory (all 72,863 candidates, 31 fields) lives in the GitHub repository `data/papers.parquet` / `data/csv/`.
+- **MCP server** at `/api/mcp` (Streamable HTTP, stateless, read-only, no auth), implemented with the official TypeScript SDK (`@modelcontextprotocol/sdk`) or Vercel's `mcp-handler`, pinned versions published at least 2 weeks ago. Reads the same data (import or read `public/data/*.json` server-side). Tools:
+  - `search_papers({query?, year_from?, year_to?, field?, country?, service?, category?: "used"|"open_data"|"credits", clear_only?: boolean, limit?: <=50})` → id, year, title, venue, categories, services, evidence sentence, paper link, text-read link, date read, confidence, page URL on our site;
+  - `get_paper({id})` → all fields of one paper + the same links;
+  - `stats({group_by: "year"|"service"|"field"|"country"|"type_of_use"|"institution_type", filters...})` → counts and shares, with the denominator stated; years include the partial-year note;
+  - `method()` → definitions of the categories, sources, funnel per year, provisional status, limits, how to cite.
+  Every answer carries the evidence sentence and links so an AI's claims stay traceable.
+- **Connect MCP panel**: the URL `https://aws-research-footprint.vercel.app/api/mcp` with a copy button, then tabs with ready-to-paste setup: Claude (Settings > Connectors > Add custom connector, paste the URL), Claude Code (`claude mcp add --transport http cloud-footprint <URL>`), Kiro (`.kiro/settings/mcp.json` with `{"mcpServers":{"cloud-footprint":{"url":"<URL>"}}}`), Cursor (`~/.cursor/mcp.json`, same shape). Plus three example questions to ask ("Which genomics papers ran on AWS Batch since 2022?", …).
+- Navbar ⌘K on inner screens opens the same search dropdown as the landing (not just a redirect).
+
 ## OPEN points
 - Exact title wording.
 - Domain name (default `*.vercel.app`).
