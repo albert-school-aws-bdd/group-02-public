@@ -8,11 +8,11 @@ export const REPO_URL = "https://github.com/albert-school-aws-bdd/group-02";
 
 export function citations(r: Release) {
   const year = (r.date || "").slice(0, 4) || "2026";
-  const AUTHORS = "Albert School Group 2 (Kerrinckx, L.-P., & Group 2 team)";
+  const AUTHORS = "Albert School Group 2"; // add the members (Last, F.) once their full names are confirmed
   const apa = `${AUTHORS}. (${year}). ${DATASET_TITLE} (Version ${r.version}) [Data set]. Albert School × AWS datathon. ${SITE_URL}. Source code and full inventory: ${REPO_URL}`;
   const bib = `@dataset{cloud_footprint_${year}_v${r.version.replace(/\W+/g, "_")},
   title     = {${DATASET_TITLE}},
-  author    = {{Albert School Group 2} and Kerrinckx, L.-P. and {Group 2 team}},
+  author    = {{Albert School Group 2}},
   year      = {${year}},
   version   = {${r.version}},
   date      = {${r.date}},

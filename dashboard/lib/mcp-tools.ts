@@ -55,6 +55,7 @@ export const filterShape = {
   country: z.string().trim().max(80).optional().describe('Country of the first author, e.g. "Germany".'),
   service: z.string().trim().max(80).optional().describe('AWS service, e.g. "EC2", "S3", "SageMaker", "Batch", "Bedrock".'),
   category: z.enum(["used", "open_data", "credits"]).optional().describe("used = ran work on AWS; open_data = used AWS open data; credits = thanks AWS for credits."),
+  other_cloud: z.string().trim().max(60).optional().describe('Another cloud provider named in the same AWS passages: "Microsoft Azure", "Google Cloud", "IBM Cloud", "Oracle Cloud", "Alibaba Cloud" or "DigitalOcean" (also "azure", "gcp"). Not a market share: only papers that mention AWS were collected.'),
   open_dataset: z.string().trim().max(120).optional().describe('AWS open dataset named in the paper, by registry slug (e.g. "noaa-nexrad") or name (e.g. "NOAA NEXRAD weather radar"). Only open-data papers name datasets.'),
   clear_only: z.boolean().optional().describe("true = leave out borderline cases (decision relies on a provisional rule)."),
 };
@@ -98,6 +99,16 @@ function buildFilters(i: FilterIn & { query?: string }, s: Store): { f: Filters;
     else {
       f.od = "\u0000";
       warnings.push(`No open dataset named "${i.open_dataset}". Known datasets (slug): ${ds.slice(0, 15).map((d) => `${d.name} (${d.slug})`).join(", ")}${ds.length > 15 ? `, and ${ds.length - 15} more` : ""}.`);
+    }
+  }
+  if (i.other_cloud) {
+    const clouds = [...new Set(s.papers.flatMap((p) => p.oc))];
+    const n = i.other_cloud.toLowerCase().replace("gcp", "google cloud").trim();
+    const hit = clouds.find((c) => c.toLowerCase() === n || c.toLowerCase().includes(n));
+    if (hit) f.oc = hit;
+    else {
+      f.oc = "\u0000";
+      warnings.push(`No other cloud named "${i.other_cloud}". Known values: ${clouds.join(", ")}.`);
     }
   }
   if (i.category) f.cat = CAT_CODE[i.category];
