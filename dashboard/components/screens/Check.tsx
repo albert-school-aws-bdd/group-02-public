@@ -49,6 +49,7 @@ export function CheckScreen() {
   const [busy, setBusy] = useState<null | { done: number; total: number }>(null);
   const [pdf, setPdf] = useState<null | { name: string; pages: number; chars: number; truncated: boolean; a: Analysis; doi: string }>(null);
   const [pdfErr, setPdfErr] = useState("");
+  const [pdfErrDetail, setPdfErrDetail] = useState("");
   const [pdfFound, setPdfFound] = useState<Found | null>(null);
   const [drag, setDrag] = useState(false);
   const [showAll, setShowAll] = useState(false);
@@ -105,8 +106,11 @@ export function CheckScreen() {
       return;
     }
     setBusy({ done: 0, total: 0 });
+    setPdfErrDetail("");
+    let stage = "open";
     try {
       const r = await readPdf(file, (done, total) => setBusy({ done, total }));
+      stage = "analyse";
       const a = analyse(r.text);
       const doi = findDoi(r.text);
       setPdf({ name: file.name, pages: r.pages, chars: r.chars, truncated: false, a, doi });
@@ -122,6 +126,9 @@ export function CheckScreen() {
     } catch (err) {
       const msg = err instanceof Error ? err.message : "";
       console.error("PDF check failed:", err);
+      const head = new Uint8Array(await file.slice(0, 5).arrayBuffer().catch(() => new ArrayBuffer(0)));
+      const magic = String.fromCharCode(...head);
+      setPdfErrDetail(`${stage} · ${err instanceof Error ? `${err.name}: ${err.message}` : String(err)} · starts with "${magic.replace(/[^\x20-\x7e]/g, "?")}" · ${navigator.userAgent.match(/(Firefox|Edg|Chrome|Version)\/[\d.]+( Safari)?/)?.[0] || ""}`);
       setPdfErr(/password/i.test(msg) ? t("This PDF is protected by a password, so we cannot read it.") : t("We could not read this file. It may be damaged or not a real PDF."));
     } finally {
       setBusy(null);
@@ -199,6 +206,7 @@ export function CheckScreen() {
           {pdfErr ? (
             <p className="chk-note" role="alert">
               {pdfErr}
+              {pdfErrDetail ? <small className="chk-err-detail" style={{ display: "block", opacity: 0.6, marginTop: 6, fontFamily: "var(--mono, monospace)", fontSize: 12, overflowWrap: "anywhere" }}>{t("Technical detail")}: {pdfErrDetail}</small> : null}
             </p>
           ) : null}
         </section>
