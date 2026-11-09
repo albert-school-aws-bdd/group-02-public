@@ -325,7 +325,7 @@ export function method() {
         : "The AI model reading each text can err; borderline cases are flagged. A human gold-set precision and recall is not published yet (pending).",
       "Open datasets (open_datasets) and other clouds (other_clouds_named_in_same_passages) are read from the same AWS passages: other clouds are not a market share, because only papers that mention AWS were collected.",
     ],
-    how_to_cite: `Albert School Group 2 (${rel.date.slice(0, 4)}). Research Cloud Footprint: research papers that used AWS, 2016-2026 (Version ${rel.version}). Independent student project (Albert School x AWS datathon), ${SITE_URL}, data to ${s.meta.data_to}, method ${s.meta.method_version}. Source code: https://github.com/albert-school-aws-bdd/group-02. Cite the paper page_url and the evidence sentence for any single claim.`,
+    how_to_cite: `Biaggi, L., Desert, E., Gay-Para, V., Kerrinckx, L.-P., Perotti, S., & Tarifa Stamenova, C. (Albert School Group 2) (${rel.date.slice(0, 4)}). Research Cloud Footprint: research papers that used AWS, 2016-2026 (Version ${rel.version}). Independent student project (Albert School x AWS datathon), ${SITE_URL}, data to ${s.meta.data_to}, method ${s.meta.method_version}. Source code: https://github.com/albert-school-aws-bdd/group-02. Cite the paper page_url and the evidence sentence for any single claim.`,
     full_inventory: `All ${T.candidates.toLocaleString("en-US")} candidates with 31 fields are in the GitHub repository (data/papers.parquet and data/csv/).`,
   };
 }
