@@ -6,7 +6,7 @@ export type BgPage = { t: string; s: string };
 
 const dir = path.join(process.cwd(), "public", "data");
 const readJson = <T,>(name: string): T =>
-  JSON.parse(fs.readFileSync(path.join(dir, name), "utf8")) as T;
+  JSON.parse(fs.readFileSync(path.join(dir, name), "utf8").replace(/:NaN\b/g, ":null")) as T; // papers.json may hold bare NaN
 
 function mulberry32(seed: number) {
   let a = seed;

@@ -71,3 +71,4 @@ Every bar, cell, country or line point is clickable and opens the explorer filte
 ## Build log
 - 9 Nov: landing changed to a pinned two-stage scroll reveal.
 - 9 Nov: spec written. Data export ready (`code/export_dashboard.py`). No site code yet.
+- 9 Nov 2026: pass 1, landing built (pinned two-stage scroll, paper-page background, border-beam search bar with lazy papers.json title search and Cmd/Ctrl K, Explore/Export/Connect MCP buttons, empty side panels with Esc, reduced-motion stacking, footer; Explore is a placeholder; Export and MCP panel contents, Explore story, MCP server, command palette left). Note: papers.json contains bare NaN (invalid JSON), handled by replacing :NaN with :null on read; export script should be fixed.

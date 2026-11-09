@@ -50,7 +50,15 @@ def main() -> None:
             "oa": d["Open-access status"], "pre": d["Also on a preprint server"] == "yes", "edge": d["edge_rule"], "type": d["publication_type"],
             "w": float(d["sample_weight"]),
         })
-    (OUT / "papers.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    def clean(v):  # NaN / None from pandas -> JSON null (bare NaN is not valid JSON)
+        if isinstance(v, float) and v != v:
+            return None
+        if isinstance(v, list):
+            return [clean(x) for x in v]
+        return v
+    rows = [{k: clean(v) for k, v in r.items()} for r in rows]
+    (OUT / "papers.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":"), allow_nan=False),
+                                     encoding="utf-8")
 
     def funnel(g: pd.DataFrame) -> dict:
         cls = g.Classification

@@ -144,6 +144,7 @@ export default function Landing({
       <div ref={wrapRef} className={`pin${reduced ? " is-reduced" : ""}`}>
         <div ref={stageRef} className="stage" style={{ "--a": 0, "--b": 0 } as React.CSSProperties}>
           <PaperBackground pages={bg} />
+          <div className="veil" aria-hidden="true" />
           <div className="stage-col col">
             <div className="s1">
               <h1 ref={titleRef} className="title">
@@ -156,13 +157,13 @@ export default function Landing({
               <dl className="figures fade-a">
                 {figures.map((f) => (
                   <div className="fig" key={f.label}>
-                    <dd className="fig-n">
-                      <CountUp value={f.value} run={ready && !reduced} />
-                    </dd>
                     <dt className="fig-l">
                       {f.label}
                       {f.note ? <span className="fig-note">{f.note}</span> : null}
                     </dt>
+                    <dd className="fig-n">
+                      <CountUp value={f.value} run={ready && !reduced} />
+                    </dd>
                   </div>
                 ))}
               </dl>

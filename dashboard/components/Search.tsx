@@ -8,8 +8,9 @@ type Paper = { id: string; t: string; y: number; link: string };
 let cache: Promise<Paper[]> | null = null;
 const load = () =>
   (cache ??= fetch("/data/papers.json")
-    .then((r) => r.json())
-    .then((a: Paper[]) => a.map((p) => ({ id: p.id, t: p.t, y: p.y, link: p.link }))));
+    .then((r) => r.text())
+    .then((txt) => JSON.parse(txt.replace(/:NaN\b/g, ":null")) as Paper[]) // export writes bare NaN
+    .then((a) => a.map((p) => ({ id: p.id, t: p.t, y: p.y, link: p.link }))));
 
 export type SearchHandle = { focus: () => void };
 
