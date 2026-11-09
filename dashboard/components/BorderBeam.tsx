@@ -36,7 +36,7 @@ export default function BorderBeam({ active, animate }: { active: boolean; anima
   useEffect(() => {
     if (!animate || !active || P <= 0) return;
     const sides = [a, b, a, b];
-    const durs = sides.map((l) => 260 + 700 * Math.pow(l / 1040, 0.6));
+    const durs = sides.map((l) => 800 + 2400 * Math.pow(l / 1040, 0.6)); // one lap ≈ 8 s
     const total = durs.reduce((x, y) => x + y, 0);
     let raf = 0;
     const t0 = performance.now();

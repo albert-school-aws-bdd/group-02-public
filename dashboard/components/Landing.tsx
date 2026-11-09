@@ -207,7 +207,7 @@ export default function Landing({
           <div className="stage-col col">
             <div className="s1">
               <h1 ref={titleRef} className="title">
-                Who actually ran their research on AWS?
+                Who actually ran their research on AWS ?
               </h1>
               <div className="fade-a lede">
                 <p>{candidates.toLocaleString("en-US")} papers mention AWS, but most only name it in passing.</p>

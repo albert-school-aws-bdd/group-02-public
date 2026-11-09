@@ -7,7 +7,7 @@ const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500"], variable: 
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Who actually ran their research on AWS?",
+  title: "Who actually ran their research on AWS ?",
   description:
     "For 2016 to 2026, which research papers actually used AWS, with every number traced to a sentence, a link and the date it was read.",
 };
