@@ -40,6 +40,12 @@ def make(stem: str) -> None:
         m = pd.read_parquet(config.DATA / "mentions.parquet").rename(columns={"sentence": "window"})
         m["is_mturk"] = m.kind.eq("Mechanical Turk")
         c = pd.read_parquet(config.DATA / "candidates" / "candidates_2016_2026.parquet")
+        papers = pd.read_parquet(config.DATA / "papers.parquet", columns=["openalex_id", "Method"])
+        done = set(papers.loc[papers.Method == "Read by AI", "openalex_id"])
+        # Read each paper once: its main row (merged versions are skipped unless the main row has no text).
+        with_text = set(m.openalex_id)
+        m = m[(m.openalex_id == m.paper_id) | ~m.paper_id.isin(with_text)]
+        m = m[~m.paper_id.isin(done) & ~m.openalex_id.isin(done)]
     else:
         m = pd.read_parquet(config.DATA / "interim" / f"mentions_{stem}.parquet")
         c = pd.read_parquet(config.DATA / "interim" / f"{stem}.parquet")
@@ -69,13 +75,17 @@ def make(stem: str) -> None:
             "windows": [{"mention_id": r.mention_id, "section": r.section, "text": r.window}
                         for r in g.itertuples()],
         })
+        cards[-1]["windows_hash"] = hashlib.sha1("|".join(w["mention_id"] + w["text"] for w in cards[-1]["windows"])
+                                                 .encode()).hexdigest()[:12]
 
     out = READ / "batches" / stem
     out.mkdir(parents=True, exist_ok=True)
     # Incremental: papers already in a batch are never batched again (new texts arrive day by day).
     old = sorted(out.glob("batch_*.jsonl"))
-    seen = {json.loads(x)["openalex_id"] for f in old for x in f.open(encoding="utf-8") if x.strip()}
-    cards = [cd for cd in cards if cd["openalex_id"] not in seen]
+    # A paper is batched again only if its passages changed (e.g. a better text arrived later).
+    seen = {(d["openalex_id"], d.get("windows_hash")) for f in old for x in f.open(encoding="utf-8") if x.strip()
+            for d in [json.loads(x)]}
+    cards = [cd for cd in cards if (cd["openalex_id"], cd["windows_hash"]) not in seen]
     start = int(old[-1].stem.split("_")[1]) + 1 if old else 0
     for i in range(0, len(cards), BATCH_SIZE):
         with (out / f"batch_{start + i // BATCH_SIZE:04d}.jsonl").open("w", encoding="utf-8") as f:

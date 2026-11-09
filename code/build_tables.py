@@ -17,6 +17,7 @@ Usage:
     python code/build_tables.py
 """
 
+import difflib
 import json
 import re
 
@@ -42,6 +43,7 @@ NA_NO_OA = "Not analysed: no open full text"
 NA_NO_TERM = "Not analysed: AWS term not found in the open text"
 NA_PENDING = "Not analysed: not yet downloaded"
 NA_NOT_PROCESSED = "Not analysed: text downloaded, passages not yet shared"
+NA_AWAIT_AI = "Not analysed: awaiting AI reading"
 
 REASON_TEXT = {
     "P": "List of cloud providers", "R": "Technical reference or description of a service",
@@ -62,27 +64,12 @@ FAMILY_TEXT = {
 }
 SAMPLED = {"aws_bare", "aws_bare_ff", "aws_theses"}
 
-SERVICE_PATTERNS = [  # rules-only papers: services named in the body passages
-    (r"\bEC2\b|Elastic Compute Cloud|[a-z]{1,4}\d[a-z]{0,4}\.\d{0,3}x?large", "Amazon EC2"),
-    (r"\bS3\b|Simple Storage Service", "Amazon S3"), (r"SageMaker", "Amazon SageMaker"),
-    (r"Bedrock", "Amazon Bedrock"), (r"\bNova\b", "Amazon Nova"), (r"Braket", "Amazon Braket"),
-    (r"\bLambda\b", "AWS Lambda"), (r"AWS Batch", "AWS Batch"), (r"ParallelCluster", "AWS ParallelCluster"),
-    (r"\bEMR\b|Elastic MapReduce", "Amazon EMR"), (r"Redshift", "Amazon Redshift"), (r"Athena", "Amazon Athena"),
-    (r"\bGlue\b", "AWS Glue"), (r"DynamoDB", "Amazon DynamoDB"), (r"\bRDS\b", "Amazon RDS"),
-    (r"Kinesis", "Amazon Kinesis"), (r"Rekognition", "Amazon Rekognition"), (r"Comprehend", "Amazon Comprehend"),
-    (r"Transcribe", "Amazon Transcribe"), (r"Textract", "Amazon Textract"), (r"Polly", "Amazon Polly"),
-    (r"\bLex\b", "Amazon Lex"), (r"\bIoT Core\b|AWS IoT", "AWS IoT"), (r"\bECS\b|Fargate", "Amazon ECS / Fargate"),
-    (r"\bEKS\b", "Amazon EKS"), (r"CloudWatch", "Amazon CloudWatch"), (r"Glacier", "Amazon S3 Glacier"),
-    (r"Trainium|Inferentia", "AWS Trainium / Inferentia"), (r"HealthOmics", "AWS HealthOmics"),
-    (r"Ground Station", "AWS Ground Station"), (r"Elastic Beanstalk", "AWS Elastic Beanstalk"),
-    (r"API Gateway", "Amazon API Gateway"), (r"\bEBS\b|Elastic Block Store", "Amazon EBS"),
-]
 TYPE_RULES = [  # kit doc 03: "Type of use" chosen by rules in this order
     ("Quantum computing (Braket)", r"Braket"),
-    ("Language models through an API (Bedrock, Nova)", r"Bedrock|\bNova\b|\bTitan\b"),
+    ("Language models through an API (Bedrock, Nova)", r"Bedrock|Amazon Nova|Amazon Titan"),
     ("Machine-learning training or inference (SageMaker, GPUs, Trainium)",
-     r"SageMaker|Trainium|Inferentia|\bGPUs?\b|\b[pg]\d[a-z]?\.\d{0,3}x?large"),
-    ("Benchmarks and experiments on EC2 machines", r"\bEC2\b|instances?\b|[a-z]{1,4}\d[a-z]{0,4}\.\d{0,3}x?large"),
+     r"SageMaker|Trainium|Inferentia|\b[pg]\d[a-z]?\.\d{0,3}x?large"),
+    ("Benchmarks and experiments on EC2 machines", r"(?i:\bEC2\b)|Elastic Compute Cloud|[a-z]{1,4}\d[a-z]{0,4}\.\d{0,3}x?large"),
     ("Deploying an application (serverless, containers, databases, AI APIs)",
      r"\bLambda\b|\bECS\b|\bEKS\b|Fargate|DynamoDB|\bRDS\b|API Gateway|Beanstalk|Rekognition|Comprehend|Transcribe|Textract|Polly|\bLex\b|IoT"),
     ("Storing and processing data (S3, Glue, Athena…)", r"\bS3\b|Glue|Athena|Redshift|\bEMR\b|Kinesis|Glacier|Batch"),
@@ -91,10 +78,9 @@ TYPE_RULES = [  # kit doc 03: "Type of use" chosen by rules in this order
 DETAIL_RULES = [
     ("Machine / instance type", r"\b[a-z]{1,4}\d[a-z]{0,4}\.(?:\d{0,3}x?large|medium|small|micro|nano|metal)\b"),
     ("AWS region", r"\b(?:us|eu|ap|ca|sa|me|af|il|mx)-(?:east|west|north|south|central|northeast|southeast|northwest|southwest)-\d\b"),
-    ("Model name", r"\b(?:Claude|Titan|Nova|Llama|Mistral|Jurassic|Command|Cohere)\b"),
+    ("Model name", r"\bClaude\b|Amazon (?:Titan|Nova)|\bLlama\b|\bMistral\b|Jurassic|Cohere Command"),
     ("Cost", r"(?:US)?\$\s?\d|\bUSD\s?\d|\d\s?(?:USD|dollars)\b"),
 ]
-USE_CUE = re.compile(r"\b(?:we|our)\b|\b(?:used|using|ran|run|deployed|hosted|trained|stored|credits?|thank|supported)\b", re.I)
 
 
 # ------------------------------------------------------------------ helpers
@@ -123,23 +109,6 @@ def surname(name: str) -> str:
     return parts[-1] if parts else ""
 
 
-def sentences(text: str) -> list[str]:
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z(\[])", text) if s.strip()]
-
-
-def key_sentence(windows: list[str]) -> str:
-    """Rules-only papers: the sentence that names AWS, preferring one that reads like a use."""
-    cands = [s for w in windows for s in sentences(w) if AWS_RE.search(s)]
-    if not cands:
-        return ""
-    best = next((s for s in cands if USE_CUE.search(s)), cands[0])
-    return best[:SENTENCE_MAX]
-
-
-def services_from(text: str) -> list[str]:
-    return [name for pat, name in SERVICE_PATTERNS if re.search(pat, text)]
-
-
 def type_of_use(cats: set, text: str) -> str:
     if "D" in cats and "U" not in cats:
         return "AWS open data"
@@ -160,30 +129,57 @@ def classification(cats: set) -> str:
 
 
 # ------------------------------------------------------------------ loading
+#
+# Every output of a run carries an "origin": the computer run that produced it (shared/<tag>/ or
+# interim/*_<tag>). A work's passages, rules and AI reading are used only when they come from the same
+# origin as the fetch-log entry kept for that work, so the passage, its link and its date always match.
+
+STATUS_RANK = {"ok": 0, "text_without_aws": 1, "download_failed": 2, "error": 2, "no_open_fulltext": 3,
+               "pending_arxiv": 4}
+SAMPLE_ORIGIN = "candidates_sample"  # the test run on the 636-work sample (same population, kept)
+
+
+def origin_of(path) -> str:
+    if path.parent.parent.name == "shared":
+        return path.parent.name
+    stem = path.stem  # interim files
+    for pre in ("fetch_log_", "mentions_", "rules_", "readings_"):
+        if stem.startswith(pre):
+            return stem[len(pre):]
+    return SAMPLE_ORIGIN if stem == "fetch_log" else stem
+
 
 def load_logs() -> pd.DataFrame:
-    files = sorted((DATA / "shared").glob("*/fetch_log.jsonl")) + sorted((DATA / "interim").glob("fetch_log*.jsonl"))
-    rows = [json.loads(x) for f in files for x in f.open(encoding="utf-8") if x.strip()]
+    files = sorted((DATA / "shared").glob("*/fetch_log*.jsonl")) + sorted((DATA / "interim").glob("fetch_log*.jsonl"))
+    rows = [{**json.loads(x), "origin": origin_of(f)} for f in files for x in f.open(encoding="utf-8") if x.strip()]
     log = pd.DataFrame(rows)
     if log.empty:
-        return pd.DataFrame(columns=["openalex_id", "status", "text_source", "text_url", "date_read"])
-    log = log.sort_values("date_read", kind="stable")
-    # A real outcome always beats "waiting for arXiv"; otherwise the latest reading wins.
-    real = log[log.status != "pending_arxiv"].drop_duplicates("openalex_id", keep="last")
-    pend = log[~log.openalex_id.isin(real.openalex_id)].drop_duplicates("openalex_id", keep="last")
-    return pd.concat([real, pend], ignore_index=True)
+        return pd.DataFrame(columns=["openalex_id", "status", "text_source", "text_url", "date_read", "origin"])
+    log["_d"] = pd.to_datetime(log.date_read, utc=True, errors="coerce", format="ISO8601")
+    log["_r"] = log.status.map(STATUS_RANK).fillna(5)
+    # Best outcome first (a later failure never hides an earlier success), then the latest reading.
+    log = log.sort_values(["openalex_id", "_r", "_d"], ascending=[True, True, False], kind="stable")
+    return log.drop_duplicates("openalex_id").drop(columns=["_d", "_r"]).reset_index(drop=True)
 
 
 def load_parquets(pattern_shared: str, pattern_interim: str) -> pd.DataFrame:
     files = sorted((DATA / "shared").glob(pattern_shared)) + sorted((DATA / "interim").glob(pattern_interim))
-    files = [f for f in files if "candidates_sample" not in f.name]  # test-run files: not part of the inventory
-    parts = [pd.read_parquet(f).assign(source_file=str(f.relative_to(config.ROOT))) for f in files]
+    parts = [pd.read_parquet(f).assign(source_file=str(f.relative_to(config.ROOT)), origin=origin_of(f)) for f in files]
     return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+
+
+def keep_matching(df: pd.DataFrame, log: pd.DataFrame) -> pd.DataFrame:
+    """Keep only rows produced by the same run as the log entry kept for their work."""
+    if df.empty:
+        return df
+    win = dict(zip(log.openalex_id, log.origin))
+    df = df[df.openalex_id.map(win) == df.origin]
+    return df.drop_duplicates([c for c in ("mention_id", "openalex_id") if c in df][:1], keep="last")
 
 
 def split_long(m: pd.DataFrame) -> pd.DataFrame:
     """Cut passages longer than MAX_WINDOW around their hits, so every passage stays readable.
-    Each piece keeps a verbatim slice of the original passage (mention_id gets a .k suffix)."""
+    Pieces are verbatim, non-overlapping slices of the original passage (mention_id gets a .k suffix)."""
     out = []
     for r in m.itertuples(index=False):
         d = r._asdict()
@@ -198,6 +194,8 @@ def split_long(m: pd.DataFrame) -> pd.DataFrame:
             if spans and s <= spans[-1][1] and e - spans[-1][0] <= MAX_WINDOW:
                 spans[-1][1] = e
             else:
+                if spans:
+                    s = max(s, spans[-1][1])  # never repeat text already in the previous piece
                 spans.append([s, e])
         if not spans:  # cannot happen in practice; keep the start of the passage
             spans = [[0, MAX_WINDOW]]
@@ -209,28 +207,34 @@ def split_long(m: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-def load_mentions() -> pd.DataFrame:
-    m = load_parquets("*/mentions.parquet", "mentions_*.parquet")
-    if m.empty:
-        return m
-    # The same work can appear in two computers' outputs (e.g. arXiv texts): keep one copy.
-    m = m.drop_duplicates("mention_id", keep="last")
-    return split_long(m)
+def load_mentions(log: pd.DataFrame) -> pd.DataFrame:
+    m = keep_matching(load_parquets("*/mentions.parquet", "mentions_*.parquet"), log)
+    return split_long(m) if len(m) else m
 
 
-def load_readings() -> pd.DataFrame:
-    files = [f for f in sorted((DATA / "reading").glob("readings_*.parquet")) if "candidates_sample" not in f.name]
+def load_readings(m: pd.DataFrame) -> pd.DataFrame:
+    """AI readings; one is kept only if its evidence passage belongs to the passages kept for that work."""
+    files = sorted((DATA / "reading").glob("readings_*.parquet"))
     if not files:
         return pd.DataFrame()
     r = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
-    return r.sort_values("date_read", kind="stable").drop_duplicates("openalex_id", keep="last")
+    r["edge_rule"] = r.get("edge_rule", pd.Series("", index=r.index)).fillna("").replace("none", "")
+    ids = set(m.mention_id) | {x.rsplit(".", 1)[0] for x in m.mention_id if "." in x} if len(m) else set()
+    ok = r.evidence_mention_id.isin(ids) | ((r.categories == "M") & r.openalex_id.isin(set(m.openalex_id) if len(m) else set()))
+    r = r[ok]
+    r["_d"] = pd.to_datetime(r.date_read, utc=True, errors="coerce")
+    return r.sort_values(["_d", "reading_batch"], kind="stable").drop_duplicates("openalex_id", keep="last").drop(columns="_d")
 
 
 def sample_weights(c: pd.DataFrame) -> pd.Series:
-    """Works found ONLY by a sampled query family stand for population / sample works of their year."""
+    """Design weight: works found ONLY by a sampled query family stand for population / sample works
+    of their family and year (non-response is corrected in the quality report, not here)."""
     h = pd.read_csv(DATA / "sizing" / "harvest_log.csv")
-    h = h[h["query"].isin(SAMPLED) & h["sample"].notna()].drop_duplicates(["query", "year"], keep="last")
-    w = {(q, y): p / s for q, y, p, s in zip(h["query"], h.year, h.population, h["sample"]) if s}
+    size = {"aws_bare": config.BARE_SAMPLE_PER_YEAR, "aws_bare_ff": config.BARE_FF_SAMPLE_PER_YEAR,
+            "aws_theses": config.THESES_SAMPLE_PER_YEAR}
+    h = h[h["query"].isin(SAMPLED)]
+    h = h[h["sample"] == h["query"].map(size)].drop_duplicates(["query", "year"], keep="last")  # the real run, not the test
+    w = {(q, y): p / min(s, p) for q, y, p, s in zip(h["query"], h.year, h.population, h["sample"]) if s and p}
     fams = c.found_with.str.split("; ")
 
     def weight(f, y):
@@ -242,24 +246,32 @@ def sample_weights(c: pd.DataFrame) -> pd.Series:
 
 # ------------------------------------------------------------------ assembling
 
+AI_TYPE_TO_KIT = {  # the reader's short labels -> the kit's labels (doc 03); three finer types are kept as is
+    "Deploying an application": "Deploying an application (serverless, containers, databases, AI APIs)",
+    "AI services through an API (Rekognition, Polly, Transcribe, Comprehend…)":
+        "Deploying an application (serverless, containers, databases, AI APIs)",
+    "Language models through an API": "Language models through an API (Bedrock, Nova)",
+    "Machine-learning training or inference": "Machine-learning training or inference (SageMaker, GPUs, Trainium)",
+    "Storing and processing data": "Storing and processing data (S3, Glue, Athena…)",
+    "Quantum computing": "Quantum computing (Braket)",
+}
+
+
 def analyse(c: pd.DataFrame, log: pd.DataFrame, m: pd.DataFrame, rules: pd.DataFrame, rd: pd.DataFrame) -> pd.DataFrame:
     L = log.set_index("openalex_id")
-    R = rules.drop_duplicates("openalex_id", keep="last").set_index("openalex_id") if len(rules) else pd.DataFrame()
+    R = keep_matching(rules, log).set_index("openalex_id") if len(rules) else pd.DataFrame()
     D = rd.set_index("openalex_id") if len(rd) else pd.DataFrame()
-    aws = m[~m.is_mturk] if len(m) else m
-    body_w = aws[(aws.section != "references") & ~aws.false_friend_hint].groupby("openalex_id").window.apply(list) if len(m) else {}
     mid_sec = dict(zip(m.mention_id, m.section)) if len(m) else {}
+    mid_sec.update({k.rsplit(".", 1)[0]: v for k, v in mid_sec.items() if "." in k})  # ids read before the cut
     mturk_ids = set(m.loc[m.is_mturk, "openalex_id"]) if len(m) else set()
 
     rows = []
     for oid in c.openalex_id:
         st = L.loc[oid] if oid in L.index else None
         status = st["status"] if st is not None else None
-        a = {"openalex_id": oid, "fetch_status": status or "not_yet_fetched",
-             "text_source": st["text_source"] if st is not None else None,
-             "text_url": st["text_url"] if st is not None else None,
-             "date_read": (st["date_read"] or "")[:10] if st is not None and isinstance(st["date_read"], str) else None,
-             "mturk_mentioned": oid in mturk_ids}
+        a = {"openalex_id": oid, "fetch_status": status or "not_yet_fetched", "mturk_mentioned": oid in mturk_ids}
+        if status in ("ok", "text_without_aws"):  # provenance only for texts actually read
+            a.update(text_source=st["text_source"], text_url=st["text_url"], date_read=str(st["date_read"])[:10])
         rr = R.loc[oid] if len(R) and oid in R.index else None
         if rr is not None:
             a.update(rules_class=rr.rules_class, n_aws_mentions_body=int(rr.n_aws_windows_body),
@@ -267,15 +279,13 @@ def analyse(c: pd.DataFrame, log: pd.DataFrame, m: pd.DataFrame, rules: pd.DataF
                      cloud_signal="yes" if rr.cloud_keywords else "", cloud_keywords=rr.cloud_keywords,
                      hpc_use="yes" if rr.hpc_use else "", compute_limit="yes" if rr.compute_limit else "")
         ev = D.loc[oid] if len(D) and oid in D.index else None
-        wins = body_w.get(oid, []) if len(m) else []
 
-        if ev is not None:  # AI reading overrides the rules (as in the pilot)
+        if ev is not None:  # only an AI reading confirms a paper; the rules are a pre-filter
             cats = set(str(ev.categories).split(",")) - {""}
-            text = f"{ev.evidence_sentence} {ev.services}"
             confirmed = cats & set("UDC")
             a.update(method="Read by AI", confidence=ev.confidence, ai_categories=ev.categories,
                      evidence_mention_id=ev.evidence_mention_id, evidence_section=mid_sec.get(ev.evidence_mention_id),
-                     sentence=str(ev.evidence_sentence or "")[:SENTENCE_MAX], edge_rule=ev.get("edge_rule"),
+                     sentence=str(ev.evidence_sentence or "")[:SENTENCE_MAX], edge_rule=ev.edge_rule,
                      reading_method_version=ev.method_version, reader_model=ev.reader_model,
                      date_ai_read=ev.date_read, mturk_used="yes" if ev.get("mturk") else "")
             if ev.get("hpc"):
@@ -284,27 +294,16 @@ def analyse(c: pd.DataFrame, log: pd.DataFrame, m: pd.DataFrame, rules: pd.DataF
                 a["compute_limit"] = "yes"
             if confirmed:
                 svc = [s.strip() for s in re.split(r"[;,]", str(ev.services or "")) if s.strip()]
+                text = f"{ev.evidence_sentence} {ev.services}"
                 a.update(classification=classification(confirmed), services="; ".join(svc),
-                         type_of_use=ev.type_of_use or type_of_use(confirmed, text),
+                         type_of_use=AI_TYPE_TO_KIT.get(ev.type_of_use, ev.type_of_use) or type_of_use(confirmed, text),
                          how_described=ev.how_cited or "", details=details_from(f"{ev.evidence_sentence} {ev.details}"),
                          instance_details=ev.details)
             else:
-                a.update(classification=ONLY_REFS if ev.reason_if_m == "N" and rr is not None and rr.rules_class == "not_in_body"
-                         else NOT_COUNTED, how_mentioned=REASON_TEXT.get(ev.reason_if_m, ""), reason_letter=ev.reason_if_m)
+                a.update(classification=NOT_COUNTED, how_mentioned=REASON_TEXT.get(ev.reason_if_m, ""),
+                         reason_letter=ev.reason_if_m)
         elif rr is not None:
-            if rr.rules_class == "no_aws_hit":
-                a["classification"] = NA_NO_TERM
-            elif rr.rules_class == "not_in_body":
-                a["classification"] = ONLY_REFS
-            else:
-                cats = set(str(rr.rules_class).split(",")) & set("UDC")
-                text = " ".join(wins)
-                a.update(method="Automatic rules", confidence=rr.rules_confidence, sentence=key_sentence(wins))
-                if cats:
-                    a.update(classification=classification(cats), services="; ".join(services_from(text)),
-                             type_of_use=type_of_use(cats, text), details=details_from(a["sentence"]))
-                else:
-                    a["classification"] = NOT_COUNTED
+            a["classification"] = {"no_aws_hit": NA_NO_TERM, "not_in_body": ONLY_REFS}.get(rr.rules_class, NA_AWAIT_AI)
         else:
             a["classification"] = {"ok": NA_NOT_PROCESSED, "text_without_aws": NA_NO_TERM,
                                    "no_open_fulltext": NA_NO_OA, "download_failed": NA_DOWNLOAD,
@@ -313,66 +312,70 @@ def analyse(c: pd.DataFrame, log: pd.DataFrame, m: pd.DataFrame, rules: pd.DataF
     return pd.DataFrame(rows)
 
 
+def title_sim(a: str, b: str) -> float:
+    return difflib.SequenceMatcher(None, norm_title(a), norm_title(b)).ratio()
+
+
 def dedupe(c: pd.DataFrame, an: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Merge versions of the same paper (same DOI, or same long title + first-author surname).
-    The published version keeps the row; the best analysis among the versions is used."""
+    """Merge records of the same paper, conservatively:
+    - two records with the same DOI AND a similar title (>= 0.8): duplicate OpenAlex records;
+    - a preprint (or a thesis copy) with the published version that has the same long title and first-author
+      surname. Distinct published versions (journal vs conference) are never merged with each other.
+    The published version keeps the row; the best analysis among the versions is used (titles are similar)."""
     df = c.merge(an, on="openalex_id")
-    parent = {o: o for o in df.openalex_id}
+    T = dict(zip(df.openalex_id, df.title))
+    target, match = {}, {}  # merged id -> the id it is merged into
 
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
-    def link(ids, why, reasons):
-        ids = list(ids)
-        for o in ids[1:]:
-            ra, rb = find(ids[0]), find(o)
-            if ra != rb:
-                parent[rb] = ra
-            reasons[o] = reasons.get(o, why)
-
-    reasons = {}
     doi = df.doi.str.lower().str.replace("https://doi.org/", "", regex=False)
+    type_rank = {"article": 0, "conference-paper": 1, "dissertation": 2, "preprint": 3}
+    df["_t"] = df.type.map(type_rank).fillna(4)
     for _, g in df[doi.notna()].groupby(doi[doi.notna()]):
         if len(g) > 1:
-            link(g.openalex_id, "same DOI", reasons)
+            g = g.sort_values(["_t", "publication_date"])
+            head = g.openalex_id.iloc[0]
+            for o in g.openalex_id.iloc[1:]:
+                if title_sim(T[head], T[o]) >= 0.8:
+                    target[o], match[o] = head, "same DOI"
     key = df.title.map(norm_title) + "|" + df.first_author.map(surname)
-    long_title = df.title.map(norm_title).str.len() >= 30
-    for _, g in df[long_title].groupby(key[long_title]):
-        if len(g) > 1:
-            link(g.openalex_id, "same title and first author", reasons)
-    df["group"] = df.openalex_id.map(find)
+    long_title = (df.title.map(norm_title).str.len() >= 30) & df.first_author.notna()
+    for _, g in df[long_title & ~df.openalex_id.isin(target)].groupby(key[long_title]):
+        if len(g) < 2:
+            continue
+        pub = g[g.type != "preprint"].sort_values(["_t", "publication_date"])
+        pre = g[g.type == "preprint"].sort_values("publication_date")
+        head = pub.openalex_id.iloc[0] if len(pub) else pre.openalex_id.iloc[0]
+        for o in pre.openalex_id:
+            if o != head:
+                target[o], match[o] = head, "preprint with the same title and first author"
+    root = lambda o: root(target[o]) if o in target else o  # noqa: E731 (chains are at most 2 long)
+    df["group"] = df.openalex_id.map(root)
 
-    type_rank = {"article": 0, "conference-paper": 1, "dissertation": 2, "preprint": 3}
     cls_rank = df.classification.map(lambda v: 0 if re.match(CONFIRMED, str(v)) else 1 if v == NOT_COUNTED
-                                     else 2 if v == ONLY_REFS else 3 if v == NA_NO_TERM else 4)
-    df["_t"], df["_c"] = df.type.map(type_rank).fillna(4), cls_rank
-    primary = df.sort_values(["_t", "publication_date"]).drop_duplicates("group").set_index("group").openalex_id
+                                     else 2 if v == ONLY_REFS else 3 if v.startswith("Not analysed: awaiting") else 4)
+    df["_c"] = cls_rank
+    primary = df.set_index("openalex_id").loc[df.group.unique()].reset_index().set_index("openalex_id", drop=False).openalex_id
     best = df.sort_values(["_c", "_t"]).drop_duplicates("group").set_index("group").openalex_id
     analysis_cols = [col for col in an.columns if col != "openalex_id"]
     A = df.set_index("openalex_id")
     papers = A.loc[primary.values].reset_index()
-    papers["group"] = primary.index
+    papers["group"] = papers.openalex_id
     papers["other_versions"] = ""
     papers["evidence_from_version"] = ""
-    multi = df[df.group.duplicated(keep=False)].groupby("group")
     pos = {g: i for i, g in enumerate(papers.group)}
-    for g, members in multi:  # only groups with several versions (a few hundred)
-        i, pid, bid = pos[g], primary[g], best[g]
-        if bid != pid:  # another version of the same paper was read: use its evidence
+    for g, members in df[df.group.duplicated(keep=False)].groupby("group"):
+        i, bid = pos[g], best[g]
+        if bid != g:  # another version of the same paper was read: use its evidence
             for k in analysis_cols:
                 papers.at[i, k] = A.at[bid, k]
             papers.at[i, "evidence_from_version"] = bid
-        papers.at[i, "other_versions"] = "; ".join(o for o in members.openalex_id if o != pid)
+        papers.at[i, "other_versions"] = "; ".join(o for o in members.openalex_id if o != g)
         papers.at[i, "also_on_preprint_server"] = bool(papers.at[i, "also_on_preprint_server"]) or (
             (members.type == "preprint").any() and papers.at[i, "type"] != "preprint")
         papers.at[i, "found_with"] = "; ".join(dict.fromkeys(f for v in members.found_with for f in v.split("; ")))
         papers.at[i, "sample_weight"] = members.sample_weight.min()
-    dups = df[df.openalex_id != df.group.map(primary)][["openalex_id", "doi", "title", "year", "type"]].copy()
-    dups["duplicate_of"] = df.loc[dups.index, "group"].map(primary)
-    dups["match"] = dups.openalex_id.map(reasons).fillna("same group")
+    dups = df[df.openalex_id != df.group][["openalex_id", "doi", "title", "year", "type", "group"]].rename(
+        columns={"group": "duplicate_of"})
+    dups["match"] = dups.openalex_id.map(match)
     return papers, dups
 
 
@@ -422,7 +425,7 @@ def to_kit(p: pd.DataFrame) -> pd.DataFrame:
         "Funder (OpenAlex + AWS credits)": [funders(r) for r in p.itertuples()],
         "Estimated AWS cost": [cost(r) for r in p.itertuples()],
         "Found with": p.found_with.map(lambda v: "; ".join(FAMILY_TEXT.get(x, x) for x in v.split("; "))),
-        "PDF": p.text_url.fillna(p.pdf_urls.map(lambda v: (json.loads(v) or [""])[0] if isinstance(v, str) else "")),
+        "PDF": p.text_url.fillna(""),  # the open text actually read; empty if none was read
         "How AWS is cited (if only mentioned)": p.how_mentioned.fillna("") if "how_mentioned" in p else "",
         "First author country": p.first_author_country.map(country_name),
         "Last author country": p.last_author_country.map(country_name),
@@ -489,17 +492,17 @@ def main() -> None:
     c = pd.read_parquet(DATA / "candidates" / "candidates_2016_2026.parquet")
     c["sample_weight"] = sample_weights(c)
     log = load_logs()
-    m = load_mentions()
+    m = load_mentions(log)
     rules = load_parquets("*/rules.parquet", "rules_*.parquet")
-    rd = load_readings()
+    rd = load_readings(m)
     an = analyse(c, log, m, rules, rd)
     papers, dups = dedupe(c, an)
     kit = to_kit(papers)
     mt = mentions_table(m, c, log, papers)
 
-    kit.to_parquet(DATA / "papers.parquet", index=False)
+    kit.to_parquet(DATA / "papers.parquet", index=False, compression="zstd")
     if len(mt):
-        mt.to_parquet(DATA / "mentions.parquet", index=False)
+        mt.to_parquet(DATA / "mentions.parquet", index=False, compression="zstd")
     # CSV exports, one file per year: a single CSV would pass GitHub's 100 MB file limit.
     out = DATA / "csv"
     out.mkdir(exist_ok=True)
@@ -511,11 +514,16 @@ def main() -> None:
         g.to_csv(out / f"mentions_{y}.csv", index=False, encoding="utf-8-sig")
     dups.to_csv(DATA / "duplicates.csv", index=False)
 
+    # Traceability check: every counted paper must show a sentence, the link of the text read and a date.
+    bad = kit[kit.is_confirmed & ((kit["Sentence describing the use (verbatim from the paper)"] == "")
+                                  | (kit.full_text_source == "") | (kit.date_read == ""))]
+    if len(bad):
+        print(f"TRACEABILITY PROBLEM: {len(bad)} confirmed papers lack a sentence, a link or a date:",
+              ", ".join(bad.openalex_id.head(20)))
     print(f"{len(c):,} candidate works -> {len(kit):,} papers ({len(dups):,} merged as other versions); "
           f"{len(mt):,} mentions")
     print(kit.Classification.value_counts().to_string())
-    print(f"confirmed: {int(kit.is_confirmed.sum()):,}  (by AI: {int((kit.is_confirmed & (kit.Method == 'Read by AI')).sum()):,}, "
-          f"by rules only: {int((kit.is_confirmed & (kit.Method == 'Automatic rules')).sum()):,})")
+    print(f"confirmed (AI-read): {int(kit.is_confirmed.sum()):,}")
 
 
 if __name__ == "__main__":

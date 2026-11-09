@@ -18,17 +18,18 @@ Same names, meanings and values as the pilot (kit `docs/03_data_dictionary.md`),
 |---|---|---|
 | 1 | DOI / link | DOI, else `https://openalex.org/<id>` |
 | 4 | Classification | Pilot values plus three more "Not analysed" values (below) |
-| 5 | Confidence | From the AI reading; for papers decided by the rules only, the rules' confidence |
-| 6 | Method | `Read by AI` or `Automatic rules`; empty when not analysed |
-| 7 | AWS services | From the AI reading; for rules-only papers, services named in the body passages |
-| 8 | Sentence describing the use | AI: verbatim evidence sentence. Rules-only: the sentence naming AWS, preferring one that reads like a use. Max 500 characters |
+| 5 | Confidence | From the AI reading |
+| 6 | Method | `Read by AI`. Unlike the pilot, the rules never confirm a paper on their own: they only pre-filter, and every paper with an AWS passage in its body is read by AI |
+| 7 | AWS services | From the AI reading, plus the pseudo-services for C and D |
+| 8 | Sentence describing the use | Verbatim evidence sentence chosen by the AI (checked to be verbatim in the passage). Max 500 characters |
 | 15 | Funder | OpenAlex funders + "Amazon Web Services (credits)" when the paper is C |
 | 16 | Estimated AWS cost | Label only, as in the pilot |
 | 17 | Found with | Our query families (see `data/sizing/README.md`) in words |
-| 18 | PDF | URL of the open text actually read (PMC, publisher PDF, arXiv, CORE…), else OpenAlex's first PDF link |
+| 18 | PDF | URL of the open text actually read (PMC, publisher PDF, arXiv, CORE…); empty if no text was read |
 | 19 | How AWS is cited | AI reason for a mention, in words (adds "affiliation" and "used by a cited work") |
 | 20-21 | Country | Country names (ISO codes kept in `*_country_code`) |
-| 24-26 | Type / how described / details | AI reading when present, else the kit's rules |
+| 24 | Type of use | The kit's values, plus three finer AI values: `Large simulations / HPC`, `Genomics and imaging pipelines`. Kit rules only if the AI gave none |
+| 25-26 | How described / details | AI reading; details detected in the evidence sentence with the kit's labels |
 | 28 | Venue type | Adds `Conference proceedings` and `Book` |
 | 30 | Also on a preprint server | `yes` if OpenAlex says so or a preprint version was merged into this row |
 
@@ -40,6 +41,7 @@ Not analysed:
 
 | Value | Meaning |
 |---|---|
+| Not analysed: awaiting AI reading | Text read and AWS passages found in the body; AI reading not done yet (the rules' guess is in `rules_class`) |
 | Not analysed: download failed | An open copy exists but every source refused or failed (403, robots.txt, not a PDF…) |
 | Not analysed: no open full text | No open copy found anywhere |
 | Not analysed: AWS term not found in the open text | Text read, but none of our AWS terms appears in it (OpenAlex matched on something we do not see, e.g. a different version) |
@@ -68,7 +70,7 @@ Not analysed:
 | rules_class | Rules pre-filter: combination of U/D/C, M, not_in_body, no_aws_hit |
 | ai_categories | Raw AI categories (e.g. `U,C`), empty if not read by AI |
 | reason_letter_if_mention | AI reason letter (P, R, S, K, F, E, D, X, N, A, W), see `skills/aws-paper-reader/SKILL.md` |
-| edge_rule | Provisional edge rule the AI applied, if any (strict count = exclude rows with an edge rule) |
+| edge_rule | Provisional edge rule the AI applied, empty if none. Strict count = rows with an empty edge_rule; broad count = all |
 | evidence_mention_id / evidence_section | The passage that proves the decision, links to `mentions` |
 | evidence_from_version | When another version of the paper (e.g. its preprint) was the one read |
 | other_versions | OpenAlex ids merged into this row (also in `duplicates.csv`) |
@@ -77,7 +79,7 @@ Not analysed:
 | cloud_signal, cloud_keywords, hpc_use, compute_limit | Second signal (kit doc 03, planned fields), from rules and AI |
 | first/last_author_country_code | ISO country codes |
 | funder_ids, pmcid | OpenAlex funder ids, PubMed Central id |
-| sample_weight | 1 for works found by a full query; population / sample for works found only by a sampled family (bare "AWS", theses). Multiply by it to estimate totals |
+| sample_weight | Design weight: 1 for works found by a full query; population / sample for works found only by a sampled family (bare "AWS", theses). Estimates must also correct for sampled works not analysed (done in the quality report) |
 | date_metadata_retrieved | Date of the OpenAlex harvest |
 
 ## mentions
@@ -90,7 +92,7 @@ Not analysed:
 | DOI / link, year | As in papers |
 | section | body, acknowledgements, references, references_uncertain (reference zone without bibliographic cues, e.g. a caption), after_references (appendix) |
 | matched_terms | AWS terms found in the passage |
-| sentence | The passage, verbatim from the open text (whitespace normalised), at most 1,500 characters |
+| sentence | The passage, verbatim from the open text (whitespace normalised), at most 1,500 characters; longer passages are cut into non-overlapping pieces around their hits |
 | kind | AWS or Mechanical Turk |
 | false_friend_hint | Every hit sits next to a false-friend word (weather station, welding…) |
 | char_pos | Position of the passage in the text |
@@ -100,4 +102,12 @@ Not analysed:
 
 ## duplicates
 
-`openalex_id, doi, title, year, type, duplicate_of, match`. `match` is `same DOI`, `same title and first author` (normalised title of at least 30 characters), or `same group` (linked through another version). The published version (article, then conference paper) keeps the row; the best analysis among the versions is used.
+`openalex_id, doi, title, year, type, duplicate_of, match`. Merges are conservative:
+- `same DOI`: two OpenAlex records with the same DOI **and** a similar title (similarity >= 0.8; supplements sharing a DOI are not merged);
+- `preprint with the same title and first author`: a preprint merged into the published version (normalised title of at least 30 characters, same first-author surname). Distinct published versions (journal vs conference) are never merged.
+
+The published version keeps the row (and its year); the best analysis among the versions is used and `evidence_from_version` says which one.
+
+## Provenance rule
+
+Each work keeps one fetch-log entry: the best outcome (ok > AWS term not found > failed > no open copy > waiting for arXiv), then the latest. Its passages, rules and AI reading are used only if they come from the same computer run as that entry (`produced_by`), so the sentence, the link and the date always refer to the same text. `build_tables.py` prints a TRACEABILITY PROBLEM line if a confirmed paper lacks a sentence, a link or a date.

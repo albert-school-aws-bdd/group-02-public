@@ -218,11 +218,13 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", required=True)
     p.add_argument("--tag", help="output name (default: the input file stem), e.g. slice3of6")
+    p.add_argument("--logs", default="fetch_log*.jsonl",
+                   help="which logs in data/interim to use (e.g. fetch_log_core.jsonl for the CORE pass only)")
     a = p.parse_args()
     stem = a.tag or a.input.rsplit("/", 1)[-1].replace(".parquet", "")
     # Source of truth: the append-only fetch logs (latest entry per work), restricted to this input.
     ids = set(pd.read_parquet(a.input).openalex_id)
-    logs = [json.loads(x) for f in sorted((config.DATA / "interim").glob("fetch_log*.jsonl"))
+    logs = [json.loads(x) for f in sorted((config.DATA / "interim").glob(a.logs))
             for x in f.open(encoding="utf-8") if x.strip()]
     status = pd.DataFrame(logs)
     status = status[status.status != "pending_arxiv"].drop_duplicates("openalex_id", keep="last")

@@ -40,7 +40,7 @@ else
   $KEEP python code/fetch_text.py --input "$INPUT" --slice "${SLICE}/${N}" --arxiv skip
 fi
 
-python code/extract_mentions.py --input "$INPUT" --tag "$TAG"
+python code/extract_mentions.py --input "$INPUT" --tag "$TAG" --logs "fetch_log_${TAG}.jsonl"   # only this run's texts
 
 # Share the short passages + provenance log only.
 # A Mac where git was never used has no author name: set one for this repository only.
