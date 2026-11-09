@@ -2,7 +2,8 @@
 
 import SidePanel from "../SidePanel";
 import { toggleSaved, useSaved } from "@/lib/saved";
-import { humanise } from "@/lib/explore";
+import Link from "next/link";
+import { edgeName, humanise } from "@/lib/explore";
 import type { Paper } from "@/lib/explore";
 import { Evidence } from "./ui";
 
@@ -27,9 +28,25 @@ export function CatTags({ p }: { p: Paper }) {
   );
 }
 
-export default function PaperPanel({ paper, onClose }: { paper: Paper | null; onClose: () => void }) {
+const CONF: Record<string, string> = { High: "High confidence", Medium: "Medium confidence", Low: "Low confidence" };
+const CONF_HELP: Record<string, string> = {
+  High: "The AI reading and the sentence agree clearly.",
+  Medium: "The sentence points to use of AWS, with some room for doubt.",
+  Low: "The sentence is ambiguous: treat this paper with care.",
+};
+
+export function ConfBadge({ conf }: { conf: string }) {
+  if (!conf) return null;
+  return (
+    <span className={`tag conf conf-${conf.toLowerCase()}`} data-tip={CONF_HELP[conf] || ""}>
+      {CONF[conf] || `${conf} confidence`}
+    </span>
+  );
+}
+
+export function PaperDetail({ paper, pageHref, asPage }: { paper: Paper; pageHref?: string; asPage?: boolean }) {
   const saved = useSaved();
-  const isSaved = !!paper && saved.some((x) => x.id === paper.id);
+  const isSaved = saved.some((x) => x.id === paper.id);
   const row = (k: string, v: React.ReactNode) =>
     v ? (
       <div className="pd-row">
@@ -38,60 +55,66 @@ export default function PaperPanel({ paper, onClose }: { paper: Paper | null; on
       </div>
     ) : null;
   const author = (n: string, a: string) => (n ? (a ? `${n}, ${a}` : n) : "");
+  const Title = asPage ? "h1" : "h3";
+  return (
+    <article className="pd">
+      <Title className={`pd-t${asPage ? " pd-t-page" : ""}`}>{paper.t}</Title>
+      <p className="pd-m">
+        {paper.y}
+        {paper.venue ? ` · ${paper.venue}` : ""}
+      </p>
+      <p className="pd-tags">
+        <CatTags p={paper} />
+        <ConfBadge conf={paper.conf} />
+      </p>
+      <blockquote className="pd-ev">
+        <Evidence p={paper} />
+      </blockquote>
+      <p className="pd-links">
+        {paper.link ? (
+          <a className="btn-s" href={paper.link} target="_blank" rel="noopener noreferrer">
+            Open the paper
+          </a>
+        ) : null}
+        {paper.pdf ? (
+          <a className="btn-s" href={paper.pdf} target="_blank" rel="noopener noreferrer">
+            Open the text we read
+          </a>
+        ) : null}
+        {pageHref ? (
+          <Link className="btn-s" href={pageHref}>
+            Open as a page
+          </Link>
+        ) : null}
+        <button type="button" className="btn-s save-pd" aria-pressed={isSaved} onClick={() => toggleSaved({ id: paper.id, t: paper.t, y: paper.y, link: paper.link })}>
+          {isSaved ? "Saved" : "Save"}
+        </button>
+      </p>
+      <dl className="pd-dl">
+        {row("Date read", paper.read || "Not recorded")}
+        {row("AI model", paper.model)}
+        {row("Services", paper.svcS.length ? paper.svcS.join(", ") : "AWS, no specific service")}
+        {row("Type of use", paper.use)}
+        {row("How it is described", paper.how)}
+        {row("Details", paper.det)}
+        {row("Found in", SEC[paper.sec] || humanise(paper.sec))}
+        {row("Field", [paper.dom, paper.fld, paper.sub].filter(Boolean).join(" › "))}
+        {row("First author", author(paper.fa, paper.faAff))}
+        {row("Last author", author(paper.la, paper.laAff))}
+        {row("Countries", [...new Set([...paper.cty, ...paper.ctyL])].join(", "))}
+        {row("Funders", paper.fundL.join("; "))}
+        {row("Borderline case", paper.edge ? `${edgeName(paper.edge)}: our decision relies on a provisional rule.` : "")}
+        {row("OpenAlex id", paper.id)}
+      </dl>
+      <p className="pd-foot">Every figure on this site traces back to a sentence like the one above.</p>
+    </article>
+  );
+}
+
+export default function PaperPanel({ paper, onClose, pageHref }: { paper: Paper | null; onClose: () => void; pageHref?: string }) {
   return (
     <SidePanel open={!!paper} title="Paper" label="Paper details" onClose={onClose}>
-      {paper ? (
-        <article className="pd">
-          <h3 className="pd-t">{paper.t}</h3>
-          <p className="pd-m">
-            {paper.y}
-            {paper.venue ? ` · ${paper.venue}` : ""}
-          </p>
-          <p className="pd-tags">
-            <CatTags p={paper} />
-            {paper.conf ? <span className="tag">Confidence: {paper.conf}</span> : null}
-          </p>
-          <blockquote className="pd-ev">
-            <Evidence p={paper} />
-          </blockquote>
-          <p className="pd-links">
-            {paper.link ? (
-              <a className="btn-s" href={paper.link} target="_blank" rel="noopener noreferrer">
-                Open the paper
-              </a>
-            ) : null}
-            {paper.pdf ? (
-              <a className="btn-s" href={paper.pdf} target="_blank" rel="noopener noreferrer">
-                Open the text we read
-              </a>
-            ) : null}
-            <button
-              type="button"
-              className="btn-s save-pd"
-              aria-pressed={isSaved}
-              onClick={() => toggleSaved({ id: paper.id, t: paper.t, y: paper.y, link: paper.link })}
-            >
-              {isSaved ? "Saved" : "Save"}
-            </button>
-          </p>
-          <dl className="pd-dl">
-            {row("Services", paper.svcS.length ? paper.svcS.join(", ") : "AWS, no specific service")}
-            {row("Type of use", paper.use)}
-            {row("How it is described", paper.how)}
-            {row("Details", paper.det)}
-            {row("Found in", SEC[paper.sec] || humanise(paper.sec))}
-            {row("Field", [paper.dom, paper.fld, paper.sub].filter(Boolean).join(" › "))}
-            {row("First author", author(paper.fa, paper.faAff))}
-            {row("Last author", author(paper.la, paper.laAff))}
-            {row("Countries", [...new Set([...paper.cty, ...paper.ctyL])].join(", "))}
-            {row("Funders", paper.fundL.join("; "))}
-            {row("Edge case", paper.edge ? humanise(paper.edge) : "")}
-            {row("Date read", paper.read)}
-            {row("OpenAlex id", paper.id)}
-          </dl>
-          <p className="pd-foot">Every figure on this site traces back to a sentence like the one above.</p>
-        </article>
-      ) : null}
+      {paper ? <PaperDetail paper={paper} pageHref={pageHref} /> : null}
     </SidePanel>
   );
 }

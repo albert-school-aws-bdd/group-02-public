@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function Nav({
@@ -8,8 +9,8 @@ export default function Nav({
   onTop,
   onSearch,
   onExplore,
-  onMethod,
-  onData,
+  papersHref,
+  methodHref,
   onMcp,
   onSaved,
 }: {
@@ -17,9 +18,10 @@ export default function Nav({
   mac: boolean;
   onTop: () => void;
   onSearch: () => void;
-  onExplore: () => void;
-  onMethod: () => void;
-  onData: () => void;
+  /** On the landing, Explore scrolls to the hub; elsewhere it is a link to /#hub. */
+  onExplore?: () => void;
+  papersHref: string;
+  methodHref: string;
   onMcp: () => void;
   onSaved: () => void;
 }) {
@@ -47,9 +49,13 @@ export default function Nav({
           Cloud Footprint
         </button>
         <div className="nav-links">
-          <button type="button" className="nav-link" onClick={onExplore}>Explore</button>
-          <button type="button" className="nav-link" onClick={onMethod}>Method</button>
-          <button type="button" className="nav-link" onClick={onData} aria-haspopup="dialog">Data</button>
+          {onExplore ? (
+            <button type="button" className="nav-link" onClick={onExplore}>Explore</button>
+          ) : (
+            <Link className="nav-link" href="/#hub">Explore</Link>
+          )}
+          <Link className="nav-link" href={papersHref}>Papers</Link>
+          <Link className="nav-link" href={methodHref}>Method</Link>
           <button type="button" className="nav-link" onClick={onMcp} aria-haspopup="dialog">MCP</button>
         </div>
         <div className="nav-right">
@@ -85,9 +91,13 @@ export default function Nav({
         </div>
       </nav>
       <div id="nav-sheet" className={`nav-sheet${menu ? " is-open" : ""}`} hidden={!menu}>
-        <button type="button" className="sheet-link" onClick={go(onExplore)}>Explore</button>
-        <button type="button" className="sheet-link" onClick={go(onMethod)}>Method</button>
-        <button type="button" className="sheet-link" onClick={go(onData)}>Data</button>
+        {onExplore ? (
+          <button type="button" className="sheet-link" onClick={go(onExplore)}>Explore</button>
+        ) : (
+          <Link className="sheet-link" href="/#hub" onClick={() => setMenu(false)}>Explore</Link>
+        )}
+        <Link className="sheet-link" href={papersHref} onClick={() => setMenu(false)}>Papers</Link>
+        <Link className="sheet-link" href={methodHref} onClick={() => setMenu(false)}>Method</Link>
         <button type="button" className="sheet-link" onClick={go(onMcp)}>MCP</button>
         <button type="button" className="sheet-link" onClick={go(onSaved)}>
           Saved <span className="nav-count">{savedCount}</span>

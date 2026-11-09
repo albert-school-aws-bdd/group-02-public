@@ -7,7 +7,7 @@ import Nav from "./Nav";
 import LiveEvidence from "./LiveEvidence";
 import MiniCurve from "./MiniCurve";
 import Search, { type SearchHandle } from "./Search";
-import SidePanel from "./SidePanel";
+import SitePanels, { type PanelName } from "./SitePanels";
 import { toggleSaved, useSaved } from "@/lib/saved";
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -62,7 +62,7 @@ export default function Landing({
   const [reduced, setReduced] = useState(false);
   const [ready, setReady] = useState(false);
   const [toolsOn, setToolsOn] = useState(false);
-  const [panel, setPanel] = useState<null | "export" | "mcp" | "saved">(null);
+  const [panel, setPanel] = useState<PanelName>(null);
   const closePanel = useCallback(() => setPanel(null), []);
   const [mac, setMac] = useState(false);
   const saved = useSaved();
@@ -163,7 +163,7 @@ export default function Landing({
     document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   const toTop = () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 
-  const explore = scrollToId("explore");
+  const explore = scrollToId("hub");
   const chips = ["Bedrock", "genomics", "quantum", "2024", "Germany"];
   const svcLine = services;
 
@@ -175,8 +175,8 @@ export default function Landing({
         onTop={toTop}
         onSearch={goSearch}
         onExplore={explore}
-        onMethod={scrollToId("method")}
-        onData={() => setPanel("export")}
+        papersHref="/papers"
+        methodHref="/method"
         onMcp={() => setPanel("mcp")}
         onSaved={() => setPanel("saved")}
       />
@@ -251,27 +251,7 @@ export default function Landing({
         </div>
       </div>
 
-      <SidePanel open={panel === "export"} title="Export" label="Export data" onClose={closePanel} />
-      <SidePanel open={panel === "mcp"} title="Connect MCP" label="Connect through MCP" onClose={closePanel} />
-      <SidePanel open={panel === "saved"} title={`Saved (${saved.length})`} label="Saved papers" onClose={closePanel}>
-        {saved.length === 0 ? (
-          <p className="saved-empty">No saved papers yet. Use Save on the evidence sample or on a search result to keep a paper here.</p>
-        ) : (
-          <ul className="saved-list">
-            {saved.map((p) => (
-              <li key={p.id} className="saved-item">
-                <a href={p.link} target="_blank" rel="noopener noreferrer" className="saved-t">
-                  {p.t}
-                </a>
-                <span className="saved-y">{p.y}</span>
-                <button type="button" className="save-btn" onClick={() => toggleSave(p)} aria-label={`Remove ${p.t} from saved`}>
-                  Remove
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </SidePanel>
+      <SitePanels panel={panel} onClose={closePanel} saved={saved} onToggleSave={toggleSave} />
     </>
   );
 }

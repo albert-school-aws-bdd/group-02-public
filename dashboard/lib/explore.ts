@@ -26,6 +26,8 @@ export type Meta = {
   mention_reasons: Record<string, number>;
   sources: string;
   status: string;
+  data_to: string;
+  share_read: number;
 };
 
 export type Paper = {
@@ -57,6 +59,7 @@ export type Paper = {
   fund: string;
   venue: string;
   edge: string;
+  model: string;
   // derived
   svcS: string[];
   fundL: string[];
@@ -113,6 +116,7 @@ export function derive(r: Record<string, unknown>): Paper {
     fund: clean(r.fund),
     venue: clean(r.venue),
     edge: clean(r.edge),
+    model: clean(r.model ?? r.ai_model ?? r.llm),
     svcS,
     fundL: list(r.fund, /;/),
     instT: list(r.inst, /;/),
@@ -145,62 +149,87 @@ export const X_LABEL: Record<string, string> = {
   inst: "Institution",
   itype: "Institution type",
   dom: "Domain",
-  edge: "Edge case",
+  edge: "Borderline reason",
 };
 
 export const catName = (c: Cat) =>
-  ({ "": "All categories", U: "Used", D: "Open data", C: "Credits", "D!": "Open data, not used", "C!": "Credits only" })[c];
+  ({
+    "": "All categories",
+    U: "Used AWS",
+    D: "Used AWS open data",
+    C: "Received AWS credits",
+    "D!": "Used AWS open data, not otherwise used",
+    "C!": "Received AWS credits only",
+  })[c];
+
+export const CAT_DEF: { cls: string; label: string; def: string }[] = [
+  { cls: "k-U", label: "Used AWS", def: "The authors ran their own work on AWS services." },
+  { cls: "k-D", label: "Used AWS open data", def: "They worked with datasets published on AWS open data, without otherwise using AWS." },
+  { cls: "k-C", label: "Received AWS credits", def: "They thank AWS for credits or support, without otherwise using it." },
+];
+
+// Plain words for the reasons a case is borderline (the stored codes are never shown).
+const EDGE_WORDS: Record<string, string> = {
+  amazon_award_or_gift: "Amazon grant, award or gift",
+  list_in_setup: "AWS listed among several platforms",
+  third_party_platform: "Used through a third-party platform",
+  hosting_ack: "Thanks for hosting",
+  publishes_open_data: "Publishes data on AWS open data",
+  references_window: "Evidence sits near the reference list",
+};
+export const edgeName = (k: string) => EDGE_WORDS[k] || humanise(k);
+
+export const STRICT_TIP =
+  "Borderline cases are papers where our decision relies on a provisional rule, for example an Amazon grant or AWS listed among several platforms. Only clear cases leaves them out.";
 
 export const emptyFilters = (y0: number, y1: number): Filters => ({ y0, y1, fld: "", cty: "", svc: "", cat: "", strict: false, x: {} });
 
 export function isDefault(f: Filters, y0: number, y1: number) {
-  return f.y0 === y0 && f.y1 === y1 && !f.fld && !f.cty && !f.svc && !f.cat && !f.strict && !Object.keys(f.x).length;
+  return f.y0 === y0 && f.y1 === y1 && !f.fld && !f.cty && !f.svc && !f.cat && !f.strict && !Object.keys(f.x).some((k) => f.x[k]);
 }
 
-const enc = (v: string) => encodeURIComponent(v).replace(/~/g, "%7E");
+// ---------- query string (filters live in the URL of every screen) ----------
 
-export function toHash(f: Filters, y0: number, y1: number): string {
-  if (isDefault(f, y0, y1)) return "";
-  const parts: string[] = [];
-  if (f.y0 !== y0 || f.y1 !== y1) parts.push(`y.${f.y0}-${f.y1}`);
-  if (f.fld) parts.push(`fl.${enc(f.fld)}`);
-  if (f.cty) parts.push(`c.${enc(f.cty)}`);
-  if (f.svc) parts.push(`s.${enc(f.svc)}`);
-  if (f.cat) parts.push(`k.${f.cat}`);
-  if (f.strict) parts.push("m.s");
-  for (const [k, v] of Object.entries(f.x)) if (v) parts.push(`x${k}.${enc(v)}`);
-  return `#f=${parts.join("~")}`;
+const CAT_URL: Record<string, Cat> = { used: "U", data: "D", credits: "C", "data-only": "D!", "credits-only": "C!" };
+const CAT_OUT: Record<string, string> = { U: "used", D: "data", C: "credits", "D!": "data-only", "C!": "credits-only" };
+export const FILTER_KEYS = ["y", "fl", "c", "s", "k", "m", ...Object.keys(X_LABEL).map((k) => `x_${k}`)];
+
+export function toParams(f: Filters, y0: number, y1: number, only?: string[]): URLSearchParams {
+  const sp = new URLSearchParams();
+  if (f.y0 !== y0 || f.y1 !== y1) sp.set("y", `${f.y0}-${f.y1}`);
+  if (!only) {
+    if (f.fld) sp.set("fl", f.fld);
+    if (f.cty) sp.set("c", f.cty);
+    if (f.svc) sp.set("s", f.svc);
+    if (f.cat) sp.set("k", CAT_OUT[f.cat]);
+    if (f.strict) sp.set("m", "clear");
+    for (const [k, v] of Object.entries(f.x)) if (v) sp.set(`x_${k}`, v);
+  }
+  return sp;
 }
 
-export function fromHash(hash: string, y0: number, y1: number): Filters | null {
-  const m = /^#f=(.*)$/.exec(hash);
-  if (!m) return null;
+export function fromParams(sp: { get(k: string): string | null }, y0: number, y1: number): Filters {
   const f = emptyFilters(y0, y1);
-  for (const part of m[1].split("~")) {
-    const i = part.indexOf(".");
-    if (i < 1) continue;
-    const k = part.slice(0, i);
-    let v = part.slice(i + 1);
-    try {
-      v = decodeURIComponent(v);
-    } catch {
-      continue;
-    }
-    if (k === "y") {
-      const r = /^(\d{4})-(\d{4})$/.exec(v);
-      if (r) {
-        f.y0 = Math.max(y0, Math.min(y1, +r[1]));
-        f.y1 = Math.max(f.y0, Math.min(y1, +r[2]));
-      }
-    } else if (k === "fl") f.fld = v;
-    else if (k === "c") f.cty = v;
-    else if (k === "s") f.svc = v;
-    else if (k === "k" && ["U", "D", "C", "D!", "C!"].includes(v)) f.cat = v as Cat;
-    else if (k === "m") f.strict = v === "s";
-    else if (k[0] === "x" && X_LABEL[k.slice(1)]) f.x[k.slice(1)] = v;
+  const y = /^(\d{4})-(\d{4})$/.exec(sp.get("y") || "");
+  if (y) {
+    f.y0 = Math.max(y0, Math.min(y1, +y[1]));
+    f.y1 = Math.max(f.y0, Math.min(y1, +y[2]));
+  }
+  f.fld = sp.get("fl") || "";
+  f.cty = sp.get("c") || "";
+  f.svc = sp.get("s") || "";
+  f.cat = CAT_URL[sp.get("k") || ""] || "";
+  f.strict = sp.get("m") === "clear";
+  for (const k of Object.keys(X_LABEL)) {
+    const v = sp.get(`x_${k}`);
+    if (v) f.x[k] = v;
   }
   return f;
 }
+
+export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "Nov" for a data_to date such as 2026-11-09. */
+export const monthShort = (iso: string) => MONTHS[Math.max(0, Math.min(11, (Number(iso.slice(5, 7)) || 1) - 1))].slice(0, 3);
 
 function catOk(p: Paper, c: Cat) {
   switch (c) {

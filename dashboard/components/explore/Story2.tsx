@@ -2,8 +2,9 @@
 
 import { line } from "d3-shape";
 import { scaleLinear } from "d3-scale";
-import { countBy, fmt, humanise, matches, pct, plural, years } from "@/lib/explore";
+import { countBy, edgeName, fmt, matches, pct, plural, years } from "@/lib/explore";
 import type { Funnel, Meta } from "@/lib/explore";
+import { rate, takeCredits, takeMethod, takeUsage } from "@/lib/takeaways";
 import { Block, Empty, Evidence, Heat, HBars, Legend, Section, type Ctx } from "./ui";
 
 export function Usage({ ctx }: { ctx: Ctx }) {
@@ -19,16 +20,8 @@ export function Usage({ ctx }: { ctx: Ctx }) {
   const yTot = new Map(ys.map((y) => [y, fp.filter((p) => p.y === y).length]));
   let ms = 0.0001;
   for (const r of rows) for (const y of ys) ms = Math.max(ms, (cnt.get(`${r.key}|${y}`) || 0) / (yTot.get(y) || 1));
-  const take = uses.length ? (
-    <>
-      {uses[0].key} is the most common use ({pct(uses[0].n, fp.length)}% of papers)
-      {uses[1] ? `, ahead of ${uses[1].key.charAt(0).toLowerCase() + uses[1].key.slice(1)} (${pct(uses[1].n, fp.length)}%)` : ""}.
-    </>
-  ) : (
-    "No type of use to show for the current filters."
-  );
   return (
-    <Section id="usage" title="What AWS is used for" takeaway={take}>
+    <Section id="usage" takeaway={takeUsage(fp)}>
       {!uses.length ? (
         <Empty />
       ) : (
@@ -44,7 +37,7 @@ export function Usage({ ctx }: { ctx: Ctx }) {
                 const n = cnt.get(`${r}|${c}`) || 0;
                 const t = yTot.get(Number(c)) || 0;
                 const sh = t ? n / t : 0;
-                return { v: sh / ms, text: n ? String(Math.round(sh * 100)) : "", tip: `${r}, ${c}: ${n} of ${t} papers (${pct(n, t)}%). Click to list them.` };
+                return { v: sh / ms, n, text: n ? String(Math.round(sh * 100)) : "", tip: `${r}, ${c}: ${n} of ${t} papers (${pct(n, t)}%). Click to list them.` };
               }}
             />
           </Block>
@@ -63,11 +56,10 @@ export function Usage({ ctx }: { ctx: Ctx }) {
 }
 
 export function Credits({ ctx }: { ctx: Ctx }) {
-  const { fp, f, pick, open } = ctx;
+  const { fp, f, pick, open, dataYear, mon } = ctx;
   const ys = years(f.y0, f.y1);
   const cr = fp.filter((p) => p.cat.includes("C"));
   const funders = countBy(fp, (p) => p.fundL).slice(0, 12);
-  const awsFunder = fp.filter((p) => p.fundL.some((x) => /amazon web services|^aws$/i.test(x))).length;
   const pts = ys.map((y) => {
     const t = fp.filter((p) => p.y === y).length;
     const n = cr.filter((p) => p.y === y).length;
@@ -80,22 +72,14 @@ export function Credits({ ctx }: { ctx: Ctx }) {
   const yt = y.ticks(4);
   const path = line<(typeof pts)[number]>().x((d) => x(d.y)).y((d) => y(d.s))(pts) || "";
   const examples = [...cr].sort((a, b) => (a.date < b.date ? 1 : -1)).filter((p) => p.s.length < 320).slice(0, 3);
-  const take = fp.length ? (
-    <>
-      {plural(cr.length, "paper")} ({pct(cr.length, fp.length)}%) thank AWS for credits or support
-      {awsFunder ? `, and ${fmt(awsFunder)} list Amazon Web Services among their funders` : ""}.
-    </>
-  ) : (
-    "No paper matches the current filters."
-  );
   return (
-    <Section id="credits" title="Credits and funding" takeaway={take}>
+    <Section id="funding" takeaway={takeCredits(fp)}>
       {!fp.length ? (
         <Empty />
       ) : (
         <>
           <div className="two">
-            <Block title="Papers with a Credits label" note="Share of each year's papers, in %. Click a point to list that year.">
+            <Block title="Papers that received AWS credits" note={`Share of each year's papers, in %. Click a point to list that year.${f.y1 >= dataYear ? ` ${dataYear} covers data to ${mon} only.` : ""}`}>
               <div className="lc">
                 <svg viewBox={`0 0 ${VW} ${VH}`} role="group" aria-label="Share of papers acknowledging credits, per year">
                   {yt.map((t) => (
@@ -134,7 +118,7 @@ export function Credits({ ctx }: { ctx: Ctx }) {
                 </svg>
               </div>
             </Block>
-            <Block title="Funders named in the papers" note="Papers naming the funder, from the funding data of each paper.">
+            <Block title="Funders named in the papers" note="Papers naming the funder, from the funding data of each paper. Shares are out of all papers shown.">
               {funders.length ? <HBars rows={funders.map((r) => ({ key: r.key, label: r.key, n: r.n }))} total={fp.length} onPick={(k) => pick({ x: { fund: k } })} /> : <Empty>No funder recorded.</Empty>}
             </Block>
           </div>
@@ -161,7 +145,7 @@ export function Credits({ ctx }: { ctx: Ctx }) {
 }
 
 export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta: Meta }) {
-  const { f, all, pick } = ctx;
+  const { f, all, pick, dataYear, mon } = ctx;
   const rows = funnel.filter((r) => r.y >= f.y0 && r.y <= f.y1);
   const sum = (k: keyof Funnel) => rows.reduce((a, r) => a + (r[k] as number), 0);
   const stages = [
@@ -171,8 +155,8 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
     { key: "ai_read", label: "Read by AI", n: sum("ai_read") },
     { key: "confirmed", label: "Confirmed use", n: sum("confirmed") },
   ];
-  const smax = Math.max(1, stages[0].n);
-  const mention = sum("mention_only");
+  const LOGMAX = Math.max(1, Math.ceil(Math.log10(Math.max(10, stages[0].n))));
+  const bar = (n: number) => (n > 0 ? Math.max(1.5, (Math.log10(n) / LOGMAX) * 100) : 0);
   const noText = sum("no_open_text");
   const notDl = sum("not_downloaded");
   const cand = stages[0].n;
@@ -181,26 +165,22 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
   const base = all.filter((p) => matches(p, { ...f, strict: false }));
   const edges = countBy(base, (p) => p.edge);
   const strictN = base.filter((p) => p.edge === "").length;
-  const take = stages[2].n ? (
-    <>
-      Of {fmt(stages[2].n)} full texts that name AWS, {fmt(stages[4].n)} ({pct(stages[4].n, stages[2].n)}%) show real use; {fmt(mention)} only mention it.
-    </>
-  ) : (
-    "No full text was read for these years."
-  );
+  const border = base.length - strictN;
+  const tickVals = Array.from({ length: LOGMAX + 1 }, (_, i) => 10 ** i);
+  const ylab = (y: number) => (y === dataYear ? `${y} (to ${mon})` : String(y));
   return (
-    <Section id="method" title="Method and coverage" takeaway={take}>
+    <Section id="method" takeaway={takeMethod(rows)}>
       <p className="lede2">
-        We start from every paper OpenAlex lists as mentioning AWS, read the open full texts, and keep a paper only if a sentence shows the authors used AWS, opened AWS open data or thanked AWS for credits. Counts below follow the year range of the filter bar.
+        We start from every paper OpenAlex lists as mentioning AWS, read the open full texts, and keep a paper only if a sentence shows the authors used AWS, opened AWS open data or thanked AWS for credits. Only the year range applies on this screen.
       </p>
       <div className="two">
-        <Block title="From candidates to confirmed papers">
+        <Block title="From candidates to confirmed papers" note="Bar length is on a log scale: each tick is ten times the one before, so every step stays readable.">
           <ul className="fn">
             {stages.map((s, i) => (
               <li key={s.key}>
                 <span className="fn-l">{s.label}</span>
                 <span className="fn-track">
-                  <span className="hb-fill draw-x" style={{ width: `${Math.max(0.6, (s.n / smax) * 100)}%`, ["--d" as string]: `${i * 90}ms` }} />
+                  <span className="hb-fill draw-x" style={{ width: `${bar(s.n)}%`, ["--d" as string]: `${i * 90}ms` }} />
                 </span>
                 <span className="hb-n">
                   {fmt(s.n)}
@@ -209,6 +189,17 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
               </li>
             ))}
           </ul>
+          <div className="fn-ticks" aria-hidden="true">
+            <span />
+            <span className="fn-scale">
+              {tickVals.map((v, i) => (
+                <span key={v} style={{ left: `${(i / LOGMAX) * 100}%` }}>
+                  {v >= 1000 ? `${v / 1000}k` : v}
+                </span>
+              ))}
+            </span>
+            <span />
+          </div>
         </Block>
         <Block title="Coverage of the candidates" note="Most candidates have no open full text yet, or are still queued for download.">
           <div className="cov" role="img" aria-label={`Full text read ${fmt(stages[1].n)}, no open text ${fmt(noText)}, not downloaded yet ${fmt(notDl)}`}>
@@ -225,7 +216,7 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
           />
         </Block>
       </div>
-      <Block title="Year by year">
+      <Block title="Year by year" note={`The last column divides confirmed papers by full texts read, so years are comparable. ${dataYear} covers data to ${mon}.`}>
         <div className="tbl-wrap">
           <table className="tbl">
             <thead>
@@ -236,15 +227,16 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
                 <th scope="col">AWS in text</th>
                 <th scope="col">Read by AI</th>
                 <th scope="col">Confirmed</th>
-                <th scope="col">Used / Open data / Credits</th>
+                <th scope="col">Used AWS / open data / credits</th>
+                <th scope="col">Confirmed ÷ read</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.y}>
                   <th scope="row">
-                    <button type="button" className="lnk" onClick={() => pick({ y0: r.y, y1: r.y })} aria-label={`List the confirmed papers of ${r.y}`}>
-                      {r.y}
+                    <button type="button" className="lnk" onClick={() => pick({ y0: r.y, y1: r.y })} aria-label={`List the confirmed papers of ${ylab(r.y)}`}>
+                      {ylab(r.y)}
                     </button>
                   </th>
                   <td>{fmt(r.candidates)}</td>
@@ -255,6 +247,7 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
                   <td>
                     {fmt(r.used)} / {fmt(r.open_data)} / {fmt(r.credits)}
                   </td>
+                  <td>{(rate(r) * 100).toFixed(1)}%</td>
                 </tr>
               ))}
             </tbody>
@@ -265,8 +258,8 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
         <Block title="Why a mention does not count" note={`${fmt(reasonTotal)} papers name AWS without using it. All years.`}>
           <HBars rows={reasons.map(([k, n]) => ({ key: k, label: k, n }))} total={reasonTotal} noun="papers" />
         </Block>
-        <Block title="Strict and broad counts" note={`${fmt(strictN)} of ${fmt(base.length)} papers pass the strict test. The rest are edge cases, kept in the broad count.`}>
-          {edges.length ? <HBars rows={edges.map((r) => ({ key: r.key, label: humanise(r.key), n: r.n }))} total={base.length} onPick={(k) => pick({ strict: false, x: { edge: k } })} /> : <Empty>No edge case in the current selection.</Empty>}
+        <Block title="Clear and borderline cases" note={`${fmt(strictN)} of ${fmt(base.length)} confirmed papers are clear cases. The other ${fmt(border)} are borderline: our decision relies on a provisional rule. The toggle on the other screens keeps or leaves them out.`}>
+          {edges.length ? <HBars rows={edges.map((r) => ({ key: r.key, label: edgeName(r.key), n: r.n }))} total={base.length} onPick={(k) => pick({ strict: false, x: { edge: k } })} /> : <Empty>No borderline case in the current selection.</Empty>}
         </Block>
       </div>
       <div className="two meta-row">

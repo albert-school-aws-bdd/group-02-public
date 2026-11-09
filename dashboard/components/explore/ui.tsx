@@ -6,19 +6,23 @@ import { termRegex } from "@/lib/explore";
 import type { Filters, Paper } from "@/lib/explore";
 
 export type Pick = (patch: Partial<Omit<Filters, "x">> & { x?: Record<string, string> }) => void;
-export type Ctx = { fp: Paper[]; all: Paper[]; f: Filters; pick: Pick; open: (id: string) => void; y0: number; y1: number; builtYear: number };
+export type Ctx = {
+  fp: Paper[];
+  all: Paper[];
+  f: Filters;
+  /** Open the Papers screen with these filters added (chart clicks). */
+  pick: Pick;
+  /** Change the filters of the current screen. */
+  set: Pick;
+  open: (id: string) => void;
+  y0: number;
+  y1: number;
+  /** Year of the last data (2026) and its month ("Nov"): that year is partial. */
+  dataYear: number;
+  mon: string;
+};
 
-export function Section({
-  id,
-  title,
-  takeaway,
-  children,
-}: {
-  id: string;
-  title: string;
-  takeaway: React.ReactNode;
-  children: React.ReactNode;
-}) {
+export function Section({ id, takeaway, children }: { id: string; takeaway: React.ReactNode; children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const [on, setOn] = useState(false);
   useEffect(() => {
@@ -41,16 +45,9 @@ export function Section({
     return () => io.disconnect();
   }, []);
   return (
-    <section ref={ref} id={id} className={`sec${on ? " is-in" : ""}`} aria-labelledby={`${id}-t`}>
-      <div className="col">
-        <header className="sec-head">
-          <h2 id={`${id}-t`} className="sec-t">
-            {title}
-          </h2>
-          <p className="sec-take">{takeaway}</p>
-        </header>
-        {children}
-      </div>
+    <section ref={ref} id={id} className={`sec${on ? " is-in" : ""}`}>
+      <p className="sec-take">{takeaway}</p>
+      {children}
     </section>
   );
 }
@@ -118,7 +115,9 @@ export function HBars({
   );
 }
 
-export type HeatCell = { v: number; text: string; tip: string };
+/** n = papers in the cell; cells with fewer than 10 are greyed out. */
+export type HeatCell = { v: number; text: string; tip: string; n: number };
+export const LOW_N = 10;
 
 export function Heat({
   rows,
@@ -170,19 +169,20 @@ export function Heat({
           <span className="hcells" style={{ ["--n" as string]: cols.length }}>
             {cols.map((c, ci) => {
               const d = cell(r.key, c);
-              const L = d.v <= 0 ? 0 : Math.round(46 + Math.sqrt(Math.min(1, d.v)) * 209);
+              const low = d.n > 0 && d.n < LOW_N;
+              const L = d.v <= 0 || low ? 0 : Math.round(80 + Math.sqrt(Math.min(1, d.v)) * 175);
               return (
                 <button
                   type="button"
                   key={c}
-                  className={`hcell draw-f${d.v <= 0 ? " is-zero" : ""}`}
+                  className={`hcell draw-f${d.n <= 0 ? " is-zero" : ""}${low ? " is-low" : ""}`}
                   style={{
-                    background: d.v <= 0 ? undefined : `rgb(${L},${L},${L})`,
+                    background: d.n <= 0 || low ? undefined : `rgb(${L},${L},${L})`,
                     color: L > 140 ? "#000" : "#fff",
                     ["--d" as string]: `${(ri * 3 + ci) * 14}ms`,
                   }}
-                  data-tip={d.tip}
-                  aria-label={d.tip}
+                  data-tip={`${d.tip} n = ${d.n}${low ? " (fewer than 10, read with care)" : ""}.`}
+                  aria-label={`${d.tip} n = ${d.n}`}
                   onClick={() => onCell(r.key, c)}
                 >
                   {d.text}
@@ -192,6 +192,9 @@ export function Heat({
           </span>
         </div>
       ))}
+      <p className="heat-key" >
+        <i className="is-low" /> Grey: fewer than {LOW_N} papers, read with care. Hover a cell for n.
+      </p>
     </div>
   );
 }

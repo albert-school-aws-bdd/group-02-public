@@ -1,0 +1,202 @@
+import Link from "next/link";
+import Provisional from "./Provisional";
+import { countBy, fmt, monthShort, pct, type Funnel, type Meta, type Paper } from "@/lib/explore";
+import { takeCountries, takeCredits, takeFields, takeGrowth, takeMethod, takeServices, takeUsage, yearRows } from "@/lib/takeaways";
+
+const W = 200;
+const H = 64;
+const ink = (o = 1) => `rgba(255,255,255,${o})`;
+
+function Svg({ children, id }: { children: React.ReactNode; id?: string }) {
+  return (
+    <svg className="pv" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMinYMax meet" aria-hidden="true" focusable="false" data-pv={id}>
+      {children}
+    </svg>
+  );
+}
+
+function GrowthPv({ rows, dataYear }: { rows: { y: number; n: number }[]; dataYear: number }) {
+  const m = Math.max(1, ...rows.map((r) => r.n));
+  const bw = W / rows.length;
+  return (
+    <Svg>
+      <defs>
+        <pattern id="pv-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="4" height="4" fill="#000" />
+          <rect width="1.6" height="4" fill="#fff" />
+        </pattern>
+      </defs>
+      {rows.map((r, i) => {
+        const h = (r.n / m) * (H - 4);
+        return <rect key={r.y} x={i * bw + 2} y={H - h} width={bw - 4} height={h} fill={r.y === dataYear ? "url(#pv-hatch)" : "#fff"} stroke={r.y === dataYear ? "#fff" : "none"} strokeWidth="0.8" />;
+      })}
+    </Svg>
+  );
+}
+
+function RankPv({ vals, horizontal }: { vals: number[]; horizontal?: boolean }) {
+  const m = Math.max(1, ...vals);
+  if (horizontal) {
+    const bh = H / vals.length;
+    return (
+      <Svg>
+        {vals.map((v, i) => (
+          <rect key={i} x="0" y={i * bh + 2} width={(v / m) * W} height={bh - 4} fill="#fff" opacity={1 - i * 0.12} />
+        ))}
+      </Svg>
+    );
+  }
+  const bw = W / vals.length;
+  return (
+    <Svg>
+      {vals.map((v, i) => (
+        <rect key={i} x={i * bw + 2} y={H - (v / m) * (H - 2)} width={bw - 4} height={(v / m) * (H - 2)} fill="#fff" opacity={1 - i * 0.07} />
+      ))}
+    </Svg>
+  );
+}
+
+function HeatPv({ grid }: { grid: number[][] }) {
+  const rows = grid.length;
+  const cols = grid[0]?.length || 1;
+  const cw = W / cols;
+  const ch = H / rows;
+  return (
+    <Svg>
+      {grid.map((r, ri) =>
+        r.map((v, ci) => {
+          const L = v <= 0 ? 0 : Math.round(60 + Math.sqrt(v) * 195);
+          return <rect key={`${ri}-${ci}`} x={ci * cw + 1} y={ri * ch + 1} width={cw - 2} height={ch - 2} fill={v <= 0 ? "#0b0b0b" : `rgb(${L},${L},${L})`} />;
+        }),
+      )}
+    </Svg>
+  );
+}
+
+function StackPv({ vals }: { vals: number[] }) {
+  const t = vals.reduce((a, b) => a + b, 0) || 1;
+  let x = 0;
+  return (
+    <Svg>
+      {vals.map((v, i) => {
+        const w = (v / t) * W;
+        const r = <rect key={i} x={x} y={H - 26} width={Math.max(0, w - 2)} height="26" fill="#fff" opacity={1 - i * 0.2} />;
+        x += w;
+        return r;
+      })}
+      {vals.map((v, i) => (
+        <rect key={`l${i}`} x={0} y={i * 8} width={(v / vals[0]) * 120} height="4" fill="#fff" opacity={0.45 - i * 0.06} />
+      ))}
+    </Svg>
+  );
+}
+
+function LinePv({ vals, dataIdx }: { vals: number[]; dataIdx: number }) {
+  const m = Math.max(0.0001, ...vals);
+  const pts = vals.map((v, i) => [(i + 0.5) * (W / vals.length), H - 4 - (v / m) * (H - 10)] as const);
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  return (
+    <Svg>
+      <path d={d} fill="none" stroke="#fff" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+      {pts.map((p, i) => (
+        <circle key={i} cx={p[0]} cy={p[1]} r="2.4" fill={i === dataIdx ? "#000" : "#fff"} stroke="#fff" strokeWidth="1" />
+      ))}
+    </Svg>
+  );
+}
+
+function FunnelPv({ vals }: { vals: number[] }) {
+  const mx = Math.log10(Math.max(10, vals[0]));
+  const bh = H / vals.length;
+  return (
+    <Svg>
+      {vals.map((v, i) => (
+        <rect key={i} x="0" y={i * bh + 2} width={Math.max(3, (Math.log10(Math.max(1, v)) / mx) * W)} height={bh - 4} fill="#fff" opacity={1 - i * 0.14} />
+      ))}
+    </Svg>
+  );
+}
+
+export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[]; funnel: Funnel[]; meta: Meta; y0: number; y1: number }) {
+  const dataYear = Number(meta.data_to.slice(0, 4)) || y1;
+  const mon = monthShort(meta.data_to);
+  const yrs = yearRows(papers, y0, y1);
+  const svc = countBy(papers, (p) => p.svcS);
+  const ctys = countBy(papers, (p) => p.cty);
+  const withC = papers.filter((p) => p.cty.length).length;
+  const flds = countBy(papers, (p) => p.fld).slice(0, 5);
+  const uses = countBy(papers, (p) => p.use).slice(0, 5);
+  const T = meta.totals;
+
+  const heat = flds.map((f) => {
+    const row = yrs.map((r) => papers.filter((p) => p.fld === f.key && p.y === r.y).length);
+    const mx = Math.max(1, ...row);
+    return row.map((v) => v / mx);
+  });
+  const credShare = yrs.map((r) => {
+    const t = papers.filter((p) => p.y === r.y).length;
+    return t ? papers.filter((p) => p.y === r.y && p.cat.includes("C")).length / t : 0;
+  });
+
+  const tiles = [
+    { n: fmt(T.confirmed), l: "papers confirmed", s: "used AWS, used its open data or got its credits" },
+    { n: fmt(T.text_read), l: "full texts read", s: `of ${fmt(T.candidates)} candidates` },
+    { n: svc[0]?.key || "-", l: "most named service", s: svc[0] ? `in ${pct(svc[0].n, papers.length)}% of confirmed papers` : "", mono: true },
+    { n: ctys[0]?.key || "-", l: "top country of the first author", s: ctys[0] ? `${pct(ctys[0].n, withC)}% of papers with a country` : "", mono: true },
+  ];
+
+  const cards = [
+    { href: "/growth", t: "Growth", take: takeGrowth(papers, y0, y1, dataYear, mon), pv: <GrowthPv rows={yrs} dataYear={dataYear} /> },
+    { href: "/services", t: "Services", take: takeServices(papers), pv: <RankPv vals={svc.slice(0, 9).map((s) => s.n)} /> },
+    { href: "/fields", t: "Fields", take: takeFields(papers), pv: <HeatPv grid={heat} /> },
+    { href: "/countries", t: "Countries and institutions", take: takeCountries(papers), pv: <RankPv horizontal vals={ctys.slice(0, 6).map((s) => s.n)} /> },
+    { href: "/usage", t: "What AWS is used for", take: takeUsage(papers), pv: <StackPv vals={uses.map((s) => s.n)} /> },
+    { href: "/funding", t: "Credits and funding", take: takeCredits(papers), pv: <LinePv vals={credShare} dataIdx={yrs.findIndex((r) => r.y === dataYear)} /> },
+    { href: "/method", t: "Method and coverage", take: takeMethod(funnel), pv: <FunnelPv vals={[T.candidates, T.text_read, T.aws_in_body, T.ai_read, T.confirmed]} /> },
+  ];
+
+  return (
+    <section id="hub" className="hub" aria-labelledby="hub-t">
+      <div className="col">
+        <h2 id="hub-t" className="hub-t">
+          Pick a question
+        </h2>
+        <p className="hub-sub">Each section answers one question with one chart and the papers behind it.</p>
+        <Provisional meta={meta} />
+        <dl className="tiles">
+          {tiles.map((t) => (
+            <div className="tile" key={t.l}>
+              <dt>{t.l}</dt>
+              <dd className={t.mono ? "tile-w" : ""}>{t.n}</dd>
+              <p>{t.s}</p>
+            </div>
+          ))}
+        </dl>
+        <ul className="cards">
+          {cards.map((c) => (
+            <li key={c.href} className="card-li">
+              <Link className="card" href={c.href}>
+                <h3 className="card-t">{c.t}</h3>
+                <p className="card-take">{c.take}</p>
+                <span className="card-pv">{c.pv}</span>
+              </Link>
+            </li>
+          ))}
+          <li className="card-li card-wide">
+            <Link className="card card-papers" href="/papers">
+              <h3 className="card-t">Browse all papers</h3>
+              <p className="card-take">
+                {fmt(papers.length)} confirmed papers. Search them, filter them, and open the sentence that proves each one, with the link and the date it was read.
+              </p>
+              <span className="card-pv card-lines" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </section>
+  );
+}

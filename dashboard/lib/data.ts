@@ -104,3 +104,9 @@ export function getExploreData() {
     meta: readJson<import("./explore").Meta>("meta.json"),
   };
 }
+
+let raw: Record<string, unknown>[] | null = null;
+/** All papers as stored in papers.json (server side, read once per build). */
+export function getPapersRaw(): Record<string, unknown>[] {
+  return (raw ??= readJson<Record<string, unknown>[]>("papers.json"));
+}

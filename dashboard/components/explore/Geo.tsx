@@ -7,7 +7,8 @@ import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import world from "world-atlas/countries-110m.json";
-import { ATLAS_ALIAS, DOT_PLACES, countBy, fmt, pct, plural } from "@/lib/explore";
+import { ATLAS_ALIAS, DOT_PLACES, countBy, fmt, plural } from "@/lib/explore";
+import { takeCountries } from "@/lib/takeaways";
 import { Block, Empty, HBars, Section, type Ctx } from "./ui";
 
 const W = 960;
@@ -137,21 +138,16 @@ export function Geo({ ctx }: { ctx: Ctx }) {
   const { fp, pick } = ctx;
   const ctys = countBy(fp, (p) => p.cty);
   const counts = useMemo(() => new Map(ctys.map((c) => [c.key, c.n])), [ctys]);
-  const noCty = fp.filter((p) => !p.cty.length).length;
+  const withCty = fp.length - fp.filter((p) => !p.cty.length).length;
+  const noCty = fp.length - withCty;
+  const withType = fp.filter((p) => p.instT.length).length;
+  const withInst = fp.filter((p) => p.faAff).length;
   const undrawn = ctys.filter((c) => !atlasNames.has(atlasOf(c.key)) && !DOT_PLACES[c.key]);
   const types = countBy(fp, (p) => p.instT);
   const noInst = fp.filter((p) => !p.instT.length).length;
   const insts = countBy(fp, (p) => p.faAff).slice(0, 10);
-  const take = ctys.length ? (
-    <>
-      {ctys[0].key} leads with {plural(ctys[0].n, "paper")} ({pct(ctys[0].n, fp.length)}%)
-      {ctys[1] ? `, then ${ctys[1].key}${ctys[2] ? ` and ${ctys[2].key}` : ""}` : ""}. First authors are based in {plural(ctys.length, "country", "countries")}.
-    </>
-  ) : (
-    "No country is recorded for the papers that match these filters."
-  );
   return (
-    <Section id="countries" title="Countries and institutions" takeaway={take}>
+    <Section id="countries" takeaway={takeCountries(fp)}>
       {!ctys.length ? (
         <Empty />
       ) : (
@@ -160,21 +156,21 @@ export function Geo({ ctx }: { ctx: Ctx }) {
             <WorldMap counts={counts} onPick={(c) => pick({ cty: c })} />
             <p className="note">
               Country of the first author&rsquo;s affiliation.
-              {noCty ? ` ${fmt(noCty)} papers have no country recorded.` : ""}
+              {noCty ? ` ${fmt(noCty)} of ${fmt(fp.length)} papers have no country recorded and are left out of the shares.` : ""}
               {undrawn.length ? ` Not drawn: ${undrawn.map((u) => `${u.key} (${u.n})`).join(", ")}.` : ""}
             </p>
           </div>
-          <Block title="Top countries">
-            <HBars rows={ctys.slice(0, 12).map((c) => ({ key: c.key, label: c.key, n: c.n }))} total={fp.length} onPick={(k) => pick({ cty: k })} />
+          <Block title="Top countries" note={`Share of the ${fmt(withCty)} papers that have a country.`}>
+            <HBars rows={ctys.slice(0, 12).map((c) => ({ key: c.key, label: c.key, n: c.n }))} total={withCty} onPick={(k) => pick({ cty: k })} />
           </Block>
         </div>
       )}
       <div className="two geo-lower">
-        <Block title="Institution types" note={noInst ? `${fmt(noInst)} papers have no affiliation recorded.` : undefined}>
-          <HBars rows={types.map((c) => ({ key: c.key, label: c.key, n: c.n }))} total={fp.length} onPick={(k) => pick({ x: { itype: k } })} />
+        <Block title="Institution types" note={`Share of the ${fmt(withType)} papers that have an institution type.${noInst ? ` ${fmt(noInst)} have none recorded.` : ""}`}>
+          <HBars rows={types.map((c) => ({ key: c.key, label: c.key, n: c.n }))} total={withType} onPick={(k) => pick({ x: { itype: k } })} />
         </Block>
-        <Block title="Top institutions" note="Affiliation of the first author.">
-          <HBars rows={insts.map((c) => ({ key: c.key, label: c.key, n: c.n }))} total={fp.length} onPick={(k) => pick({ x: { inst: k } })} />
+        <Block title="Top institutions" note={`Affiliation of the first author. Share of the ${fmt(withInst)} papers that have one.`}>
+          <HBars rows={insts.map((c) => ({ key: c.key, label: c.key, n: c.n }))} total={withInst} onPick={(k) => pick({ x: { inst: k } })} />
         </Block>
       </div>
     </Section>
