@@ -31,6 +31,6 @@
  },
  "sources": "OpenAlex (search and metadata); open full texts from PubMed Central, publishers' open-access PDFs, Unpaywall, Semantic Scholar, repositories, arXiv and CORE",
  "status": "provisional: downloads and AI reading still running",
- "data_to": "2026-11-30",
+ "data_to": "2026-11-09",
  "share_read": 0.0882
 }

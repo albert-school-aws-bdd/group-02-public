@@ -89,7 +89,7 @@ def main() -> None:
         "sources": "OpenAlex (search and metadata); open full texts from PubMed Central, publishers' open-access PDFs, "
                    "Unpaywall, Semantic Scholar, repositories, arXiv and CORE",
         "status": "provisional: downloads and AI reading still running",
-        "data_to": str(p.Date.max())[:10],  # last publication date in the harvest (the current year is partial)
+        "data_to": str(p.date_metadata_retrieved.max())[:10],  # OpenAlex harvest date: the current year is partial
         "share_read": round(float(p.full_text_status.isin(["ok", "text_without_aws"]).mean()), 4),
     }
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
