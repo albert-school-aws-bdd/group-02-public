@@ -51,7 +51,10 @@ import requests
 import config
 
 TEXT_DIR = config.DATA / "raw" / "text"
-LOG = config.DATA / "interim" / "fetch_log.jsonl"
+import os as _os
+# One log per computer (scripts/run_slice.sh sets FETCH_LOG_TAG), so shared logs never collide.
+LOG = config.DATA / "interim" / (f"fetch_log_{_os.environ['FETCH_LOG_TAG']}.jsonl"
+                                 if _os.environ.get("FETCH_LOG_TAG") else "fetch_log.jsonl")
 MAX_BYTES = 30 * 1024 * 1024
 MIN_CHARS = 2000
 AWS_IN_TEXT = re.compile(r"\bAWS\b|Amazon", re.I)
@@ -438,6 +441,7 @@ def core_pass(df: pd.DataFrame, batch: int = 10) -> None:
 # ---------------------------------------------------------------- run
 
 def write_log(e: dict) -> None:
+    LOG.parent.mkdir(parents=True, exist_ok=True)
     with _log_lock, LOG.open("a", encoding="utf-8") as f:
         f.write(json.dumps(e) + "\n")
 

@@ -217,8 +217,9 @@ def process(oid: str) -> tuple[list[dict], dict]:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", required=True)
+    p.add_argument("--tag", help="output name (default: the input file stem), e.g. slice3of6")
     a = p.parse_args()
-    stem = a.input.rsplit("/", 1)[-1].replace(".parquet", "")
+    stem = a.tag or a.input.rsplit("/", 1)[-1].replace(".parquet", "")
     # Source of truth: the append-only fetch logs (latest entry per work), restricted to this input.
     ids = set(pd.read_parquet(a.input).openalex_id)
     logs = [json.loads(x) for f in sorted((config.DATA / "interim").glob("fetch_log*.jsonl"))
@@ -227,6 +228,7 @@ def main() -> None:
     status = status[status.status != "pending_arxiv"].drop_duplicates("openalex_id", keep="last")
     status = status[status.openalex_id.isin(ids)]
     ok = status.loc[status.status.isin(["ok", "text_without_aws"]), "openalex_id"]
+    ok = [o for o in ok if (TEXT_DIR / f"{o}.txt.gz").exists()]  # texts present on THIS computer
 
     mentions, summaries = [], []
     for oid in ok:
