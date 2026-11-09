@@ -332,7 +332,7 @@ export function countBy(papers: Paper[], keys: (p: Paper) => string[] | string):
 }
 
 export const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
-export const fmt = (n: number) => n.toLocaleString(getLocaleTag());
+export const fmt = (n: number) => n.toLocaleString(getLocaleTag()).replace(/\u202f/g, "\u00a0"); // normal no-break space: the narrow one is nearly invisible in our font
 export const plural = (n: number, one: string, many = one + "s") => `${fmt(n)} ${n === 1 ? one : many}`;
 
 export function years(y0: number, y1: number) {
