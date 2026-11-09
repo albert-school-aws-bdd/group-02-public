@@ -32,6 +32,12 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
 
     conf = p[p.is_confirmed]
+    # AI model that read each paper, from the per-batch record (readings_*.parquet, same evidence passage as the inventory)
+    r = pd.concat([pd.read_parquet(f) for f in sorted((config.DATA / "reading").glob("readings_*.parquet"))])
+    r = r[r.evidence_mention_id.isin(set(conf.evidence_mention_id))].drop_duplicates("evidence_mention_id", keep="last")
+    model = r.set_index("evidence_mention_id").reader_model.map(
+        lambda m: "Claude Opus 5.5" if "opus" in str(m).lower() else "Claude Sonnet 5.5" if "sonnet" in str(m).lower()
+        else "Claude Haiku 5.5" if "haiku" in str(m).lower() else str(m or "")).to_dict()
     rows = []
     for d in conf.to_dict("records"):
         domain, field, subfield = short_field(d["Field of knowledge (OpenAlex)"])
@@ -48,7 +54,7 @@ def main() -> None:
             "cty": [c for c in str(d["First author country"]).split("; ") if c], "ctyL": [c for c in str(d["Last author country"]).split("; ") if c],
             "inst": d["First author institution type"], "fund": d["Funder (OpenAlex + AWS credits)"], "venue": d["Journal / venue"], "vtype": d["Venue type"], "pub": d["Publisher"],
             "oa": d["Open-access status"], "pre": d["Also on a preprint server"] == "yes", "edge": d["edge_rule"], "type": d["publication_type"],
-            "w": float(d["sample_weight"]),
+            "w": float(d["sample_weight"]), "model": model.get(d["evidence_mention_id"]) or None,
         })
     def clean(v):  # NaN / None from pandas -> JSON null (bare NaN is not valid JSON)
         if isinstance(v, float) and v != v:

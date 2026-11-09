@@ -151,7 +151,7 @@ export function getPaper(id: string) {
     author_countries: p.cty,
     institution_type: p.instT,
     funders: p.fundL,
-    ai_model: p.model || "not recorded in this data release",
+    ai_model: p.model || "not recorded",
     method_version: s.meta.method_version,
   };
 }
