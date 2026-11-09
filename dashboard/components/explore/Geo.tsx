@@ -5,7 +5,7 @@ import { DOT_PLACES, countBy, fmt, plural } from "@/lib/explore";
 import { W, geo, atlasNames, atlasOf, greyScale } from "@/lib/worldgeo";
 import { H } from "@/lib/worldgeo";
 import { takeCountries } from "@/lib/takeaways";
-import { Block, Empty, HBars, Section, type Ctx } from "./ui";
+import { Block, ChartFrame, Empty, HBars, Section, type Ctx } from "./ui";
 
 
 function WorldMap({ counts, onPick }: { counts: Map<string, number>; onPick: (c: string) => void }) {
@@ -113,23 +113,28 @@ export function Geo({ ctx }: { ctx: Ctx }) {
       ) : (
         <div className="geo">
           <div className="geo-map">
-            <WorldMap counts={counts} onPick={(c) => pick({ cty: c })} />
+            <ChartFrame title="First-author countries of the confirmed papers, world map">
+              <WorldMap counts={counts} onPick={(c) => pick({ cty: c })} />
+              <p className="note">
+                Shaded by the number of confirmed papers whose first author is based in the country{noCty ? `; ${fmt(noCty)} of ${fmt(fp.length)} papers have no country recorded.` : "."}
+              </p>
+            </ChartFrame>
             <p className="note">
               Country of the first author&rsquo;s affiliation.
               {noCty ? ` ${fmt(noCty)} of ${fmt(fp.length)} papers have no country recorded and are left out of the shares.` : ""}
               {undrawn.length ? ` Not drawn: ${undrawn.map((u) => `${u.key} (${u.n})`).join(", ")}.` : ""}
             </p>
           </div>
-          <Block title="Top countries" note={`Share of the ${fmt(withCty)} papers that have a country.`}>
+          <Block dl title="Top countries" note={`Share of the ${fmt(withCty)} papers that have a country.`}>
             <HBars rows={ctys.slice(0, 12).map((c) => ({ key: c.key, label: c.key, n: c.n }))} total={withCty} onPick={(k) => pick({ cty: k })} />
           </Block>
         </div>
       )}
       <div className="two geo-lower">
-        <Block title="Institution types" note={`Share of the ${fmt(withType)} papers that have an institution type.${noInst ? ` ${fmt(noInst)} have none recorded.` : ""}`}>
+        <Block dl title="Institution types" note={`Share of the ${fmt(withType)} papers that have an institution type.${noInst ? ` ${fmt(noInst)} have none recorded.` : ""}`}>
           <HBars rows={types.map((c) => ({ key: c.key, label: c.key, n: c.n }))} total={withType} onPick={(k) => pick({ x: { itype: k } })} />
         </Block>
-        <Block title="Top institutions" note={`Affiliation of the first author. Share of the ${fmt(withInst)} papers that have one.`}>
+        <Block dl title="Top institutions" note={`Affiliation of the first author. Share of the ${fmt(withInst)} papers that have one.`}>
           <HBars rows={insts.map((c) => ({ key: c.key, label: c.key, n: c.n }))} total={withInst} onPick={(k) => pick({ x: { inst: k } })} />
         </Block>
       </div>

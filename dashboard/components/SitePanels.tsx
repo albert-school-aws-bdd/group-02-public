@@ -3,20 +3,24 @@
 import SidePanel from "./SidePanel";
 import ExportPanel from "./ExportPanel";
 import McpPanel from "./McpPanel";
+import CitePanel from "./CitePanel";
+import type { Release } from "@/lib/gold";
 import type { SavedPaper } from "@/lib/data";
 
-export type PanelName = null | "export" | "mcp" | "saved";
+export type PanelName = null | "export" | "mcp" | "saved" | "cite";
 
 export default function SitePanels({
   panel,
   onClose,
   saved,
   onToggleSave,
+  release,
 }: {
   panel: PanelName;
   onClose: () => void;
   saved: SavedPaper[];
   onToggleSave: (p: SavedPaper) => void;
+  release: Release;
 }) {
   return (
     <>
@@ -25,6 +29,9 @@ export default function SitePanels({
       </SidePanel>
       <SidePanel open={panel === "mcp"} title="Connect MCP" label="Connect through MCP" onClose={onClose}>
         <McpPanel />
+      </SidePanel>
+      <SidePanel open={panel === "cite"} title="Cite this dataset" label="Cite this dataset" onClose={onClose}>
+        <CitePanel release={release} />
       </SidePanel>
       <SidePanel open={panel === "saved"} title={`Saved (${saved.length})`} label="Saved papers" onClose={onClose}>
         {saved.length === 0 ? (

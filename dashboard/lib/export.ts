@@ -42,6 +42,9 @@ export const COLS: Col[] = [
   { key: "institution_type", label: "Institution type", get: (_, p) => p.instT },
   { key: "funders", label: "Funders", get: (_, p) => p.fundL },
   { key: "ai_model", label: "AI model", get: (_, p) => p.model },
+  { key: "open_datasets", label: "AWS open datasets named", get: (_, p) => p.od.map((d) => d.name) },
+  { key: "open_dataset_pages", label: "Open dataset registry pages", get: (_, p) => p.od.map((d) => `https://registry.opendata.aws/${d.slug}/`) },
+  { key: "other_clouds_named", label: "Other clouds named in the same passages", get: (_, p) => p.oc },
 ];
 
 export const EVIDENCE_KEYS = ["id", "year", "title", "evidence_sentence", "evidence_section", "paper_link", "text_read_link", "date_read", "confidence"];

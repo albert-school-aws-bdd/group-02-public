@@ -1,15 +1,26 @@
 "use client";
 
+import { useState } from "react";
 import { scaleLinear } from "d3-scale";
 import { max } from "d3-array";
 import { CAT_DEF, countBy, fmt, pct, plural, years, type Funnel } from "@/lib/explore";
 import { rate, takeFields, takeGrowth, takeServices, yearRows } from "@/lib/takeaways";
-import { Block, Empty, Heat, HBars, Section, type Ctx } from "./ui";
+import { Block, ChartFrame, Empty, Heat, HBars, Section, type Ctx } from "./ui";
+import { estimatedRange, isScored } from "@/lib/gold";
+import { MlTracker } from "./Story3";
 
 export function Growth({ ctx, funnel }: { ctx: Ctx; funnel: Funnel[] }) {
-  const { fp, f, pick, dataYear, mon } = ctx;
+  const { fp, f, pick, dataYear, mon, gold } = ctx;
+  const [showRange, setShowRange] = useState(false);
   const rows = yearRows(fp, f.y0, f.y1);
-  const top = max(rows, (r) => r.n) || 0;
+  const scored = isScored(gold);
+  const range = (r: (typeof rows)[number]): [number, number] => {
+    if (!scored) return [r.n, r.n];
+    const parts = [estimatedRange(r.u, gold.categories.U), estimatedRange(r.d, gold.categories.D), estimatedRange(r.c, gold.categories.C)];
+    return [parts.reduce((a, p) => a + p[0], 0), parts.reduce((a, p) => a + p[1], 0)];
+  };
+  const bands = showRange && scored ? rows.map(range) : null;
+  const top = Math.max(max(rows, (r) => r.n) || 0, ...(bands ? bands.map((b) => b[1]) : [0]));
   const sc = scaleLinear().domain([0, Math.max(1, top)]).nice();
   const ticks = sc.ticks(4);
   const dmax = sc.domain()[1];
@@ -39,6 +50,19 @@ export function Growth({ ctx, funnel }: { ctx: Ctx; funnel: Funnel[] }) {
   );
   return (
     <Section id="growth" takeaway={takeGrowth(fp, f.y0, f.y1, dataYear, mon)}>
+      {scored && fp.length ? (
+        <div className="range-tog">
+          <button type="button" className="btn-s" aria-pressed={showRange} onClick={() => setShowRange((v) => !v)}>
+            Show estimated range
+          </button>
+          {showRange ? (
+            <p className="note">
+              The light band is the estimated number of papers that really used AWS, given the measured error of the AI reading: from the count times the lower precision divided by the upper recall, to the count times the upper precision divided by the lower recall (95% intervals, human gold set of {fmt(gold.n)} papers).
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+      <ChartFrame title="Confirmed papers per year">
       <ul className="legend">
         {CAT_DEF.map((c, i) => (
           <li key={c.cls}>
@@ -50,6 +74,12 @@ export function Growth({ ctx, funnel }: { ctx: Ctx; funnel: Funnel[] }) {
           <li>
             <span className="sw sw-part" aria-hidden="true" />
             Partial year (data to {mon})
+          </li>
+        ) : null}
+        {bands ? (
+          <li>
+            <span className="sw sw-band" aria-hidden="true" />
+            Estimated range given the measured error of the AI reading
           </li>
         ) : null}
       </ul>
@@ -71,6 +101,13 @@ export function Growth({ ctx, funnel }: { ctx: Ctx; funnel: Funnel[] }) {
             <div className="gcols" style={{ ["--n" as string]: rows.length }}>
               {rows.map((r, i) => (
                 <div key={r.y} className="gcol">
+                  {bands && bands[i][1] > 0 ? (
+                    <span
+                      className="gband"
+                      style={{ bottom: `${(bands[i][0] / dmax) * 100}%`, height: `${((bands[i][1] - bands[i][0]) / dmax) * 100}%` }}
+                      data-tip={`${ylab(r.y)}: ${fmt(r.n)} confirmed papers; estimated between ${fmt(Math.round(bands[i][0]))} and ${fmt(Math.round(bands[i][1]))} that really used AWS, given the measured error of the AI reading.`}
+                    />
+                  ) : null}
                   <div className={`gstack draw-y${r.y === dataYear ? " is-part" : ""}`} style={{ height: `${(r.n / dmax) * 100}%`, ["--d" as string]: `${i * 70}ms` }}>
                     {seg(r.y, "U", r.u, "k-U", "Used AWS")}
                     {seg(r.y, "D!", r.d, "k-D", "Used AWS open data, not otherwise used")}
@@ -90,6 +127,7 @@ export function Growth({ ctx, funnel }: { ctx: Ctx; funnel: Funnel[] }) {
           </div>
         </div>
       )}
+      </ChartFrame>
       <dl className="defs">
         {CAT_DEF.map((c) => (
           <div key={c.cls}>
@@ -105,6 +143,7 @@ export function Growth({ ctx, funnel }: { ctx: Ctx; funnel: Funnel[] }) {
 
       {rrows.length ? (
         <Block
+          dl
           title="Share of full texts read that were confirmed"
           note={`Confirmed papers divided by full texts read, per year. Unlike the counts above, this rate is comparable across years.${filtered ? " It covers all papers of these years, whatever the other filters." : ""}`}
         >
@@ -167,12 +206,13 @@ export function Services({ ctx }: { ctx: Ctx }) {
         <Empty />
       ) : (
         <div className="two">
-          <Block title="Most named services" note={`Papers naming the service, out of ${fmt(fp.length)}.${unspec ? ` ${fmt(unspec)} papers name AWS without a specific service.` : ""}`}>
+          <Block dl title="Most named services" note={`Papers naming the service, out of ${fmt(fp.length)}.${unspec ? ` ${fmt(unspec)} papers name AWS without a specific service.` : ""}`}>
             <HBars rows={top.map((r) => ({ key: r.key, label: r.key, n: r.n }))} total={fp.length} onPick={(k) => pick({ svc: k })} />
           </Block>
-          <Block title="How the top services evolve" note="Share of each year's papers that name the service, in %.">
+          <Block dl title="How the top services evolve" note="Share of each year's papers that name the service, in %.">
             <Heat
               rowHead="Service"
+              partial={{ col: ctx.dataYear, label: `to ${ctx.mon}` }}
               rows={heatRows.map((r) => ({ key: r.key, label: r.key }))}
               cols={ys}
               onRow={(r) => pick({ svc: r })}
@@ -192,6 +232,7 @@ export function Services({ ctx }: { ctx: Ctx }) {
           </Block>
         </div>
       )}
+      <MlTracker ctx={ctx} />
     </Section>
   );
 }
@@ -215,12 +256,13 @@ export function Fields({ ctx }: { ctx: Ctx }) {
       ) : (
         <>
           <div className="two two-narrow">
-            <Block title="Domains" note="OpenAlex domain of each paper.">
+            <Block dl title="Domains" note="OpenAlex domain of each paper.">
               <HBars rows={doms.map((r) => ({ key: r.key, label: r.key, n: r.n }))} total={fp.length} onPick={(k) => pick({ x: { dom: k } })} />
             </Block>
-            <Block title="Fields over the years" note="Papers per field and year; lighter cells mean more papers.">
+            <Block dl title="Fields over the years" note="Papers per field and year; lighter cells mean more papers.">
               <Heat
                 rowHead="Field"
+                partial={{ col: ctx.dataYear, label: `to ${ctx.mon}` }}
                 rows={flds.map((r) => ({ key: r.key, label: r.key }))}
                 cols={ys}
                 onRow={(r) => pick({ fld: r })}
@@ -232,7 +274,7 @@ export function Fields({ ctx }: { ctx: Ctx }) {
               />
             </Block>
           </div>
-          <Block title="Services used by each field" note="Share of the field's papers that name the service, in %.">
+          <Block dl title="Services used by each field" note="Share of the field's papers that name the service, in %.">
             <Heat
               rowHead="Field"
               rows={flds.map((r) => ({ key: r.key, label: r.key }))}

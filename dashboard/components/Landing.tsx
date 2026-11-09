@@ -8,6 +8,7 @@ import LiveEvidence from "./LiveEvidence";
 import MiniCurve from "./MiniCurve";
 import Search, { type SearchHandle } from "./Search";
 import SitePanels, { type PanelName } from "./SitePanels";
+import type { Release } from "@/lib/gold";
 import { toggleSaved, useSaved } from "@/lib/saved";
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -43,6 +44,7 @@ export default function Landing({
   services,
   total,
   candidates,
+  release,
 }: {
   figures: Figure[];
   bg: BgPage[];
@@ -52,6 +54,7 @@ export default function Landing({
   services: ServiceCount[];
   total: number;
   candidates: number;
+  release: Release;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -73,6 +76,13 @@ export default function Landing({
   }, []);
 
   const toggleSave = toggleSaved;
+
+  // the footer (Cite this dataset) asks for a panel through this event
+  useEffect(() => {
+    const on = (e: Event) => setPanel((e as CustomEvent<PanelName>).detail);
+    window.addEventListener("cf:panel", on);
+    return () => window.removeEventListener("cf:panel", on);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -252,7 +262,7 @@ export default function Landing({
         </div>
       </div>
 
-      <SitePanels panel={panel} onClose={closePanel} saved={saved} onToggleSave={toggleSave} />
+      <SitePanels panel={panel} onClose={closePanel} saved={saved} onToggleSave={toggleSave} release={release} />
     </>
   );
 }

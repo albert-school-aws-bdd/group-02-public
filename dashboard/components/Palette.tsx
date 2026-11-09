@@ -29,22 +29,23 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
     };
   }, [open]);
 
-  const vocab = useMemo(
-    () => [
-      ...countBy(papers, (p) => p.svcS).slice(0, 80).map((c) => ({ ...c, type: "Service", p: "s" })),
-      ...countBy(papers, (p) => p.fld).map((c) => ({ ...c, type: "Field", p: "fl" })),
-      ...countBy(papers, (p) => p.cty).map((c) => ({ ...c, type: "Country", p: "c" })),
-    ],
-    [papers],
-  );
+  const vocab = useMemo(() => {
+    const names = new Map(papers.flatMap((p) => p.od.map((d) => [d.slug, d.name] as const)));
+    return [
+      ...countBy(papers, (p) => p.svcS).slice(0, 80).map((c) => ({ ...c, val: c.key, type: "Service", p: "s" })),
+      ...countBy(papers, (p) => p.fld).map((c) => ({ ...c, val: c.key, type: "Field", p: "fl" })),
+      ...countBy(papers, (p) => p.cty).map((c) => ({ ...c, val: c.key, type: "Country", p: "c" })),
+      ...countBy(papers, (p) => p.od.map((d) => d.slug)).map((c) => ({ key: names.get(c.key) || c.key, n: c.n, val: c.key, type: "Open dataset", p: "od" })),
+    ];
+  }, [papers]);
 
   const rows = useMemo<Row[]>(() => {
     const toks = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     if (!toks.length) return [];
     const f: Row[] = vocab
       .filter((v) => v.key.toLowerCase().includes(q.trim().toLowerCase()))
-      .slice(0, 3)
-      .map((v) => ({ key: `f-${v.p}-${v.key}`, kind: "filter", label: v.key, sub: `${v.type} · ${v.n} papers`, href: `/papers?${v.p}=${encodeURIComponent(v.key)}` }));
+      .slice(0, 4)
+      .map((v) => ({ key: `f-${v.p}-${v.val}`, kind: "filter", label: v.key, sub: `${v.type} · ${v.n} ${v.n === 1 ? "paper" : "papers"}`, href: `/papers?${v.p}=${encodeURIComponent(v.val)}` }));
     const title: Paper[] = [];
     const other: Paper[] = [];
     for (const p of papers) {
@@ -52,7 +53,7 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
       (toks.every((k) => p.t.toLowerCase().includes(k)) ? title : other).push(p);
       if (title.length >= 8) break;
     }
-    const pr: Row[] = [...title, ...other].slice(0, 7).map((p) => ({ key: p.id, kind: "paper", label: p.t, sub: String(p.y), href: `/papers/${encodeURIComponent(p.id)}` }));
+    const pr: Row[] = [...title, ...other].slice(0, 6).map((p) => ({ key: p.id, kind: "paper", label: p.t, sub: String(p.y), href: `/papers/${encodeURIComponent(p.id)}` }));
     return [...f, ...pr];
   }, [q, papers, vocab]);
 
@@ -98,8 +99,8 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
             aria-controls="pal-list"
             aria-autocomplete="list"
             aria-activedescendant={rows[idx] ? `pal-${idx}` : undefined}
-            aria-label="Search papers, services, fields and countries"
-            placeholder="Search papers, services, fields, countries"
+            aria-label="Search papers, services, fields, countries and open datasets"
+            placeholder="Search papers, services, fields, countries, datasets"
             autoComplete="off"
             spellCheck={false}
             value={q}
@@ -113,7 +114,7 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
         </div>
         {q.trim() && (
           <ul id="pal-list" className="pal-list" role="listbox" aria-label="Results">
-            {rows.length === 0 && <li className="result-empty">{papers.length ? "Nothing matches. Try a service, a field or a country." : "Loading papers"}</li>}
+            {rows.length === 0 && <li className="result-empty">{papers.length ? "Nothing matches. Try a service, a field, a country or a dataset." : "Loading papers"}</li>}
             {rows.map((r, i) => (
               <li key={r.key} id={`pal-${i}`} role="option" aria-selected={i === idx}>
                 <button type="button" tabIndex={-1} className={`pal-row${i === idx ? " is-on" : ""}`} onMouseEnter={() => setIdx(i)} onClick={() => go(r)}>

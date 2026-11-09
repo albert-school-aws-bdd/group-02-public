@@ -60,6 +60,10 @@ export type Paper = {
   venue: string;
   edge: string;
   model: string;
+  /** Open datasets named in the passages (open-data papers only). */
+  od: { name: string; slug: string }[];
+  /** Other cloud providers named in the same AWS passages. */
+  oc: string[];
   // derived
   svcS: string[];
   fundL: string[];
@@ -117,13 +121,17 @@ export function derive(r: Record<string, unknown>): Paper {
     venue: clean(r.venue),
     edge: clean(r.edge),
     model: clean(r.model ?? r.ai_model ?? r.llm),
+    od: ((r.od as { name?: unknown; slug?: unknown }[]) || [])
+      .filter((d) => d && typeof d.slug === "string" && typeof d.name === "string")
+      .map((d) => ({ name: String(d.name), slug: String(d.slug) })),
+    oc: ((r.oc as unknown[]) || []).map(String).filter(Boolean),
     svcS,
     fundL: list(r.fund, /;/),
     instT: list(r.inst, /;/),
     detL: list(r.det, /,/),
     h: "",
   };
-  p.h = [p.t, p.s, p.venue, p.fa, p.la, p.faAff, p.fld, p.sub, p.use, p.fund, ...svcS, ...p.cty, p.y].join(" ").toLowerCase();
+  p.h = [p.t, p.s, p.venue, p.fa, p.la, p.faAff, p.fld, p.sub, p.use, p.fund, ...svcS, ...p.cty, ...p.od.map((d) => d.name), p.y].join(" ").toLowerCase();
   return p;
 }
 
@@ -135,6 +143,12 @@ export type Filters = {
   fld: string;
   cty: string;
   svc: string;
+  /** A second service the paper must also name (co-usage). */
+  svc2: string;
+  /** Slug of an AWS open dataset named in the paper. */
+  od: string;
+  /** Another cloud provider named in the same AWS passages ("any" = at least one). */
+  oc: string;
   cat: Cat;
   strict: boolean;
   x: Record<string, string>; // refinements set by clicking a chart: q, use, how, det, fund, inst, itype, dom, edge
@@ -182,17 +196,17 @@ export const edgeName = (k: string) => EDGE_WORDS[k] || humanise(k);
 export const STRICT_TIP =
   "Borderline cases are papers where our decision relies on a provisional rule, for example an Amazon grant or AWS listed among several platforms. Only clear cases leaves them out.";
 
-export const emptyFilters = (y0: number, y1: number): Filters => ({ y0, y1, fld: "", cty: "", svc: "", cat: "", strict: false, x: {} });
+export const emptyFilters = (y0: number, y1: number): Filters => ({ y0, y1, fld: "", cty: "", svc: "", svc2: "", od: "", oc: "", cat: "", strict: false, x: {} });
 
 export function isDefault(f: Filters, y0: number, y1: number) {
-  return f.y0 === y0 && f.y1 === y1 && !f.fld && !f.cty && !f.svc && !f.cat && !f.strict && !Object.keys(f.x).some((k) => f.x[k]);
+  return f.y0 === y0 && f.y1 === y1 && !f.fld && !f.cty && !f.svc && !f.svc2 && !f.od && !f.oc && !f.cat && !f.strict && !Object.keys(f.x).some((k) => f.x[k]);
 }
 
 // ---------- query string (filters live in the URL of every screen) ----------
 
 const CAT_URL: Record<string, Cat> = { used: "U", data: "D", credits: "C", "data-only": "D!", "credits-only": "C!" };
 const CAT_OUT: Record<string, string> = { U: "used", D: "data", C: "credits", "D!": "data-only", "C!": "credits-only" };
-export const FILTER_KEYS = ["y", "fl", "c", "s", "k", "m", ...Object.keys(X_LABEL).map((k) => `x_${k}`)];
+export const FILTER_KEYS = ["y", "fl", "c", "s", "s2", "od", "oc", "k", "m", ...Object.keys(X_LABEL).map((k) => `x_${k}`)];
 
 export function toParams(f: Filters, y0: number, y1: number, only?: string[]): URLSearchParams {
   const sp = new URLSearchParams();
@@ -201,6 +215,9 @@ export function toParams(f: Filters, y0: number, y1: number, only?: string[]): U
     if (f.fld) sp.set("fl", f.fld);
     if (f.cty) sp.set("c", f.cty);
     if (f.svc) sp.set("s", f.svc);
+    if (f.svc2) sp.set("s2", f.svc2);
+    if (f.od) sp.set("od", f.od);
+    if (f.oc) sp.set("oc", f.oc);
     if (f.cat) sp.set("k", CAT_OUT[f.cat]);
     if (f.strict) sp.set("m", "clear");
     for (const [k, v] of Object.entries(f.x)) if (v) sp.set(`x_${k}`, v);
@@ -218,6 +235,9 @@ export function fromParams(sp: { get(k: string): string | null }, y0: number, y1
   f.fld = sp.get("fl") || "";
   f.cty = sp.get("c") || "";
   f.svc = sp.get("s") || "";
+  f.svc2 = sp.get("s2") || "";
+  f.od = sp.get("od") || "";
+  f.oc = sp.get("oc") || "";
   f.cat = CAT_URL[sp.get("k") || ""] || "";
   f.strict = sp.get("m") === "clear";
   for (const k of Object.keys(X_LABEL)) {
@@ -276,6 +296,9 @@ export function matches(p: Paper, f: Filters, skip?: "y"): boolean {
   if (f.fld && p.fld !== f.fld) return false;
   if (f.cty && !p.cty.includes(f.cty)) return false;
   if (f.svc && !p.svcS.includes(f.svc)) return false;
+  if (f.svc2 && !p.svcS.includes(f.svc2)) return false;
+  if (f.od && !p.od.some((d) => d.slug === f.od)) return false;
+  if (f.oc && (f.oc === "any" ? !p.oc.length : !p.oc.includes(f.oc))) return false;
   if (!catOk(p, f.cat)) return false;
   if (f.strict && p.edge !== "") return false;
   for (const [k, v] of Object.entries(f.x)) if (v && !xOk(p, k, v)) return false;

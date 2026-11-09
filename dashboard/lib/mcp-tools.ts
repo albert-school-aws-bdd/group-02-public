@@ -4,10 +4,21 @@ import path from "node:path";
 import { z } from "zod";
 import { catName, countBy, derive, edgeName, emptyFilters, matches, type Filters, type Funnel, type Meta, type Paper } from "./explore";
 import { SITE_URL } from "./site";
+import { dateTxt, isScored, latestRelease, rangeTxt, type Gold, type Release } from "./gold";
 
 const read = <T,>(name: string): T => JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/data", name), "utf8")) as T;
 
 type Store = { papers: Paper[]; funnel: Funnel[]; meta: Meta; y0: number; y1: number; dataYear: number; withCountry: number };
+const readOr = <T,>(name: string, fallback: T): T => {
+  try {
+    return read<T>(name);
+  } catch {
+    return fallback;
+  }
+};
+const gold = (): Gold => readOr<Gold>("gold.json", { status: "pending" });
+const release = (): Release => latestRelease(readOr<Release[]>("releases.json", []));
+
 let store: Store | null = null;
 export function data(): Store {
   if (store) return store;
@@ -44,6 +55,7 @@ export const filterShape = {
   country: z.string().trim().max(80).optional().describe('Country of the first author, e.g. "Germany".'),
   service: z.string().trim().max(80).optional().describe('AWS service, e.g. "EC2", "S3", "SageMaker", "Batch", "Bedrock".'),
   category: z.enum(["used", "open_data", "credits"]).optional().describe("used = ran work on AWS; open_data = used AWS open data; credits = thanks AWS for credits."),
+  open_dataset: z.string().trim().max(120).optional().describe('AWS open dataset named in the paper, by registry slug (e.g. "noaa-nexrad") or name (e.g. "NOAA NEXRAD weather radar"). Only open-data papers name datasets.'),
   clear_only: z.boolean().optional().describe("true = leave out borderline cases (decision relies on a provisional rule)."),
 };
 const filterZ = z.object(filterShape);
@@ -78,6 +90,16 @@ function buildFilters(i: FilterIn & { query?: string }, s: Store): { f: Filters;
     set(r.v);
     if (r.unknown) warnings.push(`No ${name} named "${val}". Closest known values: ${r.unknown.join(", ")}.`);
   }
+  if (i.open_dataset) {
+    const ds = [...new Map(s.papers.flatMap((p) => p.od.map((d) => [d.slug, d] as const))).values()];
+    const n = i.open_dataset.toLowerCase().trim();
+    const hit = ds.find((d) => d.slug.toLowerCase() === n || d.name.toLowerCase() === n) || (ds.filter((d) => d.slug.toLowerCase().includes(n) || d.name.toLowerCase().includes(n)).length === 1 ? ds.filter((d) => d.slug.toLowerCase().includes(n) || d.name.toLowerCase().includes(n))[0] : undefined);
+    if (hit) f.od = hit.slug;
+    else {
+      f.od = "\u0000";
+      warnings.push(`No open dataset named "${i.open_dataset}". Known datasets (slug): ${ds.slice(0, 15).map((d) => `${d.name} (${d.slug})`).join(", ")}${ds.length > 15 ? `, and ${ds.length - 15} more` : ""}.`);
+    }
+  }
   if (i.category) f.cat = CAT_CODE[i.category];
   if (i.clear_only) f.strict = true;
   if (i.query?.trim()) f.x = { q: i.query.trim() };
@@ -104,6 +126,8 @@ function card(p: Paper, evidenceMax = 600) {
     date_read: p.read || null,
     confidence: p.conf || null,
     borderline_reason: p.edge ? edgeName(p.edge) : null,
+    open_datasets: p.od.map((d) => ({ name: d.name, slug: d.slug, registry_url: `https://registry.opendata.aws/${d.slug}/` })),
+    other_clouds_named_in_same_passages: p.oc,
     page_url: pageUrl(p.id),
   };
 }
@@ -156,15 +180,18 @@ export function getPaper(id: string) {
   };
 }
 
-const GROUPS = {
+type Group = { label: string; keys: (p: Paper) => string[]; denom: string; overAll?: boolean };
+const GROUPS: Record<string, Group> = {
   year: { label: "publication year", keys: (p: Paper) => [String(p.y)], denom: "all matching papers" },
   service: { label: "AWS service named in the evidence", keys: (p: Paper) => p.svcS, denom: "matching papers that name a specific service" },
   field: { label: "research field", keys: (p: Paper) => (p.fld ? [p.fld] : []), denom: "matching papers with a field" },
   country: { label: "country of the first author", keys: (p: Paper) => p.cty, denom: "matching papers with a first-author country" },
   type_of_use: { label: "type of use", keys: (p: Paper) => (p.use ? [p.use] : []), denom: "matching papers with a type of use" },
   institution_type: { label: "institution type of the first author", keys: (p: Paper) => p.instT, denom: "matching papers with an institution type" },
-} as const;
-export type GroupBy = keyof typeof GROUPS;
+  open_dataset: { label: "AWS open dataset named in the passages", keys: (p: Paper) => p.od.map((d) => d.name), denom: "matching papers that name an open dataset" },
+  other_cloud: { label: "other cloud provider named in the same AWS passages", keys: (p: Paper) => p.oc, denom: "all matching papers (share of papers whose AWS passages also name the provider)", overAll: true },
+};
+export type GroupBy = "year" | "service" | "field" | "country" | "type_of_use" | "institution_type" | "open_dataset" | "other_cloud";
 export const groupKeys = Object.keys(GROUPS) as [GroupBy, ...GroupBy[]];
 
 export function stats(i: FilterIn & { group_by: GroupBy; query?: string; limit?: number }) {
@@ -174,6 +201,8 @@ export function stats(i: FilterIn & { group_by: GroupBy; query?: string; limit?:
   const hit = s.papers.filter((p) => matches(p, f));
   const withKey = hit.filter((p) => g.keys(p).length);
   const limit = Math.min(50, Math.max(1, i.limit ?? 25));
+  const denomN = g.overAll ? hit.length : withKey.length;
+  const share = (n: number) => (denomN ? Math.round((n / denomN) * 1000) / 10 : 0);
   let rows = countBy(hit, g.keys);
   if (i.group_by === "year") rows = rows.sort((a, b) => Number(a.key) - Number(b.key));
   const onlyYears = !f.fld && !f.cty && !f.svc && !f.cat && !f.strict && !Object.keys(f.x).length;
@@ -182,8 +211,12 @@ export function stats(i: FilterIn & { group_by: GroupBy; query?: string; limit?:
     const row: Record<string, unknown> = {
       [i.group_by]: r.key,
       papers: r.n,
-      share_percent: withKey.length ? Math.round((r.n / withKey.length) * 1000) / 10 : 0,
+      share_percent: share(r.n),
     };
+    if (i.group_by === "open_dataset") {
+      const slug = hit.flatMap((p) => p.od).find((d) => d.name === r.key)?.slug;
+      if (slug) row.registry_url = `https://registry.opendata.aws/${slug}/`;
+    }
     if (i.group_by === "year") {
       const fu = s.funnel.find((x) => String(x.y) === r.key);
       if (fu) {
@@ -197,13 +230,15 @@ export function stats(i: FilterIn & { group_by: GroupBy; query?: string; limit?:
     return row;
   });
   const notes = [partialNote(s)];
-  if (["service", "country", "institution_type"].includes(i.group_by)) notes.push("A paper can have several values, so shares can add up to more than 100 percent.");
+  if (["service", "country", "institution_type", "open_dataset"].includes(i.group_by)) notes.push("A paper can have several values, so shares can add up to more than 100 percent.");
+  if (i.group_by === "other_cloud") notes.push("Providers are named in the same passages as AWS. This is not a market share: only papers that mention AWS were collected. A paper can name several providers.");
+  if (i.group_by === "open_dataset") notes.push("Only open-data papers can name a dataset, and not all do: papers that use AWS open data without naming the dataset are not counted here.");
   if (i.group_by === "year") notes.push("confirmed_per_full_text_read is the comparable rate across years; counts per year follow how many full texts were read.");
   return {
     group_by: i.group_by,
     grouped_by: g.label,
     matching_papers: hit.length,
-    denominator: { papers: withKey.length, meaning: g.denom },
+    denominator: { papers: denomN, meaning: g.denom },
     filters_applied: appliedFilters(i),
     warnings,
     notes,
@@ -215,7 +250,30 @@ export function stats(i: FilterIn & { group_by: GroupBy; query?: string; limit?:
 export function method() {
   const s = data();
   const T = s.meta.totals;
+  const g = gold();
+  const rel = release();
   return {
+    data_version: { version: rel.version, date: rel.date, method_version: rel.method_version, note: rel.note, releases_page: `${SITE_URL}/releases` },
+    accuracy_of_the_ai_reading: isScored(g)
+      ? {
+          status: "scored",
+          gold_set_papers: g.n,
+          label_agreement_between_the_two_people: g.agreement,
+          date: g.date,
+          per_category: Object.fromEntries(
+            Object.entries(g.categories).map(([k, c]) => [
+              ({ U: "used", D: "open_data", C: "credits" } as Record<string, string>)[k] || k,
+              { precision_95_range: c ? rangeTxt(c.precision) : null, recall_95_range: c ? rangeTxt(c.recall) : null, right: c?.tp, wrong: c?.fp, missed: c?.fn },
+            ]),
+          ),
+          meaning: "Precision: of the papers we confirm, the share that really are. Recall: of the papers that really are, the share we find. Ranges are 95 percent (Wilson) intervals.",
+        }
+      : {
+          status: "pending",
+          note: g.note || "Human gold set being labelled; scores published after it is complete.",
+          plan: "500 papers labelled blind by two people; precision and recall per category with 95 percent intervals.",
+          consequence: "No accuracy figure is published yet: treat every count as an AI judgement that can be wrong.",
+        },
     what_this_is: "A public, independent student project (Albert School x AWS datathon, Group 2), not an official AWS publication. It counts research papers, 2016 to 2026, that actually USED AWS, not just mentioned it. Every count traces to a verbatim sentence, a link and the date the text was read.",
     categories: {
       used: "The authors ran their own work on AWS services.",
@@ -251,9 +309,12 @@ export function method() {
       partialNote(s),
       "Compare years with confirmed_per_full_text_read, not raw counts.",
       "Countries and institutions are those of the first author and exist for only part of the papers; shares use papers with that field as denominator.",
-      "The AI model reading each text can err; borderline cases are flagged. A human gold-set precision and recall is not published yet.",
+      isScored(g)
+        ? `The AI model reading each text can err; borderline cases are flagged. Measured on a human gold set of ${g.n} papers (${dateTxt(g.date)}): see accuracy_of_the_ai_reading.`
+        : "The AI model reading each text can err; borderline cases are flagged. A human gold-set precision and recall is not published yet (pending).",
+      "Open datasets (open_datasets) and other clouds (other_clouds_named_in_same_passages) are read from the same AWS passages: other clouds are not a market share, because only papers that mention AWS were collected.",
     ],
-    how_to_cite: `Cloud Footprint, independent student project (Albert School x AWS datathon, Group 2), ${SITE_URL}, data to ${s.meta.data_to}, method ${s.meta.method_version}. Cite the paper page_url and the evidence sentence for any single claim.`,
+    how_to_cite: `Albert School Group 2 (${rel.date.slice(0, 4)}). Research Cloud Footprint: research papers that used AWS, 2016-2026 (Version ${rel.version}). Independent student project (Albert School x AWS datathon), ${SITE_URL}, data to ${s.meta.data_to}, method ${s.meta.method_version}. Source code: https://github.com/albert-school-aws-bdd/group-02. Cite the paper page_url and the evidence sentence for any single claim.`,
     full_inventory: `All ${T.candidates.toLocaleString("en-US")} candidates with 31 fields are in the GitHub repository (data/papers.parquet and data/csv/).`,
   };
 }

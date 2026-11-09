@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { MCP_NAME, MCP_URL } from "@/lib/site";
 
-function useCopy() {
+export function useCopy() {
   const [id, setId] = useState("");
   const t = useRef<number>(0);
   const copy = async (key: string, text: string) => {

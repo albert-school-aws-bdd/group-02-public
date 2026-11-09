@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { fmt } from "@/lib/explore";
+import { downloadChart } from "@/lib/chartdl";
+import { isScored, type Gold } from "@/lib/gold";
 import { termRegex } from "@/lib/explore";
 import type { Filters, Paper } from "@/lib/explore";
 
@@ -20,7 +23,63 @@ export type Ctx = {
   /** Year of the last data (2026) and its month ("Nov"): that year is partial. */
   dataYear: number;
   mon: string;
+  /** Status of the human gold set (accuracy of the AI reading). */
+  gold: Gold;
 };
+
+/** What every chart needs to describe itself in a downloaded image. */
+export type ChartMeta = { screen: string; source: string; filters: string; gold: Gold };
+export const ChartMetaCtx = createContext<ChartMeta | null>(null);
+export const useChartMeta = () => useContext(ChartMetaCtx);
+
+/** "Download PNG / SVG" control for one chart; the picture holds the chart title, the active filters and the source line. */
+export function DownloadControl({ target, title }: { target: React.RefObject<HTMLElement | null>; title: string }) {
+  const meta = useChartMeta();
+  const [state, setState] = useState<"" | "busy" | "fail">("");
+  if (!meta) return null;
+  const go = async (format: "png" | "svg") => {
+    const node = target.current;
+    if (!node) return;
+    setState("busy");
+    try {
+      await downloadChart(node, { title, source: meta.source, filters: meta.filters }, meta.screen, format);
+      setState("");
+    } catch {
+      setState("fail");
+    }
+  };
+  return (
+    <span className="dl" role="group" aria-label={`Download the chart: ${title}`} data-nodl="">
+      <span className="dl-l" aria-hidden="true">
+        Download
+      </span>
+      <button type="button" onClick={() => go("png")} disabled={state === "busy"} aria-label={`Download ${title} as a PNG image`}>
+        PNG
+      </button>
+      <button type="button" onClick={() => go("svg")} disabled={state === "busy"} aria-label={`Download ${title} as an SVG file`}>
+        SVG
+      </button>
+      <span className="dl-s" role="status">
+        {state === "busy" ? "Preparing" : state === "fail" ? "Not supported here" : ""}
+      </span>
+    </span>
+  );
+}
+
+/** A chart with its title and a Download control in the corner. The image covers the chart, not the control. */
+export function ChartFrame({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  return (
+    <div className={`cframe ${className}`}>
+      <div className="cframe-bar">
+        <DownloadControl target={ref} title={title} />
+      </div>
+      <div ref={ref} className="cframe-in">
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export function Section({ id, takeaway, children }: { id: string; takeaway: React.ReactNode; children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null);
@@ -47,8 +106,23 @@ export function Section({ id, takeaway, children }: { id: string; takeaway: Reac
   return (
     <section ref={ref} id={id} className={`sec${on ? " is-in" : ""}`}>
       <p className="sec-take">{takeaway}</p>
+      {id === "method" ? null : <AccuracyLine />}
       {children}
     </section>
+  );
+}
+
+/** Under every takeaway: how far the AI reading can be trusted (human gold set). */
+function AccuracyLine() {
+  const meta = useChartMeta();
+  if (!meta) return null;
+  const g = meta.gold;
+  return (
+    <p className="acc-line">
+      Accuracy of the AI reading:{" "}
+      {isScored(g) ? `measured on a human gold set of ${fmt(g.n)} papers` : "measured on a human gold set (pending)"}.{" "}
+      <Link href="/method#accuracy">{isScored(g) ? "See precision and recall" : "How it will be measured"}</Link>
+    </p>
   );
 }
 
@@ -127,6 +201,8 @@ export function Heat({
   onRow,
   colLabel = (c) => String(c),
   rowHead,
+  partial,
+  rotate,
 }: {
   rows: { key: string; label: string }[];
   cols: (string | number)[];
@@ -135,9 +211,13 @@ export function Heat({
   onRow?: (r: string) => void;
   colLabel?: (c: string | number) => string;
   rowHead?: string;
+  /** The partial year: its column is marked "to Nov" (a star on phones). */
+  partial?: { col: number; label: string };
+  /** Vertical column labels (long service names). */
+  rotate?: boolean;
 }) {
   return (
-    <div className="heat" role="table" aria-label={rowHead}>
+    <div className={`heat${rotate ? " heat-rot" : ""}`} role="table" aria-label={rowHead}>
       <div className="hrow hhead" role="row" aria-hidden="true">
         <span className="hlab">{rowHead}</span>
         <span className="hcells" style={{ ["--n" as string]: cols.length }}>
@@ -147,9 +227,15 @@ export function Heat({
                 <>
                   <span className="y4">{c}</span>
                   <span className="y2">&rsquo;{String(c).slice(-2)}</span>
+                  {partial && partial.col === c ? (
+                    <span className="gpart">
+                      <span className="y4">{partial.label}</span>
+                      <span className="y2">*</span>
+                    </span>
+                  ) : null}
                 </>
               ) : (
-                colLabel(c)
+                <span className="hcol-t" title={colLabel(c)}>{colLabel(c)}</span>
               )}
             </span>
           ))}
@@ -194,6 +280,7 @@ export function Heat({
       ))}
       <p className="heat-key" >
         <i className="is-low" /> Grey: fewer than {LOW_N} papers, read with care. Hover a cell for n.
+        {partial ? ` * ${partial.col} ${partial.label.replace(/^to /, "(to ")}) is a partial year.` : ""}
       </p>
     </div>
   );
@@ -212,12 +299,25 @@ export function Legend({ items }: { items: { cls: string; label: string }[] }) {
   );
 }
 
-export function Block({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
+export function Block({ title, note, children, dl }: { title: string; note?: string; children: React.ReactNode; dl?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
   return (
     <div className="blk">
-      <h3 className="blk-t">{title}</h3>
-      {note ? <p className="blk-note">{note}</p> : null}
-      {children}
+      <div className="blk-head">
+        <h3 className="blk-t">{title}</h3>
+        {dl ? <DownloadControl target={ref} title={title} /> : null}
+      </div>
+      {dl ? (
+        <div ref={ref} className="cframe-in">
+          {note ? <p className="blk-note">{note}</p> : null}
+          {children}
+        </div>
+      ) : (
+        <>
+          {note ? <p className="blk-note">{note}</p> : null}
+          {children}
+        </>
+      )}
     </div>
   );
 }

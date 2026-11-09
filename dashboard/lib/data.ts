@@ -105,6 +105,21 @@ export function getExploreData() {
   };
 }
 
+export function getGold(): import("./gold").Gold {
+  try {
+    return readJson<import("./gold").Gold>("gold.json");
+  } catch {
+    return { status: "pending" };
+  }
+}
+export function getReleases(): import("./gold").Release[] {
+  try {
+    return readJson<import("./gold").Release[]>("releases.json");
+  } catch {
+    return [];
+  }
+}
+
 let raw: Record<string, unknown>[] | null = null;
 /** All papers as stored in papers.json (server side, read once per build). */
 export function getPapersRaw(): Record<string, unknown>[] {

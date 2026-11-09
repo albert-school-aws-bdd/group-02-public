@@ -6,6 +6,9 @@ import { countBy, edgeName, fmt, matches, pct, plural, years } from "@/lib/explo
 import type { Funnel, Meta } from "@/lib/explore";
 import { rate, takeCredits, takeMethod, takeUsage } from "@/lib/takeaways";
 import { Block, Empty, Evidence, Heat, HBars, Legend, Section, type Ctx } from "./ui";
+import Link from "next/link";
+import { MultiCloud } from "./Story3";
+import { GOLD_LABEL, dateTxt, isScored, pctTxt, rangeTxt, type Gold } from "@/lib/gold";
 
 export function Usage({ ctx }: { ctx: Ctx }) {
   const { fp, f, pick } = ctx;
@@ -26,9 +29,10 @@ export function Usage({ ctx }: { ctx: Ctx }) {
         <Empty />
       ) : (
         <>
-          <Block title="Type of use over time" note="Share of each year's papers, in %. Lighter cells mean a larger share.">
+          <Block dl title="Type of use over time" note="Share of each year's papers, in %. Lighter cells mean a larger share.">
             <Heat
               rowHead="Type of use"
+              partial={{ col: ctx.dataYear, label: `to ${ctx.mon}` }}
               rows={rows.map((r) => ({ key: r.key, label: r.key }))}
               cols={ys}
               onRow={(r) => pick({ x: { use: r } })}
@@ -42,13 +46,14 @@ export function Usage({ ctx }: { ctx: Ctx }) {
             />
           </Block>
           <div className="two">
-            <Block title="How the use is described" note="How the paper talks about AWS in the sentence that proves it.">
+            <Block dl title="How the use is described" note="How the paper talks about AWS in the sentence that proves it.">
               <HBars rows={hows.map((r) => ({ key: r.key, label: r.key, n: r.n }))} total={fp.length} onPick={(k) => pick({ x: { how: k } })} />
             </Block>
-            <Block title="Details given" note={`${fmt(withDet)} of ${fmt(fp.length)} papers state a detail such as an instance type, a region or a model.`}>
+            <Block dl title="Details given" note={`${fmt(withDet)} of ${fmt(fp.length)} papers state a detail such as an instance type, a region or a model.`}>
               {dets.length ? <HBars rows={dets.slice(0, 8).map((r) => ({ key: r.key, label: r.key, n: r.n }))} total={fp.length} onPick={(k) => pick({ x: { det: k } })} /> : <Empty>No details recorded.</Empty>}
             </Block>
           </div>
+          <MultiCloud ctx={ctx} />
         </>
       )}
     </Section>
@@ -79,7 +84,7 @@ export function Credits({ ctx }: { ctx: Ctx }) {
       ) : (
         <>
           <div className="two">
-            <Block title="Papers that received AWS credits" note={`Share of each year's papers, in %. Click a point to list that year.${f.y1 >= dataYear ? ` ${dataYear} covers data to ${mon} only.` : ""}`}>
+            <Block dl title="Papers that received AWS credits" note={`Share of each year's papers, in %. Click a point to list that year.${f.y1 >= dataYear ? ` ${dataYear} covers data to ${mon} only.` : ""}`}>
               <div className="lc">
                 <svg viewBox={`0 0 ${VW} ${VH}`} role="group" aria-label="Share of papers acknowledging credits, per year">
                   {yt.map((t) => (
@@ -118,7 +123,7 @@ export function Credits({ ctx }: { ctx: Ctx }) {
                 </svg>
               </div>
             </Block>
-            <Block title="Funders named in the papers" note="Papers naming the funder, from the funding data of each paper. Shares are out of all papers shown.">
+            <Block dl title="Funders named in the papers" note="Papers naming the funder, from the funding data of each paper. Shares are out of all papers shown.">
               {funders.length ? <HBars rows={funders.map((r) => ({ key: r.key, label: r.key, n: r.n }))} total={fp.length} onPick={(k) => pick({ x: { fund: k } })} /> : <Empty>No funder recorded.</Empty>}
             </Block>
           </div>
@@ -174,7 +179,7 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
         We start from every paper OpenAlex lists as mentioning AWS, read the open full texts, and keep a paper only if a sentence shows the authors used AWS, opened AWS open data or thanked AWS for credits. Only the year range applies on this screen.
       </p>
       <div className="two">
-        <Block title="From candidates to confirmed papers" note="Bar length is on a log scale: each tick is ten times the one before, so every step stays readable.">
+        <Block dl title="From candidates to confirmed papers" note="Bar length is on a log scale: each tick is ten times the one before, so every step stays readable.">
           <ul className="fn">
             {stages.map((s, i) => (
               <li key={s.key}>
@@ -201,7 +206,7 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
             <span />
           </div>
         </Block>
-        <Block title="Coverage of the candidates" note="Most candidates have no open full text yet, or are still queued for download.">
+        <Block dl title="Coverage of the candidates" note="Most candidates have no open full text yet, or are still queued for download.">
           <div className="cov" role="img" aria-label={`Full text read ${fmt(stages[1].n)}, no open text ${fmt(noText)}, not downloaded yet ${fmt(notDl)}`}>
             <span className="k-U draw-x" style={{ flexGrow: stages[1].n, ["--d" as string]: "0ms" }} data-tip={`Full text read: ${fmt(stages[1].n)}`} />
             <span className="k-C draw-x" style={{ flexGrow: noText, ["--d" as string]: "120ms" }} data-tip={`No open full text: ${fmt(noText)}`} />
@@ -255,10 +260,10 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
         </div>
       </Block>
       <div className="two">
-        <Block title="Why a mention does not count" note={`${fmt(reasonTotal)} papers name AWS without using it. All years.`}>
+        <Block dl title="Why a mention does not count" note={`${fmt(reasonTotal)} papers name AWS without using it. All years.`}>
           <HBars rows={reasons.map(([k, n]) => ({ key: k, label: k, n }))} total={reasonTotal} noun="papers" />
         </Block>
-        <Block title="Clear and borderline cases" note={`${fmt(strictN)} of ${fmt(base.length)} confirmed papers are clear cases. The other ${fmt(border)} are borderline: our decision relies on a provisional rule. The toggle on the other screens keeps or leaves them out.`}>
+        <Block dl title="Clear and borderline cases" note={`${fmt(strictN)} of ${fmt(base.length)} confirmed papers are clear cases. The other ${fmt(border)} are borderline: our decision relies on a provisional rule. The toggle on the other screens keeps or leaves them out.`}>
           {edges.length ? <HBars rows={edges.map((r) => ({ key: r.key, label: edgeName(r.key), n: r.n }))} total={base.length} onPick={(k) => pick({ strict: false, x: { edge: k } })} /> : <Empty>No borderline case in the current selection.</Empty>}
         </Block>
       </div>
@@ -269,12 +274,91 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
             Data status: {meta.status}. Built {meta.built}, method {meta.method_version}.
           </p>
         </Block>
-        <aside className="gold" aria-label="Human-checked precision and recall">
-          <p className="gold-tag">Not available yet</p>
-          <h3 className="blk-t">Human-checked precision and recall (gold set)</h3>
-          <p className="body-p">A sample of papers checked by hand will measure how often the AI reading is right. Coming Wednesday.</p>
-        </aside>
+        <div className="meta-links">
+          <h3 className="blk-t">Versions and citation</h3>
+          <p className="body-p">Counts change as more texts are read. Every release is listed, and the dataset can be cited with its version.</p>
+          <p className="pd-links">
+            <Link className="btn-s" href="/releases">
+              Data releases
+            </Link>
+            <button type="button" className="btn-s" aria-haspopup="dialog" onClick={() => window.dispatchEvent(new CustomEvent("cf:panel", { detail: "cite" }))}>
+              Cite this dataset
+            </button>
+          </p>
+        </div>
       </div>
+      <Accuracy gold={ctx.gold} />
     </Section>
+  );
+}
+
+function Accuracy({ gold }: { gold: Gold }) {
+  const scored = isScored(gold);
+  return (
+    <section id="accuracy" className="acc" aria-labelledby="acc-t">
+      <p className="gold-tag">{scored ? `Scored ${dateTxt(gold.date)}` : "Pending"}</p>
+      <h3 id="acc-t" className="blk-t">
+        Accuracy of the AI reading
+      </h3>
+      {scored ? (
+        <>
+          <p className="body-p">
+            An AI model reads each text and decides whether AWS was really used. We checked it against a human gold set of {fmt(gold.n)} papers, labelled blind by two people. The two people agreed on {pctTxt(gold.agreement)} of the papers. Precision answers: of the papers we confirm, how many really are? Recall answers: of the papers that really are, how many do we find? Ranges are 95% intervals.
+          </p>
+          <div className="tbl-wrap">
+            <table className="tbl tbl-acc">
+              <caption className="sr-only">Precision and recall of the AI reading, per category</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col">Precision (95% range)</th>
+                  <th scope="col">Recall (95% range)</th>
+                  <th scope="col">Confirmed and right</th>
+                  <th scope="col">Confirmed but wrong</th>
+                  <th scope="col">Missed</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(["U", "D", "C"] as const).map((k) => {
+                  const c = gold.categories[k];
+                  return c ? (
+                    <tr key={k}>
+                      <th scope="row">{GOLD_LABEL[k]}</th>
+                      <td>{rangeTxt(c.precision)}</td>
+                      <td>{rangeTxt(c.recall)}</td>
+                      <td>{fmt(c.tp)}</td>
+                      <td>{fmt(c.fp)}</td>
+                      <td>{fmt(c.fn)}</td>
+                    </tr>
+                  ) : null;
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="note">Numbers of papers in the gold set: {fmt(gold.n)} in all. The Growth screen can show an estimated range around each yearly count, built from these intervals.</p>
+        </>
+      ) : (
+        <>
+          <p className="body-p">
+            The AI reading has not yet been checked against a human gold set, so no precision or recall is published. Until then, treat every count as an AI judgement that can be wrong.
+          </p>
+          <ol className="steps acc-steps">
+            <li>
+              <b>500 papers</b> are labelled by hand.
+            </li>
+            <li>
+              <b>Two people label each paper blind</b>: without seeing the AI answer, each decides whether AWS was used, open data was used or credits were received. Their agreement is reported.
+            </li>
+            <li>
+              <b>Precision and recall</b> are computed for each category, with 95% intervals. Precision: of the papers we confirm, how many really are? Recall: of the papers that really are, how many do we find?
+            </li>
+            <li>
+              The Growth screen then offers an <b>estimated range</b> around each yearly count, built from these intervals.
+            </li>
+          </ol>
+          {gold.note ? <p className="note">{gold.note}</p> : null}
+        </>
+      )}
+    </section>
   );
 }

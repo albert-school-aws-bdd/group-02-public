@@ -3,7 +3,7 @@ import Provisional from "./Provisional";
 import { DOT_PLACES } from "@/lib/explore";
 import { W as MW, geo, atlasNames, atlasOf, greyScale } from "@/lib/worldgeo";
 import { countBy, fmt, monthShort, pct, type Funnel, type Meta, type Paper } from "@/lib/explore";
-import { takeCountries, takeCredits, takeFields, takeGrowth, takeMethod, takeServices, takeUsage, yearRows } from "@/lib/takeaways";
+import { pairCounts, pairKey, stackSvc, takeAwsCredits, takeOpenData, takeStack, takeCountries, takeCredits, takeFields, takeGrowth, takeMethod, takeServices, takeUsage, yearRows } from "@/lib/takeaways";
 
 const W = 200;
 const H = 64;
@@ -147,6 +147,12 @@ export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[];
   const flds = countBy(papers, (p) => p.fld).slice(0, 5);
   const uses = countBy(papers, (p) => p.use).slice(0, 5);
   const T = meta.totals;
+  const crYears = yrs.map((r) => ({ y: r.y, n: papers.filter((p) => p.y === r.y && p.cat.includes("C")).length }));
+  const odSets = countBy(papers.filter((p) => p.cat.includes("D")), (p) => p.od.map((d) => d.slug)).slice(0, 9);
+  const stackTop = countBy(papers, stackSvc).slice(0, 6).map((c) => c.key);
+  const stackPairs = pairCounts(papers, new Set(stackTop));
+  const stackMax = Math.max(1, ...stackTop.flatMap((a) => stackTop.filter((b) => b !== a).map((b) => stackPairs.get(pairKey(a, b)) || 0)));
+  const stackGrid = stackTop.map((a) => stackTop.map((b) => (a === b ? 0 : (stackPairs.get(pairKey(a, b)) || 0) / stackMax)));
 
   const heat = flds.map((f) => {
     const row = yrs.map((r) => papers.filter((p) => p.fld === f.key && p.y === r.y).length);
@@ -168,9 +174,12 @@ export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[];
   const cards = [
     { href: "/growth", t: "Growth", take: takeGrowth(papers, y0, y1, dataYear, mon), pv: <GrowthPv rows={yrs} dataYear={dataYear} /> },
     { href: "/services", t: "Services", take: takeServices(papers), pv: <RankPv vals={svc.slice(0, 9).map((s) => s.n)} /> },
+    { href: "/stack", t: "Services used together", take: takeStack(papers), pv: <HeatPv grid={stackGrid} /> },
     { href: "/fields", t: "Fields", take: takeFields(papers), pv: <HeatPv grid={heat} /> },
     { href: "/countries", t: "Countries and institutions", take: takeCountries(papers), pv: <MapPv counts={ctys} />, map: true },
     { href: "/usage", t: "What AWS is used for", take: takeUsage(papers), pv: <StackPv vals={uses.map((s) => s.n)} /> },
+    { href: "/credits", t: "AWS credits", take: takeAwsCredits(papers), pv: <GrowthPv rows={crYears} dataYear={dataYear} /> },
+    { href: "/open-data", t: "AWS open data", take: takeOpenData(papers), pv: <RankPv vals={odSets.map((s) => s.n)} horizontal /> },
     { href: "/funding", t: "Credits and funding", take: takeCredits(papers), pv: <LinePv vals={credShare} dataIdx={yrs.findIndex((r) => r.y === dataYear)} /> },
     { href: "/method", t: "Method and coverage", take: takeMethod(funnel), pv: <FunnelPv vals={[T.candidates, T.text_read, T.aws_in_body, T.ai_read, T.confirmed]} /> },
   ];

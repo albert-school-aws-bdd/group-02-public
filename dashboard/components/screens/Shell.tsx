@@ -4,6 +4,7 @@ import Link from "next/link";
 import { createContext, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Nav from "../Nav";
+import Footer from "../Footer";
 import Palette from "../Palette";
 import SitePanels, { type PanelName } from "../SitePanels";
 import PaperPanel from "../explore/PaperPanel";
@@ -28,9 +29,10 @@ import {
   type Meta,
   type Paper,
 } from "@/lib/explore";
-import type { Ctx } from "../explore/ui";
+import { ChartMetaCtx, type ChartMeta, type Ctx } from "../explore/ui";
+import { latestRelease, sourceLine, type Gold, type Release } from "@/lib/gold";
 
-export type Opts = { fields: string[]; countries: string[]; services: string[] };
+export type Opts = { fields: string[]; countries: string[]; services: string[]; datasets: { slug: string; name: string }[] };
 
 type Value = {
   funnel: Funnel[];
@@ -63,15 +65,20 @@ const TITLES: Record<string, string> = {
   "/funding": "Credits and funding",
   "/method": "Method and coverage",
   "/papers": "Papers",
+  "/credits": "AWS credits",
+  "/open-data": "AWS open data",
+  "/stack": "Services used together",
+  "/releases": "Data releases",
 };
 
 const CATS: Cat[] = ["", "U", "D", "C", "D!", "C!"];
 const merge = (c: Filters, patch: Partial<Omit<Filters, "x">> & { x?: Record<string, string> }): Filters => ({ ...c, ...patch, x: { ...c.x, ...(patch.x || {}) } });
 
-export default function Shell({ funnel, meta, children }: { funnel: Funnel[]; meta: Meta; children: React.ReactNode }) {
+export default function Shell({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; meta: Meta; gold: Gold; releases: Release[]; children: React.ReactNode }) {
+  const release = latestRelease(releases);
   return (
-    <Suspense fallback={<Chrome plain>{<div className="col screen"><p className="empty">Loading…</p></div>}</Chrome>}>
-      <Inner funnel={funnel} meta={meta}>
+    <Suspense fallback={<Chrome plain release={release}>{<div className="col screen"><p className="empty">Loading…</p></div>}</Chrome>}>
+      <Inner funnel={funnel} meta={meta} gold={gold} releases={releases}>
         {children}
       </Inner>
     </Suspense>
@@ -81,12 +88,14 @@ export default function Shell({ funnel, meta, children }: { funnel: Funnel[]; me
 /** Navbar, panels and footer shared by every screen. */
 function Chrome({
   plain,
+  release,
   papersHref = "/papers",
   methodHref = "/method",
   children,
   onSearch,
 }: {
   plain?: boolean;
+  release: Release;
   papersHref?: string;
   methodHref?: string;
   children: React.ReactNode;
@@ -134,15 +143,14 @@ function Chrome({
       <div className="nav-spacer" aria-hidden="true" />
       {children}
       {plain ? null : <Palette open={pal} onClose={closePal} />}
-      <SitePanels panel={panel} onClose={closePanel} saved={saved} onToggleSave={toggleSaved} />
-      <footer className="footer">
-        <div className="col">Independent student project (Albert School × AWS datathon, Group 2). Not an official AWS publication.</div>
-      </footer>
+      <SitePanels panel={panel} onClose={closePanel} saved={saved} onToggleSave={toggleSaved} release={release} />
+      <Footer release={release} />
     </>
   );
 }
 
-function Inner({ funnel, meta, children }: { funnel: Funnel[]; meta: Meta; children: React.ReactNode }) {
+function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; meta: Meta; gold: Gold; releases: Release[]; children: React.ReactNode }) {
+  const release = useMemo(() => latestRelease(releases), [releases]);
   const router = useRouter();
   const pathname = usePathname();
   const sp = useSearchParams();
@@ -152,13 +160,14 @@ function Inner({ funnel, meta, children }: { funnel: Funnel[]; meta: Meta; child
   const mon = monthShort(meta.data_to);
   const isMethod = pathname === "/method";
   const isPaperPage = /^\/papers\/[^/]+/.test(pathname);
+  const isReleases = pathname === "/releases";
 
   const [papers, setPapers] = useState<Paper[] | null>(() => cachedPapers());
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    if (papers || isPaperPage) return; // a paper page carries its own data
+    if (papers || isPaperPage || isReleases) return; // a paper page carries its own data
     loadPapers().then(setPapers).catch(() => setFailed(true));
-  }, [papers, isPaperPage]);
+  }, [papers, isPaperPage, isReleases]);
 
   const f = useMemo(() => {
     const full = fromParams(sp, y0, y1);
@@ -206,16 +215,17 @@ function Inner({ funnel, meta, children }: { funnel: Funnel[]; meta: Meta; child
 
   const fp = useMemo(() => (papers ? papers.filter((p) => matches(p, f)) : []), [papers, f]);
   const opts = useMemo<Opts>(() => {
-    if (!papers) return { fields: [], countries: [], services: [] };
+    if (!papers) return { fields: [], countries: [], services: [], datasets: [] };
     return {
       fields: countBy(papers, (p) => p.fld).map((c) => c.key),
       countries: countBy(papers, (p) => p.cty).map((c) => c.key).sort((a, b) => a.localeCompare(b)),
       services: countBy(papers, (p) => p.svcS).slice(0, 80).map((c) => c.key),
+      datasets: [...new Map(papers.flatMap((p) => p.od.map((d) => [d.slug, d] as const))).values()],
     };
   }, [papers]);
   const paper = useMemo(() => (papers && openId ? papers.find((p) => p.id === openId) || null : null), [papers, openId]);
 
-  const ctx: Ctx = { fp, all: papers || [], f, pick, set, open, y0, y1, dataYear, mon };
+  const ctx: Ctx = { fp, all: papers || [], f, pick, set, open, y0, y1, dataYear, mon, gold };
   const value: Value = { funnel, meta, y0, y1, dataYear, mon, f, papers, failed, opts, ctx, hrefTo };
 
   // one tooltip for the whole screen, read from data-tip
@@ -238,11 +248,21 @@ function Inner({ funnel, meta, children }: { funnel: Funnel[]; meta: Meta; child
   };
 
   const title = TITLES[pathname] || "";
+  const chartMeta = useMemo<ChartMeta>(() => {
+    const chips = buildChips(f, y0, y1, opts.datasets, false).map((c) => c.label);
+    return {
+      screen: (TITLES[pathname] || pathname.replace(/^\//, "") || "chart"),
+      source: sourceLine(release),
+      filters: chips.length ? `Filters: ${chips.join(" · ")}` : "No filter: all confirmed papers",
+      gold,
+    };
+  }, [f, y0, y1, opts.datasets, pathname, release, gold]);
   const pageHref = paper ? `/papers/${encodeURIComponent(paper.id)}${hrefTo("/x").slice(2)}` : undefined;
 
   return (
     <ScreenCtx.Provider value={value}>
-      <Chrome papersHref={hrefTo("/papers")} methodHref={hrefTo("/method")}>
+      <ChartMetaCtx.Provider value={chartMeta}>
+      <Chrome release={release} papersHref={hrefTo("/papers")} methodHref={hrefTo("/method")}>
         <div className="screens" onPointerMove={onMove} onPointerLeave={() => tip.current && (tip.current.style.opacity = "0")}>
           {isPaperPage ? (
             <div className="sbar">
@@ -250,6 +270,15 @@ function Inner({ funnel, meta, children }: { funnel: Funnel[]; meta: Meta; child
                 <Link className="back" href={hrefTo("/papers")}>
                   <span aria-hidden="true">←</span> All papers
                 </Link>
+              </div>
+            </div>
+          ) : isReleases ? (
+            <div className="sbar">
+              <div className="col">
+                <Link className="back" href="/method">
+                  <span aria-hidden="true">←</span> Method and coverage
+                </Link>
+                <h1 className="screen-t">{title}</h1>
               </div>
             </div>
           ) : (
@@ -260,11 +289,31 @@ function Inner({ funnel, meta, children }: { funnel: Funnel[]; meta: Meta; child
           <div ref={tip} className="tip" role="tooltip" aria-hidden="true" />
         </div>
       </Chrome>
+      </ChartMetaCtx.Provider>
     </ScreenCtx.Provider>
   );
 }
 
 type Patch = Partial<Omit<Filters, "x">> & { x?: Record<string, string> };
+
+/** The active filters as removable chips, in plain words. */
+function buildChips(f: Filters, y0: number, y1: number, datasets: Opts["datasets"], papersScreen: boolean) {
+  const chips: { k: string; label: string; clear: Patch }[] = [];
+  if (f.y0 !== y0 || f.y1 !== y1) chips.push({ k: "y", label: f.y0 === f.y1 ? String(f.y0) : `${f.y0}-${f.y1}`, clear: { y0, y1 } });
+  if (f.fld) chips.push({ k: "fld", label: f.fld, clear: { fld: "" } });
+  if (f.cty) chips.push({ k: "cty", label: f.cty, clear: { cty: "" } });
+  if (f.svc) chips.push({ k: "svc", label: f.svc, clear: { svc: "" } });
+  if (f.svc2) chips.push({ k: "svc2", label: `Also names: ${f.svc2}`, clear: { svc2: "" } });
+  if (f.od) chips.push({ k: "od", label: `Open dataset: ${datasets.find((d) => d.slug === f.od)?.name || f.od}`, clear: { od: "" } });
+  if (f.oc) chips.push({ k: "oc", label: f.oc === "any" ? "Names another cloud" : `Also names: ${f.oc}`, clear: { oc: "" } });
+  if (f.cat) chips.push({ k: "cat", label: catName(f.cat), clear: { cat: "" } });
+  if (f.strict) chips.push({ k: "strict", label: "Only clear cases", clear: { strict: false } });
+  for (const [k, v] of Object.entries(f.x)) {
+    if (!v || (k === "q" && papersScreen)) continue;
+    chips.push({ k: `x${k}`, label: `${X_LABEL[k]}: ${k === "edge" ? edgeName(v) : v}`, clear: { x: { [k]: "" } } });
+  }
+  return chips;
+}
 
 function ScreenBar({
   title,
@@ -296,17 +345,7 @@ function ScreenBar({
   for (let y = y0; y <= y1; y++) yrs.push(y);
   const dirty = !isDefault(f, y0, y1);
 
-  const chips: { k: string; label: string; clear: Patch }[] = [];
-  if (f.y0 !== y0 || f.y1 !== y1) chips.push({ k: "y", label: f.y0 === f.y1 ? String(f.y0) : `${f.y0}-${f.y1}`, clear: { y0, y1 } });
-  if (f.fld) chips.push({ k: "fld", label: f.fld, clear: { fld: "" } });
-  if (f.cty) chips.push({ k: "cty", label: f.cty, clear: { cty: "" } });
-  if (f.svc) chips.push({ k: "svc", label: f.svc, clear: { svc: "" } });
-  if (f.cat) chips.push({ k: "cat", label: catName(f.cat), clear: { cat: "" } });
-  if (f.strict) chips.push({ k: "strict", label: "Only clear cases", clear: { strict: false } });
-  for (const [k, v] of Object.entries(f.x)) {
-    if (!v || (k === "q" && papersScreen)) continue;
-    chips.push({ k: `x${k}`, label: `${X_LABEL[k]}: ${k === "edge" ? edgeName(v) : v}`, clear: { x: { [k]: "" } } });
-  }
+  const chips = buildChips(f, y0, y1, opts.datasets, papersScreen);
 
   return (
     <div className="sbar">

@@ -51,7 +51,7 @@ function buildServer() {
     "get_paper",
     {
       title: "Get one paper",
-      description: "All fields of one confirmed paper, with the evidence sentence, links, date read, confidence and AI model note. Use the OpenAlex id returned by search_papers (for example W2105685537).",
+      description: "All fields of one confirmed paper, with the evidence sentence, links, date read, confidence and AI model note. Includes the open datasets named and the other clouds named in the same passages. Use the OpenAlex id returned by search_papers (for example W2105685537).",
       inputSchema: { id: z.string().trim().min(2).max(120).describe("OpenAlex id, e.g. W2105685537 (the https://openalex.org/ prefix is accepted).") },
       annotations: READ_ONLY,
     },
@@ -66,7 +66,7 @@ function buildServer() {
     {
       title: "Count papers by a dimension",
       description:
-        "Counts and shares of confirmed papers grouped by year, service, field, country (first author), type_of_use or institution_type, with the same filters as search_papers. States the denominator, adds the confirmed-per-full-text rate for years, and one example paper with its evidence sentence for each top row.",
+        "Counts and shares of confirmed papers grouped by year, service, field, country (first author), type_of_use, institution_type, open_dataset (AWS open dataset named) or other_cloud (other provider named in the same AWS passages), with the same filters as search_papers. States the denominator, adds the confirmed-per-full-text rate for years, and one example paper with its evidence sentence for each top row.",
       inputSchema: {
         group_by: z.enum(groupKeys).describe("Dimension to group by."),
         query: z.string().trim().max(200).optional().describe("Optional words that must appear in the paper text fields."),
@@ -82,7 +82,7 @@ function buildServer() {
     "method",
     {
       title: "Method, definitions and limits",
-      description: "Definitions of the categories, data sources, the funnel per year, provisional status, known limits and how to cite. Read it before interpreting counts.",
+      description: "Definitions of the categories, data version, accuracy of the AI reading (human gold set status), data sources, the funnel per year, provisional status, known limits and how to cite. Read it before interpreting counts.",
       inputSchema: {},
       annotations: READ_ONLY,
     },
