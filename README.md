@@ -1,38 +1,62 @@
-# Group 2 · AWS × Albert School BDD
+# Group 2 · AWS × Albert School BDD — Research Cloud Footprint
 
 **Team:** Susanna Perotti, Léna Biaggi, Léo-Paul Kerrinckx, Victor Gay-Para, Cristian Tarifa, Esteban Desert
 
-**Put here:** your code and the data you extract.
-
-**Due Sunday 15 November, 23:59:** submit on Inside the link to your working tool and the link to this repository. No presentation is needed for this submission.
+**Question:** which research papers published in 2016-2026 actually *used* Amazon Web Services (not just mentioned it), and how did that change over ten years? Every number must trace back to a sentence in a paper, a link and the date it was read.
 
 ## About our tool
-- What it does: *(to be completed)*
+- What it does: *(to be completed with the dashboard)*
 - Link to the live tool: *(to be completed)*
-- How to run it: see "Run the pipeline" below
-- Where the data comes from: OpenAlex (metadata and full-text search) and open-access full texts; see `data/sizing/README.md`
+- How to run it: see "Run the pipeline end to end" below
+- Where the data comes from: OpenAlex (search and metadata), open full texts from PMC (AWS Open Data bucket), Springer Nature OA, publishers' open-access PDFs, Unpaywall, Semantic Scholar, repository landing pages, arXiv and CORE. Details in `docs/` and `data/sizing/`.
 
-## Scope
-All years from 2016 to 2026. Sizing (8 Nov 2026):
-- 40,474 candidate papers on the core AWS phrases;
-- 114,417 candidate papers when the bare acronym "AWS" is added.
-
-Details are in `data/sizing/`.
+## Current status (9 Nov 2026)
+| Step | Status |
+|---|---|
+| Harvest (OpenAlex) | Done: **73,266 candidate works**, 2016-2026 (`data/candidates/candidates_2016_2026.parquet`, population per query family and year in `data/sizing/harvest_log.csv`) |
+| Full-text download | Tested on a 636-work sample (72% of core works read); full run in progress on the team's computers |
+| Passage extraction + AI reading | Tested on the sample (323 papers read, `data/reading/`) |
+| Human gold set | Labelling page ready (`gold_set/`), labels in progress |
+| Inventory, quality report, dashboard, insights | To do |
 
 ## Repository layout
 ```
 code/        pipeline scripts (no API keys inside)
-data/        sizing, then papers / mentions tables (Parquet + CSV)
-gold_set/    gold_labels.csv + agreement.md
-quality/     quality_report.md
-dashboard/   dashboard source or link
-docs/        insights, methods note, pitch
+skills/      aws-paper-reader: the AI-reading instructions (usable in Claude, Kiro or through an API)
+data/        candidates, sizing, reading results (texts and PDFs are never versioned)
+gold_set/    gold-set draw, blind cards, labelling page; later gold_labels.csv + agreement.md
+quality/     quality report (to come)
+dashboard/   dashboard source or link (to come)
+docs/        questions for the AWS mentor; later insights, methods note, pitch
 ```
 
-## Run the pipeline
+## Run the pipeline end to end
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env              # then set OPENALEX_MAILTO (and OPENALEX_API_KEY)
-python code/sondeo_tamano.py      # step 0: candidates per year and phrase
+cp .env.example .env        # fill in OPENALEX_MAILTO and OPENALEX_API_KEY (CORE / Springer keys optional)
+
+# 1. Find candidates in OpenAlex (resumable; one file per query family and year)
+python code/harvest_openalex.py --full
+#    quick test instead: python code/harvest_openalex.py --sample 10
+
+# 2. Get open full texts (polite: robots.txt, crawl delays, one request per host)
+#    split across computers: --slice k/n ; arXiv allows one connection, so run it on ONE computer
+python code/fetch_text.py --input data/candidates/candidates_2016_2026.parquet --slice 1/6 --arxiv skip
+python code/fetch_text.py --input data/candidates/candidates_2016_2026.parquet --arxiv only     # arXiv computer only
+
+# 3. Cut out the passages that mention AWS (mention table) + rules pre-filter
+python code/extract_mentions.py --input data/candidates/candidates_2016_2026.parquet
+
+# 4. AI reading with skills/aws-paper-reader/SKILL.md: prepare batches, read, then load and check
+python code/reading_batches.py make --stem candidates_2016_2026
+python code/reading_batches.py load --stem candidates_2016_2026
+
+# 5. Gold set: draw, label on the labelling page, score
+python code/gold_set.py draw --stem candidates_sample --n 323 --annotators Susanna Lena Leo-Paul Victor Cristian Esteban
+python code/make_labelling_app.py
+python code/gold_set.py score --stem candidates_sample
 ```
+
+## Ground rules we follow
+Open APIs and public data only; robots.txt and crawl delays respected (arXiv: 15 s, one connection); honest User-Agent with a contact e-mail; no PDF stored or shared (only short evidence passages and links); no API key in the code; no Google Scholar, no paywalled sites.

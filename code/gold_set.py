@@ -37,7 +37,8 @@ def draw(stem: str, n: int, annotators: list[str], seed: int = 7) -> None:
     # Stratified draw: family x rules sign, proportional, every stratum represented.
     strata = df.groupby(["family", "rules_positive"])
     take = max(1, n // max(1, strata.ngroups))
-    picked = strata.apply(lambda g: g.sample(min(len(g), take), random_state=seed)).reset_index(drop=True)
+    # Explicit loop: groupby().apply drops the grouping columns in pandas >= 3.
+    picked = pd.concat([g.sample(min(len(g), take), random_state=seed) for _, g in strata], ignore_index=True)
     rest = df[~df.openalex_id.isin(picked.openalex_id)]
     if len(picked) < n and len(rest):
         picked = pd.concat([picked, rest.sample(min(len(rest), n - len(picked)), random_state=seed)])
@@ -51,7 +52,7 @@ def draw(stem: str, n: int, annotators: list[str], seed: int = 7) -> None:
     with (GOLD / "cards.jsonl").open("w", encoding="utf-8") as f:
         for r in picked.itertuples():
             f.write(json.dumps({"openalex_id": r.openalex_id, "title": r.title, "year": r.year,
-                                "link": r.doi or f"https://openalex.org/{r.openalex_id}",
+                                "link": r.doi if isinstance(r.doi, str) and r.doi else f"https://openalex.org/{r.openalex_id}",
                                 "windows": r.windows}, ensure_ascii=False) + "\n")
     load = pd.concat([picked.annotator_1, picked.annotator_2]).value_counts().sort_index()
     print(f"{len(picked)} gold papers drawn; labels per annotator:\n{load.to_string()}")
