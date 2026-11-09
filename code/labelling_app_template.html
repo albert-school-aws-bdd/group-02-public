@@ -1,0 +1,236 @@
+<title>Gold set AWS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column — the passage sheet — with a sticky labelling bar under it. */
+:root {
+  --bg: #f6f5f1; --paper: #ffffff; --ink: #1d2126; --muted: #5d6670; --line: #dcd9d0;
+  --accent: #b5561d; --accent-soft: #f6e3d6; --mark: #fde9a8; --ok: #2f7a4b; --ok-soft: #dff0e4;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-read: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15181c; --paper: #1d2126; --ink: #e8e6e1; --muted: #a0a8b1; --line: #343a42;
+  --accent: #e88a4f; --accent-soft: #3a2a1f; --mark: #5a4a14; --ok: #6fc28f; --ok-soft: #1f3327; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15181c; --paper: #1d2126; --ink: #e8e6e1; --muted: #a0a8b1; --line: #343a42;
+  --accent: #e88a4f; --accent-soft: #3a2a1f; --mark: #5a4a14; --ok: #6fc28f; --ok-soft: #1f3327; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-ui); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 20px 140px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 16px; }
+h1 { font-size: 1.35rem; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 4px 0 0; line-height: 1.5; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pill { font: 600 .72rem var(--f-ui); letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.progress { flex: 1 1 200px; height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; min-width: 0; }
+.progress i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+.count { font: 500 .85rem var(--f-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: .85rem; }
+.meta a { color: var(--accent); }
+.title { font: 600 1.05rem/1.4 var(--f-read); margin: 0; text-wrap: balance; }
+.win { border-left: 3px solid var(--line); padding: 4px 0 4px 12px; display: grid; gap: 6px; min-width: 0; }
+.win[data-s="acknowledgements"] { border-left-color: var(--accent); }
+.sec { font: 500 .7rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.txt { font: 400 1rem/1.6 var(--f-read); margin: 0; overflow-wrap: anywhere; }
+mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 2px; }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 1px solid var(--line);
+  padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.dock-in { max-width: 860px; margin: 0 auto; display: grid; gap: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lab { font: 600 .72rem var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 80px; }
+button, select, input[type=text] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 7px 11px; }
+button { cursor: pointer; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.on { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+button.go { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+button:disabled { opacity: .45; cursor: default; }
+input[type=text] { flex: 1 1 180px; min-width: 0; }
+.cat b { font-family: var(--f-mono); margin-right: 4px; }
+.note { color: var(--muted); font-size: .85rem; }
+.err { color: var(--accent); font-weight: 600; }
+details.guide { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+details.guide summary { cursor: pointer; font-weight: 600; }
+details.guide ul { line-height: 1.6; padding-left: 18px; margin: 8px 0 0; max-width: 70ch; }
+.pick { display: grid; gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+@media (prefers-reduced-motion: reduce) { .progress i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Gold set · AWS Research Cloud Footprint</h1>
+    <p class="sub">Lisez les passages, puis dites si les auteurs ont réellement utilisé AWS. Décidez à partir des phrases, jamais du titre. L'avis de l'IA et celui de votre binôme sont cachés.</p>
+  </header>
+
+  <details class="guide" id="guide">
+    <summary>Rappel des catégories</summary>
+    <ul>
+      <li><b>U</b> : les auteurs ont utilisé AWS (exécuté, entraîné, hébergé, stocké, appelé une API comme Bedrock).</li>
+      <li><b>D</b> : ils ont utilisé ou publié des données du registre des données ouvertes AWS (s3://, opendata.aws).</li>
+      <li><b>C</b> : ils remercient AWS pour des crédits, une bourse ou un soutien.</li>
+      <li><b>M</b> : simple mention, à justifier avec une raison (liste de fournisseurs, référence, travaux futurs, faux ami comme « station météo »…).</li>
+      <li>Plusieurs catégories possibles (ex. U et C). En cas de doute réel : confiance « faible » et une note.</li>
+    </ul>
+  </details>
+
+  <section class="pick" id="pick" hidden>
+    <label for="who" class="lab">Qui êtes-vous ?</label>
+    <div class="row"><select id="who"></select><button class="go" id="start">Commencer</button></div>
+    <p class="note">Votre choix est enregistré une fois pour toutes sur ce compte.</p>
+  </section>
+
+  <div class="bar" id="status">
+    <span class="pill" id="me">Chargement…</span>
+    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    <span class="count" id="count">0 / 0</span>
+  </div>
+  <p class="note err" id="msg" hidden></p>
+
+  <article class="sheet" id="sheet" hidden>
+    <div class="meta"><span id="pos"></span><span id="year"></span><a id="link" target="_blank" rel="noopener">Ouvrir l'article</a><span class="pill ok" id="done" hidden>Déjà étiqueté</span></div>
+    <h2 class="title" id="title"></h2>
+    <div id="wins" style="display:grid;gap:12px"></div>
+  </article>
+</div>
+
+<div class="dock" id="dock" hidden>
+  <div class="dock-in">
+    <div class="row"><span class="lab">Catégories</span>
+      <button class="cat" data-c="U"><b>U</b>Utilisé</button>
+      <button class="cat" data-c="D"><b>D</b>Données ouvertes</button>
+      <button class="cat" data-c="C"><b>C</b>Crédits</button>
+      <button class="cat" data-c="M"><b>M</b>Simple mention</button>
+    </div>
+    <div class="row" id="reasonRow" hidden><span class="lab">Raison</span>
+      <select id="reason">
+        <option value="">— choisir —</option>
+        <option value="P">P · liste de fournisseurs</option>
+        <option value="R">R · référence, description d'un service</option>
+        <option value="S">S · exemple d'architecture</option>
+        <option value="K">K · comparaison ou prix de référence</option>
+        <option value="F">F · travaux futurs, recommandation</option>
+        <option value="E">E · AWS entreprise, marché, Mechanical Turk</option>
+        <option value="D">D · jeu de données cité mais pas utilisé</option>
+        <option value="X">X · faux ami (météo, soudage…)</option>
+        <option value="N">N · plus aucune mention d'AWS</option>
+        <option value="A">A · affiliation, employé AWS</option>
+        <option value="W">W · utilisé par un travail cité</option>
+      </select>
+    </div>
+    <div class="row"><span class="lab">Confiance</span>
+      <button class="conf" data-v="High">Sûr</button><button class="conf" data-v="Medium">Plutôt sûr</button><button class="conf" data-v="Low">Doute</button>
+      <input type="text" id="notes" placeholder="Note (facultatif)">
+    </div>
+    <div class="row">
+      <button id="prev">← Précédent</button>
+      <button class="go" id="save">Enregistrer et suivant →</button>
+      <button id="skip">Suivant sans enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (id) => document.getElementById(id);
+const HL = /(Amazon Web Services|\bAWS\b|\bAmazon [A-Z][\w-]+|\bEC2\b|\bS3\b|SageMaker|Bedrock|Braket|Registry of Open Data|opendata\.aws|s3:\/\/\S+|\b[a-z]{1,4}\d[a-z]{0,4}\.\d{0,3}x?large\b|Mechanical Turk|MTurk)/g;
+const SEC = { body: "Corps du texte", acknowledgements: "Remerciements", references: "Bibliographie",
+  references_uncertain: "Zone bibliographie (légende ?)", after_references: "Après la bibliographie" };
+let db = null, me = null, myId = null, docRef = null, store = { name: null, items: {} }, list = [], i = 0;
+let cur = { cats: [], reason: "", conf: "" }, writing = Promise.resolve(), docExists = false;
+
+function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+function say(t) { $("msg").textContent = t; $("msg").hidden = !t; }
+
+function render() {
+  const done = list.filter((p) => store.items[p]).length;
+  $("count").textContent = `${done} / ${list.length}`;
+  $("prog").style.width = list.length ? (100 * done / list.length) + "%" : "0";
+  if (!list.length) return;
+  const pid = list[i], c = DATA.cards[pid];
+  $("pos").textContent = `Fiche ${i + 1} sur ${list.length}`;
+  $("year").textContent = c.y;
+  $("link").href = c.l;
+  $("title").textContent = c.t || "(sans titre)";
+  $("wins").innerHTML = c.w.map((w) =>
+    `<div class="win" data-s="${esc(w.s)}"><span class="sec">${esc(SEC[w.s] || w.s)}</span><p class="txt">${esc(w.x).replace(HL, "<mark>$1</mark>")}</p></div>`).join("");
+  const prev = store.items[pid];
+  $("done").hidden = !prev;
+  cur = prev ? { cats: [...prev.cats], reason: prev.reason || "", conf: prev.conf || "" } : { cats: [], reason: "", conf: "" };
+  $("notes").value = prev?.notes || "";
+  paint();
+  window.scrollTo({ top: 0 });
+}
+
+function paint() {
+  document.querySelectorAll(".cat").forEach((b) => b.classList.toggle("on", cur.cats.includes(b.dataset.c)));
+  document.querySelectorAll(".conf").forEach((b) => b.classList.toggle("on", cur.conf === b.dataset.v));
+  $("reasonRow").hidden = !cur.cats.includes("M");
+  $("reason").value = cur.reason;
+  $("prev").disabled = i === 0;
+  const ok = cur.cats.length && cur.conf && (!cur.cats.includes("M") || cur.reason);
+  $("save").disabled = !ok;
+}
+
+document.querySelectorAll(".cat").forEach((b) => b.addEventListener("click", () => {
+  const c = b.dataset.c;
+  if (c === "M") cur.cats = cur.cats.includes("M") ? [] : ["M"];
+  else { cur.cats = cur.cats.filter((x) => x !== "M"); cur.cats = cur.cats.includes(c) ? cur.cats.filter((x) => x !== c) : [...cur.cats, c].sort((a, b) => "UDC".indexOf(a) - "UDC".indexOf(b)); cur.reason = ""; }
+  paint();
+}));
+document.querySelectorAll(".conf").forEach((b) => b.addEventListener("click", () => { cur.conf = b.dataset.v; paint(); }));
+$("reason").addEventListener("change", (e) => { cur.reason = e.target.value; paint(); });
+$("prev").addEventListener("click", () => { if (i > 0) { i--; render(); } });
+$("skip").addEventListener("click", () => { if (i < list.length - 1) { i++; render(); } });
+
+$("save").addEventListener("click", () => {
+  const pid = list[i];
+  const item = { cats: cur.cats, reason: cur.cats.includes("M") ? cur.reason : "", conf: cur.conf,
+    notes: $("notes").value.trim(), at: new Date().toISOString() };
+  store.items[pid] = item;
+  const first = !docExists;
+  writing = writing.then(() => first
+      ? docRef.set({ name: store.name, method: DATA.version, items: store.items }).then(() => { docExists = true; })
+      : docRef.update({ items: { [pid]: item } }))
+    .then(() => say(""))
+    .catch((e) => say("L'enregistrement a échoué (" + (e?.code || "erreur") + "). Vérifiez votre connexion puis réenregistrez cette fiche."));
+  const next = list.findIndex((p, k) => k > i && !store.items[p]);
+  i = next >= 0 ? next : Math.min(i + 1, list.length - 1);
+  render();
+});
+
+function startAs(name) {
+  store.name = name;
+  list = DATA.tasks[name] || [];
+  $("me").textContent = name;
+  $("pick").hidden = true; $("sheet").hidden = false; $("dock").hidden = false;
+  const firstTodo = list.findIndex((p) => !store.items[p]);
+  i = firstTodo >= 0 ? firstTodo : 0;
+  render();
+}
+
+(async () => {
+  const names = Object.keys(DATA.tasks).sort();
+  $("who").innerHTML = names.map((n) => `<option value="${esc(n)}">${esc(n)} (${DATA.tasks[n].length} fiches)</option>`).join("");
+  const timer = setTimeout(() => say("La page n'arrive pas à joindre l'espace de stockage. Ouvrez-la dans claude.ai en étant connecté."), 10000);
+  const user = await claude.use("user");
+  db = await claude.use("db");
+  myId = user ? await user.id() : null;
+  clearTimeout(timer);
+  if (!db || !myId) { $("me").textContent = "Lecture seule"; say("Connectez-vous à claude.ai et demandez à Léo-Paul un accès « peut interagir » pour enregistrer vos étiquettes."); return; }
+  docRef = db.doc("labels/" + myId);
+  try {
+    const snap = await docRef.get();
+    docExists = snap.exists;
+    if (snap.exists) { const d = snap.data(); store = { name: d.name, items: { ...(d.items || {}) } }; startAs(d.name); return; }
+  } catch (e) { say("Lecture impossible (" + (e?.code || "erreur") + ")."); }
+  $("me").textContent = "Choisissez votre prénom";
+  $("pick").hidden = false;
+  $("start").addEventListener("click", () => startAs($("who").value));
+})();
+</script>
