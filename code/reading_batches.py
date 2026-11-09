@@ -122,9 +122,11 @@ def load(stem: str) -> None:
             mid = r.get("evidence_mention_id")
             if mid and mid not in {w["mention_id"] for w in card["windows"]}:
                 problems.append(f"{card['openalex_id']}: evidence_mention_id not one of its windows")
+            per = meta.get("batches", {}).get(bf.name, {})  # per-batch model / date when they differ
             rows.append({**r, "reading_batch": bf.name,
-                         "method_version": meta.get("method_version"),
-                         "reader_model": meta.get("model"), "date_read": meta.get("date_read")})
+                         "method_version": per.get("method_version", meta.get("method_version")),
+                         "reader_model": per.get("model", meta.get("model")),
+                         "date_read": per.get("date_read", meta.get("date_read"))})
     df = pd.DataFrame(rows)
     out = READ / f"readings_{stem}.parquet"
     if not df.empty:

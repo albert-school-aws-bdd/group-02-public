@@ -1,1 +1,505 @@
-{"kind": "results", "method_version": "g02-0.4", "model": "Claude (claude-opus-5-5), parallel readers, one batch of 40 papers each", "date_read": "2026-11-09", "note": "full run on the merged team tables (stem all)"}
+{
+ "kind": "results",
+ "method_version": "g02-0.4",
+ "model": "Claude (claude-opus-5-5), parallel readers, one batch of 40 papers each",
+ "date_read": "2026-11-09",
+ "note": "full run on the merged team tables (stem all); batches 0000-0011 read by Opus, 0012 onwards by Sonnet after the model test in results/model_test/",
+ "batches": {
+  "batch_0012.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0013.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0014.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0015.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0016.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0017.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0018.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0019.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0020.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0021.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0022.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0023.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0024.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0025.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0026.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0027.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0028.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0029.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0030.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0031.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0032.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0033.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0034.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0035.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0036.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0037.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0038.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0039.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0040.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0041.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0042.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0043.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0044.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0045.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0046.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0047.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0048.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0049.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0050.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0051.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0052.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0053.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0054.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0055.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0056.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0057.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0058.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0059.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0060.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0061.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0062.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0063.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0064.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0065.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0066.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0067.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0068.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0069.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0070.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0071.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0072.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0073.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0074.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0075.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0076.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0077.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0078.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0079.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0080.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0081.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0082.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0083.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0084.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0085.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0086.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0087.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0088.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0089.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0090.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0091.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0092.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0093.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0094.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0095.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0096.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0097.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0098.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0099.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0100.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0101.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0102.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0103.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0104.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0105.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0106.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0107.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0108.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0109.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0110.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0111.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0112.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0113.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0114.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0115.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0116.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0117.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0118.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0119.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0120.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0121.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0122.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0123.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0124.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0125.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0126.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0127.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0128.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0129.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0130.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0131.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0132.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0133.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0134.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  },
+  "batch_0135.jsonl": {
+   "model": "Claude Sonnet (claude-sonnet-5-5), parallel readers",
+   "date_read": "2026-11-09"
+  }
+ }
+}
