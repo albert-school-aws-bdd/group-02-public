@@ -15,6 +15,7 @@ Outputs (versioned): gold_set/assignment.csv (paper -> 2 annotators), gold_set/c
 """
 
 import argparse
+import datetime as dt
 import itertools
 import json
 
@@ -67,6 +68,7 @@ def score(stem: str) -> None:
     lines = ["# Gold-set scores", ""]
     agree = (df.label_a == df.label_b).mean()
     lines.append(f"Annotator agreement before discussion: {agree:.1%} on {len(df)} papers.")
+    js = {"n": int(len(df)), "agreement": round(float(agree), 4), "date": dt.date.today().isoformat(), "categories": {}}
     for cat in "UDC":
         truth = df.label_final.str.contains(cat)
         pred = df.categories.str.contains(cat)
@@ -74,7 +76,10 @@ def score(stem: str) -> None:
         prec = tp / (tp + fp) if tp + fp else float("nan")
         rec = tp / (tp + fn) if tp + fn else float("nan")
         lines.append(f"- {cat}: precision {prec:.2f}, recall {rec:.2f} (tp {tp}, fp {fp}, fn {fn})")
+        js["categories"][cat] = {"tp": int(tp), "fp": int(fp), "fn": int(fn)}
     (config.ROOT / "quality").mkdir(exist_ok=True)
+    # read by code/export_dashboard.py (precision and recall with 95 % intervals on the website)
+    (config.ROOT / "quality" / "gold_scores.json").write_text(json.dumps(js, indent=1), encoding="utf-8")
     (config.ROOT / "quality" / "gold_scores.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 

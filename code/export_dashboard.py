@@ -12,6 +12,9 @@ Usage:
 
 import datetime as dt
 import json
+import math
+import re
+import unicodedata
 
 import pandas as pd
 
@@ -19,6 +22,81 @@ import config
 
 OUT = config.ROOT / "dashboard" / "public" / "data"
 S = "Sentence describing the use (verbatim from the paper)"
+
+
+# AWS Registry of Open Data: datasets named in the paper's AWS passages. Each entry: (label, registry slug, pattern).
+# The slug links to https://registry.opendata.aws/<slug>/. Matching is on the passages we read, so it stays traceable.
+OPEN_DATASETS = [
+    ("NOAA NEXRAD weather radar", "noaa-nexrad", r"NEXRAD|WSR-88D|level[- ]II radar"),
+    ("NOAA GOES satellites", "noaa-goes", r"GOES[- ]?1[6-9]|GOES\b|Geostationary Lightning Mapper|\bGLM\b|noaa-goes"),
+    ("NOAA HRRR forecasts", "noaa-hrrr-pds", r"HRRR"),
+    ("NOAA GEFS reforecasts", "noaa-gefs-reforecast", r"GEFS"),
+    ("NOAA MRMS radar mosaic", "noaa-mrms-pds", r"MRMS"),
+    ("NOAA National Water Model", "noaa-nwm-pds", r"National Water Model|\bNWM\b"),
+    ("NOAA AORC precipitation", "noaa-nws-aorc", r"AORC"),
+    ("NOAA UFS reforecasts", "noaa-ufs-gefsv12-reforecast", r"\bUFS\b|U\W*F\W*S\W*r"),
+    ("ERA5 reanalysis", "ecmwf-era5", r"ERA5"),
+    ("Sentinel-2 imagery", "sentinel-2-l2a-cogs", r"Sentinel-?2"),
+    ("Landsat imagery", "usgs-landsat", r"Landsat"),
+    ("Terrain Tiles elevation", "terrain-tiles", r"terrain[- ]tiles|elevatr"),
+    ("ArcticDEM elevation", "pgc-arcticdem", r"ArcticDEM"),
+    ("ESA WorldCover land cover", "esa-worldcover", r"WorldCover"),
+    ("NASA NEX-GDDP-CMIP6 climate", "nex-gddp-cmip6", r"NEX-GDDP"),
+    ("WUS-D3 downscaled climate", "wrf-cmip6", r"WUS-?D3|wrf-cmip6"),
+    ("Solar Dynamics Observatory (SDOML)", "sdoml-fdl", r"SDOML"),
+    ("1000 Genomes", "1000-genomes", r"1000 ?G(enomes)?\b|1000genomes"),
+    ("Human Pangenome (HPRC)", "hpgp-data", r"Pangenom|HPRC"),
+    ("NCBI SRA mirror", "ncbi-sra", r"\bSRA\b"),
+    ("3000 Rice Genomes", "3kricegenome", r"3000 Rice|3K ?RG"),
+    ("Tabula Muris", "tabula-muris", r"Tabula Muris"),
+    ("Cell Painting Gallery", "cellpainting-gallery", r"Cell ?Painting|cpg0016|JUMP[-–]CP"),
+    ("Human Connectome Project", "hcp-openaccess", r"Human Connectome|\bHCP\b"),
+    ("FCP-INDI / Healthy Brain Network", "fcp-indi", r"fcp-indi|Healthy Brain Network|\bHBN\b"),
+    ("Allen Institute neural data", "allen-nd-open-data", r"aind-open-data|ExA-SPIM"),
+    ("CCLE cancer cell lines", "ccle", r"\bCCLE\b"),
+    ("OpenFold training set", "openfold", r"OpenFold"),
+    ("SG-NEx nanopore RNA", "sg-nex-data", r"SG-NEx"),
+    ("CSE-CIC-IDS2018 cyber defence", "cse-cic-ids2018", r"CSE-CIC-IDS2018|IDS-?2018"),
+    ("YFCC100M images", "multimedia-commons", r"YFCC"),
+    ("LADI disaster imagery", "ladi", r"\bLADI\b"),
+    ("AWS Public Blockchain data", "aws-public-blockchain", r"Public Blockchain"),
+    ("OpenAlex scholarly graph", "openalex", r"registry\.opendata\.aws/openalex"),
+    ("Software Heritage graph", "software-heritage", r"softwareheritage|Software Heritage"),
+    ("PubMed Central open access", "ncbi-pmc", r"PubMed Central"),
+    ("iNaturalist", "inaturalist-open-data", r"iNaturalist"),
+    ("US Census TIGER", "tiger", r"/tiger/|TIGER/Line"),
+    ("IRS 990 nonprofit filings", "irs990", r"e-filing|501\(c\)"),
+    ("Pacific Sound", "pacific-sound", r"pacific-sound"),
+]
+OD_RE = [(lab, slug, re.compile(pat, re.I)) for lab, slug, pat in OPEN_DATASETS]
+REGISTRY = re.compile(r"registry\.\s?opendata\.aws/\s?([a-z0-9][a-z0-9-]+)", re.I)
+OTHER_CLOUDS = [("Microsoft Azure", r"\bAzure\b"), ("Google Cloud", r"Google Cloud|\bGCP\b|Google Compute Engine|BigQuery"),
+                ("IBM Cloud", r"IBM Cloud|Bluemix"), ("Oracle Cloud", r"Oracle Cloud|\bOCI\b"),
+                ("Alibaba Cloud", r"Alibaba Cloud|Aliyun"), ("DigitalOcean", r"DigitalOcean")]
+OC_RE = [(lab, re.compile(pat)) for lab, pat in OTHER_CLOUDS]
+
+
+def open_datasets(texts: list[str]) -> list[dict]:
+    found = {}
+    for t in texts:
+        for lab, slug, rx in OD_RE:
+            if rx.search(t):
+                found.setdefault(slug, lab)
+        for slug in REGISTRY.findall(t):
+            slug = slug.lower().rstrip("-")
+            if slug not in found and not any(slug == s for _, s, _ in OD_RE):
+                found[slug] = slug.replace("-", " ")
+    return [{"name": v, "slug": k} for k, v in found.items()]
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> list[float] | None:
+    if not n:
+        return None
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [round(p, 4), round(max(0, c - h), 4), round(min(1, c + h), 4)]
 
 
 def short_field(f: str) -> tuple[str, str, str]:
@@ -38,8 +116,15 @@ def main() -> None:
     model = r.set_index("evidence_mention_id").reader_model.map(
         lambda m: "Claude Opus 5.5" if "opus" in str(m).lower() else "Claude Sonnet 5.5" if "sonnet" in str(m).lower()
         else "Claude Haiku 5.5" if "haiku" in str(m).lower() else str(m or "")).to_dict()
+    # every passage of the paper (all its versions) that we read: used to name open datasets and other clouds
+    m = pd.read_parquet(config.DATA / "mentions.parquet", columns=["mention_id", "openalex_id", "sentence"])
+    by_paper = m.groupby("openalex_id").sentence.apply(list).to_dict()
+    owner = m.set_index("mention_id").openalex_id.to_dict()
+
     rows = []
     for d in conf.to_dict("records"):
+        texts = [unicodedata.normalize("NFKC", str(t)) for t in [str(d[S] or "")] + by_paper.get(d["openalex_id"], []) + by_paper.get(owner.get(d["evidence_mention_id"]), [])]
+        joined = " ".join(texts)
         domain, field, subfield = short_field(d["Field of knowledge (OpenAlex)"])
         cats = [c for c, k in (("U", "is_used"), ("D", "is_open_data"), ("C", "is_credits")) if d[k]]
         rows.append({
@@ -55,6 +140,8 @@ def main() -> None:
             "inst": d["First author institution type"], "fund": d["Funder (OpenAlex + AWS credits)"], "venue": d["Journal / venue"], "vtype": d["Venue type"], "pub": d["Publisher"],
             "oa": d["Open-access status"], "pre": d["Also on a preprint server"] == "yes", "edge": d["edge_rule"], "type": d["publication_type"],
             "w": float(d["sample_weight"]), "model": model.get(d["evidence_mention_id"]) or None,
+            "od": open_datasets(texts) if d["is_open_data"] else [],
+            "oc": [lab for lab, rx in OC_RE if rx.search(joined)],
         })
     def clean(v):  # NaN / None from pandas -> JSON null (bare NaN is not valid JSON)
         if isinstance(v, float) and v != v:
@@ -99,6 +186,31 @@ def main() -> None:
         "share_read": round(float(p.full_text_status.isin(["ok", "text_without_aws"]).mean()), 4),
     }
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # Human gold set: precision and recall of the AI reading with Wilson 95 % intervals (pending until scored)
+    gs = config.ROOT / "quality" / "gold_scores.json"
+    gold = {"status": "pending", "note": "Human gold set being labelled; scores published after it is complete."}
+    if gs.exists():
+        g = json.loads(gs.read_text(encoding="utf-8"))
+        gold = {"status": "scored", "n": g["n"], "agreement": g["agreement"], "date": g["date"], "categories": {
+            c: {"precision": wilson(v["tp"], v["tp"] + v["fp"]), "recall": wilson(v["tp"], v["tp"] + v["fn"]), **v}
+            for c, v in g["categories"].items()}}
+    (OUT / "gold.json").write_text(json.dumps(gold, indent=1), encoding="utf-8")
+
+    # Data releases: one entry per change of the published numbers (kept in the repository, appended here)
+    rel_file = config.ROOT / "data" / "releases.json"
+    rels = json.loads(rel_file.read_text(encoding="utf-8")) if rel_file.exists() else []
+    t = meta["totals"]
+    entry = {"date": dt.date.today().isoformat(), "method_version": config.METHOD_VERSION, "candidates": t["candidates"],
+             "text_read": t["text_read"], "confirmed": t["confirmed"], "share_read": meta["share_read"],
+             "gold_set": gold["status"]}
+    keys = ("method_version", "candidates", "text_read", "confirmed", "gold_set")
+    if not rels or any(rels[-1].get(k) != entry[k] for k in keys):
+        entry["version"] = f"0.{len(rels) + 1}"
+        entry["note"] = ""
+        rels.append(entry)
+        rel_file.write_text(json.dumps(rels, indent=1), encoding="utf-8")
+    (OUT / "releases.json").write_text(json.dumps(rels, indent=1), encoding="utf-8")
     print(f"{len(rows):,} confirmed papers, {len(fun)} years -> {OUT}")
 
 

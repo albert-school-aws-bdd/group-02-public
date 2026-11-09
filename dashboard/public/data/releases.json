@@ -1,0 +1,13 @@
+[
+ {
+  "date": "2026-11-09",
+  "method_version": "g02-0.4",
+  "candidates": 72863,
+  "text_read": 6428,
+  "confirmed": 1935,
+  "share_read": 0.0882,
+  "gold_set": "pending",
+  "version": "0.1",
+  "note": "First public release: slice 3 of 6 and the CORE pass read; other slices and the gold set to come."
+ }
+]
