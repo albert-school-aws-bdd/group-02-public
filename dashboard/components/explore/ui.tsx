@@ -69,7 +69,9 @@ export function DownloadControl({ target, title }: { target: React.RefObject<HTM
 }
 
 /** A chart with its title and a Download control in the corner. The image covers the chart, not the control. */
-export function ChartFrame({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
+export function ChartFrame({ title: title0, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
+  const t = useT();
+  const title = t.d(title0);
   const ref = useRef<HTMLDivElement>(null);
   return (
     <div className={`cframe ${className}`}>
@@ -307,7 +309,10 @@ export function Legend({ items }: { items: { cls: string; label: string }[] }) {
   );
 }
 
-export function Block({ title, note, children, dl }: { title: string; note?: string; children: React.ReactNode; dl?: boolean }) {
+export function Block({ title: title0, note: note0, children, dl }: { title: string; note?: string; children: React.ReactNode; dl?: boolean }) {
+  const t = useT();
+  const title = t.d(title0);
+  const note = note0 ? t.d(note0) : note0;
   const ref = useRef<HTMLDivElement>(null);
   return (
     <div className="blk">
