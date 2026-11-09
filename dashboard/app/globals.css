@@ -151,7 +151,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pdf-ev { flex: none; font-size: 6px; line-height: 1.3; color: #222; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; background: rgba(0, 0, 0, 0.14); padding: 2px 3px; }
 .pdf-ev mark { background: rgba(0, 0, 0, 0.3); color: #000; font-weight: 500; }
 
-.veil { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.38) 35%, rgba(0, 0, 0, 0.18) 65%, rgba(0, 0, 0, 0) 100%); }
+.veil { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 80% at 50% 50%, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.52) 35%, rgba(0, 0, 0, 0.24) 65%, rgba(0, 0, 0, 0) 100%); }
 
 /* ---------- panels ---------- */
 .scrim { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.62); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
