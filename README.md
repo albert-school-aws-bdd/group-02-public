@@ -24,6 +24,7 @@
 ```
 code/        pipeline scripts (no API keys inside)
 skills/      aws-paper-reader: the AI-reading instructions (usable in Claude, Kiro or through an API)
+.kiro/       the same skill + steering for Kiro (how to read batches in Kiro: docs/read_with_kiro.md)
 data/        candidates, sizing, reading results (texts and PDFs are never versioned)
 gold_set/    gold-set draw, blind cards, labelling page; later gold_labels.csv + agreement.md
 quality/     quality report (to come)
@@ -59,6 +60,7 @@ python code/reading_batches.py load --stem candidates_2016_2026
 python code/build_tables.py
 #    AI reading of the merged table, in batches of 40 (incremental: never re-reads a paper)
 python code/reading_batches.py make --stem all
+python code/reading_batches.py check --stem all --batch 137   # after reading one batch (Claude, Kiro...)
 python code/reading_batches.py load --stem all && python code/build_tables.py
 
 # 6. Gold set: draw, label on the labelling page, score

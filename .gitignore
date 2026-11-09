@@ -11,4 +11,5 @@ __pycache__/
 *.pyc
 .venv/
 data/interim/
-data/reading/batches/
+data/reading/batches/*
+!data/reading/batches/all/

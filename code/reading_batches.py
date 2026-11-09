@@ -15,7 +15,6 @@ import json
 import re
 import sys
 
-import pandas as pd
 
 import config
 
@@ -36,6 +35,7 @@ def manifest(kind: str) -> dict:
 
 
 def make(stem: str) -> None:
+    import pandas as pd
     if stem == "all":  # the merged team tables built by code/build_tables.py (long passages already cut)
         m = pd.read_parquet(config.DATA / "mentions.parquet").rename(columns={"sentence": "window"})
         m["is_mturk"] = m.kind.eq("Mechanical Turk")
@@ -97,6 +97,7 @@ def make(stem: str) -> None:
 
 
 def load(stem: str) -> None:
+    import pandas as pd
     bdir, rdir = READ / "batches" / stem, READ / "results" / stem
     rows, problems = [], []
     # Who / what produced the readings: written by the reader next to its results.
@@ -123,7 +124,10 @@ def load(stem: str) -> None:
             if mid and mid not in {w["mention_id"] for w in card["windows"]}:
                 problems.append(f"{card['openalex_id']}: evidence_mention_id not one of its windows")
             per = meta.get("batches", {}).get(bf.name, {})  # per-batch model / date when they differ
-            rows.append({**r, "reading_batch": bf.name,
+            mf_b = rf.with_suffix(".meta.json")              # written by the reader itself (Kiro, Claude...)
+            if mf_b.exists():
+                per = {**per, **json.loads(mf_b.read_text(encoding="utf-8"))}
+            rows.append({**r, "reading_batch": bf.name, "reader": per.get("reader"),
                          "method_version": per.get("method_version", meta.get("method_version")),
                          "reader_model": per.get("model", meta.get("model")),
                          "date_read": per.get("date_read", meta.get("date_read"))})
@@ -137,9 +141,54 @@ def load(stem: str) -> None:
     sys.exit(1 if problems else 0)
 
 
+def check(stem: str, batch: str) -> None:
+    """Check ONE result file against its batch (run it after reading a batch, before committing)."""
+    name = f"batch_{int(batch):04d}.jsonl" if batch.isdigit() else batch
+    cards = [json.loads(x) for x in (READ / "batches" / stem / name).open(encoding="utf-8") if x.strip()]
+    rf = READ / "results" / stem / name
+    errors = []
+    if not rf.exists():
+        sys.exit(f"{rf} does not exist yet")
+    try:
+        res = [json.loads(x) for x in rf.open(encoding="utf-8") if x.strip()]
+    except json.JSONDecodeError as e:
+        sys.exit(f"Not valid JSON: {e}")
+    if [r.get("openalex_id") for r in res] != [c["openalex_id"] for c in cards]:
+        errors.append(f"{len(res)} results for {len(cards)} papers, or not in the same order")
+    need = {"openalex_id", "categories", "confidence", "reason_if_m", "evidence_mention_id", "evidence_sentence", "edge_rule"}
+    for c, r in zip(cards, res):
+        miss = need - set(r)
+        if miss:
+            errors.append(f"{c['openalex_id']}: missing {sorted(miss)}")
+        if not set(str(r.get("categories", "")).split(",")) <= set("UDCM") or not r.get("categories"):
+            errors.append(f"{c['openalex_id']}: categories must be U, D, C (comma-separated) or M")
+        texts = " ".join(" ".join(w["text"].split()) for w in c["windows"])
+        if " ".join(str(r.get("evidence_sentence") or "").split()) not in texts:
+            errors.append(f"{c['openalex_id']}: evidence_sentence is not verbatim from its passages")
+        if r.get("evidence_mention_id") not in {w["mention_id"] for w in c["windows"]}:
+            errors.append(f"{c['openalex_id']}: evidence_mention_id is not one of its passages")
+    kiro = config.ROOT / ".kiro" / "skills" / "aws-paper-reader" / "SKILL.md"
+    if kiro.exists() and kiro.read_bytes() != SKILL.read_bytes():
+        errors.append(".kiro/skills/aws-paper-reader/SKILL.md differs from skills/aws-paper-reader/SKILL.md")
+    if not rf.with_suffix(".meta.json").exists():
+        errors.append(f"{rf.with_suffix('.meta.json').name} missing (model, date_read, reader)")
+    for e in errors:
+        print("PROBLEM:", e)
+    print(f"{name}: {len(res)} papers, {'OK' if not errors else str(len(errors)) + ' problem(s)'}")
+    sys.exit(1 if errors else 0)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("action", choices=["make", "load"])
+    ap.add_argument("action", choices=["make", "load", "check"])
     ap.add_argument("--stem", required=True)
+    ap.add_argument("--batch", help="check: batch number (e.g. 137) or file name")
+    ap.add_argument("--batch-size", type=int, default=BATCH_SIZE, help="make: papers per batch")
     a = ap.parse_args()
-    make(a.stem) if a.action == "make" else load(a.stem)
+    if a.action == "make":
+        BATCH_SIZE = a.batch_size
+        make(a.stem)
+    elif a.action == "load":
+        load(a.stem)
+    else:
+        check(a.stem, a.batch)

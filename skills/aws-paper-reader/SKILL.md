@@ -126,8 +126,10 @@ Write `data/reading/results/<stem>/batch_NNNN.jsonl` (same `<stem>` and file nam
  "cloud": true, "hpc": false, "limit": false, "mturk": false, "edge_rule": "none"}
 ```
 
-Also write (or update) `data/reading/results/<stem>/manifest.json` with
-`{"kind": "results", "method_version": "<from the title of this file>", "model": "<exact model name>", "date_read": "<YYYY-MM-DD>"}`.
+Also write `data/reading/results/<stem>/batch_NNNN.meta.json` next to the results (one per batch, so
+several readers never edit the same file):
+`{"method_version": "<from the title of this file>", "model": "<exact model name, e.g. Claude Sonnet 5.5 (Kiro)>",
+"date_read": "<YYYY-MM-DD>", "reader": "<first name of the person who ran it>"}`.
 
 Check at the end: the number of output lines equals the number of papers in the batch, and every
 `evidence_sentence` appears verbatim in one of that paper's windows.
