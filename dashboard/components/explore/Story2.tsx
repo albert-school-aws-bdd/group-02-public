@@ -34,7 +34,7 @@ export function Usage({ ctx }: { ctx: Ctx }) {
           <Block dl title="Type of use over time" note="Share of each year's papers, in %. Lighter cells mean a larger share.">
             <Heat
               rowHead="Type of use"
-              partial={{ col: ctx.dataYear, label: `to ${ctx.mon}` }}
+              partial={{ col: ctx.dataYear, label: t("to {mon}", { mon: ctx.mon }) }}
               rows={rows.map((r) => ({ key: r.key, label: r.key }))}
               cols={ys}
               onRow={(r) => pick({ x: { use: r } })}

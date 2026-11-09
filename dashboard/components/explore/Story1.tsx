@@ -26,7 +26,7 @@ export function Growth({ ctx, funnel }: { ctx: Ctx; funnel: Funnel[] }) {
   const sc = scaleLinear().domain([0, Math.max(1, top)]).nice();
   const ticks = sc.ticks(4);
   const dmax = sc.domain()[1];
-  const ylab = (y: number) => (y === dataYear ? `${y} (to ${mon})` : String(y));
+  const ylab = (y: number) => (y === dataYear ? `${y} (${t("to {mon}", { mon })})` : String(y));
   const seg = (y: number, k: "U" | "D!" | "C!", v: number, cls: string, label: string) =>
     v > 0 ? (
       <button
@@ -47,7 +47,7 @@ export function Growth({ ctx, funnel }: { ctx: Ctx; funnel: Funnel[] }) {
     <span key={i}>
       <span className="y4">{rows[i].y}</span>
       <span className="y2">&rsquo;{String(rows[i].y).slice(-2)}</span>
-      {rows[i].y === dataYear ? <span className="gpart">to {mon}</span> : null}
+      {rows[i].y === dataYear ? <span className="gpart">{t("to {mon}", { mon })}</span> : null}
     </span>
   );
   return (
@@ -69,13 +69,13 @@ export function Growth({ ctx, funnel }: { ctx: Ctx; funnel: Funnel[] }) {
         {CAT_DEF.map((c, i) => (
           <li key={c.cls}>
             <span className={`sw ${c.cls}`} aria-hidden="true" />
-            {i === 0 ? "Used AWS" : i === 1 ? "Used AWS open data (not otherwise used)" : "Received AWS credits (only)"}
+            {i === 0 ? t("Used AWS") : i === 1 ? t("Used AWS open data (not otherwise used)") : t("Received AWS credits (only)")}
           </li>
         ))}
         {rows.some((r) => r.y === dataYear) ? (
           <li>
             <span className="sw sw-part" aria-hidden="true" />
-            Partial year (data to {mon})
+            {t("Partial year (data to {mon})", { mon: ctx.mon })}
           </li>
         ) : null}
         {bands ? (
@@ -215,7 +215,7 @@ export function Services({ ctx }: { ctx: Ctx }) {
           <Block dl title="How the top services evolve" note="Share of each year's papers that name the service, in %.">
             <Heat
               rowHead="Service"
-              partial={{ col: ctx.dataYear, label: `to ${ctx.mon}` }}
+              partial={{ col: ctx.dataYear, label: t("to {mon}", { mon: ctx.mon }) }}
               rows={heatRows.map((r) => ({ key: r.key, label: r.key }))}
               cols={ys}
               onRow={(r) => pick({ svc: r })}
@@ -266,7 +266,7 @@ export function Fields({ ctx }: { ctx: Ctx }) {
             <Block dl title="Fields over the years" note="Papers per field and year; lighter cells mean more papers.">
               <Heat
                 rowHead="Field"
-                partial={{ col: ctx.dataYear, label: `to ${ctx.mon}` }}
+                partial={{ col: ctx.dataYear, label: t("to {mon}", { mon: ctx.mon }) }}
                 rows={flds.map((r) => ({ key: r.key, label: r.key }))}
                 cols={ys}
                 onRow={(r) => pick({ fld: r })}

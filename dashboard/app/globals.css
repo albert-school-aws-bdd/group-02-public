@@ -181,7 +181,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav-right { justify-self: end; display: flex; align-items: center; gap: 8px; }
 .nav-search { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; background: none; border: 1px solid var(--line); color: var(--g2); }
 .nav-search:hover { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
-.nav-kbd { font-family: var(--font-mono), monospace; font-size: 0.6875rem; }
+.nav-kbd { white-space: nowrap; font-family: var(--font-mono), monospace; font-size: 0.6875rem; }
 .nav-saved { padding: 8px 10px; }
 .nav-count { font-family: var(--font-mono), monospace; font-size: 0.75rem; color: #fff; margin-left: 4px; }
 .nav-cta { height: 34px; padding: 0 14px; background: #fff; color: #000; border: 1px solid #fff; font-weight: 500; font-size: 0.8125rem; white-space: nowrap; }

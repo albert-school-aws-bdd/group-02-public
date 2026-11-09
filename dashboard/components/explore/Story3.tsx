@@ -45,7 +45,8 @@ export function YearBars({
   const peak = Math.max(1, max ?? 0, ...rows.map((r) => r.n));
   const ticks = compact ? [] : niceTicks(peak);
   const top = compact ? peak : ticks[ticks.length - 1] || peak;
-  const ylab = (y: number) => (y === dataYear ? `${y} (to ${mon})` : String(y));
+  const t = useT();
+  const ylab = (y: number) => (y === dataYear ? `${y} (${t("to {mon}", { mon })})` : String(y));
   return (
     <div className={`yb${compact ? " yb-c" : ""}`}>
       {!compact ? (
@@ -439,7 +440,7 @@ export function MultiCloud({ ctx }: { ctx: Ctx }) {
           rowHead="Provider"
           rows={rowsH}
           cols={ys}
-          partial={{ col: ctx.dataYear, label: `to ${ctx.mon}` }}
+          partial={{ col: ctx.dataYear, label: t("to {mon}", { mon: ctx.mon }) }}
           onRow={(r) => pick({ oc: r })}
           onCell={(r, c) => pick({ oc: r, y0: Number(c), y1: Number(c) })}
           cell={(r, c) => {

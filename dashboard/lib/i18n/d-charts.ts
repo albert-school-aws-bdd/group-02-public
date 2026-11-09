@@ -1,5 +1,8 @@
 type E = readonly [string, string, string];
 export const dictCharts = {
+  "Used AWS open data (not otherwise used)": ["A utilisé les données ouvertes AWS (sans autre usage)", "Usó datos abiertos de AWS (sin otro uso)", "Ha usato i dati aperti AWS (senza altri usi)"],
+  "Received AWS credits (only)": ["A reçu des crédits AWS (uniquement)", "Recibió créditos de AWS (solo)", "Ha ricevuto crediti AWS (solo)"],
+  "Partial year (data to {mon})": ["Année partielle (données jusqu’à {mon})", "Año parcial (datos hasta {mon})", "Anno parziale (dati fino a {mon})"],
   "Bar length is on a log scale: each tick is ten times the one before, so every step stays readable.": ["La longueur des barres suit une échelle logarithmique : chaque graduation vaut dix fois la précédente, ce qui garde chaque étape lisible.", "La longitud de las barras usa una escala logarítmica: cada marca vale diez veces la anterior, así todos los pasos se leen bien.", "La lunghezza delle barre segue una scala logaritmica: ogni tacca vale dieci volte la precedente, così ogni passaggio resta leggibile."],
   "How the paper talks about AWS in the sentence that proves it.": ["La façon dont l’article parle d’AWS dans la phrase qui le prouve.", "Cómo habla el artículo de AWS en la frase que lo demuestra.", "Come l’articolo parla di AWS nella frase che lo dimostra."],
   "Most candidates have no open full text yet, or are still queued for download.": ["La plupart des candidats n’ont pas encore de texte intégral ouvert, ou sont encore en file d’attente de téléchargement.", "La mayoría de los candidatos aún no tiene texto completo abierto, o sigue en la cola de descarga.", "La maggior parte dei candidati non ha ancora un testo completo aperto, o è ancora in coda per il download."],
