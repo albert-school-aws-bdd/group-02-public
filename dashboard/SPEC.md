@@ -19,16 +19,26 @@ A public website where AWS people and the jury see, for 2016-2026, which researc
 - Dark only (the design is deliberately single-theme), still readable and accessible (contrast, focus rings, keyboard).
 - Respect `prefers-reduced-motion`: animations become static.
 
-## Landing page (above the fold)
-1. Title in Unbounded: "Who actually ran their research on AWS?" (wording **OPEN**), one-line subtitle: "Ten years of papers, 2016-2026. Every number traced to a sentence, a link and the date it was read."
-2. **Search bar**, full content width, square, with a `⌘K` key hint (Ctrl K on Windows). Opens a command palette (papers by title, services, fields, countries, institutions; Enter opens the paper or applies the filter).
-   - **Border beam**: a single short **white** light segment travels around the search bar's border, continuously. Fast along the long sides, slowing down at the corners, then speeding up again (eased per side). Only the search bar has it.
-3. **Three buttons in one row**, together exactly as wide as the search bar, square:
-   - **Explore** (outlined: white hairline, white text) → scrolls into the story page.
-   - **Export** (outlined) → opens a side panel: choose what (confirmed papers / all papers / evidence sentences / current filtered view), format (CSV / JSON), fields; downloads the file.
-   - **Connect MCP** (**filled white, black text**: the primary action) → opens a panel with the MCP URL, a copy button, and ready-to-paste config for Claude Desktop, Claude Code, Kiro and Cursor.
-4. **Background**: pages of real papers (title + first lines, rendered as text blocks, not PDFs) drifting horizontally in a few rows, at very low opacity (~5-8 %), slow, infinite, behind everything. Pauses with reduced motion.
-5. Three live numbers under the buttons (JetBrains Mono): papers confirmed, candidates screened, years covered; they count up on load.
+## Landing: a pinned, scroll-driven opening (two stages, one screen)
+The first screen is **pinned** (sticky full-viewport stage) for about two screen-heights of scrolling. The page does not move: scrolling drives what happens inside the stage (scroll-linked animation, e.g. Framer Motion `useScroll` / GSAP ScrollTrigger pin). After stage 2 the stage unpins and the Explore story scrolls normally.
+
+**Background, always on (both stages):** many horizontal rows of paper pages (title + first lines of real papers from our data, rendered as text blocks) flowing **left to right**, rows at slightly different speeds, dense enough to feel like an enormous mass of papers; very low opacity (~5-8 %). Pauses with reduced motion.
+
+**Stage 1, on arrival (scroll 0 %):**
+- Title (Unbounded): "Who actually ran their research on AWS?" (wording **OPEN**).
+- A short explanation, two lines: out of tens of thousands of papers that mention AWS, how many actually used it, and how we know (every number traced to a sentence, a link and the date it was read).
+- Three or four key figures (JetBrains Mono), counting up: candidates screened, full texts read, papers confirmed, years covered.
+- A small "scroll" cue.
+
+**Stage 2, revealed by scrolling (scroll 0 → 100 % of the pin):**
+- The stage-1 text moves up and fades (title shrinks to a small header line), while the tools rise into place:
+  - the **search bar** (square, full content width, `⌘K` / Ctrl K hint) with the **white border beam** running around it (a short white light segment, fast along the long sides, slowing at the corners, speeding up again); only the search bar has it;
+  - under it, **three square buttons in one row**, together exactly as wide as the search bar:
+    - **Explore** (outlined: white hairline, white text) → scrolls into the story;
+    - **Export** (outlined) → side panel: what (confirmed papers / all papers / evidence sentences / current filtered view), format (CSV / JSON), fields; downloads the file;
+    - **Connect MCP** (**filled white, black text**: the primary action) → panel with the MCP URL, a copy button, and ready-to-paste config for Claude Desktop, Claude Code, Kiro and Cursor.
+- Reverse scrolling plays it backwards. With reduced motion: both stages are shown stacked, no pin.
+- The search bar opens a command palette (papers by title, services, fields, countries, institutions; Enter opens the paper or applies the filter). `⌘K` works from anywhere on the site.
 
 ## Explore: one scrolling story (8 sections)
 A sticky, minimal filter bar appears once the user scrolls past the landing: year range, field, country, service, category (Used / Open data / Credits), strict vs broad count. Filters apply to every section and are kept in the URL hash.
@@ -48,8 +58,9 @@ Every bar, cell, country or line point is clickable and opens the explorer filte
 - Same data files as the site. Answers always include the evidence sentence and the links, so whatever an AI says from it stays traceable.
 
 ## Animations (all subtle, all disabled by reduced motion)
-- Border beam on the search bar (above).
-- Drifting paper pages in the landing background.
+- Pinned two-stage landing driven by scroll (above).
+- Border beam on the search bar.
+- Paper pages flowing left to right in the landing background.
 - Numbers counting up; charts drawing in when they enter the viewport; smooth panel slides for Export / Connect MCP / paper details.
 
 ## OPEN points
@@ -58,4 +69,5 @@ Every bar, cell, country or line point is clickable and opens the explorer filte
 - Domain name (default `*.vercel.app`).
 
 ## Build log
+- 9 Nov: landing changed to a pinned two-stage scroll reveal.
 - 9 Nov: spec written. Data export ready (`code/export_dashboard.py`). No site code yet.
