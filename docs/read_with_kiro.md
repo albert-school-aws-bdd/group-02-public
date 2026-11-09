@@ -16,10 +16,26 @@ Each paper with an AWS passage in its body is read by an AI that follows one fix
 5. Python must work in the Kiro terminal (`python3 --version`). If you already ran your download slice, it does.
 6. In the chat, choose the model **Claude Sonnet 5.5** (model menu under the chat box). Use the same model for every batch: our results so far use Sonnet, and the method note reports one model.
 
-## 2. For each batch you are assigned
+## 2. Who reads what (no overlap, balanced)
 
-1. `git pull` (so you have the latest batches and nobody else's batch is redone).
-2. In the Kiro chat, paste (replace `0137` by your batch number and `Victor` by your first name):
+Léo-Paul assigns the new batches once, with one command, when the other slices are in:
+
+```
+python code/reading_batches.py make --stem all
+python code/reading_batches.py assign --stem all --people Susanna Lena Victor Cristian Esteban
+```
+
+- Every new batch gets exactly one person, balanced by **number of papers** (not just number of batches).
+- The list is saved in `data/reading/assignment_all.csv` and never changes afterwards: nobody's batches move.
+- A batch already read is never assigned again; a paper already read is never put in a new batch.
+- The check script refuses a result whose `reader` is not the person the batch is assigned to, so nobody reads someone else's batch by mistake.
+- Progress for everybody: `data/reading/PROGRESS_all.md` (refreshed by `python code/reading_batches.py status --stem all`).
+
+## 3. Your loop in Kiro (one batch per chat)
+
+1. `git pull` in the Kiro terminal.
+2. Find your next batch: `python code/reading_batches.py status --stem all --me Victor` (your first name). It prints a number, e.g. `137`, or "Nothing left".
+3. Open a **new chat**, model **Claude Sonnet 5.5**, and paste (your number, your first name):
 
    ```
    /aws-paper-reader Read data/reading/batches/all/batch_0137.jsonl and write
@@ -29,29 +45,17 @@ Each paper with an AWS passage in its body is read by an AI that follows one fix
    python code/reading_batches.py check --stem all --batch 137
    and fix every PROBLEM it reports.
    ```
-3. When the check prints `OK`, note the **credits used** (Kiro shows them after the task) in the team sheet, then share the result:
+4. When the check prints `OK`, write down the credits Kiro used, then share:
 
    ```
    git add data/reading/results/all/batch_0137.*
    git commit -m "AI reading batch 0137 (Kiro, Sonnet 5.5)"
    git pull --rebase && git push
    ```
-4. Start a **new chat** for the next batch (a long chat makes every request bigger and more expensive).
+5. Back to step 1.
 
-## 3. Who reads which batches
-
-Once the new batches exist, batch numbers are split by the last digit of the number, so nobody overlaps:
-
-| Person | Batches ending in |
-|---|---|
-| Susanna | 0, 6 |
-| Léna | 1, 7 |
-| Léo-Paul | 2, 8 |
-| Victor | 3, 9 |
-| Cristian | 4 |
-| Esteban | 5 |
-
-If you run out of credits, say so in the group chat: someone else takes your remaining numbers.
+If you run out of credits, say so in the group chat. Léo-Paul then moves your unread batches (only those) to the others:
+`python code/reading_batches.py assign --stem all --people Susanna Lena Cristian Esteban --release Victor`
 
 ## 4. Cost estimate (to be confirmed by the first test batch)
 
