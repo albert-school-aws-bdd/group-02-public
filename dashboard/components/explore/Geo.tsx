@@ -1,48 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { geoGraticule10, geoNaturalEarth1, geoPath } from "d3-geo";
-import { scalePow } from "d3-scale";
-import { feature } from "topojson-client";
-import type { Topology, GeometryCollection } from "topojson-specification";
-import type { Feature, FeatureCollection, Geometry } from "geojson";
-import world from "world-atlas/countries-110m.json";
-import { ATLAS_ALIAS, DOT_PLACES, countBy, fmt, plural } from "@/lib/explore";
+import { DOT_PLACES, countBy, fmt, plural } from "@/lib/explore";
+import { W, geo, atlasNames, atlasOf, greyScale } from "@/lib/worldgeo";
+import { H } from "@/lib/worldgeo";
 import { takeCountries } from "@/lib/takeaways";
 import { Block, Empty, HBars, Section, type Ctx } from "./ui";
 
-const W = 960;
-const H = 500;
-
-type Geom = { name: string; d: string; cx: number; cy: number };
-
-// Built once: country outlines projected with Natural Earth I.
-const geo = (() => {
-  const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
-  const fc = feature(topo, topo.objects.countries) as FeatureCollection<Geometry, { name: string }>;
-  const land = { type: "FeatureCollection", features: fc.features.filter((f) => f.properties.name !== "Antarctica") } as FeatureCollection<Geometry, { name: string }>;
-  const projection = geoNaturalEarth1().fitExtent(
-    [
-      [8, 8],
-      [W - 8, H - 8],
-    ],
-    land,
-  );
-  const path = geoPath(projection);
-  const countries: Geom[] = land.features.map((f: Feature<Geometry, { name: string }>) => {
-    const c = path.centroid(f);
-    return { name: f.properties.name, d: path(f) || "", cx: c[0], cy: c[1] };
-  });
-  return {
-    countries,
-    sphere: path({ type: "Sphere" }) || "",
-    grat: path(geoGraticule10()) || "",
-    project: (lonlat: [number, number]) => projection(lonlat) as [number, number] | null,
-  };
-})();
-
-const atlasNames = new Set(geo.countries.map((c) => c.name));
-const atlasOf = (our: string) => ATLAS_ALIAS[our] || our;
 
 function WorldMap({ counts, onPick }: { counts: Map<string, number>; onPick: (c: string) => void }) {
   const [hot, setHot] = useState<string | null>(null);
@@ -52,11 +16,7 @@ function WorldMap({ counts, onPick }: { counts: Map<string, number>; onPick: (c:
     return m;
   }, [counts]);
   const top = Math.max(1, ...counts.values());
-  const shade = scalePow().exponent(0.4).domain([0, top]).range([84, 255]);
-  const grey = (n: number) => {
-    const L = Math.round(shade(n));
-    return `rgb(${L},${L},${L})`;
-  };
+  const grey = greyScale(top);
   const dots = [...counts.entries()]
     .filter(([our]) => !atlasNames.has(atlasOf(our)) && DOT_PLACES[our])
     .map(([our, n]) => ({ our, n, xy: geo.project(DOT_PLACES[our]) }))

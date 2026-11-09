@@ -178,6 +178,7 @@ export default function Landing({
         papersHref="/papers"
         methodHref="/method"
         onMcp={() => setPanel("mcp")}
+        onExport={() => setPanel("export")}
         onSaved={() => setPanel("saved")}
       />
       <div ref={wrapRef} className={`pin${reduced ? " is-reduced" : ""}`}>

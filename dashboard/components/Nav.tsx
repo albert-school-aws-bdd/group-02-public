@@ -12,6 +12,7 @@ export default function Nav({
   papersHref,
   methodHref,
   onMcp,
+  onExport,
   onSaved,
 }: {
   savedCount: number;
@@ -23,6 +24,7 @@ export default function Nav({
   papersHref: string;
   methodHref: string;
   onMcp: () => void;
+  onExport: () => void;
   onSaved: () => void;
 }) {
   const [menu, setMenu] = useState(false);
@@ -56,6 +58,7 @@ export default function Nav({
           )}
           <Link className="nav-link" href={papersHref}>Papers</Link>
           <Link className="nav-link" href={methodHref}>Method</Link>
+          <button type="button" className="nav-link" onClick={onExport} aria-haspopup="dialog">Data</button>
           <button type="button" className="nav-link" onClick={onMcp} aria-haspopup="dialog">MCP</button>
         </div>
         <div className="nav-right">
@@ -98,6 +101,7 @@ export default function Nav({
         )}
         <Link className="sheet-link" href={papersHref} onClick={() => setMenu(false)}>Papers</Link>
         <Link className="sheet-link" href={methodHref} onClick={() => setMenu(false)}>Method</Link>
+        <button type="button" className="sheet-link" onClick={go(onExport)}>Data</button>
         <button type="button" className="sheet-link" onClick={go(onMcp)}>MCP</button>
         <button type="button" className="sheet-link" onClick={go(onSaved)}>
           Saved <span className="nav-count">{savedCount}</span>

@@ -1,6 +1,8 @@
 "use client";
 
 import SidePanel from "./SidePanel";
+import ExportPanel from "./ExportPanel";
+import McpPanel from "./McpPanel";
 import type { SavedPaper } from "@/lib/data";
 
 export type PanelName = null | "export" | "mcp" | "saved";
@@ -18,8 +20,12 @@ export default function SitePanels({
 }) {
   return (
     <>
-      <SidePanel open={panel === "export"} title="Export" label="Export data" onClose={onClose} />
-      <SidePanel open={panel === "mcp"} title="Connect MCP" label="Connect through MCP" onClose={onClose} />
+      <SidePanel open={panel === "export"} title="Export" label="Export data" onClose={onClose}>
+        <ExportPanel open={panel === "export"} />
+      </SidePanel>
+      <SidePanel open={panel === "mcp"} title="Connect MCP" label="Connect through MCP" onClose={onClose}>
+        <McpPanel />
+      </SidePanel>
       <SidePanel open={panel === "saved"} title={`Saved (${saved.length})`} label="Saved papers" onClose={onClose}>
         {saved.length === 0 ? (
           <p className="saved-empty">No saved papers yet. Use Save on the evidence sample or on a search result to keep a paper here.</p>

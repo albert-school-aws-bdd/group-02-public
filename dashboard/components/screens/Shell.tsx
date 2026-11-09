@@ -4,6 +4,7 @@ import Link from "next/link";
 import { createContext, Suspense, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Nav from "../Nav";
+import Palette from "../Palette";
 import SitePanels, { type PanelName } from "../SitePanels";
 import PaperPanel from "../explore/PaperPanel";
 import { toggleSaved, useSaved } from "@/lib/saved";
@@ -97,7 +98,15 @@ function Chrome({
   const closePanel = useCallback(() => setPanel(null), []);
   const [mac, setMac] = useState(false);
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), []);
-  const search = onSearch ?? (() => router.push(`${papersHref}#search`));
+  const [pal, setPal] = useState(false);
+  const closePal = useCallback(() => setPal(false), []);
+  const search = onSearch ?? (() => setPal(true));
+  // other parts of a screen (the Export button in the filter bar) ask for a panel through this event
+  useEffect(() => {
+    const on = (e: Event) => setPanel((e as CustomEvent<PanelName>).detail);
+    window.addEventListener("cf:panel", on);
+    return () => window.removeEventListener("cf:panel", on);
+  }, []);
   useEffect(() => {
     if (plain) return;
     const onKey = (e: KeyboardEvent) => {
@@ -119,10 +128,12 @@ function Chrome({
         papersHref={papersHref}
         methodHref={methodHref}
         onMcp={() => setPanel("mcp")}
+        onExport={() => setPanel("export")}
         onSaved={() => setPanel("saved")}
       />
       <div className="nav-spacer" aria-hidden="true" />
       {children}
+      {plain ? null : <Palette open={pal} onClose={closePal} />}
       <SitePanels panel={panel} onClose={closePanel} saved={saved} onToggleSave={toggleSaved} />
       <footer className="footer">
         <div className="col">Independent student project (Albert School × AWS datathon, Group 2). Not an official AWS publication.</div>
@@ -310,6 +321,9 @@ function ScreenBar({
                 <b>{fmt(count)}</b> of {fmt(total)} papers
               </p>
             ) : null}
+            <button type="button" className="fbar-toggle" onClick={() => window.dispatchEvent(new CustomEvent("cf:panel", { detail: "export" }))} aria-haspopup="dialog">
+              Export
+            </button>
             <button type="button" className="fbar-toggle" aria-expanded={open} aria-controls="fbar-grid" onClick={() => setOpen((o) => !o)}>
               Filters{chips.length ? ` (${chips.length})` : ""}
             </button>

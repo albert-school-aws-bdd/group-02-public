@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Provisional from "./Provisional";
+import { DOT_PLACES } from "@/lib/explore";
+import { W as MW, geo, atlasNames, atlasOf, greyScale } from "@/lib/worldgeo";
 import { countBy, fmt, monthShort, pct, type Funnel, type Meta, type Paper } from "@/lib/explore";
 import { takeCountries, takeCredits, takeFields, takeGrowth, takeMethod, takeServices, takeUsage, yearRows } from "@/lib/takeaways";
 
@@ -117,6 +119,24 @@ function FunnelPv({ vals }: { vals: number[] }) {
   );
 }
 
+/** Mini world map: same projection and grey scale as /countries, cropped to the inhabited latitudes. */
+function MapPv({ counts }: { counts: { key: string; n: number }[] }) {
+  const byAtlas = new Map(counts.map((c) => [atlasOf(c.key), c.n]));
+  const grey = greyScale(Math.max(1, ...counts.map((c) => c.n)));
+  const dots = counts.filter((c) => !atlasNames.has(atlasOf(c.key)) && DOT_PLACES[c.key]).map((c) => ({ ...c, xy: geo.project(DOT_PLACES[c.key]) })).filter((d) => d.xy);
+  return (
+    <svg className="pv pv-map" viewBox={`0 28 ${MW} 410`} preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      {geo.countries.map((c) => {
+        const n = byAtlas.get(c.name);
+        return <path key={c.name} d={c.d} fill={n ? grey(n) : "#0b0b0b"} stroke={n ? "#000" : "rgba(255,255,255,0.3)"} strokeWidth={n ? 0.6 : 0.5} vectorEffect="non-scaling-stroke" />;
+      })}
+      {dots.map((d) => (
+        <circle key={d.key} cx={d.xy![0]} cy={d.xy![1]} r="6" fill={grey(d.n)} />
+      ))}
+    </svg>
+  );
+}
+
 export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[]; funnel: Funnel[]; meta: Meta; y0: number; y1: number }) {
   const dataYear = Number(meta.data_to.slice(0, 4)) || y1;
   const mon = monthShort(meta.data_to);
@@ -149,7 +169,7 @@ export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[];
     { href: "/growth", t: "Growth", take: takeGrowth(papers, y0, y1, dataYear, mon), pv: <GrowthPv rows={yrs} dataYear={dataYear} /> },
     { href: "/services", t: "Services", take: takeServices(papers), pv: <RankPv vals={svc.slice(0, 9).map((s) => s.n)} /> },
     { href: "/fields", t: "Fields", take: takeFields(papers), pv: <HeatPv grid={heat} /> },
-    { href: "/countries", t: "Countries and institutions", take: takeCountries(papers), pv: <RankPv horizontal vals={ctys.slice(0, 6).map((s) => s.n)} /> },
+    { href: "/countries", t: "Countries and institutions", take: takeCountries(papers), pv: <MapPv counts={ctys} />, map: true },
     { href: "/usage", t: "What AWS is used for", take: takeUsage(papers), pv: <StackPv vals={uses.map((s) => s.n)} /> },
     { href: "/funding", t: "Credits and funding", take: takeCredits(papers), pv: <LinePv vals={credShare} dataIdx={yrs.findIndex((r) => r.y === dataYear)} /> },
     { href: "/method", t: "Method and coverage", take: takeMethod(funnel), pv: <FunnelPv vals={[T.candidates, T.text_read, T.aws_in_body, T.ai_read, T.confirmed]} /> },
@@ -178,7 +198,7 @@ export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[];
               <Link className="card" href={c.href}>
                 <h3 className="card-t">{c.t}</h3>
                 <p className="card-take">{c.take}</p>
-                <span className="card-pv">{c.pv}</span>
+                <span className={`card-pv${"map" in c && c.map ? " card-pv-map" : ""}`}>{c.pv}</span>
               </Link>
             </li>
           ))}
