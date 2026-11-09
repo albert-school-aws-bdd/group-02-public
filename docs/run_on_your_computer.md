@@ -27,19 +27,25 @@ The e-mail is sent to the sites we download from, as the challenge rules ask (ho
 - **"Repository not found" or GitHub asks for a password:** the Terminal is not connected to your GitHub account. Do the "Once, before your first run" step above, then paste your line again.
 - **Windows:** use the "Windows" section below instead.
 
-## Windows (PowerShell)
-**Once, before your first run:**
-1. Install **Git for Windows** from **git-scm.com** (keep the default options). The first time git talks to GitHub, a browser window opens: sign in with the GitHub account that has access to `albert-school-aws-bdd`.
-2. Install **Python 3** from **python.org**. On the first installer screen, tick **"Add python.exe to PATH"**.
-3. Plug in the charger. In Settings > System > Power, set "When plugged in, put my device to sleep after" to **Never** for the duration of the run (the script also asks Windows to stay awake).
+## Windows (PowerShell) — Cristian, step by step
+Git is already installed on your computer, so you can skip installing it.
 
-**Then:** open **PowerShell** (Start menu, type "PowerShell") and paste your line:
+1. **Check Python.** Open **PowerShell** (Start menu, type "PowerShell", press Enter) and type `py --version`.
+   - If it shows `Python 3.x`, go to step 2.
+   - If it says the command is not recognised, install Python 3 from **python.org** (Downloads > Windows). On the first installer screen, tick **"Add python.exe to PATH"**, then click Install Now. Close PowerShell and open it again.
+2. **Keep the computer awake.** Plug in the charger. In Settings > System > Power, set "When plugged in, put my device to sleep after" to **Never** while it runs. The script also asks Windows to stay awake, but this setting is the safe way.
+3. **Paste this line in PowerShell** and press Enter:
 
-| Person | Command | What it does |
-|---|---|---|
-| Cristian | `cd ~; if (-not (Test-Path group-02)) { git clone https://github.com/albert-school-aws-bdd/group-02.git }; cd group-02; git pull -q; powershell -ExecutionPolicy Bypass -File scripts\run_slice.ps1 5 6 you@albertschool.com` | Same as the Mac line: downloads or updates the repository, installs the Python packages, downloads slice 5 of 6 (about 9,500 works, 3-4 h), then pushes the short passages and the log to GitHub. |
+   ```
+   cd ~; if (-not (Test-Path group-02)) { git clone https://github.com/albert-school-aws-bdd/group-02.git }; cd group-02; git pull -q; powershell -ExecutionPolicy Bypass -File scripts\run_slice.ps1 5 6 you@albertschool.com
+   ```
+4. **If a browser window opens and asks you to sign in to GitHub**, sign in with the account that has access to `albert-school-aws-bdd`. If it says "Repository not found" instead, that git is signed in with another GitHub account: tell Léo-Paul.
+5. **Wait about 3-4 hours.** You will see a pip notice (ignore it), one or two silent minutes, then `9,xxx works to fetch` and a progress line every 100 works. You can use the computer meanwhile; do not close PowerShell, do not shut down.
+6. **At the end** you see `Done: slice5of6 shared on GitHub.` Send Léo-Paul a message. That is all.
 
-Anyone else on Windows: same line with your own slice number and e-mail. `-ExecutionPolicy Bypass` only applies to this one script; it changes no setting on your computer. If something blocks, send a screenshot of the PowerShell window to Léo-Paul.
+If it stops for any reason (crash, restart, closed window), open PowerShell and paste the same line again: it resumes where it stopped. If something goes wrong, send a screenshot of the PowerShell window to Léo-Paul.
+
+What the line does: downloads or updates the repository, installs the Python packages in a private folder (`.venv`), downloads slice 5 of 6 (about 9,500 works), then pushes only the short passages and the provenance log to GitHub. `-ExecutionPolicy Bypass` applies to this one script only; it changes no setting on your computer. Anyone else on Windows: same steps with your own slice number and e-mail.
 
 ## What you should see
 1. `Cloning into 'group-02'...` (first time only), then a pip notice you can ignore.
