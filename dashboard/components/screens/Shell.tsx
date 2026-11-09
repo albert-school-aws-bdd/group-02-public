@@ -307,6 +307,7 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
           ) : (
             <ScreenBar title={title} f={f} set={set} opts={opts} y0={y0} y1={y1} method={isMethod} papersScreen={pathname === "/papers"} count={papers ? fp.length : null} total={papers ? papers.length : null} />
           )}
+          {!isPaperPage && !isReleases && !isTool && (pathname === "/papers" || !isDefault(f, y0, y1)) ? <ShareBar title={title} count={papers ? fp.length : null} /> : null}
           <main className="col screen">{children}</main>
           <PaperPanel paper={paper} onClose={closePaper} pageHref={pageHref} />
           <div ref={tip} className="tip" role="tooltip" aria-hidden="true" />
@@ -319,6 +320,73 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
 }
 
 type Patch = Partial<Omit<Filters, "x">> & { x?: Record<string, string> };
+
+/** "Interesting view? Share it": the filters are already in the link. Native share sheet on phones, copy elsewhere. */
+function ShareBar({ title, count }: { title: string; count: number | null }) {
+  const [msg, setMsg] = useState("");
+  const [native, setNative] = useState(false);
+  useEffect(() => {
+    try {
+      setNative(typeof navigator.share === "function" && window.matchMedia("(pointer: coarse)").matches);
+    } catch {
+      setNative(false);
+    }
+  }, []);
+  useEffect(() => {
+    if (!msg) return;
+    const t = window.setTimeout(() => setMsg(""), 3000);
+    return () => window.clearTimeout(t);
+  }, [msg]);
+  const url = () => {
+    const u = new URL(window.location.href);
+    u.searchParams.delete("p");
+    u.hash = "";
+    return u.toString();
+  };
+  const go = async () => {
+    const link = url();
+    if (native) {
+      try {
+        await navigator.share({ title: `${title} · Cloud Footprint`, text: count !== null ? `${fmt(count)} confirmed papers that used AWS` : undefined, url: link });
+        return;
+      } catch (e) {
+        if ((e as Error)?.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(link);
+      setMsg("Link copied");
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = link;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        setMsg("Link copied");
+      } catch {
+        setMsg("Copy the address from your browser bar");
+      }
+      document.body.removeChild(ta);
+    }
+  };
+  return (
+    <div className="share">
+      <div className="col share-in">
+        <p className="share-t">Interesting view? Share it</p>
+        <button type="button" className="share-b" onClick={go}>
+          {native ? "Share" : "Copy link"}
+        </button>
+        <span className="share-m" role="status" aria-live="polite">
+          {msg}
+        </span>
+      </div>
+    </div>
+  );
+}
 
 /** The active filters as removable chips, in plain words. */
 function buildChips(f: Filters, y0: number, y1: number, datasets: Opts["datasets"], papersScreen: boolean) {

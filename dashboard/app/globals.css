@@ -942,3 +942,12 @@ a { color: inherit; }
 .why-a { color: #fff; font-size: 0.8125rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .why-r { color: var(--g3); font-size: 0.6875rem; }
 .why-x { margin-left: auto; height: 28px; padding: 0 10px; background: none; border: 1px solid var(--line); font-size: 0.75rem; }
+
+/* share a view */
+.share { margin-top: 20px; background: #fff; color: #000; }
+.share-in { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; min-height: 48px; padding: 8px 0; }
+.share-t { font-size: 0.875rem; font-weight: 500; }
+.share-b { height: 32px; padding: 0 14px; background: #000; color: #fff; border: 1px solid #000; font-size: 0.8125rem; font-weight: 500; }
+.share-b:hover { background: #333; }
+.share-b:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+.share-m { font-family: var(--font-mono), monospace; font-size: 0.75rem; }

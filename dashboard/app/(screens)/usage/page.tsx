@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { UsageScreen } from "@/components/screens/Screens";
+import { spFrom, viewMetadata } from "@/lib/og";
 
-export const metadata: Metadata = { title: "What AWS is used for · Cloud Footprint" };
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
+  return viewMetadata("usage", spFrom(await searchParams));
+}
 
 export default function Page() {
   return <UsageScreen />;
