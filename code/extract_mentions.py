@@ -20,6 +20,7 @@ Outputs:
 
 import argparse
 import gzip
+import json
 import re
 
 import pandas as pd
@@ -202,7 +203,13 @@ def main() -> None:
     p.add_argument("--input", required=True)
     a = p.parse_args()
     stem = a.input.rsplit("/", 1)[-1].replace(".parquet", "")
-    status = pd.read_parquet(config.DATA / "interim" / f"fetch_status_{stem}.parquet")
+    # Source of truth: the append-only fetch logs (latest entry per work), restricted to this input.
+    ids = set(pd.read_parquet(a.input).openalex_id)
+    logs = [json.loads(x) for f in sorted((config.DATA / "interim").glob("fetch_log*.jsonl"))
+            for x in f.open(encoding="utf-8") if x.strip()]
+    status = pd.DataFrame(logs)
+    status = status[status.status != "pending_arxiv"].drop_duplicates("openalex_id", keep="last")
+    status = status[status.openalex_id.isin(ids)]
     ok = status.loc[status.status.isin(["ok", "text_without_aws"]), "openalex_id"]
 
     mentions, summaries = [], []
