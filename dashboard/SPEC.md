@@ -63,6 +63,22 @@ Every bar, cell, country or line point is clickable and opens the explorer filte
 - Paper pages flowing left to right in the landing background.
 - Numbers counting up; charts drawing in when they enter the viewport; smooth panel slides for Export / Connect MCP / paper details.
 
+## Pass 2 changes (requested by Léo-Paul after seeing pass 1 live)
+1. **Key figures**: the 4 figures share one baseline and one style; "11 / years covered / 2016 to 2026" must align exactly with the other three (same number size, same label position; put "2016-2026" as the label line, not a third line).
+2. **Centre everything** on the landing: title, explanation, figures, search bar, buttons, scroll cue (centred at the bottom).
+3. **Background = real-looking PDF pages** instead of boxes: portrait A4-ratio pages (about 1 : 1.414) flowing left to right in rows. Each page: a bold title line (real paper title), an author/venue line, body set in two columns of thin grey text lines, one figure/table block, and the paper's AWS evidence sentence as real text with a faint highlight. More visible than pass 1 (pages at ~12-15 % opacity) with a radial vignette that darkens the centre so the foreground stays readable. Transform-only animation, rows at different speeds.
+4. **Navbar** (fixed top, black with 1px bottom hairline, square):
+   - left: wordmark "Cloud Footprint" (Unbounded), click = back to top;
+   - centre: links Explore · Method · Data · MCP (anchor links into the story; Data opens the Export panel, MCP the Connect MCP panel);
+   - right: a search icon showing `⌘K` (opens/focuses search), a **Saved** item with a count (papers the visitor bookmarks, kept in localStorage with try/catch; opens a panel listing them), and a small **Connect MCP** button (filled white, black text).
+   - On phones: wordmark + search icon + a menu button (square sheet with the links, Saved and Connect MCP).
+5. **Stage 2 less empty** (around the search bar and buttons, all centred, in this order under the buttons):
+   - **Search suggestions**: "Try: Bedrock · genomics · quantum · 2024 · Germany" as small square chips; clicking fills the search.
+   - **Live evidence**: one random confirmed paper; its evidence sentence types out letter by letter (JetBrains Mono, with the matched AWS term in white, the rest grey), then title · year · link; switches to another paper every ~6 s. Static with reduced motion.
+   - **Mini curve 2016-2026**: a thin white line of confirmed papers per year with the 11 year ticks, endpoint emphasised; draws in when stage 2 appears.
+   - **Services strip**: one line "EC2 412 · S3 230 · SageMaker 95 · …" (top 6 services, computed from papers.json svc).
+   Keep generous spacing; nothing overlaps the buttons; fits in one 1440×900 screen and stacks cleanly at 390px.
+
 ## OPEN points
 - Exact title wording.
 - Map vs ranked bars for countries.
