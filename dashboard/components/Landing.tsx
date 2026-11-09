@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BgPage, Figure, LivePaper, SavedPaper, ServiceCount } from "@/lib/data";
 import PaperBackground from "./PaperBackground";
@@ -234,6 +235,14 @@ export default function Landing({
                 <button type="button" className="btn btn-fill" aria-haspopup="dialog" onClick={() => setPanel("mcp")}>
                   Connect MCP
                 </button>
+              </div>
+              <div className="tools-links">
+                <Link className="tl" href="/check">
+                  Check a paper
+                </Link>
+                <Link className="tl" href="/compare">
+                  Compare
+                </Link>
               </div>
               <div className="chips">
                 <span className="chips-l">Try:</span>

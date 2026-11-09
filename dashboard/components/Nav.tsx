@@ -57,6 +57,8 @@ export default function Nav({
             <Link className="nav-link" href="/#hub">Explore</Link>
           )}
           <Link className="nav-link" href={papersHref}>Papers</Link>
+          <Link className="nav-link" href="/check">Check</Link>
+          <Link className="nav-link" href="/compare">Compare</Link>
           <Link className="nav-link" href={methodHref}>Method</Link>
           <button type="button" className="nav-link" onClick={onExport} aria-haspopup="dialog">Data</button>
           <button type="button" className="nav-link" onClick={onMcp} aria-haspopup="dialog">MCP</button>
@@ -100,6 +102,8 @@ export default function Nav({
           <Link className="sheet-link" href="/#hub" onClick={() => setMenu(false)}>Explore</Link>
         )}
         <Link className="sheet-link" href={papersHref} onClick={() => setMenu(false)}>Papers</Link>
+        <Link className="sheet-link" href="/check" onClick={() => setMenu(false)}>Check a paper</Link>
+        <Link className="sheet-link" href="/compare" onClick={() => setMenu(false)}>Compare</Link>
         <Link className="sheet-link" href={methodHref} onClick={() => setMenu(false)}>Method</Link>
         <button type="button" className="sheet-link" onClick={go(onExport)}>Data</button>
         <button type="button" className="sheet-link" onClick={go(onMcp)}>MCP</button>

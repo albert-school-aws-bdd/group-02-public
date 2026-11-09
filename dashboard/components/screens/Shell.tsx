@@ -69,6 +69,8 @@ const TITLES: Record<string, string> = {
   "/open-data": "AWS open data",
   "/stack": "Services used together",
   "/releases": "Data releases",
+  "/check": "Check a paper",
+  "/compare": "Compare",
 };
 
 const CATS: Cat[] = ["", "U", "D", "C", "D!", "C!"];
@@ -161,6 +163,7 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
   const isMethod = pathname === "/method";
   const isPaperPage = /^\/papers\/[^/]+/.test(pathname);
   const isReleases = pathname === "/releases";
+  const isTool = pathname === "/check" || pathname === "/compare";
 
   const [papers, setPapers] = useState<Paper[] | null>(() => cachedPapers());
   const [failed, setFailed] = useState(false);
@@ -270,6 +273,15 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
                 <Link className="back" href={hrefTo("/papers")}>
                   <span aria-hidden="true">←</span> All papers
                 </Link>
+              </div>
+            </div>
+          ) : isTool ? (
+            <div className="sbar">
+              <div className="col">
+                <Link className="back" href="/#hub">
+                  <span aria-hidden="true">←</span> All sections
+                </Link>
+                <h1 className="screen-t">{title}</h1>
               </div>
             </div>
           ) : isReleases ? (

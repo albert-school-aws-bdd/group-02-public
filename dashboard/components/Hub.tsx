@@ -211,6 +211,17 @@ export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[];
               </Link>
             </li>
           ))}
+          <li className="card-li">
+            <Link className="card card-check" href="/check">
+              <h3 className="card-t">Check a paper</h3>
+              <p className="card-take">Paste a DOI or drop a PDF: is the paper in our data, and where does it name AWS? The file never leaves your computer.</p>
+              <span className="card-pv card-lines" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </Link>
+          </li>
           <li className="card-li card-wide">
             <Link className="card card-papers" href="/papers">
               <h3 className="card-t">Browse all papers</h3>
