@@ -16,6 +16,7 @@ export const dictTools = {
   "This does not look like a PDF. Drop a .pdf file.": ["Ce fichier ne ressemble pas à un PDF. Déposez un fichier .pdf.", "Esto no parece un PDF. Suelta un archivo .pdf.", "Non sembra un PDF. Trascina un file .pdf."],
   "This file is larger than {mb} MB. Try a smaller PDF.": ["Ce fichier dépasse {mb} Mo. Essayez un PDF plus léger.", "Este archivo supera los {mb} MB. Prueba con un PDF más pequeño.", "Questo file supera i {mb} MB. Prova con un PDF più leggero."],
   "This PDF is protected by a password, so we cannot read it.": ["Ce PDF est protégé par un mot de passe : nous ne pouvons pas le lire.", "Este PDF está protegido con contraseña, así que no podemos leerlo.", "Questo PDF è protetto da password, quindi non possiamo leggerlo."],
+  "Technical detail": ["Détail technique", "Detalle técnico", "Dettaglio tecnico"],
   "We could not read this file. It may be damaged or not a real PDF.": ["Nous n’avons pas pu lire ce fichier. Il est peut-être endommagé ou ce n’est pas un vrai PDF.", "No pudimos leer este archivo. Puede estar dañado o no ser un PDF real.", "Non siamo riusciti a leggere questo file. Potrebbe essere danneggiato o non essere un vero PDF."],
   "Passages that name AWS in {name}": ["Passages qui citent AWS dans {name}", "Pasajes que nombran AWS en {name}", "Passaggi che nominano AWS in {name}"],
   "{n} pages read": ["{n} pages lues", "{n} páginas leídas", "{n} pagine lette"],
