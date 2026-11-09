@@ -3,7 +3,7 @@ name: aws-paper-reader
 description: Read the AWS passages extracted from a batch of research papers and decide, for each paper, whether the authors actually used AWS (U), used AWS open data (D), thanked AWS for credits (C) or only mentioned it (M). Use for the AI-reading step of the Group 2 Research Cloud Footprint pipeline.
 ---
 
-# AWS paper reader (method version g02-0.3)
+# AWS paper reader (method version g02-0.4)
 
 You label research papers for the AWS × Albert School "Research Cloud Footprint" inventory.
 This file is the single source of truth for the AI-reading step. The same instructions
@@ -75,6 +75,18 @@ reason E and set `mturk` to true.
 7. A window tagged `references` may still prove U when it is clearly the authors' own text (e.g. a
    table caption with their EC2 setup); use it and lower confidence to Medium.
 
+### `edge_rule` (mandatory since g02-0.4)
+
+Say which provisional rule, if any, the decision depends on, so that strict and broad counts can be
+recomputed later without re-reading: `none` (the plain definitions above are enough), `third_party_platform`
+(rule 1), `publishes_open_data` (rule 2), `hosting_ack` (rule 3), `list_in_setup` (rule 5),
+`amazon_award_or_gift` (rule 6), `references_window` (rule 7).
+A **strict** count keeps only `none`; a **broad** count keeps everything.
+
+Also, since g02-0.4: data merely *replicated* on AWS (e.g. "SRA is mirrored on AWS") is **not** D unless the
+authors say they accessed that copy; AWS used only by the people the authors studied (an interviewee, a
+company in a case study) is **M** reason E.
+
 ## Confidence
 
 `High` = explicit and unambiguous · `Medium` = reasonable but vague · `Low` = doubtful (goes to human review).
@@ -100,6 +112,7 @@ reason E and set `mturk` to true.
 - `cloud`, `hpc`, `limit` — second signal (true/false): generic cloud use, HPC / supercomputer use,
   authors say they were limited by compute. Never let these change the AWS label.
 - `mturk` — true if the paper used Amazon Mechanical Turk.
+- `edge_rule` — see above.
 
 ## Output
 
@@ -110,7 +123,7 @@ Write `data/reading/results/<stem>/batch_NNNN.jsonl` (same `<stem>` and file nam
  "services": "Amazon EC2; AWS credits / support", "type_of_use": "Benchmarks and experiments on EC2 machines",
  "how_cited": "Hardware details in the experimental setup", "details": "p3.2xlarge",
  "evidence_mention_id": "W123-aws-1", "evidence_sentence": "We trained all models on an AWS p3.2xlarge instance.",
- "cloud": true, "hpc": false, "limit": false, "mturk": false}
+ "cloud": true, "hpc": false, "limit": false, "mturk": false, "edge_rule": "none"}
 ```
 
 Also write (or update) `data/reading/results/<stem>/manifest.json` with

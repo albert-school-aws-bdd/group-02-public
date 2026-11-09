@@ -453,7 +453,9 @@ def main() -> None:
     p.add_argument("--input", required=True)
     p.add_argument("--workers", type=int, default=16)
     p.add_argument("--retry-failed", action="store_true", help="retry works whose last status is not ok")
-    p.add_argument("--years", nargs="*", type=int, help="only these publication years (split between computers)")
+    p.add_argument("--years", nargs="*", type=int, help="only these publication years")
+    p.add_argument("--slice", help="k/n: this computer takes the k-th of n random slices (all years mixed, "
+                                   "so a late computer never leaves whole years missing), e.g. 1/6")
     p.add_argument("--arxiv", choices=["include", "skip", "only"], default="include",
                    help="arXiv allows ONE connection: run it on a single computer ('include' or 'only'); "
                         "every other computer uses 'skip'")
@@ -464,6 +466,10 @@ def main() -> None:
     df = pd.read_parquet(a.input)
     if a.years:
         df = df[df.year.isin(a.years)]
+    if a.slice:
+        k, n = (int(x) for x in a.slice.split("/"))
+        h = df.openalex_id.map(lambda i: int(hashlib.sha1(i.encode()).hexdigest(), 16) % n)
+        df = df[h == k - 1].sample(frac=1, random_state=k)  # random order: a partial run is still a sample
     has_arxiv = df.apply(lambda r: arxiv_id(r) is not None, axis=1)
     if a.arxiv == "only":      # the arXiv computer handles every work that has an arXiv copy
         df = df[has_arxiv]
@@ -523,7 +529,7 @@ def main() -> None:
         core_pass(pd.read_parquet(a.input).query("openalex_id in @slice_ids"))
 
     stem = a.input.rsplit("/", 1)[-1].replace(".parquet", "")
-    ids = slice_ids
+    ids = set(pd.read_parquet(a.input).openalex_id)  # every work of the input, whichever run fetched it
     res = read_log()
     res = res[res.status != "pending_arxiv"].drop_duplicates("openalex_id", keep="last")
     res = res[res.openalex_id.isin(ids)]

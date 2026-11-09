@@ -36,10 +36,15 @@ SERVICES = (
     r"Comprehend|Textract|Transcribe|Polly|Translate|Lex|QuickSight|Glue|Batch|ParallelCluster|"
     r"Greengrass|IoT Core|CloudFront|RDS|Aurora|SQS|SNS|Step Functions|Lightsail|Elastic Beanstalk|"
     r"OpenSearch|Elasticsearch Service|HealthOmics|Nova|Titan|ECS|EKS|Cognito|API Gateway|"
-    r"Machine Learning"
+    r"Machine Learning|S3|EBS|EFS|Glacier|S3 Glacier|CloudWatch|CloudFormation|Elastic Inference|"
+    r"Machine Image|Educate|Ground Station|Elastic Block Store|Elastic File System|Cloud9|"
+    r"WorkSpaces|AppStream|Mechanical\b(?! Turk)|Snowball|Outposts"
 )  # Mechanical Turk is deliberately NOT here: it never counts as AWS (own MTURK_RE rows)
 AWS_RE = re.compile(
-    r"Amazon Web Services|\b(?i:aws)\b|\bAmazon (?:" + SERVICES + r")\b|\bAWS (?:" + SERVICES + r")\b|"
+    # "AWS" must be upper case ("AWs" = anomalous waves, "fl aws" = split "flaws"); lower case
+    # only inside aws.amazon.com URLs. Service and company names are matched case-insensitively.
+    r"(?i:Amazon Web Services)|\bAWS\b|(?i:\baws\.amazon\.com)|(?i:\bAmazon (?:" + SERVICES + r"))\b|"
+    r"\bAWS (?:" + SERVICES + r")\b|(?i:\bAmazon cloud\b)|"
     r"\bEC2\b|\bSageMaker\b|Registry of Open Data|opendata\.aws|\bs3://[\w.\-/]+|"
     r"\b(?i:[a-z]{1,4}\d[a-z]{0,4}(?:-flex)?\.(?:\d{0,3}x?large|metal|medium|small|micro|nano))\b|"
     r"Open Data Sponsorship|Amazon Research Award",
@@ -54,6 +59,7 @@ FALSE_FRIEND_RE = re.compile(
     r"weather station|weather system|American Welding Society|AWS\s?[A-D]\s?\d|welding|"
     r"alcohol withdrawal|acute withdrawal|wind speed|meteorolog|who stutter|FluencyBank|"
     r"Attitudes Toward Women|available water|water storage|AWS \(%\)|Eurocode|EN 1992|"
+    r"AWS Ocean|Ocean Energy|Software Campus|\b[A-Z][a-z]+,? AWS[,;.]|"
     r"Amazon (?:rainforest|basin|river|forest)",
     re.I,
 )
@@ -63,6 +69,10 @@ REF_HEAD = re.compile(r"^\W*(?:\d+\.?\s*)?(References|Bibliography|Literature Ci
 AFTER_REF_HEAD = re.compile(r"^\W*(?:[A-Z\d]+\.?\s*)?(Appendix|Appendices|Supplementary|Supporting Information|"
                             r"Acknowledge?ments?|Funding|Data availability|Code availability)\b", re.I | re.M)
 BIB_CUES = re.compile(r"\[\d+\]|et al\.|doi\.org|doi:|\(\d{4}\)|\b(?:19|20)\d{2}[a-z]?\.|pp\. ?\d|vol\. ?\d", re.I)
+NEXT_AFTER_ACK = re.compile(r"^\W*(?:Appendix|Appendices|Supplementary|Supporting Information|"
+                            r"[A-H](?:\.\d+)?\.?\s+[A-Z]|\d+(?:\.\d+)*\.?\s+[A-Z]|"
+                            r"Author contributions|Data availability|Code availability|Conflicts? of interest)",
+                            re.M)
 ACK_HEAD = re.compile(r"^\W*(?:\d+\.?\s*)?(Acknowledge?ments?|Funding|Financial support)\b",
                       re.I | re.M)
 
@@ -117,7 +127,13 @@ def section_zones(text: str) -> list[tuple[int, int, str]]:
         ref_end = after[0] if after else n
     acks = [m.start() for m in ACK_HEAD.finditer(text) if m.start() < ref_start]
     ack_start = acks[-1] if acks and acks[-1] > n * 0.3 else ref_start
-    zones = [(0, ack_start, "body"), (ack_start, ref_start, "acknowledgements"),
+    # An appendix placed between the acknowledgements and the references is body text.
+    ack_end = ref_start
+    if ack_start < ref_start:
+        nxt = [m.start() for m in NEXT_AFTER_ACK.finditer(text, ack_start + 20, ref_start)
+               if is_heading_line(text, m.start())]
+        ack_end = nxt[0] if nxt else ref_start
+    zones = [(0, ack_start, "body"), (ack_start, ack_end, "acknowledgements"), (ack_end, ref_start, "body"),
              (ref_start, ref_end, "references"), (ref_end, n, "after_references")]
     return [z for z in zones if z[1] > z[0]]
 
