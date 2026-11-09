@@ -55,41 +55,78 @@ SAMPLE_ONLY = {"aws_bare": config.BARE_SAMPLE_PER_YEAR}
 
 def get(params: dict) -> dict:
     params = {**params, "api_key": config.API_KEY, "mailto": config.MAILTO}
-    for attempt in range(6):
-        r = requests.get(API, params=params, headers={"User-Agent": config.USER_AGENT}, timeout=120)
-        if r.status_code in (429, 500, 502, 503):
-            time.sleep(min(60, 2 ** attempt))
+    last = ""
+    for attempt in range(8):
+        try:
+            r = requests.get(API, params=params, headers={"User-Agent": config.USER_AGENT}, timeout=120)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            last = repr(e)
+            time.sleep(min(120, 2 ** attempt))
+            continue
+        if r.status_code in (429, 500, 502, 503, 504):
+            last = f"{r.status_code} {r.text[:200]}"
+            time.sleep(min(120, 2 ** attempt))
             continue
         r.raise_for_status()
         return r.json()
-    raise RuntimeError(f"OpenAlex failed repeatedly: {r.status_code} {r.text[:200]}")
+    raise RuntimeError(f"OpenAlex failed repeatedly: {last}")
+
+
+PER_PAGE = 100  # official maximum
+LOG = config.DATA / "sizing" / "harvest_log.csv"
+
+
+def log_population(query: str, year: int, population: int, saved: int, sample: int | None, seed: int) -> None:
+    """Population size per year and query: needed to weight the bare-acronym sample."""
+    new = not LOG.exists()
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    with LOG.open("a", encoding="utf-8") as f:
+        if new:
+            f.write("query,year,population,saved,sample,seed,date,method_version\n")
+        f.write(f"{query},{year},{population},{saved},{sample or ''},{seed if sample else ''},"
+                f"{dt.date.today().isoformat()},{config.METHOD_VERSION}\n")
+
+
+def raw_path(query: str, year: int, sample: int | None) -> Path:
+    return RAW / query / f"{year}{'_sample' if sample else ''}.jsonl.gz"
 
 
 def harvest_year(query: str, year: int, sample: int | None, seed: int) -> Path:
-    out = RAW / query / f"{year}{'_sample' if sample else ''}.jsonl.gz"
-    if out.exists():  # resumable: a finished year is never fetched twice
+    out = raw_path(query, year, sample)
+    if out.exists():  # resumable: a finished year is never fetched twice (frozen list of works)
         return out
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(".part")
     flt = f"{QUERIES[query]},publication_year:{year},{TYPES}"
-    n = 0
+    n, population = 0, None
     with gzip.open(tmp, "wt", encoding="utf-8") as f:
         if sample:
-            data = get({"filter": flt, "sample": sample, "seed": seed, "per-page": 200})
-            for w in data["results"]:
-                f.write(json.dumps(w) + "\n")
-                n += 1
+            page = 1
+            while n < sample:
+                data = get({"filter": flt, "sample": sample, "seed": seed,
+                            "per-page": PER_PAGE, "page": page})
+                population = population or data["meta"].get("count")
+                if not data["results"]:
+                    break
+                for w in data["results"]:
+                    f.write(json.dumps(w) + "\n")
+                    n += 1
+                page += 1
         else:
             cursor = "*"
             while cursor:
-                data = get({"filter": flt, "cursor": cursor, "per-page": 200})
+                data = get({"filter": flt, "cursor": cursor, "per-page": PER_PAGE})
+                population = population or data["meta"].get("count")
                 for w in data["results"]:
                     f.write(json.dumps(w) + "\n")
                     n += 1
                 cursor = data["meta"].get("next_cursor")
-                time.sleep(0.2)
+                time.sleep(0.1)
+    if sample:  # the sampled population size is the count without sampling
+        population = get({"filter": flt, "per-page": 1})["meta"]["count"]
     tmp.rename(out)
-    print(f"{query:12s} {year}: {n:>6,} works")
+    log_population(query, year, population or 0, n, sample, seed)
+    print(f"{query:18s} {year}: {n:>6,} works (population {population:,})")
     return out
 
 
@@ -146,12 +183,13 @@ def flatten(w: dict, query: str) -> dict:
     }
 
 
-def build_table(sample: bool) -> pd.DataFrame:
+def build_table(sample_run: int | None, queries: list[str], years: list[int]) -> pd.DataFrame:
     rows = []
-    suffix = "_sample.jsonl.gz" if sample else ".jsonl.gz"
-    for query in QUERIES:
-        for path in sorted((RAW / query).glob(f"*{suffix}")):
-            if not sample and path.name.endswith("_sample.jsonl.gz"):
+    for query in queries:
+        is_sample = bool(sample_run) or query in SAMPLE_ONLY
+        for year in years:
+            path = raw_path(query, year, is_sample)
+            if not path.exists():
                 continue
             with gzip.open(path, "rt", encoding="utf-8") as f:
                 rows += [flatten(json.loads(line), query) for line in f]
@@ -181,11 +219,12 @@ def main() -> None:
     for query in a.queries:
         for year in a.years:
             if query in SAMPLE_ONLY:  # always a fixed random sample, even in --full
-                harvest_year(query, year, SAMPLE_ONLY[query], a.seed)
+                size = min(a.sample, SAMPLE_ONLY[query]) if a.sample else SAMPLE_ONLY[query]
+                harvest_year(query, year, size, a.seed)
             else:
                 harvest_year(query, year, a.sample, a.seed)
 
-    df = build_table(sample=bool(a.sample))
+    df = build_table(a.sample, a.queries, a.years)
     out = OUT.with_name("candidates_sample.parquet") if a.sample else OUT
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(out, index=False)

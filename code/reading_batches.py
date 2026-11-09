@@ -9,7 +9,10 @@ Usage:
 """
 
 import argparse
+import datetime as dt
+import hashlib
 import json
+import re
 import sys
 
 import pandas as pd
@@ -18,21 +21,40 @@ import config
 
 READ = config.DATA / "reading"
 BATCH_SIZE = 40
-MAX_WINDOWS = 8  # per paper, body and acknowledgements first (as in the pilot)
+MAX_WINDOWS = 8  # per paper, best evidence first
+SKILL = config.ROOT / "skills" / "aws-paper-reader" / "SKILL.md"
+STRONG = re.compile(r"(?i:[a-z]{1,4}\d[a-z]{0,4}\.\d{0,3}x?large)|s3://|credit|Open Data|grant|"
+                    r"supported by|thank|SageMaker|Bedrock|Braket|EC2", re.I)
+SECTION_RANK = {"acknowledgements": 0, "body": 1, "after_references": 1, "references_uncertain": 2,
+                "references": 3}
+
+
+def manifest(kind: str) -> dict:
+    return {"kind": kind, "method_version": config.METHOD_VERSION,
+            "skill_sha256": hashlib.sha256(SKILL.read_bytes()).hexdigest(),
+            "created": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
 
 
 def make(stem: str) -> None:
     m = pd.read_parquet(config.DATA / "interim" / f"mentions_{stem}.parquet")
     c = pd.read_parquet(config.DATA / "interim" / f"{stem}.parquet")
-    m = m[~m.is_mturk | m.openalex_id.isin(m.loc[~m.is_mturk, "openalex_id"])]
-    order = {"body": 0, "acknowledgements": 1, "references": 2}
-    m = m.assign(o=m.section.map(order)).sort_values(["openalex_id", "o", "char_pos"])
+    aws = m[~m.is_mturk]
+    # MTurk windows only for papers that also mention AWS, and never twice the same passage.
+    mt = m[m.is_mturk & m.openalex_id.isin(aws.openalex_id)]
+    near = mt.merge(aws[["openalex_id", "char_pos"]], on="openalex_id", suffixes=("", "_a"))
+    dup = near.loc[(near.char_pos - near.char_pos_a).abs() < 700, "mention_id"]
+    m = pd.concat([aws, mt[~mt.mention_id.isin(dup)]])
+    # Best evidence first: acknowledgements, strong terms, body; false friends and references last.
+    m = m.assign(
+        o1=m.section.map(SECTION_RANK).fillna(1) + 2 * m.false_friend_hint.astype(int),
+        o2=~m.window.str.contains(STRONG),
+    ).sort_values(["openalex_id", "o1", "o2", "char_pos"])
 
     cards = []
     meta = c.set_index("openalex_id")
     for oid, g in m.groupby("openalex_id", sort=True):
         body = g[g.section != "references"]
-        if body.empty:  # only in references: no AI reading needed (label N by rule)
+        if body.empty:  # only in the reference list: not read by AI (label "only in references")
             continue
         g = pd.concat([body, g[g.section == "references"].head(1)]).head(MAX_WINDOWS)
         cards.append({
@@ -49,12 +71,18 @@ def make(stem: str) -> None:
         with (out / f"batch_{i // BATCH_SIZE:04d}.jsonl").open("w", encoding="utf-8") as f:
             for card in cards[i:i + BATCH_SIZE]:
                 f.write(json.dumps(card, ensure_ascii=False) + "\n")
+    (out / "manifest.json").write_text(json.dumps(manifest("batches"), indent=1))
     print(f"{len(cards)} papers -> {(len(cards) - 1) // BATCH_SIZE + 1} batches in {out}")
 
 
 def load(stem: str) -> None:
     bdir, rdir = READ / "batches" / stem, READ / "results" / stem
     rows, problems = [], []
+    # Who / what produced the readings: written by the reader next to its results.
+    mf = rdir / "manifest.json"
+    meta = json.loads(mf.read_text()) if mf.exists() else {}
+    if not meta:
+        problems.append("results/manifest.json missing (method_version, model, date_read)")
     for bf in sorted(bdir.glob("batch_*.jsonl")):
         cards = [json.loads(line) for line in bf.open(encoding="utf-8")]
         rf = rdir / bf.name
@@ -70,7 +98,9 @@ def load(stem: str) -> None:
             ev = " ".join((r.get("evidence_sentence") or "").split())
             if ev and ev not in texts:
                 problems.append(f"{card['openalex_id']}: evidence sentence not verbatim")
-            rows.append({**r, "reading_batch": bf.name, "method_version": config.METHOD_VERSION})
+            rows.append({**r, "reading_batch": bf.name,
+                         "method_version": meta.get("method_version"),
+                         "reader_model": meta.get("model"), "date_read": meta.get("date_read")})
     df = pd.DataFrame(rows)
     out = READ / f"readings_{stem}.parquet"
     if not df.empty:

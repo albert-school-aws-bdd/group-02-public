@@ -111,6 +111,9 @@ Write `data/reading/results/<stem>/batch_NNNN.jsonl` (same `<stem>` and file nam
  "cloud": true, "hpc": false, "limit": false, "mturk": false}
 ```
 
+Also write (or update) `data/reading/results/<stem>/manifest.json` with
+`{"kind": "results", "method_version": "<from the title of this file>", "model": "<exact model name>", "date_read": "<YYYY-MM-DD>"}`.
+
 Check at the end: the number of output lines equals the number of papers in the batch, and every
 `evidence_sentence` appears verbatim in one of that paper's windows.
 

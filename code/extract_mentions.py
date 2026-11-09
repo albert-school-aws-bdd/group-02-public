@@ -2,7 +2,8 @@
 
 For each work with a full text, every AWS hit gets a window of 350 characters
 on each side (hits closer than 250 characters are merged). Each window is
-tagged with its section (body / acknowledgements / references), the term that
+tagged with its section (body / acknowledgements / references / references_uncertain /
+after_references), the term that
 matched, and a false-friend hint. Mechanical Turk hits go to their own rows
 (is_mturk = True) and never count as AWS. Generic cloud / HPC / compute-limit
 keywords (the "second signal") are flagged per work, separately.
@@ -26,7 +27,7 @@ import pandas as pd
 import config
 
 TEXT_DIR = config.DATA / "raw" / "text"
-WINDOW, MERGE = 350, 250
+WINDOW, MERGE = 350, 700  # merge hits whose windows would overlap
 
 SERVICES = (
     r"EC2|S3 bucket|Simple Storage Service|Elastic Compute Cloud|SageMaker|Bedrock|Braket|Fargate|"
@@ -34,22 +35,31 @@ SERVICES = (
     r"Comprehend|Textract|Transcribe|Polly|Translate|Lex|QuickSight|Glue|Batch|ParallelCluster|"
     r"Greengrass|IoT Core|CloudFront|RDS|Aurora|SQS|SNS|Step Functions|Lightsail|Elastic Beanstalk|"
     r"OpenSearch|Elasticsearch Service|HealthOmics|Nova|Titan|ECS|EKS|Cognito|API Gateway|"
-    r"Machine Learning|Mechanical Turk"
-)
+    r"Machine Learning"
+)  # Mechanical Turk is deliberately NOT here: it never counts as AWS (own MTURK_RE rows)
 AWS_RE = re.compile(
-    r"Amazon Web Services|\bAWS\b|\bAmazon (?:" + SERVICES + r")\b|\bAWS (?:" + SERVICES + r")\b|"
+    r"Amazon Web Services|\b(?i:aws)\b|\bAmazon (?:" + SERVICES + r")\b|\bAWS (?:" + SERVICES + r")\b|"
     r"\bEC2\b|\bSageMaker\b|Registry of Open Data|opendata\.aws|\bs3://[\w.\-/]+|"
-    r"\b[a-z]\d[a-z]{0,3}\.(?:\d{0,2}x?large|metal|medium|small|micro|nano)\b|"
+    r"\b(?i:[a-z]{1,4}\d[a-z]{0,4}(?:-flex)?\.(?:\d{0,3}x?large|metal|medium|small|micro|nano))\b|"
     r"Open Data Sponsorship|Amazon Research Award",
 )
 MTURK_RE = re.compile(r"Mechanical Turk|\bMTurk\b", re.I)
+# Checked only within FF_RADIUS characters of the AWS hit (a whole window is too wide:
+# it once hid a real c5.18xlarge instance).
+FF_RADIUS = 60
 FALSE_FRIEND_RE = re.compile(
-    r"weather station|American Welding Society|AWS\s?[A-D]\d|welding|alcohol withdrawal|"
-    r"acute withdrawal|wind speed|meteorolog|Amazon (?:rainforest|basin|river|forest)",
+    r"weather station|weather system|American Welding Society|AWS\s?[A-D]\s?\d|welding|"
+    r"alcohol withdrawal|acute withdrawal|wind speed|meteorolog|who stutter|FluencyBank|"
+    r"Attitudes Toward Women|available water|water storage|AWS \(%\)|"
+    r"Amazon (?:rainforest|basin|river|forest)",
     re.I,
 )
 REF_HEAD = re.compile(r"^\W*(?:\d+\.?\s*)?(References|Bibliography|Literature Cited|Works Cited)\W*$",
                       re.I | re.M)
+# A heading after the reference list ends it (appendices, late acknowledgements, funding).
+AFTER_REF_HEAD = re.compile(r"^\W*(?:[A-Z\d]+\.?\s*)?(Appendix|Appendices|Supplementary|Supporting Information|"
+                            r"Acknowledge?ments?|Funding|Data availability|Code availability)\b", re.I | re.M)
+BIB_CUES = re.compile(r"\[\d+\]|et al\.|doi\.org|doi:|\(\d{4}\)|\b(?:19|20)\d{2}[a-z]?\.|pp\. ?\d|vol\. ?\d", re.I)
 ACK_HEAD = re.compile(r"^\W*(?:\d+\.?\s*)?(Acknowledge?ments?|Funding|Financial support)\b",
                       re.I | re.M)
 
@@ -69,29 +79,59 @@ CLOUD_RE = re.compile(r"cloud computing|cloud infrastructure|scalable computing|
                       r"distributed computing|on-demand computing|virtual machines?|Kubernetes|"
                       r"big data processing|data-intensive computing", re.I)
 HPC_RE = re.compile(r"\bHPC\b|high[- ]performance computing|supercomputer|compute cluster|GPU cluster|"
-                    r"\bSlurm\b|\bMPI\b|national (?:computing|supercomputing) cent", re.I)
+                    r"\bSlurm\b|(?<!Max Planck )(?<!Planck )\bMPI\b(?! (?:for|für)\b)|"
+                    r"national (?:computing|supercomputing) cent", re.I)
 LIMIT_RE = re.compile(r"computational bottleneck|limited computational resources|compute[- ]limited|"
                       r"resource constraints|could not scale|insufficient (?:memory|GPU)|"
                       r"prohibitive (?:runtime|computational)|due to (?:limited )?computational", re.I)
 
 
-def section_cuts(text: str) -> tuple[int, int]:
+def normalise(text: str) -> str:
+    """Undo PDF line-break hyphenation ("Ama-\nzon") and collapse line breaks inside sentences."""
+    text = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", text)
+    return text
+
+
+def section_zones(text: str) -> list[tuple[int, int, str]]:
+    """Return (start, end, section) zones: body, acknowledgements, references, after_references."""
+    n = len(text)
     refs = [m.start() for m in REF_HEAD.finditer(text)]
-    ref_start = refs[-1] if refs and refs[-1] > len(text) * 0.4 else len(text)
+    ref_start = refs[-1] if refs and refs[-1] > n * 0.4 else n
+    ref_end = n
+    if ref_start < n:
+        after = [m.start() for m in AFTER_REF_HEAD.finditer(text, ref_start + 20)]
+        ref_end = after[0] if after else n
     acks = [m.start() for m in ACK_HEAD.finditer(text) if m.start() < ref_start]
-    ack_start = acks[-1] if acks and acks[-1] > len(text) * 0.3 else ref_start
-    return ack_start, ref_start
+    ack_start = acks[-1] if acks and acks[-1] > n * 0.3 else ref_start
+    zones = [(0, ack_start, "body"), (ack_start, ref_start, "acknowledgements"),
+             (ref_start, ref_end, "references"), (ref_end, n, "after_references")]
+    return [z for z in zones if z[1] > z[0]]
 
 
-def windows(text: str, regex: re.Pattern) -> list[tuple[int, int, list[str]]]:
+def section_of(pos: int, zones, text: str, hit_start: int, hit_end: int) -> str:
+    sec = next((z[2] for z in zones if z[0] <= pos < z[1]), "body")
+    if sec == "references":  # a caption or footnote inside the reference zone has no bibliographic cues
+        local = text[max(0, hit_start - 150):hit_end + 150]
+        if len(BIB_CUES.findall(local)) < 2:
+            sec = "references_uncertain"
+    return sec
+
+
+def windows(text: str, regex: re.Pattern) -> list[tuple[int, int, list[str], list[tuple[int, int]]]]:
     spans = []
     for m in regex.finditer(text):
         if spans and m.start() - spans[-1][1] < MERGE:
             spans[-1][1] = m.end()
             spans[-1][2].append(m.group(0))
+            spans[-1][3].append((m.start(), m.end()))
         else:
-            spans.append([m.start(), m.end(), [m.group(0)]])
-    return [(max(0, s - WINDOW), min(len(text), e + WINDOW), terms) for s, e, terms in spans]
+            spans.append([m.start(), m.end(), [m.group(0)], [(m.start(), m.end())]])
+    return [(max(0, s - WINDOW), min(len(text), e + WINDOW), terms, hits) for s, e, terms, hits in spans]
+
+
+def near_false_friend(text: str, hits: list[tuple[int, int]]) -> bool:
+    """True only if EVERY hit of the window sits next to a false-friend cue."""
+    return all(FALSE_FRIEND_RE.search(text[max(0, a - FF_RADIUS):b + FF_RADIUS]) for a, b in hits)
 
 
 def rules_class(body_text: str) -> tuple[str, str]:
@@ -107,33 +147,32 @@ def rules_class(body_text: str) -> tuple[str, str]:
 
 
 def process(oid: str) -> tuple[list[dict], dict]:
-    path = TEXT_DIR / f"{oid}.txt.gz"
-    with gzip.open(path, "rt", encoding="utf-8") as f:
-        text = f.read()
-    ack_start, ref_start = section_cuts(text)
+    with gzip.open(TEXT_DIR / f"{oid}.txt.gz", "rt", encoding="utf-8") as f:
+        text = normalise(f.read())
+    zones = section_zones(text)
     rows = []
     for kind, regex in (("aws", AWS_RE), ("mturk", MTURK_RE)):
-        for i, (s, e, terms) in enumerate(windows(text, regex)):
-            sec = "references" if s >= ref_start else "acknowledgements" if s >= ack_start else "body"
-            snippet = re.sub(r"\s+", " ", text[s:e]).strip()
+        for i, (s, e, terms, hits) in enumerate(windows(text, regex)):
+            sec = section_of(hits[0][0], zones, text, hits[0][0], hits[-1][1])
             rows.append({
                 "openalex_id": oid,
                 "mention_id": f"{oid}-{kind}-{i}",
                 "section": sec,
                 "char_pos": s,
                 "matched_terms": "; ".join(dict.fromkeys(terms)),
-                "window": snippet,
-                "false_friend_hint": bool(FALSE_FRIEND_RE.search(snippet)),
+                "window": re.sub(r"\s+", " ", text[s:e]).strip(),
+                "false_friend_hint": near_false_friend(text, hits) if kind == "aws" else False,
                 "is_mturk": kind == "mturk",
             })
     aws_rows = [r for r in rows if not r["is_mturk"]]
-    body = " ".join(r["window"] for r in aws_rows if r["section"] != "references" and not r["false_friend_hint"])
+    readable = [r for r in aws_rows if r["section"] != "references"]
+    body = " ".join(r["window"] for r in readable if not r["false_friend_hint"])
     cls, conf = rules_class(body) if body else ("not_in_body" if aws_rows else "no_aws_hit", None)
-    main_text = text[:ref_start]
+    main_text = text[:next((z[0] for z in zones if z[2] == "references"), len(text))]
     summary = {
         "openalex_id": oid,
-        "n_aws_windows_body": sum(r["section"] != "references" for r in aws_rows),
-        "n_aws_windows_refs": sum(r["section"] == "references" for r in aws_rows),
+        "n_aws_windows_body": len(readable),
+        "n_aws_windows_refs": len(aws_rows) - len(readable),
         "n_false_friend_windows": sum(r["false_friend_hint"] for r in aws_rows),
         "n_mturk_windows": sum(r["is_mturk"] for r in rows),
         "rules_class": cls,
@@ -151,7 +190,7 @@ def main() -> None:
     a = p.parse_args()
     stem = a.input.rsplit("/", 1)[-1].replace(".parquet", "")
     status = pd.read_parquet(config.DATA / "interim" / f"fetch_status_{stem}.parquet")
-    ok = status.loc[status.status == "ok", "openalex_id"]
+    ok = status.loc[status.status.isin(["ok", "text_without_aws"]), "openalex_id"]
 
     mentions, summaries = [], []
     for oid in ok:

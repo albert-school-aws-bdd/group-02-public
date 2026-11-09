@@ -1,33 +1,45 @@
-"""Step 2: get the open full text of each candidate.
+"""Step 2: get the open full text of each candidate, legally and politely.
 
-Order of sources for one work (first that succeeds wins):
-  1. Europe PMC full-text XML (if the work has a PMCID)
-  2. arXiv PDF via arxiv.org/pdf (allowed by robots.txt, 15 s Crawl-delay honoured)
-  3. Open-access PDF links listed by OpenAlex (up to 3)
-  4. Unpaywall best open-access PDF (by DOI)
+Sources tried for one work, in order (first text that really mentions AWS/Amazon wins):
+  1. Europe PMC full-text XML (PMCID from OpenAlex, or looked up by DOI in Europe PMC)
+  2. Open-access PDF links listed by OpenAlex (up to 3)
+  3. Unpaywall: every open-access PDF location (by DOI)
+  4. Semantic Scholar openAccessPdf (by DOI)
+  5. Landing pages (OpenAlex locations): the citation_pdf_url meta tag, if robots allow
+  6. arXiv PDF via arxiv.org/pdf — last, in its own single-thread queue (15 s Crawl-delay)
 
-Politeness: honest User-Agent with a contact e-mail, robots.txt respected,
-one request at a time per domain with a pause, many domains in parallel.
-PDFs are never written to disk; only the extracted plain text is cached
-locally in data/raw/text/ (not versioned, never shared).
+Politeness and rules:
+  - honest User-Agent with a contact e-mail;
+  - robots.txt checked for EVERY host, including each redirect hop; Crawl-delay honoured;
+    robots.txt unreachable or 5xx = everything disallowed (RFC 9309), 4xx = no restrictions;
+  - one request at a time per host, many hosts in parallel; 403/202 anti-bot pages are not retried;
+  - PDFs are never written to disk. Only the extracted plain text is cached locally in
+    data/raw/text/ (not versioned, never shared, deleted after the challenge).
+
+Provenance: every attempt outcome is appended to data/interim/fetch_log.jsonl
+(openalex_id, status, source, url, date_read, sha256, n_chars, reasons). The log is the
+source of truth: a re-run skips works already logged and never loses where a text came from.
 
 Usage:
-    python code/fetch_text.py --input data/interim/candidates_sample.parquet
+    python code/fetch_text.py --input data/interim/candidates_sample.parquet [--retry-failed]
 Output:
-    data/interim/fetch_status_<input stem>.parquet   one row per work
+    data/interim/fetch_status_<input stem>.parquet   (latest log entry per work in the input)
 """
 
 import argparse
+import datetime as dt
 import gzip
-import io
+import hashlib
+import html
 import json
+import queue
 import re
 import threading
 import time
 import urllib.robotparser
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from urllib.parse import urlparse
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import quote, urljoin, urlparse
 
 import pandas as pd
 import pymupdf
@@ -36,53 +48,88 @@ import requests
 import config
 
 TEXT_DIR = config.DATA / "raw" / "text"
+LOG = config.DATA / "interim" / "fetch_log.jsonl"
 MAX_BYTES = 30 * 1024 * 1024
 MIN_CHARS = 2000
-DELAY = defaultdict(lambda: 1.0, {"www.ebi.ac.uk": 0.15})  # raised by robots.txt Crawl-delay
+AWS_IN_TEXT = re.compile(r"\bAWS\b|Amazon", re.I)
+DELAY = defaultdict(lambda: 1.0, {"www.ebi.ac.uk": 0.15, "api.semanticscholar.org": 1.1})
 
 session = requests.Session()
 session.headers["User-Agent"] = config.USER_AGENT
-_domain_locks: dict[str, threading.Lock] = defaultdict(threading.Lock)
+_host_locks: dict[str, threading.Lock] = defaultdict(threading.Lock)
 _last_hit: dict[str, float] = defaultdict(float)
-_robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+_robots: dict[str, object] = {}
 _robots_lock = threading.Lock()
+_log_lock = threading.Lock()
 
 
-def allowed(url: str) -> bool:
-    host = urlparse(url).netloc
+# ---------------------------------------------------------------- politeness
+
+class _AllowAll:
+    def can_fetch(self, *_):
+        return True
+
+
+class _DenyAll:
+    def can_fetch(self, *_):
+        return False
+
+
+def robots_for(host: str):
     with _robots_lock:
-        if host not in _robots:
+        if host in _robots:
+            return _robots[host]
+    try:
+        r = session.get(f"https://{host}/robots.txt", timeout=20, allow_redirects=True)
+        if r.status_code == 200:
             rp = urllib.robotparser.RobotFileParser()
-            try:
-                r = session.get(f"https://{host}/robots.txt", timeout=15)
-                rp.parse(r.text.splitlines() if r.status_code == 200 else [])
-            except requests.RequestException:
-                rp.parse([])
-            _robots[host] = rp
+            rp.parse(r.text.splitlines())
             cd = rp.crawl_delay(config.USER_AGENT)
             if cd:
                 DELAY[host] = max(DELAY[host], float(cd))
-    return _robots[host].can_fetch(config.USER_AGENT, url)
+        elif 400 <= r.status_code < 500 and r.status_code != 429:
+            rp = _AllowAll()
+        else:
+            rp = _DenyAll()
+    except requests.RequestException:
+        rp = _DenyAll()
+    with _robots_lock:
+        _robots[host] = rp
+    return rp
 
 
-def polite_get(url: str, **kw) -> requests.Response | None:
-    host = urlparse(url).netloc
-    if not allowed(url):
-        return None
-    with _domain_locks[host]:  # one request at a time per domain
-        wait = DELAY[host] - (time.time() - _last_hit[host])
-        if wait > 0:
-            time.sleep(wait)
-        try:
-            r = session.get(url, timeout=60, stream=True, allow_redirects=True, **kw)
-            data = r.raw.read(MAX_BYTES + 1, decode_content=True)
-            r._content = data
-        except requests.RequestException:
-            r = None
-        finally:
-            _last_hit[host] = time.time()
-    return r
+def polite_get(url: str, max_hops: int = 6):
+    """GET with robots.txt + per-host pacing checked at every redirect hop.
+    Returns (response or None, reason)."""
+    for _ in range(max_hops):
+        host = urlparse(url).netloc
+        if not host:
+            return None, "bad_url"
+        if not robots_for(host).can_fetch(config.USER_AGENT, url):
+            return None, "robots_disallow"
+        with _host_locks[host]:
+            wait = DELAY[host] - (time.time() - _last_hit[host])
+            if wait > 0:
+                time.sleep(wait)
+            try:
+                r = session.get(url, timeout=60, stream=True, allow_redirects=False)
+                if r.is_redirect or r.is_permanent_redirect:
+                    nxt = urljoin(url, r.headers.get("Location", ""))
+                    r.close()
+                else:
+                    r._content = r.raw.read(MAX_BYTES + 1, decode_content=True)
+                    nxt = None
+            except requests.RequestException:
+                return None, "network_error"
+            finally:
+                _last_hit[host] = time.time()
+        if nxt is None:
+            return r, "ok"
+        url = nxt
+    return None, "too_many_redirects"
 
+
+# ---------------------------------------------------------------- text helpers
 
 def pdf_to_text(content: bytes) -> str:
     with pymupdf.open(stream=content, filetype="pdf") as doc:
@@ -94,9 +141,18 @@ def xml_to_text(xml: str) -> str:
     xml = re.sub(r"<title[^>]*>(.*?)</title>", r"\n\n## \1\n", xml, flags=re.S)
     xml = re.sub(r"<ack[^>]*>", "\n\n## Acknowledgements\n", xml)
     xml = re.sub(r"<ref-list[^>]*>", "\n\n## References\n", xml)
-    xml = re.sub(r"</(p|sec|ref)>", "\n", xml)
-    text = re.sub(r"<[^>]+>", " ", xml)
+    xml = re.sub(r"</(p|sec|ref|title)>", "\n", xml)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", xml))
     return re.sub(r"[ \t]+", " ", text)
+
+
+def _s(v):
+    return v if isinstance(v, str) and v else None
+
+
+def bare_doi(row) -> str | None:
+    d = _s(row.doi)
+    return d.replace("https://doi.org/", "") if d else None
 
 
 def arxiv_id(row) -> str | None:
@@ -108,9 +164,9 @@ def arxiv_id(row) -> str | None:
 
 
 def try_pdf(url: str):
-    r = polite_get(url)
+    r, why = polite_get(url)
     if r is None:
-        return None, "robots_disallow"
+        return None, why
     if r.status_code != 200:
         return None, f"http_{r.status_code}"
     if len(r.content) > MAX_BYTES:
@@ -123,94 +179,212 @@ def try_pdf(url: str):
         return None, "pdf_error"
 
 
-def _s(v):
-    return v if isinstance(v, str) and v else None
-
-
-def fetch_one(row) -> dict:
+def json_get(url: str) -> dict:
+    r, _ = polite_get(url)
+    if r is None or r.status_code != 200:
+        return {}
     try:
-        return _fetch_one(row)
-    except Exception as e:  # one bad record must never stop the run
-        return {"openalex_id": row.openalex_id, "status": "error", "text_source": None,
-                "text_url": None, "n_chars": 0, "reasons": repr(e)[:200]}
+        return json.loads(r.content)
+    except ValueError:
+        return {}
 
 
-def _fetch_one(row) -> dict:
-    out = TEXT_DIR / f"{row.openalex_id}.txt.gz"
-    if out.exists():
-        return {"openalex_id": row.openalex_id, "status": "ok", "text_source": "cache",
-                "text_url": None, "n_chars": None, "reasons": None}
-    attempts = []
-    if _s(row.pmcid):
-        pmc = row.pmcid.rsplit("/", 1)[-1]
-        if not pmc.upper().startswith("PMC"):
-            pmc = "PMC" + pmc
-        attempts.append(("europepmc", f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmc}/fullTextXML"))
-    aid = arxiv_id(row)
-    if aid:
-        attempts.append(("arxiv", f"https://arxiv.org/pdf/{aid}"))  # robots: /pdf allowed, 15 s delay
-    for u in json.loads(row.pdf_urls)[:3]:
-        if "arxiv.org" not in u:
-            attempts.append(("oa_pdf", u))
+# ---------------------------------------------------------------- sources (generators of (source, url, text, why))
 
-    reasons = []
-    for source, url in attempts:
-        if source == "europepmc":
-            r = polite_get(url)
-            if r is not None and r.status_code == 200 and b"<body" in r.content:
-                text, why = xml_to_text(r.content.decode("utf-8", "ignore")), "ok"
-            else:
-                text, why = None, "no_fulltext_xml"
-        else:
-            text, why = try_pdf(url)
-        if text and len(text) >= MIN_CHARS:
-            return save(row, text, source, url)
-        reasons.append(f"{source}:{why if text is None else 'too_short'}")
+def src_europepmc(row):
+    pmc = _s(row.pmcid)
+    if pmc:
+        pmc = pmc.rsplit("/", 1)[-1]
+        pmc = pmc if pmc.upper().startswith("PMC") else "PMC" + pmc
+    elif bare_doi(row):
+        hit = json_get("https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=lite"
+                       f"&query=DOI:%22{quote(bare_doi(row))}%22")
+        res = (hit.get("resultList") or {}).get("result") or []
+        pmc = next((x.get("pmcid") for x in res if x.get("pmcid") and x.get("inEPMC") == "Y"), None)
+    if not pmc:
+        return
+    url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmc}/fullTextXML"
+    r, why = polite_get(url)
+    if r is not None and r.status_code == 200 and b"<body" in r.content:
+        yield "europepmc", url, xml_to_text(r.content.decode("utf-8", "ignore")), "ok"
+    else:
+        yield "europepmc", url, None, "no_fulltext_xml" if r is not None else why
 
-    if _s(row.doi):  # last resort: Unpaywall
-        r = polite_get(f"https://api.unpaywall.org/v2/{row.doi.replace('https://doi.org/', '')}"
-                       f"?email={config.MAILTO}")
-        loc = (r.json().get("best_oa_location") or {}) if r is not None and r.status_code == 200 else {}
-        url = loc.get("url_for_pdf")
-        if url:
-            text, why = try_pdf(url)
-            if text and len(text) >= MIN_CHARS:
-                return save(row, text, "unpaywall", url)
-            reasons.append(f"unpaywall:{why}")
-        else:
-            reasons.append("unpaywall:no_pdf")
 
-    status = "no_open_fulltext" if not attempts and "unpaywall:no_pdf" in reasons else "download_failed"
-    return {"openalex_id": row.openalex_id, "status": status, "text_source": None,
-            "text_url": None, "n_chars": 0, "reasons": "; ".join(reasons)}
+def src_openalex_pdfs(row):
+    for u in [u for u in json.loads(row.pdf_urls) if "arxiv.org" not in u][:3]:
+        yield ("oa_pdf", u, *try_pdf(u))
+
+
+def src_unpaywall(row):
+    doi = bare_doi(row)
+    if not doi:
+        return
+    data = json_get(f"https://api.unpaywall.org/v2/{quote(doi)}?email={config.MAILTO}")
+    seen = set(json.loads(row.pdf_urls))
+    for loc in data.get("oa_locations") or []:
+        u = loc.get("url_for_pdf")
+        if u and u not in seen and "arxiv.org" not in u:
+            seen.add(u)
+            yield ("unpaywall", u, *try_pdf(u))
+
+
+def src_semantic_scholar(row):
+    doi = bare_doi(row)
+    if not doi:
+        return
+    data = json_get(f"https://api.semanticscholar.org/graph/v1/paper/DOI:{quote(doi)}?fields=openAccessPdf")
+    u = (data.get("openAccessPdf") or {}).get("url")
+    if u and "arxiv.org" not in u and "doi.org" not in u:
+        yield ("semantic_scholar", u, *try_pdf(u))
+
+
+META_PDF = re.compile(r'<meta[^>]+name=["\']citation_pdf_url["\'][^>]+content=["\']([^"\']+)', re.I)
+
+
+def src_landing_pages(row):
+    for u in json.loads(row.landing_urls)[:2]:
+        if "arxiv.org" in u:
+            continue
+        r, _ = polite_get(u)
+        if r is None or r.status_code != 200:
+            continue
+        m = META_PDF.search(r.content[:300_000].decode("utf-8", "ignore"))
+        if m:
+            pdf = urljoin(u, html.unescape(m.group(1)))
+            if "arxiv.org" not in pdf:
+                yield ("landing_pdf", pdf, *try_pdf(pdf))
+
+
+SOURCES = [src_europepmc, src_openalex_pdfs, src_unpaywall, src_semantic_scholar, src_landing_pages]
+
+
+# ---------------------------------------------------------------- one work
+
+def accept(text) -> bool:
+    return bool(text) and len(text) >= MIN_CHARS
 
 
 def save(row, text, source, url) -> dict:
     TEXT_DIR.mkdir(parents=True, exist_ok=True)
     with gzip.open(TEXT_DIR / f"{row.openalex_id}.txt.gz", "wt", encoding="utf-8") as f:
         f.write(text)
-    return {"openalex_id": row.openalex_id, "status": "ok", "text_source": source,
-            "text_url": url, "n_chars": len(text), "reasons": None}
+    return entry(row, "ok", source, url, text=text)
+
+
+def entry(row, status, source=None, url=None, reasons=None, text=None) -> dict:
+    return {
+        "openalex_id": row.openalex_id, "status": status, "text_source": source, "text_url": url,
+        "date_read": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest() if text else None,
+        "n_chars": len(text) if text else 0, "reasons": reasons, "method_version": config.METHOD_VERSION,
+    }
+
+
+def fetch_main(row, arxiv_q) -> dict | None:
+    """All sources except arXiv. Returns a log entry, or None if the work went to the arXiv queue."""
+    reasons, fallback = [], None
+    for src in SOURCES:
+        for source, url, text, why in src(row):
+            if accept(text) and AWS_IN_TEXT.search(text):
+                return save(row, text, source, url)
+            if accept(text):
+                fallback = fallback or (source, url, text)
+                reasons.append(f"{source}:no_aws_in_text")
+            else:
+                reasons.append(f"{source}:{why if text is None else 'too_short'}")
+    aid = arxiv_id(row)
+    if aid:
+        arxiv_q.put((row, aid, reasons, fallback))
+        return None
+    return finish_failed(row, reasons, fallback)
+
+
+def finish_failed(row, reasons, fallback) -> dict:
+    if fallback:  # a real text was read but it never names AWS / Amazon (e.g. stemming match)
+        source, url, text = fallback
+        e = save(row, text, source, url)
+        e["status"], e["reasons"] = "text_without_aws", "; ".join(reasons)
+        return e
+    status = "no_open_fulltext" if not reasons or all(r.endswith("no_pdf") for r in reasons) \
+        else "download_failed"
+    return entry(row, status, reasons="; ".join(reasons) or "no_open_location")
+
+
+def fetch_arxiv(row, aid, reasons, fallback) -> dict:
+    url = f"https://arxiv.org/pdf/{aid}"
+    text, why = try_pdf(url)
+    if accept(text) and AWS_IN_TEXT.search(text):
+        return save(row, text, "arxiv", url)
+    reasons.append(f"arxiv:{why if text is None else 'no_aws_in_text'}")
+    return finish_failed(row, reasons, fallback or ((("arxiv", url, text)) if accept(text) else None))
+
+
+# ---------------------------------------------------------------- run
+
+def write_log(e: dict) -> None:
+    with _log_lock, LOG.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(e) + "\n")
+
+
+def read_log() -> pd.DataFrame:
+    if not LOG.exists():
+        return pd.DataFrame(columns=["openalex_id", "status"])
+    return pd.DataFrame([json.loads(x) for x in LOG.open(encoding="utf-8") if x.strip()])
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", required=True)
     p.add_argument("--workers", type=int, default=16)
+    p.add_argument("--retry-failed", action="store_true", help="retry works whose last status is not ok")
     a = p.parse_args()
 
     df = pd.read_parquet(a.input)
-    results = []
+    log = read_log()
+    if len(log):
+        last = log.drop_duplicates("openalex_id", keep="last").set_index("openalex_id").status
+        done = set(last.index) if not a.retry_failed else set(last[last == "ok"].index)
+        df = df[~df.openalex_id.isin(done)]
+    print(f"{len(df):,} works to fetch")
+
+    arxiv_q: queue.Queue = queue.Queue()
+    stop = threading.Event()
+
+    def arxiv_worker():  # single thread: arXiv asks for one connection and 15 s between requests
+        while not (stop.is_set() and arxiv_q.empty()):
+            try:
+                item = arxiv_q.get(timeout=2)
+            except queue.Empty:
+                continue
+            try:
+                write_log(fetch_arxiv(*item))
+            except Exception as e:
+                write_log(entry(item[0], "error", reasons=repr(e)[:200]))
+
+    t = threading.Thread(target=arxiv_worker, daemon=True)
+    t.start()
+
+    def job(row):
+        try:
+            e = fetch_main(row, arxiv_q)
+        except Exception as ex:  # one bad record must never stop the run
+            e = entry(row, "error", reasons=repr(ex)[:200])
+        if e:
+            write_log(e)
+
     with ThreadPoolExecutor(a.workers) as pool:
-        futures = [pool.submit(fetch_one, row) for row in df.itertuples()]
-        for i, fut in enumerate(as_completed(futures), 1):
-            results.append(fut.result())
-            if i % 25 == 0:
-                print(f"{i}/{len(df)}")
-    res = pd.DataFrame(results)
+        for i, _ in enumerate(pool.map(job, df.itertuples()), 1):
+            if i % 100 == 0:
+                print(f"{i:,}/{len(df):,} main sources done, {arxiv_q.qsize():,} waiting for arXiv", flush=True)
+    stop.set()
+    t.join()
+
     stem = a.input.rsplit("/", 1)[-1].replace(".parquet", "")
-    out = config.DATA / "interim" / f"fetch_status_{stem}.parquet"
-    res.to_parquet(out, index=False)
+    ids = set(pd.read_parquet(a.input).openalex_id)
+    res = read_log().drop_duplicates("openalex_id", keep="last")
+    res = res[res.openalex_id.isin(ids)]
+    res.to_parquet(config.DATA / "interim" / f"fetch_status_{stem}.parquet", index=False)
     print(res.status.value_counts().to_string())
     print(res.text_source.value_counts().to_string())
 
