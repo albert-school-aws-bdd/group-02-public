@@ -5,12 +5,14 @@ import Link from "next/link";
 import { fmt, type Paper } from "@/lib/explore";
 import { toggleSaved, useSaved } from "@/lib/saved";
 import { CatTags, ConfBadge } from "./PaperPanel";
+import { useT } from "@/lib/i18n/react";
 import { Empty, Evidence, type Ctx } from "./ui";
 
 const PAGE = 20;
 type Sort = "new" | "old" | "az";
 
 export function PaperRow({ p, open, saved }: { p: Paper; open: (id: string) => void; saved: boolean }) {
+  const t = useT();
   return (
     <li className="pr">
       <span className="pr-y">{p.y}</span>
@@ -32,9 +34,9 @@ export function PaperRow({ p, open, saved }: { p: Paper; open: (id: string) => v
         className="save-btn pr-s"
         aria-pressed={saved}
         onClick={() => toggleSaved({ id: p.id, t: p.t, y: p.y, link: p.link })}
-        aria-label={`${saved ? "Remove from saved" : "Save"}: ${p.t}`}
+        aria-label={t(saved ? "Remove from saved: {title}" : "Save: {title}", { title: p.t })}
       >
-        {saved ? "Saved" : "Save"}
+        {saved ? t("Saved") : t("Save")}
       </button>
     </li>
   );
@@ -44,6 +46,7 @@ const CONF_RANK: Record<string, number> = { High: 0, Medium: 1, Low: 2 };
 
 /** The ten most reliable matching papers (highest confidence, then newest), with a link to the full list. */
 export function TopPapers({ ctx, seeAll }: { ctx: Ctx; seeAll: string }) {
+  const t = useT();
   const saved = useSaved();
   const ids = useMemo(() => new Set(saved.map((x) => x.id)), [saved]);
   const top = useMemo(
@@ -54,9 +57,9 @@ export function TopPapers({ ctx, seeAll }: { ctx: Ctx; seeAll: string }) {
   return (
     <section className="top" aria-labelledby="top-t">
       <h2 id="top-t" className="top-t">
-        Papers behind these numbers
+        {t("Papers behind these numbers")}
       </h2>
-      <p className="blk-note">The {top.length === 1 ? "paper" : `${top.length} papers`} with the highest confidence, newest first. Open one to read the sentence that proves it.</p>
+      <p className="blk-note">{top.length === 1 ? t("The paper with the highest confidence. Open it to read the sentence that proves it.") : t("The {n} papers with the highest confidence, newest first. Open one to read the sentence that proves it.", { n: top.length })}</p>
       <ol className="plist">
         {top.map((p) => (
           <PaperRow key={p.id} p={p} open={ctx.open} saved={ids.has(p.id)} />
@@ -64,7 +67,7 @@ export function TopPapers({ ctx, seeAll }: { ctx: Ctx; seeAll: string }) {
       </ol>
       <p className="top-more">
         <Link className="btn-s" href={seeAll}>
-          See all {fmt(ctx.fp.length)} matching papers
+          {t("See all {n} matching papers", { n: fmt(ctx.fp.length) })}
         </Link>
       </p>
     </section>
@@ -72,6 +75,7 @@ export function TopPapers({ ctx, seeAll }: { ctx: Ctx; seeAll: string }) {
 }
 
 export default function Explorer({ ctx }: { ctx: Ctx }) {
+  const t = useT();
   const { fp, f, open, set } = ctx;
   const saved = useSaved();
   const savedIds = useMemo(() => new Set(saved.map((p) => p.id)), [saved]);
@@ -107,23 +111,23 @@ export default function Explorer({ ctx }: { ctx: Ctx }) {
 
   return (
     <section id="explorer" className="sec is-in">
-      <p className="sec-take">{fmt(fp.length)} papers match the filters. Open one to read the sentence that proves it.</p>
+      <p className="sec-take">{t("{n} papers match the filters. Open one to read the sentence that proves it.", { n: fmt(fp.length) })}</p>
       <div ref={topRef} className="ex-tools">
         <div className="ex-search">
           <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true">
             <circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" strokeWidth="1.5" fill="none" />
             <path d="M11.5 11.5L16 16" stroke="currentColor" strokeWidth="1.5" />
           </svg>
-          <input id="paper-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search title, evidence, author, venue, service" aria-label="Search the papers" />
+          <input id="paper-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Search title, evidence, author, venue, service")} aria-label={t("Search the papers")} />
         </div>
-        <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-          <option value="new">Newest first</option>
-          <option value="old">Oldest first</option>
-          <option value="az">Title, A to Z</option>
+        <select aria-label={t("Sort")} value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+          <option value="new">{t("Newest first")}</option>
+          <option value="old">{t("Oldest first")}</option>
+          <option value="az">{t("Title, A to Z")}</option>
         </select>
       </div>
       {!slice.length ? (
-        <Empty>No paper matches. Remove a filter or change the search text.</Empty>
+        <Empty>{t("No paper matches. Remove a filter or change the search text.")}</Empty>
       ) : (
         <ol className="plist" start={cur * PAGE + 1}>
           {slice.map((p) => (
@@ -132,15 +136,15 @@ export default function Explorer({ ctx }: { ctx: Ctx }) {
         </ol>
       )}
       {sorted.length > PAGE ? (
-        <nav className="pager" aria-label="Pages">
+        <nav className="pager" aria-label={t("Pages")}>
           <button type="button" className="btn-s" disabled={cur === 0} onClick={() => go(cur - 1)}>
-            Previous
+            {t("Previous")}
           </button>
           <span className="pager-n">
-            {fmt(cur * PAGE + 1)} to {fmt(Math.min(sorted.length, cur * PAGE + PAGE))} of {fmt(sorted.length)}
+            {t("{a} to {b} of {c}", { a: fmt(cur * PAGE + 1), b: fmt(Math.min(sorted.length, cur * PAGE + PAGE)), c: fmt(sorted.length) })}
           </span>
           <button type="button" className="btn-s" disabled={cur >= pages - 1} onClick={() => go(cur + 1)}>
-            Next
+            {t("Next")}
           </button>
         </nav>
       ) : null}

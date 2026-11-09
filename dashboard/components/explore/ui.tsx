@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { fmt } from "@/lib/explore";
+import { useT } from "@/lib/i18n/react";
 import { downloadChart } from "@/lib/chartdl";
 import { isScored, type Gold } from "@/lib/gold";
 import { termRegex } from "@/lib/explore";
@@ -34,6 +35,7 @@ export const useChartMeta = () => useContext(ChartMetaCtx);
 
 /** "Download PNG / SVG" control for one chart; the picture holds the chart title, the active filters and the source line. */
 export function DownloadControl({ target, title }: { target: React.RefObject<HTMLElement | null>; title: string }) {
+  const t = useT();
   const meta = useChartMeta();
   const [state, setState] = useState<"" | "busy" | "fail">("");
   if (!meta) return null;
@@ -49,18 +51,18 @@ export function DownloadControl({ target, title }: { target: React.RefObject<HTM
     }
   };
   return (
-    <span className="dl" role="group" aria-label={`Download the chart: ${title}`} data-nodl="">
+    <span className="dl" role="group" aria-label={t("Download the chart: {title}", { title })} data-nodl="">
       <span className="dl-l" aria-hidden="true">
-        Download
+        {t("Download")}
       </span>
-      <button type="button" onClick={() => go("png")} disabled={state === "busy"} aria-label={`Download ${title} as a PNG image`}>
+      <button type="button" onClick={() => go("png")} disabled={state === "busy"} aria-label={t("Download {title} as a PNG image", { title })}>
         PNG
       </button>
-      <button type="button" onClick={() => go("svg")} disabled={state === "busy"} aria-label={`Download ${title} as an SVG file`}>
+      <button type="button" onClick={() => go("svg")} disabled={state === "busy"} aria-label={t("Download {title} as an SVG file", { title })}>
         SVG
       </button>
       <span className="dl-s" role="status">
-        {state === "busy" ? "Preparing" : state === "fail" ? "Not supported here" : ""}
+        {state === "busy" ? t("Preparing") : state === "fail" ? t("Not supported here") : ""}
       </span>
     </span>
   );
@@ -114,19 +116,22 @@ export function Section({ id, takeaway, children }: { id: string; takeaway: Reac
 
 /** Under every takeaway: how far the AI reading can be trusted (human gold set). */
 function AccuracyLine() {
+  const t = useT();
   const meta = useChartMeta();
   if (!meta) return null;
   const g = meta.gold;
   return (
     <p className="acc-line">
-      Accuracy of the AI reading:{" "}
-      {isScored(g) ? `measured on a human gold set of ${fmt(g.n)} papers` : "measured on a human gold set (pending)"}.{" "}
-      <Link href="/method#accuracy">{isScored(g) ? "See precision and recall" : "How it will be measured"}</Link>
+      {t("Accuracy of the AI reading:")}{" "}
+      {isScored(g) ? t("measured on a human gold set of {n} papers", { n: fmt(g.n) }) : t("measured on a human gold set (pending)")}.{" "}
+      <Link href="/method#accuracy">{isScored(g) ? t("See precision and recall") : t("How it will be measured")}</Link>
     </p>
   );
 }
 
-export function Empty({ children = "No papers match these filters." }: { children?: React.ReactNode }) {
+export function Empty({ children }: { children?: React.ReactNode }) {
+  const t = useT();
+  children = children ?? t("No papers match these filters.");
   return <p className="empty">{children}</p>;
 }
 
