@@ -187,6 +187,22 @@ def main() -> None:
     }
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
 
+    # Compact index of every candidate for the "Check a paper" tool: [openalex id, doi or "", year, status code]
+    CODES = {"Used AWS": "C", "AWS credits / support": "C", "AWS open data": "C", "Mention only (not counted)": "M",
+             "Only in the reference list": "R", "Not analysed: AWS term not found in the open text": "N",
+             "Not analysed: no open full text": "X", "Not analysed: download failed": "X"}
+    def code(c: str) -> str:
+        return "C" if c.startswith(("Used AWS", "AWS open data", "AWS credits")) else CODES.get(c, "P")  # P = pending
+    link = p["DOI / link"].fillna("")
+    doi = link.where(link.str.startswith("https://doi.org/"), "").str.replace("https://doi.org/", "", regex=False).str.lower()
+    idx = [[i.replace("W", "", 1), d, int(y), code(c)] for i, d, y, c in
+           zip(p.openalex_id, doi, p.year, p.Classification)]
+    (OUT / "candidates.json").write_text(json.dumps({"legend": {
+        "C": "confirmed use (see its page)", "M": "read: AWS only mentioned, not counted",
+        "R": "read: AWS only in the reference list", "N": "read: no AWS term in the open text",
+        "X": "no open full text we could read", "P": "not read yet (download or AI reading pending)"},
+        "rows": idx}, separators=(",", ":")), encoding="utf-8")
+
     # Human gold set: precision and recall of the AI reading with Wilson 95 % intervals (pending until scored)
     gs = config.ROOT / "quality" / "gold_scores.json"
     gold = {"status": "pending", "note": "Human gold set being labelled; scores published after it is complete."}
