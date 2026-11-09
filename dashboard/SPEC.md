@@ -45,7 +45,7 @@ A sticky, minimal filter bar appears once the user scrolls past the landing: yea
 1. **Growth**: confirmed papers per year, stacked Used / Open data / Credits, drawn in on scroll.
 2. **Services**: which AWS services, ranked, and how each evolves by year.
 3. **Fields**: domains and fields × year (heatmap or bars), and the services each field uses.
-4. **Countries and institutions**: first-author countries (world map or ranked bars), institution types, top institutions.
+4. **Countries and institutions**: first-author countries on a **spectacular world map** (decided: d3-geo + world-atlas topojson bundled from npm, black land, white hairline borders, countries shaded in greys by number of confirmed papers, dots or glow on hover, animated reveal), with a ranked list beside it, institution types, top institutions.
 5. **What AWS is used for**: type of use over time, how the use is described, details (instance types, models).
 6. **Credits and funding**: papers that thank AWS for credits, funders.
 7. **Method and coverage**: funnel per year (candidates → full text read → AWS in body → read by AI → confirmed), why mentions do not count (reasons), sources, provisional status, and a slot for the human gold-set precision / recall.
@@ -81,7 +81,6 @@ Every bar, cell, country or line point is clickable and opens the explorer filte
 
 ## OPEN points
 - Exact title wording.
-- Map vs ranked bars for countries.
 - Domain name (default `*.vercel.app`).
 
 ## Build log
