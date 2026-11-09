@@ -121,6 +121,7 @@ export function CheckScreen() {
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "";
+      console.error("PDF check failed:", err);
       setPdfErr(/password/i.test(msg) ? t("This PDF is protected by a password, so we cannot read it.") : t("We could not read this file. It may be damaged or not a real PDF."));
     } finally {
       setBusy(null);

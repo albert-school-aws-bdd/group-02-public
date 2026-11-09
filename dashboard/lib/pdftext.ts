@@ -1,4 +1,4 @@
-// Reads the text of a PDF in the browser (pdfjs-dist, worker served from /pdf.worker.min.mjs).
+// Reads the text of a PDF in the browser (pdfjs-dist, legacy build, worker served from /pdf.worker.legacy.min.mjs).
 // The file never leaves the computer.
 
 export type PdfText = { pages: number; text: string; chars: number };
@@ -6,8 +6,9 @@ export type PdfText = { pages: number; text: string; chars: number };
 type Item = { str: string; hasEOL?: boolean; transform: number[]; height?: number };
 
 export async function readPdf(file: File, onProgress?: (done: number, total: number) => void): Promise<PdfText> {
-  const pdfjs = await import("pdfjs-dist");
-  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+  // legacy build: the standard build needs very recent JavaScript that Safari and older browsers lack
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.legacy.min.mjs";
   const data = new Uint8Array(await file.arrayBuffer());
   const task = pdfjs.getDocument({ data });
   const doc = await task.promise;
