@@ -1,8 +1,8 @@
-<title>Gold set AWS</title>
+<title>AWS Gold Set</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one reading column — the passage sheet — with a sticky labelling bar under it. */
+/* Layout: one reading column (the passage sheet) with a fixed labelling dock below it. */
 :root {
   --bg: #f6f5f1; --paper: #ffffff; --ink: #1d2126; --muted: #5d6670; --line: #dcd9d0;
   --accent: #b5561d; --accent-soft: #f6e3d6; --mark: #fde9a8; --ok: #2f7a4b; --ok-soft: #dff0e4;
@@ -17,11 +17,13 @@
   --bg: #15181c; --paper: #1d2126; --ink: #e8e6e1; --muted: #a0a8b1; --line: #343a42;
   --accent: #e88a4f; --accent-soft: #3a2a1f; --mark: #5a4a14; --ok: #6fc28f; --ok-soft: #1f3327; color-scheme: dark }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-ui); }
-.wrap { max-width: 860px; margin: 0 auto; padding-block: 20px 140px;
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 20px 180px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: grid; gap: 16px; }
+.top { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.top > div { min-width: 0; flex: 1 1 320px; }
 h1 { font-size: 1.35rem; margin: 0; text-wrap: balance; }
-.sub { color: var(--muted); margin: 4px 0 0; line-height: 1.5; }
+.sub { color: var(--muted); margin: 4px 0 0; line-height: 1.5; max-width: 65ch; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .pill { font: 600 .72rem var(--f-ui); letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px;
   border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
@@ -30,30 +32,32 @@ h1 { font-size: 1.35rem; margin: 0; text-wrap: balance; }
 .progress i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
 .count { font: 500 .85rem var(--f-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
 .sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
-.meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: .85rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; color: var(--muted); font-size: .85rem; }
 .meta a { color: var(--accent); }
 .title { font: 600 1.05rem/1.4 var(--f-read); margin: 0; text-wrap: balance; }
 .win { border-left: 3px solid var(--line); padding: 4px 0 4px 12px; display: grid; gap: 6px; min-width: 0; }
 .win[data-s="acknowledgements"] { border-left-color: var(--accent); }
 .sec { font: 500 .7rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .txt { font: 400 1rem/1.6 var(--f-read); margin: 0; overflow-wrap: anywhere; }
+.tr { font: 400 .95rem/1.55 var(--f-ui); margin: 0; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; overflow-wrap: anywhere; }
 mark { background: var(--mark); color: inherit; padding: 0 2px; border-radius: 2px; }
 .dock { position: fixed; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 1px solid var(--line);
   padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px));
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .dock-in { max-width: 860px; margin: 0 auto; display: grid; gap: 8px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.lab { font: 600 .72rem var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 80px; }
+.lab { font: 600 .72rem var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 84px; }
 button, select, input[type=text] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
   border-radius: 8px; padding: 7px 11px; }
 button { cursor: pointer; }
 button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 button.on { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 button.go { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+button.ghost { background: transparent; }
 button:disabled { opacity: .45; cursor: default; }
 input[type=text] { flex: 1 1 180px; min-width: 0; }
 .cat b { font-family: var(--f-mono); margin-right: 4px; }
-.note { color: var(--muted); font-size: .85rem; }
+.note { color: var(--muted); font-size: .85rem; margin: 0; }
 .err { color: var(--accent); font-weight: 600; }
 details.guide { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
 details.guide summary { cursor: pointer; font-weight: 600; }
@@ -63,37 +67,46 @@ details.guide ul { line-height: 1.6; padding-left: 18px; margin: 8px 0 0; max-wi
 </style>
 
 <div class="wrap">
-  <header>
-    <h1>Gold set · AWS Research Cloud Footprint</h1>
-    <p class="sub">Lisez les passages, puis dites si les auteurs ont réellement utilisé AWS. Décidez à partir des phrases, jamais du titre. L'avis de l'IA et celui de votre binôme sont cachés.</p>
-  </header>
+  <div class="top">
+    <div>
+      <h1 data-i="h1"></h1>
+      <p class="sub" data-i="sub"></p>
+    </div>
+    <label class="row"><span class="lab" data-i="lang"></span>
+      <select id="lang">
+        <option value="en">English</option><option value="fr">Français</option>
+        <option value="it">Italiano</option><option value="es">Español</option>
+      </select>
+    </label>
+  </div>
 
-  <details class="guide" id="guide">
-    <summary>Rappel des catégories</summary>
+  <details class="guide">
+    <summary data-i="guideT"></summary>
     <ul>
-      <li><b>U</b> : les auteurs ont utilisé AWS (exécuté, entraîné, hébergé, stocké, appelé une API comme Bedrock).</li>
-      <li><b>D</b> : ils ont utilisé ou publié des données du registre des données ouvertes AWS (s3://, opendata.aws).</li>
-      <li><b>C</b> : ils remercient AWS pour des crédits, une bourse ou un soutien.</li>
-      <li><b>M</b> : simple mention, à justifier avec une raison (liste de fournisseurs, référence, travaux futurs, faux ami comme « station météo »…).</li>
-      <li>Plusieurs catégories possibles (ex. U et C). En cas de doute réel : confiance « faible » et une note.</li>
+      <li data-i="gU"></li><li data-i="gD"></li><li data-i="gC"></li><li data-i="gM"></li><li data-i="gX"></li>
     </ul>
   </details>
 
   <section class="pick" id="pick" hidden>
-    <label for="who" class="lab">Qui êtes-vous ?</label>
-    <div class="row"><select id="who"></select><button class="go" id="start">Commencer</button></div>
-    <p class="note">Votre choix est enregistré une fois pour toutes sur ce compte.</p>
+    <label for="who" class="lab" data-i="who"></label>
+    <div class="row"><select id="who"></select><button class="go" id="start" data-i="start"></button></div>
+    <p class="note" data-i="whoNote"></p>
   </section>
 
-  <div class="bar" id="status">
-    <span class="pill" id="me">Chargement…</span>
+  <div class="bar">
+    <span class="pill" id="me"></span>
     <div class="progress" aria-hidden="true"><i id="prog"></i></div>
     <span class="count" id="count">0 / 0</span>
   </div>
   <p class="note err" id="msg" hidden></p>
 
   <article class="sheet" id="sheet" hidden>
-    <div class="meta"><span id="pos"></span><span id="year"></span><a id="link" target="_blank" rel="noopener">Ouvrir l'article</a><span class="pill ok" id="done" hidden>Déjà étiqueté</span></div>
+    <div class="meta">
+      <span id="pos"></span><span id="year"></span>
+      <a id="link" target="_blank" rel="noopener" data-i="open"></a>
+      <button class="ghost" id="trBtn" data-i="translate" hidden></button>
+      <span class="pill ok" id="done" data-i="done" hidden></span>
+    </div>
     <h2 class="title" id="title"></h2>
     <div id="wins" style="display:grid;gap:12px"></div>
   </article>
@@ -101,70 +114,151 @@ details.guide ul { line-height: 1.6; padding-left: 18px; margin: 8px 0 0; max-wi
 
 <div class="dock" id="dock" hidden>
   <div class="dock-in">
-    <div class="row"><span class="lab">Catégories</span>
-      <button class="cat" data-c="U"><b>U</b>Utilisé</button>
-      <button class="cat" data-c="D"><b>D</b>Données ouvertes</button>
-      <button class="cat" data-c="C"><b>C</b>Crédits</button>
-      <button class="cat" data-c="M"><b>M</b>Simple mention</button>
+    <div class="row"><span class="lab" data-i="cats"></span>
+      <button class="cat" data-c="U"><b>U</b><span data-i="cU"></span></button>
+      <button class="cat" data-c="D"><b>D</b><span data-i="cD"></span></button>
+      <button class="cat" data-c="C"><b>C</b><span data-i="cC"></span></button>
+      <button class="cat" data-c="M"><b>M</b><span data-i="cM"></span></button>
     </div>
-    <div class="row" id="reasonRow" hidden><span class="lab">Raison</span>
-      <select id="reason">
-        <option value="">— choisir —</option>
-        <option value="P">P · liste de fournisseurs</option>
-        <option value="R">R · référence, description d'un service</option>
-        <option value="S">S · exemple d'architecture</option>
-        <option value="K">K · comparaison ou prix de référence</option>
-        <option value="F">F · travaux futurs, recommandation</option>
-        <option value="E">E · AWS entreprise, marché, Mechanical Turk</option>
-        <option value="D">D · jeu de données cité mais pas utilisé</option>
-        <option value="X">X · faux ami (météo, soudage…)</option>
-        <option value="N">N · plus aucune mention d'AWS</option>
-        <option value="A">A · affiliation, employé AWS</option>
-        <option value="W">W · utilisé par un travail cité</option>
-      </select>
-    </div>
-    <div class="row"><span class="lab">Confiance</span>
-      <button class="conf" data-v="High">Sûr</button><button class="conf" data-v="Medium">Plutôt sûr</button><button class="conf" data-v="Low">Doute</button>
-      <input type="text" id="notes" placeholder="Note (facultatif)">
+    <div class="row" id="reasonRow" hidden><span class="lab" data-i="reason"></span><select id="reason"></select></div>
+    <div class="row"><span class="lab" data-i="conf"></span>
+      <button class="conf" data-v="High" data-i="hi"></button><button class="conf" data-v="Medium" data-i="me"></button><button class="conf" data-v="Low" data-i="lo"></button>
+      <input type="text" id="notes">
     </div>
     <div class="row">
-      <button id="prev">← Précédent</button>
-      <button class="go" id="save">Enregistrer et suivant →</button>
-      <button id="skip">Suivant sans enregistrer</button>
+      <button id="prev" data-i="prev"></button>
+      <button class="go" id="save" data-i="save"></button>
+      <button id="skip" data-i="skip"></button>
     </div>
   </div>
 </div>
 
 <script>
 const DATA = /*__DATA__*/null;
+const T = {
+  en: { h1: "AWS gold set", sub: "Read the passages, then say whether the authors really used AWS. Decide from the sentences, never from the title. The AI's labels and your partner's labels are hidden.",
+    lang: "Language", guideT: "Category reminder",
+    gU: "U: the authors used AWS (ran, trained, hosted, stored, called an API such as Bedrock).",
+    gD: "D: they used or published data from the Registry of Open Data on AWS (s3://, opendata.aws).",
+    gC: "C: they thank AWS for credits, a grant or support.",
+    gM: "M: mention only, with a reason (list of providers, reference, future work, false friend such as \"weather station\"…).",
+    gX: "Several categories are allowed (e.g. U and C). In real doubt: low confidence and a note. Translations are an aid: decide from the original text.",
+    who: "Who are you?", start: "Start", whoNote: "Your choice is saved once for this account.", choose: "Choose your name",
+    open: "Open the paper", translate: "Translate the passages", translating: "Translating…", done: "Already labelled",
+    card: (a, b) => `Card ${a} of ${b}`, cats: "Categories", cU: "Used", cD: "Open data", cC: "Credits", cM: "Mention only",
+    reason: "Reason", conf: "Confidence", hi: "Sure", me: "Fairly sure", lo: "Doubtful", notes: "Note (optional)",
+    prev: "← Previous", save: "Save and next →", skip: "Next without saving", pickR: "— choose —",
+    readOnly: "Read only", noStore: "The page cannot reach the storage. Open it in claude.ai while signed in.",
+    noAccess: "Sign in to claude.ai and ask Léo-Paul for \"can interact\" access to save your labels.",
+    saveErr: (c) => `Saving failed (${c}). Check your connection, then save this card again.`, readErr: (c) => `Could not read your labels (${c}).`,
+    trErr: "Translation is not available right now.", untitled: "(untitled)", cards: (n) => `${n} cards`,
+    sec: { body: "Body text", acknowledgements: "Acknowledgements", references: "Reference list", references_uncertain: "Reference zone (caption?)", after_references: "After the reference list" },
+    R: { P: "list of cloud providers", R: "reference, description of a service", S: "architecture example", K: "comparison or reference price", F: "future work, recommendation", E: "AWS as a company, market, Mechanical Turk", D: "dataset cited but not used", X: "false friend (weather, welding…)", N: "no AWS mention left", A: "affiliation, AWS employee", W: "used by a cited work" } },
+  fr: { h1: "Gold set AWS", sub: "Lisez les passages, puis dites si les auteurs ont réellement utilisé AWS. Décidez à partir des phrases, jamais du titre. L'avis de l'IA et celui de votre binôme sont cachés.",
+    lang: "Langue", guideT: "Rappel des catégories",
+    gU: "U : les auteurs ont utilisé AWS (exécuté, entraîné, hébergé, stocké, appelé une API comme Bedrock).",
+    gD: "D : ils ont utilisé ou publié des données du registre des données ouvertes AWS (s3://, opendata.aws).",
+    gC: "C : ils remercient AWS pour des crédits, une bourse ou un soutien.",
+    gM: "M : simple mention, avec une raison (liste de fournisseurs, référence, travaux futurs, faux ami comme « station météo »…).",
+    gX: "Plusieurs catégories possibles (ex. U et C). En cas de doute réel : confiance « doute » et une note. Les traductions sont une aide : décidez à partir du texte original.",
+    who: "Qui êtes-vous ?", start: "Commencer", whoNote: "Votre choix est enregistré une fois pour toutes sur ce compte.", choose: "Choisissez votre prénom",
+    open: "Ouvrir l'article", translate: "Traduire les passages", translating: "Traduction…", done: "Déjà étiqueté",
+    card: (a, b) => `Fiche ${a} sur ${b}`, cats: "Catégories", cU: "Utilisé", cD: "Données ouvertes", cC: "Crédits", cM: "Simple mention",
+    reason: "Raison", conf: "Confiance", hi: "Sûr", me: "Plutôt sûr", lo: "Doute", notes: "Note (facultatif)",
+    prev: "← Précédent", save: "Enregistrer et suivant →", skip: "Suivant sans enregistrer", pickR: "— choisir —",
+    readOnly: "Lecture seule", noStore: "La page n'arrive pas à joindre l'espace de stockage. Ouvrez-la dans claude.ai en étant connecté.",
+    noAccess: "Connectez-vous à claude.ai et demandez à Léo-Paul un accès « peut interagir » pour enregistrer vos étiquettes.",
+    saveErr: (c) => `L'enregistrement a échoué (${c}). Vérifiez votre connexion puis réenregistrez cette fiche.`, readErr: (c) => `Lecture de vos étiquettes impossible (${c}).`,
+    trErr: "La traduction n'est pas disponible pour le moment.", untitled: "(sans titre)", cards: (n) => `${n} fiches`,
+    sec: { body: "Corps du texte", acknowledgements: "Remerciements", references: "Bibliographie", references_uncertain: "Zone bibliographie (légende ?)", after_references: "Après la bibliographie" },
+    R: { P: "liste de fournisseurs", R: "référence, description d'un service", S: "exemple d'architecture", K: "comparaison ou prix de référence", F: "travaux futurs, recommandation", E: "AWS entreprise, marché, Mechanical Turk", D: "jeu de données cité mais pas utilisé", X: "faux ami (météo, soudage…)", N: "plus aucune mention d'AWS", A: "affiliation, employé AWS", W: "utilisé par un travail cité" } },
+  it: { h1: "Gold set AWS", sub: "Leggete i passaggi, poi dite se gli autori hanno davvero usato AWS. Decidete in base alle frasi, mai al titolo. Le etichette dell'IA e del vostro compagno sono nascoste.",
+    lang: "Lingua", guideT: "Promemoria delle categorie",
+    gU: "U: gli autori hanno usato AWS (eseguito, addestrato, ospitato, archiviato, chiamato un'API come Bedrock).",
+    gD: "D: hanno usato o pubblicato dati del Registry of Open Data on AWS (s3://, opendata.aws).",
+    gC: "C: ringraziano AWS per crediti, una borsa o un supporto.",
+    gM: "M: semplice menzione, con un motivo (elenco di fornitori, riferimento, lavori futuri, falso amico come \"stazione meteo\"…).",
+    gX: "Sono ammesse più categorie (es. U e C). In caso di dubbio reale: fiducia \"dubbio\" e una nota. Le traduzioni sono un aiuto: decidete sul testo originale.",
+    who: "Chi siete?", start: "Inizia", whoNote: "La scelta viene salvata una volta per tutte su questo account.", choose: "Scegliete il vostro nome",
+    open: "Apri l'articolo", translate: "Traduci i passaggi", translating: "Traduzione…", done: "Già etichettato",
+    card: (a, b) => `Scheda ${a} di ${b}`, cats: "Categorie", cU: "Usato", cD: "Dati aperti", cC: "Crediti", cM: "Solo menzione",
+    reason: "Motivo", conf: "Fiducia", hi: "Sicuro", me: "Abbastanza sicuro", lo: "Dubbio", notes: "Nota (facoltativa)",
+    prev: "← Precedente", save: "Salva e avanti →", skip: "Avanti senza salvare", pickR: "— scegliere —",
+    readOnly: "Sola lettura", noStore: "La pagina non riesce a raggiungere l'archivio. Apritela in claude.ai dopo aver effettuato l'accesso.",
+    noAccess: "Accedete a claude.ai e chiedete a Léo-Paul l'accesso \"può interagire\" per salvare le etichette.",
+    saveErr: (c) => `Salvataggio non riuscito (${c}). Controllate la connessione e salvate di nuovo questa scheda.`, readErr: (c) => `Impossibile leggere le vostre etichette (${c}).`,
+    trErr: "La traduzione non è disponibile al momento.", untitled: "(senza titolo)", cards: (n) => `${n} schede`,
+    sec: { body: "Testo", acknowledgements: "Ringraziamenti", references: "Bibliografia", references_uncertain: "Zona bibliografia (didascalia?)", after_references: "Dopo la bibliografia" },
+    R: { P: "elenco di fornitori cloud", R: "riferimento, descrizione di un servizio", S: "esempio di architettura", K: "confronto o prezzo di riferimento", F: "lavori futuri, raccomandazione", E: "AWS come azienda, mercato, Mechanical Turk", D: "dataset citato ma non usato", X: "falso amico (meteo, saldatura…)", N: "nessuna menzione di AWS rimasta", A: "affiliazione, dipendente AWS", W: "usato da un lavoro citato" } },
+  es: { h1: "Gold set AWS", sub: "Leed los pasajes y decid si los autores usaron realmente AWS. Decidid a partir de las frases, nunca del título. Las etiquetas de la IA y de vuestra pareja están ocultas.",
+    lang: "Idioma", guideT: "Recordatorio de categorías",
+    gU: "U: los autores usaron AWS (ejecutaron, entrenaron, alojaron, almacenaron, llamaron a una API como Bedrock).",
+    gD: "D: usaron o publicaron datos del Registry of Open Data on AWS (s3://, opendata.aws).",
+    gC: "C: agradecen a AWS créditos, una beca o un apoyo.",
+    gM: "M: simple mención, con un motivo (lista de proveedores, referencia, trabajo futuro, falso amigo como \"estación meteorológica\"…).",
+    gX: "Se permiten varias categorías (p. ej. U y C). En caso de duda real: confianza \"duda\" y una nota. Las traducciones son una ayuda: decidid sobre el texto original.",
+    who: "¿Quién sois?", start: "Empezar", whoNote: "La elección se guarda una sola vez en esta cuenta.", choose: "Elegid vuestro nombre",
+    open: "Abrir el artículo", translate: "Traducir los pasajes", translating: "Traduciendo…", done: "Ya etiquetado",
+    card: (a, b) => `Ficha ${a} de ${b}`, cats: "Categorías", cU: "Usado", cD: "Datos abiertos", cC: "Créditos", cM: "Solo mención",
+    reason: "Motivo", conf: "Confianza", hi: "Seguro", me: "Bastante seguro", lo: "Duda", notes: "Nota (opcional)",
+    prev: "← Anterior", save: "Guardar y siguiente →", skip: "Siguiente sin guardar", pickR: "— elegir —",
+    readOnly: "Solo lectura", noStore: "La página no consigue acceder al almacenamiento. Abridla en claude.ai con la sesión iniciada.",
+    noAccess: "Iniciad sesión en claude.ai y pedid a Léo-Paul acceso \"puede interactuar\" para guardar vuestras etiquetas.",
+    saveErr: (c) => `No se pudo guardar (${c}). Comprobad la conexión y guardad esta ficha de nuevo.`, readErr: (c) => `No se pudieron leer vuestras etiquetas (${c}).`,
+    trErr: "La traducción no está disponible ahora.", untitled: "(sin título)", cards: (n) => `${n} fichas`,
+    sec: { body: "Cuerpo del texto", acknowledgements: "Agradecimientos", references: "Bibliografía", references_uncertain: "Zona de bibliografía (¿leyenda?)", after_references: "Después de la bibliografía" },
+    R: { P: "lista de proveedores cloud", R: "referencia, descripción de un servicio", S: "ejemplo de arquitectura", K: "comparación o precio de referencia", F: "trabajo futuro, recomendación", E: "AWS como empresa, mercado, Mechanical Turk", D: "dataset citado pero no usado", X: "falso amigo (meteorología, soldadura…)", N: "ya no queda mención de AWS", A: "afiliación, empleado de AWS", W: "usado por un trabajo citado" } },
+};
+const LANG_NAME = { en: "English", fr: "French", it: "Italian", es: "Spanish" };
 const $ = (id) => document.getElementById(id);
 const HL = /(Amazon Web Services|\bAWS\b|\bAmazon [A-Z][\w-]+|\bEC2\b|\bS3\b|SageMaker|Bedrock|Braket|Registry of Open Data|opendata\.aws|s3:\/\/\S+|\b[a-z]{1,4}\d[a-z]{0,4}\.\d{0,3}x?large\b|Mechanical Turk|MTurk)/g;
-const SEC = { body: "Corps du texte", acknowledgements: "Remerciements", references: "Bibliographie",
-  references_uncertain: "Zone bibliographie (légende ?)", after_references: "Après la bibliographie" };
-let db = null, me = null, myId = null, docRef = null, store = { name: null, items: {} }, list = [], i = 0;
-let cur = { cats: [], reason: "", conf: "" }, writing = Promise.resolve(), docExists = false;
+let lang = "en";
+try { lang = localStorage.getItem("gold-lang") || "en"; } catch (e) {}
+if (!T[lang]) lang = "en";
+let db = null, sample = null, myId = null, docRef = null, docExists = false, store = { name: null, items: {} }, list = [], i = 0;
+let cur = { cats: [], reason: "", conf: "" }, writing = Promise.resolve(), trCache = {}, mode = "loading";
+const t = () => T[lang];
 
-function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
-function say(t) { $("msg").textContent = t; $("msg").hidden = !t; }
+function esc(s) { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; }
+function say(s) { $("msg").textContent = s || ""; $("msg").hidden = !s; }
 
-function render() {
+function applyLang() {
+  document.documentElement.lang = lang;
+  $("lang").value = lang;
+  document.querySelectorAll("[data-i]").forEach((el) => { const v = t()[el.dataset.i]; if (typeof v === "string") el.textContent = v; });
+  $("notes").placeholder = t().notes;
+  $("reason").innerHTML = `<option value="">${esc(t().pickR)}</option>` +
+    Object.entries(t().R).map(([k, v]) => `<option value="${k}">${k} · ${esc(v)}</option>`).join("");
+  const names = Object.keys(DATA.tasks).sort();
+  const sel = $("who").value;
+  $("who").innerHTML = names.map((n) => `<option value="${esc(n)}">${esc(n)} (${esc(t().cards(DATA.tasks[n].length))})</option>`).join("");
+  if (sel) $("who").value = sel;
+  $("me").textContent = mode === "ready" ? store.name : mode === "pick" ? t().choose : mode === "ro" ? t().readOnly : "…";
+  if (list.length) render(false);
+}
+
+function render(scroll = true) {
   const done = list.filter((p) => store.items[p]).length;
   $("count").textContent = `${done} / ${list.length}`;
   $("prog").style.width = list.length ? (100 * done / list.length) + "%" : "0";
   if (!list.length) return;
-  const pid = list[i], c = DATA.cards[pid];
-  $("pos").textContent = `Fiche ${i + 1} sur ${list.length}`;
+  const pid = list[i], c = DATA.cards[pid], tr = trCache[pid + "|" + lang];
+  $("pos").textContent = t().card(i + 1, list.length);
   $("year").textContent = c.y;
   $("link").href = c.l;
-  $("title").textContent = c.t || "(sans titre)";
-  $("wins").innerHTML = c.w.map((w) =>
-    `<div class="win" data-s="${esc(w.s)}"><span class="sec">${esc(SEC[w.s] || w.s)}</span><p class="txt">${esc(w.x).replace(HL, "<mark>$1</mark>")}</p></div>`).join("");
+  $("title").textContent = c.t || t().untitled;
+  $("trBtn").hidden = !sample || lang === "en" || !!tr;
+  $("trBtn").textContent = t().translate;
+  $("wins").innerHTML = c.w.map((w, k) =>
+    `<div class="win" data-s="${esc(w.s)}"><span class="sec">${esc(t().sec[w.s] || w.s)}</span>` +
+    `<p class="txt">${esc(w.x).replace(HL, "<mark>$1</mark>")}</p>` +
+    (tr && tr[k] ? `<p class="tr" lang="${lang}">${esc(tr[k])}</p>` : "") + `</div>`).join("");
   const prev = store.items[pid];
   $("done").hidden = !prev;
   cur = prev ? { cats: [...prev.cats], reason: prev.reason || "", conf: prev.conf || "" } : { cats: [], reason: "", conf: "" };
   $("notes").value = prev?.notes || "";
   paint();
-  window.scrollTo({ top: 0 });
+  if (scroll) window.scrollTo({ top: 0 });
 }
 
 function paint() {
@@ -173,10 +267,10 @@ function paint() {
   $("reasonRow").hidden = !cur.cats.includes("M");
   $("reason").value = cur.reason;
   $("prev").disabled = i === 0;
-  const ok = cur.cats.length && cur.conf && (!cur.cats.includes("M") || cur.reason);
-  $("save").disabled = !ok;
+  $("save").disabled = !(cur.cats.length && cur.conf && (!cur.cats.includes("M") || cur.reason));
 }
 
+$("lang").addEventListener("change", (e) => { lang = e.target.value; try { localStorage.setItem("gold-lang", lang); } catch (x) {} applyLang(); });
 document.querySelectorAll(".cat").forEach((b) => b.addEventListener("click", () => {
   const c = b.dataset.c;
   if (c === "M") cur.cats = cur.cats.includes("M") ? [] : ["M"];
@@ -188,24 +282,38 @@ $("reason").addEventListener("change", (e) => { cur.reason = e.target.value; pai
 $("prev").addEventListener("click", () => { if (i > 0) { i--; render(); } });
 $("skip").addEventListener("click", () => { if (i < list.length - 1) { i++; render(); } });
 
+$("trBtn").addEventListener("click", async () => {
+  const pid = list[i], c = DATA.cards[pid], key = pid + "|" + lang, btn = $("trBtn");
+  btn.disabled = true; btn.textContent = t().translating;
+  try {
+    const out = await sample.json(
+      `Translate each passage below into ${LANG_NAME[lang]}. They are excerpts of research papers. Keep product names ` +
+      `(Amazon Web Services, AWS, EC2, S3, SageMaker...), instance types and numbers exactly as written. Do not add ` +
+      `comments or judge whether AWS was used. Return a JSON array of strings, one translation per passage, same order.\n\n` +
+      c.w.map((w, k) => `Passage ${k + 1}:\n${w.x}`).join("\n\n"), { modelTier: "quick" });
+    if (Array.isArray(out)) { trCache[key] = out.map(String); if (list[i] === pid) render(false); }
+    else say(t().trErr);
+  } catch (e) { say(t().trErr); }
+  btn.disabled = false; btn.textContent = t().translate;
+});
+
 $("save").addEventListener("click", () => {
   const pid = list[i];
   const item = { cats: cur.cats, reason: cur.cats.includes("M") ? cur.reason : "", conf: cur.conf,
-    notes: $("notes").value.trim(), at: new Date().toISOString() };
+    notes: $("notes").value.trim(), at: new Date().toISOString(), ui_lang: lang, translated: !!trCache[pid + "|" + lang] };
   store.items[pid] = item;
-  const first = !docExists;
-  writing = writing.then(() => first
-      ? docRef.set({ name: store.name, method: DATA.version, items: store.items }).then(() => { docExists = true; })
-      : docRef.update({ items: { [pid]: item } }))
+  writing = writing.then(() => docExists
+      ? docRef.update({ items: { [pid]: item } })
+      : docRef.set({ name: store.name, method: DATA.version, items: store.items }).then(() => { docExists = true; }))
     .then(() => say(""))
-    .catch((e) => say("L'enregistrement a échoué (" + (e?.code || "erreur") + "). Vérifiez votre connexion puis réenregistrez cette fiche."));
+    .catch((e) => say(t().saveErr(e?.code || "error")));
   const next = list.findIndex((p, k) => k > i && !store.items[p]);
   i = next >= 0 ? next : Math.min(i + 1, list.length - 1);
   render();
 });
 
 function startAs(name) {
-  store.name = name;
+  store.name = name; mode = "ready";
   list = DATA.tasks[name] || [];
   $("me").textContent = name;
   $("pick").hidden = true; $("sheet").hidden = false; $("dock").hidden = false;
@@ -214,22 +322,22 @@ function startAs(name) {
   render();
 }
 
+applyLang();
 (async () => {
-  const names = Object.keys(DATA.tasks).sort();
-  $("who").innerHTML = names.map((n) => `<option value="${esc(n)}">${esc(n)} (${DATA.tasks[n].length} fiches)</option>`).join("");
-  const timer = setTimeout(() => say("La page n'arrive pas à joindre l'espace de stockage. Ouvrez-la dans claude.ai en étant connecté."), 10000);
+  const timer = setTimeout(() => say(t().noStore), 10000);
   const user = await claude.use("user");
   db = await claude.use("db");
   myId = user ? await user.id() : null;
   clearTimeout(timer);
-  if (!db || !myId) { $("me").textContent = "Lecture seule"; say("Connectez-vous à claude.ai et demandez à Léo-Paul un accès « peut interagir » pour enregistrer vos étiquettes."); return; }
+  claude.use("sample").then((s) => { sample = s; if (list.length) render(false); });
+  if (!db || !myId) { mode = "ro"; applyLang(); say(t().noAccess); return; }
   docRef = db.doc("labels/" + myId);
   try {
     const snap = await docRef.get();
     docExists = snap.exists;
     if (snap.exists) { const d = snap.data(); store = { name: d.name, items: { ...(d.items || {}) } }; startAs(d.name); return; }
-  } catch (e) { say("Lecture impossible (" + (e?.code || "erreur") + ")."); }
-  $("me").textContent = "Choisissez votre prénom";
+  } catch (e) { say(t().readErr(e?.code || "error")); }
+  mode = "pick"; applyLang();
   $("pick").hidden = false;
   $("start").addEventListener("click", () => startAs($("who").value));
 })();

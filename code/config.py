@@ -1,11 +1,12 @@
-"""Configuration partagée du pipeline.
+"""Shared pipeline configuration.
 
-Les secrets ne sont jamais écrits dans le code : ils se lisent dans des
-variables d'environnement, ou dans un fichier `.env` à la racine, ignoré
-par git.
+Secrets are never written in the code: they are read from environment variables,
+or from a `.env` file at the repository root, which git ignores.
 
-    OPENALEX_MAILTO   e-mail de contact de l'équipe (obligatoire)
-    OPENALEX_API_KEY  clé gratuite OpenAlex (recommandée)
+    OPENALEX_MAILTO      team contact e-mail (required)
+    OPENALEX_API_KEY     free OpenAlex key (required for the harvest)
+    CORE_API_KEY         free CORE key (optional: second pass on failed downloads)
+    SPRINGER_OA_API_KEY  free Springer Nature Open Access key (optional)
 """
 
 import os
@@ -17,7 +18,7 @@ DATA = ROOT / "data"
 METHOD_VERSION = "g02-0.4"
 YEARS = list(range(2016, 2027))
 
-# Chargement minimal d'un fichier .env, sans dépendance externe.
+# Minimal .env loader, no extra dependency.
 _env = ROOT / ".env"
 if _env.exists():
     for line in _env.read_text(encoding="utf-8").splitlines():
@@ -35,8 +36,8 @@ USER_AGENT = (
     + (f" (mailto:{MAILTO})" if MAILTO else "")
 )
 
-# Expressions AWS principales.
-# Le sigle seul « AWS » est volontairement traité à part, à cause des faux amis.
+# Core AWS phrases.
+# The bare acronym "AWS" is handled separately on purpose, because of false friends.
 CORE_PHRASES = [
     "Amazon Web Services", "Amazon EC2", "Amazon S3", "SageMaker",
     "Amazon Bedrock", "AWS Lambda", "Registry of Open Data on AWS",
@@ -44,7 +45,7 @@ CORE_PHRASES = [
     "Amazon EMR", "Elastic MapReduce", "Amazon Athena", "AWS Batch",
 ]
 
-# Expressions supplémentaires : anciens noms, autres services, programmes.
+# Extra phrases: former names, other services, programmes.
 EXTRA_PHRASES = [
     "Elastic Compute Cloud", "Simple Storage Service", "EC2 instance", "S3 bucket",
     "Amazon DynamoDB", "Amazon Kinesis", "Amazon Rekognition", "Amazon Comprehend",
@@ -56,37 +57,37 @@ EXTRA_PHRASES = [
     "Amazon SQS", "AWS Step Functions", "Amazon Transcribe", "Amazon Polly",
     "Amazon Textract", "Amazon Translate", "Amazon Lex", "Amazon QuickSight",
     "Amazon Lightsail", "opendata.aws", "Open Data Sponsorship Program",
-    # Ajouts revue n° 3 : peu de bruit, travaux non trouvés par la liste précédente.
+    # Added after review round 3: low noise, works the previous list missed.
     "AWS CloudFormation", "Amazon CloudWatch", "AWS Educate", "Amazon Machine Image",
     "Deep Learning AMI", "Amazon Glacier", "AWS Ground Station", "Amazon EBS",
 ]
 
 ALL_PHRASES = CORE_PHRASES + EXTRA_PHRASES
 
-# « AWS + mot » : attrapent les vraies utilisations écrites avec le sigle.
-# Recherche EXACTE obligatoire : en recherche approximative, OpenAlex ignore
-# « on » et « on AWS » devient « AWS » (81 135 résultats au lieu de 7 483).
+# "AWS + word": catch real uses written with the acronym.
+# EXACT search is mandatory: the stemmed search drops "on", so "on AWS" becomes
+# "AWS" (81,135 results instead of 7,483).
 EXACT_PHRASES = [
     "AWS EC2", "AWS S3", "AWS Redshift", "AWS cloud", "AWS instance", "AWS instances",
     "AWS region", "AWS account", "AWS credits", "on AWS",
 ]
 
-# Le sigle seul : seulement un échantillon (option « c »), pour mesurer ce que
-# les expressions ratent. Les faux amis les plus fréquents sont exclus.
+# Bare acronym: only a random sample (team option "c"), to measure what the phrases
+# miss. The most frequent false friends are excluded in the query.
 BARE_ACRONYM = "AWS"
 BARE_EXCLUDE = [
     "weather station", "weather stations", "automatic weather", "American Welding Society",
     "welding", "who stutter", "alcohol withdrawal", "wind speed",
 ]
-BARE_SAMPLE_PER_YEAR = 182  # ≈ 2 000 au total sur 2016-2026
-# Petit échantillon tiré DANS la partie exclue (faux amis), pour mesurer ce que l'exclusion fait perdre.
+BARE_SAMPLE_PER_YEAR = 182  # about 2,000 in total over 2016-2026
+# Small sample drawn INSIDE the excluded part (false friends), to measure what the exclusion loses.
 BARE_FF_SAMPLE_PER_YEAR = 18
-THESES_SAMPLE_PER_YEAR = 91  # thèses : échantillon ≈ 1 000 (décision de l'équipe)
+THESES_SAMPLE_PER_YEAR = 91  # dissertations: sample of about 1,000 (team decision)
 
-# Mechanical Turk : collecté dans une requête et une colonne à part
-# (décision de l'équipe), jamais mélangé aux comptages AWS.
+# Mechanical Turk: kept in its own query family and column (team decision),
+# never mixed into the AWS counts.
 MTURK_PHRASES = ["Mechanical Turk", "MTurk"]
 
-# Financeur « Amazon Web Services » dans OpenAlex (Crossref Funder ID 100008536).
-# + « Amazon Research Awards » (F2471752397) et « Amazon » (F2070178989).
+# "Amazon Web Services" funder in OpenAlex (Crossref Funder ID 100008536),
+# plus "Amazon Research Awards" (F2471752397) and "Amazon" (F2070178989).
 AWS_FUNDER_IDS = ["F4320310598", "F2471752397", "F2070178989"]

@@ -1,7 +1,7 @@
 # Secrets
 .env
 
-# Les PDF ne doivent jamais être partagés (règles du challenge)
+# PDFs must never be shared (challenge rules)
 *.pdf
 !docs/*.pdf
 data/raw/
