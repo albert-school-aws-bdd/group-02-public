@@ -163,6 +163,7 @@ export const X_LABEL: Record<string, string> = {
   inst: "Institution",
   itype: "Institution type",
   dom: "Domain",
+  sub: "Subfield",
   edge: "Borderline reason",
 };
 
@@ -284,6 +285,8 @@ function xOk(p: Paper, k: string, v: string) {
       return p.instT.includes(v);
     case "dom":
       return p.dom === v;
+    case "sub":
+      return p.sub === v;
     case "edge":
       return p.edge === v;
     default:

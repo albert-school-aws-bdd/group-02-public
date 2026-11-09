@@ -4,8 +4,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { loadPapers } from "@/lib/papers-cache";
 import { countBy, type Paper } from "@/lib/explore";
+import { useNl } from "@/lib/nlview";
+import NlChips from "./NlChips";
 
-type Row = { key: string; kind: "paper" | "filter"; label: string; sub: string; href: string };
+type Row = { key: string; kind: "paper" | "filter" | "nl"; label: string; sub: string; href: string };
 
 /** Command palette for the inner screens: papers by words, plus services, fields and countries as filters. */
 export default function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -39,6 +41,8 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
     ];
   }, [papers]);
 
+  const nl = useNl(q, papers);
+
   const rows = useMemo<Row[]>(() => {
     const toks = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     if (!toks.length) return [];
@@ -54,8 +58,11 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
       if (title.length >= 8) break;
     }
     const pr: Row[] = [...title, ...other].slice(0, 6).map((p) => ({ key: p.id, kind: "paper", label: p.t, sub: String(p.y), href: `/papers/${encodeURIComponent(p.id)}` }));
-    return [...f, ...pr];
-  }, [q, papers, vocab]);
+    const lead: Row[] = nl
+      ? [{ key: "nl", kind: "nl", label: nl.parsed.chips.map((c) => c.label).join(" · "), sub: `${nl.count.toLocaleString("en-US")} ${nl.count === 1 ? "paper" : "papers"}`, href: nl.href }]
+      : [];
+    return [...lead, ...f, ...pr];
+  }, [q, papers, vocab, nl]);
 
   const go = (r: Row | undefined) => {
     if (!r) return;
@@ -112,13 +119,14 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
           />
           <kbd className="kbd" aria-hidden="true">Esc</kbd>
         </div>
+        {nl ? <NlChips chips={nl.parsed.chips} /> : null}
         {q.trim() && (
           <ul id="pal-list" className="pal-list" role="listbox" aria-label="Results">
             {rows.length === 0 && <li className="result-empty">{papers.length ? "Nothing matches. Try a service, a field, a country or a dataset." : "Loading papers"}</li>}
             {rows.map((r, i) => (
               <li key={r.key} id={`pal-${i}`} role="option" aria-selected={i === idx}>
                 <button type="button" tabIndex={-1} className={`pal-row${i === idx ? " is-on" : ""}`} onMouseEnter={() => setIdx(i)} onClick={() => go(r)}>
-                  <span className="pal-kind">{r.kind === "filter" ? "Filter" : "Paper"}</span>
+                  <span className="pal-kind">{r.kind === "nl" ? "Go" : r.kind === "filter" ? "Filter" : "Paper"}</span>
                   <span className="result-t">{r.label}</span>
                   <span className="result-y">{r.sub}</span>
                 </button>

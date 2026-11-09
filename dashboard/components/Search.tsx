@@ -2,26 +2,14 @@
 
 import BorderBeam from "./BorderBeam";
 import type { SavedPaper } from "@/lib/data";
+import { useRouter } from "next/navigation";
+import { loadPapers } from "@/lib/papers-cache";
+import type { Paper } from "@/lib/explore";
+import { useNl } from "@/lib/nlview";
+import NlChips from "./NlChips";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 
-type Paper = SavedPaper & { h: string };
-
-let cache: Promise<Paper[]> | null = null;
-const load = () =>
-  (cache ??= fetch("/data/papers.json")
-    .then((r) => r.json() as Promise<Record<string, unknown>[]>)
-    .then((a) =>
-      a.map((p) => ({
-        id: String(p.id),
-        t: String(p.t ?? ""),
-        y: Number(p.y),
-        link: String(p.link ?? ""),
-        h: [p.t, p.s, ...((p.svc as string[]) || []), p.fld, ...((p.cty as string[]) || []), p.y, p.fa, p.venue]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase(),
-      })),
-    ));
+const load = loadPapers;
 
 export type SearchHandle = { focus: () => void; fill: (q: string) => void };
 
@@ -35,6 +23,7 @@ const Search = forwardRef<
   const [open, setOpen] = useState(false);
   const [idx, setIdx] = useState(0);
   const [mac, setMac] = useState(false);
+  const router = useRouter();
 
   useImperativeHandle(ref, () => ({
     focus: () => input.current?.focus({ preventScroll: true }),
@@ -67,17 +56,24 @@ const Search = forwardRef<
     return [...title, ...other].slice(0, 8);
   }, [q, papers]);
 
+  const nl = useNl(q, papers);
+  const lead = nl ? 1 : 0;
   const show = open && q.trim().length > 0;
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setIdx((i) => Math.min(i + 1, Math.max(results.length - 1, 0)));
+      setIdx((i) => Math.min(i + 1, Math.max(results.length + lead - 1, 0)));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setIdx((i) => Math.max(i - 1, 0));
     } else if (e.key === "Enter") {
-      const p = results[idx];
+      if (nl && idx === 0) {
+        e.preventDefault();
+        router.push(nl.href);
+        return;
+      }
+      const p = results[idx - lead];
       if (p?.link) window.open(p.link, "_blank", "noopener,noreferrer");
     } else if (e.key === "Escape") {
       if (q) setQ("");
@@ -126,8 +122,33 @@ const Search = forwardRef<
       </div>
       {show && (
         <ul id="search-list" className="results" role="listbox" aria-label="Matching papers">
-          {results.length === 0 && <li className="result-empty">{papers.length ? "No paper matches." : "Loading papers"}</li>}
-          {results.map((p, i) => (
+          {nl ? (
+            <li role="presentation" className="nl-in">
+              <NlChips chips={nl.parsed.chips} />
+            </li>
+          ) : null}
+          {nl ? (
+            <li role="option" aria-selected={idx === 0} className="result-row">
+              <a
+                className={`result result-nl${idx === 0 ? " is-on" : ""}`}
+                href={nl.href}
+                tabIndex={-1}
+                onMouseEnter={() => setIdx(0)}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={(e) => {
+                  e.preventDefault();
+                  router.push(nl.href);
+                }}
+              >
+                <span className="result-t">Show papers: {nl.parsed.chips.map((c) => c.label).join(" · ")}</span>
+                <span className="result-y">{nl.count.toLocaleString("en-US")}</span>
+              </a>
+            </li>
+          ) : null}
+          {results.length === 0 && !nl && <li className="result-empty">{papers.length ? "No paper matches." : "Loading papers"}</li>}
+          {results.map((p, ri) => {
+            const i = ri + lead;
+            return (
             <li key={p.id} role="option" aria-selected={i === idx} className="result-row">
               <a
                 className={`result${i === idx ? " is-on" : ""}`}
@@ -151,7 +172,8 @@ const Search = forwardRef<
                 {saved.has(p.id) ? "Saved" : "Save"}
               </button>
             </li>
-          ))}
+            );
+          })}
         </ul>
       )}
     </div>
