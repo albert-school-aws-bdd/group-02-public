@@ -8,6 +8,7 @@ Sources tried for one work, in order (first text that really mentions AWS/Amazon
   4. Semantic Scholar openAccessPdf (by DOI)
   5. Landing pages (OpenAlex locations): the citation_pdf_url meta tag, if robots allow
   6. arXiv PDF via arxiv.org/pdf — last, in its own single-thread queue (15 s Crawl-delay)
+  7. Second pass on failures: CORE full texts (batch DOI lookup, needs a free CORE_API_KEY)
 
 Politeness and rules:
   - honest User-Agent with a contact e-mail;
@@ -368,6 +369,52 @@ def fetch_arxiv(row, aid, reasons, fallback) -> dict:
     return finish_failed(row, reasons, fallback or ((("arxiv", url, text)) if accept(text) else None))
 
 
+# ---------------------------------------------------------------- second pass: CORE
+
+def core_pass(df: pd.DataFrame, batch: int = 10) -> None:
+    """Works whose last status is a failure: look them up in CORE by DOI (10 per request)
+    and keep CORE's full text when it is long enough and names AWS / Amazon."""
+    if not config.CORE_API_KEY:
+        print("CORE pass skipped: no CORE_API_KEY in .env")
+        return
+    log = read_log()
+    if not len(log):
+        return
+    last = log.drop_duplicates("openalex_id", keep="last").set_index("openalex_id").status
+    failed = df[df.openalex_id.map(last).isin(["download_failed", "no_open_fulltext", "error"])]
+    failed = failed[failed.doi.notna()]
+    by_doi = {bare_doi(r).lower(): r for r in failed.itertuples()}
+    dois = list(by_doi)
+    headers = {"Authorization": f"Bearer {config.CORE_API_KEY}", "User-Agent": config.USER_AGENT}
+    recovered = 0
+    for i in range(0, len(dois), batch):
+        chunk = dois[i:i + batch]
+        q = " OR ".join(f'doi:"{d}"' for d in chunk)
+        for attempt in range(5):
+            try:
+                r = session.get("https://api.core.ac.uk/v3/search/works/", params={"q": q, "limit": 50},
+                                headers=headers, timeout=90)
+            except requests.RequestException:
+                time.sleep(10 * (attempt + 1))
+                continue
+            if r.status_code == 429:  # CORE rate limit: wait until the window resets
+                time.sleep(60)
+                continue
+            break
+        if r.status_code != 200:
+            print(f"CORE error {r.status_code}: {r.text[:120]}")
+            continue
+        for w in r.json().get("results", []):
+            row = by_doi.pop((w.get("doi") or "").lower(), None)
+            text = w.get("fullText") or ""
+            if row is not None and accept(text) and AWS_IN_TEXT.search(text):
+                url = (w.get("links") or [{}])[0].get("url") or w.get("downloadUrl") or f"https://core.ac.uk/works/{w.get('id')}"
+                write_log(save(row, text, "core", url))
+                recovered += 1
+        time.sleep(1.0)
+    print(f"CORE pass: {len(dois):,} failed works looked up, {recovered:,} texts recovered")
+
+
 # ---------------------------------------------------------------- run
 
 def write_log(e: dict) -> None:
@@ -452,6 +499,8 @@ def main() -> None:
                 print(f"{i:,}/{len(df):,} main sources done, {arxiv_q.qsize():,} waiting for arXiv", flush=True)
     stop.set()
     t.join()
+    if a.arxiv != "only":
+        core_pass(pd.read_parquet(a.input).query("openalex_id in @slice_ids"))
 
     stem = a.input.rsplit("/", 1)[-1].replace(".parquet", "")
     ids = slice_ids

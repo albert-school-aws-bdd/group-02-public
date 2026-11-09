@@ -26,6 +26,7 @@ if _env.exists():
             os.environ.setdefault(key.strip(), value.strip())
 
 MAILTO = os.environ.get("OPENALEX_MAILTO", "")
+CORE_API_KEY = os.environ.get("CORE_API_KEY", "")  # optional: second pass on failures
 API_KEY = os.environ.get("OPENALEX_API_KEY", "")
 
 USER_AGENT = (
