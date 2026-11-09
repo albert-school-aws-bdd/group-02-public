@@ -2,7 +2,7 @@
 
 Sources tried for one work, in order (first text that really mentions AWS/Amazon wins):
   1. PMC open-access XML from the AWS Open Data bucket pmc-oa-opendata (PMCID from OpenAlex,
-     or from a batch DOI->PMCID lookup with the NCBI ID converter); Europe PMC as fallback
+     or from a batch DOI->PMCID lookup in Europe PMC); Europe PMC full text as fallback
   2. Springer Nature Open Access API (JATS XML, free key) for Springer / Nature / BMC DOIs
      then open-access PDF links listed by OpenAlex (up to 3)
   3. Unpaywall: every open-access PDF location (by DOI)
@@ -202,29 +202,40 @@ def json_get(url: str) -> dict:
 # ---------------------------------------------------------------- sources (generators of (source, url, text, why))
 
 PMC_S3 = "https://pmc-oa-opendata.s3.amazonaws.com"  # PMC Article Datasets, Registry of Open Data on AWS
-PMCID_MAP = config.DATA / "interim" / "pmcid_map.parquet"
+PMCID_MAP = config.DATA / "interim" / "pmcid_map_v2.parquet"
 _pmcid_by_doi: dict[str, str] = {}
 
 
-def prefetch_pmcids(df: pd.DataFrame) -> None:
-    """DOI -> PMCID for all works at once (NCBI ID converter, 200 ids per call, robots Crawl-delay 1 s)."""
+def prefetch_pmcids(df: pd.DataFrame, batch: int = 100) -> None:
+    """DOI -> PMCID for all works at once, through the Europe PMC search API (100 DOIs per query,
+    respecting its 10 s Crawl-delay). Only answered batches are saved, so a failed batch is retried
+    on the next run instead of being remembered as "no PMCID".
+    (The NCBI ID converter refuses scripted clients with 403, so it is not used.)"""
     global _pmcid_by_doi
     known = pd.read_parquet(PMCID_MAP) if PMCID_MAP.exists() else pd.DataFrame(columns=["doi", "pmcid"])
     done = set(known.doi)
-    dois = sorted({d for d in (bare_doi(r) for r in df.itertuples()) if d} - done)
-    rows = []
-    for i in range(0, len(dois), 200):
-        chunk = dois[i:i + 200]
-        data = json_get("https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?format=json"
-                        f"&tool=albertschool-aws-datathon&email={config.MAILTO}&ids=" + ",".join(quote(d) for d in chunk))
-        found = {x.get("requested-id", "").lower(): x.get("pmcid") for x in data.get("records", [])}
-        rows += [{"doi": d, "pmcid": found.get(d.lower())} for d in chunk]
+    dois = sorted({d.lower() for d in (bare_doi(r) for r in df.itertuples()) if d} - done)
+    rows, failed = [], 0
+    for i in range(0, len(dois), batch):
+        chunk = dois[i:i + batch]
+        q = " OR ".join(f'DOI:"{d}"' for d in chunk)
+        data = json_get("https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=lite"
+                        f"&pageSize=1000&query={quote(q)}")
+        if "resultList" not in data:
+            failed += 1
+            continue
+        found = {(x.get("doi") or "").lower(): x.get("pmcid") for x in data["resultList"].get("result", [])}
+        rows += [{"doi": d, "pmcid": found.get(d)} for d in chunk]
+        if len(rows) >= 2000:  # save progress regularly
+            known = pd.concat([known, pd.DataFrame(rows)], ignore_index=True); rows = []
+            PMCID_MAP.parent.mkdir(parents=True, exist_ok=True); known.to_parquet(PMCID_MAP, index=False)
     if rows:
         known = pd.concat([known, pd.DataFrame(rows)], ignore_index=True)
-        PMCID_MAP.parent.mkdir(parents=True, exist_ok=True)
-        known.to_parquet(PMCID_MAP, index=False)
+    PMCID_MAP.parent.mkdir(parents=True, exist_ok=True)
+    known.to_parquet(PMCID_MAP, index=False)
     _pmcid_by_doi = {d.lower(): p for d, p in zip(known.doi, known.pmcid) if isinstance(p, str)}
-    print(f"PMCID map: {len(_pmcid_by_doi):,} DOIs with a PMCID ({len(dois):,} looked up now)")
+    print(f"PMCID map: {len(_pmcid_by_doi):,} DOIs with a PMCID ({len(dois):,} looked up now"
+          + (f", {failed} batches failed and will be retried next run" if failed else "") + ")")
 
 
 def pmcid_of(row) -> str | None:
