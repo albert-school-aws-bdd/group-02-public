@@ -298,6 +298,7 @@ def src_landing_pages(row):
                 yield ("landing_pdf", pdf, *try_pdf(pdf))
 
 
+ARXIV_MODE = "include"
 SOURCES = [src_europepmc, src_openalex_pdfs, src_unpaywall, src_semantic_scholar, src_landing_pages]
 
 
@@ -335,7 +336,7 @@ def fetch_main(row, arxiv_q) -> dict | None:
                 reasons.append(f"{source}:no_aws_in_text")
             else:
                 reasons.append(f"{source}:{why if text is None else 'too_short'}")
-    aid = arxiv_id(row)
+    aid = arxiv_id(row) if ARXIV_MODE != "skip" else None
     if aid:
         if fallback:  # keep the fallback text so a restart does not lose it
             save(row, fallback[2], fallback[0], fallback[1])
@@ -385,9 +386,23 @@ def main() -> None:
     p.add_argument("--input", required=True)
     p.add_argument("--workers", type=int, default=16)
     p.add_argument("--retry-failed", action="store_true", help="retry works whose last status is not ok")
+    p.add_argument("--years", nargs="*", type=int, help="only these publication years (split between computers)")
+    p.add_argument("--arxiv", choices=["include", "skip", "only"], default="include",
+                   help="arXiv allows ONE connection: run it on a single computer ('include' or 'only'); "
+                        "every other computer uses 'skip'")
     a = p.parse_args()
+    global ARXIV_MODE
+    ARXIV_MODE = a.arxiv
 
     df = pd.read_parquet(a.input)
+    if a.years:
+        df = df[df.year.isin(a.years)]
+    has_arxiv = df.apply(lambda r: arxiv_id(r) is not None, axis=1)
+    if a.arxiv == "only":      # the arXiv computer handles every work that has an arXiv copy
+        df = df[has_arxiv]
+    elif a.arxiv == "skip":    # other computers leave those works to the arXiv computer
+        df = df[~has_arxiv]
+    slice_ids = set(df.openalex_id)
     prefetch_pmcids(df)
     log = read_log()
     arxiv_q: queue.Queue = queue.Queue()
@@ -439,7 +454,7 @@ def main() -> None:
     t.join()
 
     stem = a.input.rsplit("/", 1)[-1].replace(".parquet", "")
-    ids = set(pd.read_parquet(a.input).openalex_id)
+    ids = slice_ids
     res = read_log()
     res = res[res.status != "pending_arxiv"].drop_duplicates("openalex_id", keep="last")
     res = res[res.openalex_id.isin(ids)]
