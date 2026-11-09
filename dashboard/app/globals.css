@@ -123,13 +123,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn-fill:hover { background: #d9d9d9; border-color: #d9d9d9; }
 
 /* ---------- background: PDF pages ---------- */
-.bg { position: absolute; inset: 0; overflow: hidden; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); opacity: 0.1; pointer-events: none; }
+.bg { --ph: calc(25svh - 14px); position: absolute; inset: 0; overflow: hidden; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); opacity: 0.1; pointer-events: none; }
 .bg-row { min-height: 0; overflow: hidden; padding: 7px 0; }
-.bg-track { display: flex; height: 100%; width: max-content; animation: flow linear infinite; will-change: transform; }
-.bg-set { display: flex; flex: none; height: 100%; }
+.bg-track { display: flex; height: var(--ph); width: max-content; animation: flow linear infinite; will-change: transform; }
+.bg-set { display: flex; flex: none; height: var(--ph); }
 @keyframes flow { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
 .pdf {
-  flex: none; height: 100%; aspect-ratio: 1 / 1.414; margin-right: 14px; padding: 11px 11px 10px;
+  flex: none; height: var(--ph); width: calc(var(--ph) / 1.414); margin-right: 14px; padding: 11px 11px 10px;
   background: #fff; color: #000; display: flex; flex-direction: column; gap: 5px; overflow: hidden;
 }
 .pdf-t { font-family: var(--font-text), sans-serif; font-weight: 500; font-size: 8.5px; line-height: 1.22; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
