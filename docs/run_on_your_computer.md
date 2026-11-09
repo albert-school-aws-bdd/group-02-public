@@ -4,13 +4,13 @@ Open the **Terminal** (Mac) and paste **your** line. Nothing else to type.
 
 | Person | Command |
 |---|---|
-| Susanna | `cd ~ && (git clone https://github.com/albert-school-aws-bdd/group-02.git 2>/dev/null \|\| true) && cd group-02 && git pull -q && bash scripts/run_slice.sh 1 6 you@albertschool.com` |
-| Léna | `cd ~ && (git clone https://github.com/albert-school-aws-bdd/group-02.git 2>/dev/null \|\| true) && cd group-02 && git pull -q && bash scripts/run_slice.sh 2 6 you@albertschool.com` |
-| Léo-Paul | `cd ~ && (git clone https://github.com/albert-school-aws-bdd/group-02.git 2>/dev/null \|\| true) && cd group-02 && git pull -q && bash scripts/run_slice.sh 3 6 you@albertschool.com` |
+| Susanna | `cd ~ && ([ -d group-02 ] \|\| git clone https://github.com/albert-school-aws-bdd/group-02.git) && cd group-02 && git pull -q && bash scripts/run_slice.sh 1 6 you@albertschool.com` |
+| Léna | `cd ~ && ([ -d group-02 ] \|\| git clone https://github.com/albert-school-aws-bdd/group-02.git) && cd group-02 && git pull -q && bash scripts/run_slice.sh 2 6 you@albertschool.com` |
+| Léo-Paul | `cd ~ && ([ -d group-02 ] \|\| git clone https://github.com/albert-school-aws-bdd/group-02.git) && cd group-02 && git pull -q && bash scripts/run_slice.sh 3 6 you@albertschool.com` |
 | Léo-Paul (second Terminal window, arXiv, about 35 h) | `cd ~/group-02 && bash scripts/run_slice.sh arxiv 6 you@albertschool.com` |
-| Victor | `cd ~ && (git clone https://github.com/albert-school-aws-bdd/group-02.git 2>/dev/null \|\| true) && cd group-02 && git pull -q && bash scripts/run_slice.sh 4 6 you@albertschool.com` |
-| Cristian | `cd ~ && (git clone https://github.com/albert-school-aws-bdd/group-02.git 2>/dev/null \|\| true) && cd group-02 && git pull -q && bash scripts/run_slice.sh 5 6 you@albertschool.com` |
-| Esteban | `cd ~ && (git clone https://github.com/albert-school-aws-bdd/group-02.git 2>/dev/null \|\| true) && cd group-02 && git pull -q && bash scripts/run_slice.sh 6 6 you@albertschool.com` |
+| Victor | `cd ~ && ([ -d group-02 ] \|\| git clone https://github.com/albert-school-aws-bdd/group-02.git) && cd group-02 && git pull -q && bash scripts/run_slice.sh 4 6 you@albertschool.com` |
+| Cristian | `cd ~ && ([ -d group-02 ] \|\| git clone https://github.com/albert-school-aws-bdd/group-02.git) && cd group-02 && git pull -q && bash scripts/run_slice.sh 5 6 you@albertschool.com` |
+| Esteban | `cd ~ && ([ -d group-02 ] \|\| git clone https://github.com/albert-school-aws-bdd/group-02.git) && cd group-02 && git pull -q && bash scripts/run_slice.sh 6 6 you@albertschool.com` |
 
 The e-mail is sent to the sites we download from, as the challenge rules ask (honest identification).
 
