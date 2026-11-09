@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 
-METHOD_VERSION = "g02-0.2"
+METHOD_VERSION = "g02-0.3"
 YEARS = list(range(2016, 2027))
 
 # Chargement minimal d'un fichier .env, sans dépendance externe.
@@ -54,6 +54,9 @@ EXTRA_PHRASES = [
     "Amazon SQS", "AWS Step Functions", "Amazon Transcribe", "Amazon Polly",
     "Amazon Textract", "Amazon Translate", "Amazon Lex", "Amazon QuickSight",
     "Amazon Lightsail", "opendata.aws", "Open Data Sponsorship Program",
+    # Ajouts revue n° 3 : peu de bruit, travaux non trouvés par la liste précédente.
+    "AWS CloudFormation", "Amazon CloudWatch", "AWS Educate", "Amazon Machine Image",
+    "Deep Learning AMI", "Amazon Glacier", "AWS Ground Station", "Amazon EBS",
 ]
 
 ALL_PHRASES = CORE_PHRASES + EXTRA_PHRASES
@@ -74,6 +77,8 @@ BARE_EXCLUDE = [
     "welding", "who stutter", "alcohol withdrawal", "wind speed",
 ]
 BARE_SAMPLE_PER_YEAR = 182  # ≈ 2 000 au total sur 2016-2026
+# Petit échantillon tiré DANS la partie exclue (faux amis), pour mesurer ce que l'exclusion fait perdre.
+BARE_FF_SAMPLE_PER_YEAR = 18
 THESES_SAMPLE_PER_YEAR = 91  # thèses : échantillon ≈ 1 000 (décision de l'équipe)
 
 # Mechanical Turk : collecté dans une requête et une colonne à part
@@ -81,4 +86,5 @@ THESES_SAMPLE_PER_YEAR = 91  # thèses : échantillon ≈ 1 000 (décision de l'
 MTURK_PHRASES = ["Mechanical Turk", "MTurk"]
 
 # Financeur « Amazon Web Services » dans OpenAlex (Crossref Funder ID 100008536).
-AWS_FUNDER_IDS = ["F4320310598"]
+# + « Amazon Research Awards » (F2471752397) et « Amazon » (F2070178989).
+AWS_FUNDER_IDS = ["F4320310598", "F2471752397", "F2070178989"]

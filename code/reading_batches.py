@@ -98,6 +98,9 @@ def load(stem: str) -> None:
             ev = " ".join((r.get("evidence_sentence") or "").split())
             if ev and ev not in texts:
                 problems.append(f"{card['openalex_id']}: evidence sentence not verbatim")
+            mid = r.get("evidence_mention_id")
+            if mid and mid not in {w["mention_id"] for w in card["windows"]}:
+                problems.append(f"{card['openalex_id']}: evidence_mention_id not one of its windows")
             rows.append({**r, "reading_batch": bf.name,
                          "method_version": meta.get("method_version"),
                          "reader_model": meta.get("model"), "date_read": meta.get("date_read")})

@@ -43,6 +43,8 @@ AWS_RE = re.compile(
     r"\b(?i:[a-z]{1,4}\d[a-z]{0,4}(?:-flex)?\.(?:\d{0,3}x?large|metal|medium|small|micro|nano))\b|"
     r"Open Data Sponsorship|Amazon Research Award",
 )
+# Phrases may be split by a line break in PDF text: every literal space matches any whitespace.
+AWS_RE = re.compile(AWS_RE.pattern.replace(" ", r"\s+"))
 MTURK_RE = re.compile(r"Mechanical Turk|\bMTurk\b", re.I)
 # Checked only within FF_RADIUS characters of the AWS hit (a whole window is too wide:
 # it once hid a real c5.18xlarge instance).
@@ -50,7 +52,7 @@ FF_RADIUS = 60
 FALSE_FRIEND_RE = re.compile(
     r"weather station|weather system|American Welding Society|AWS\s?[A-D]\s?\d|welding|"
     r"alcohol withdrawal|acute withdrawal|wind speed|meteorolog|who stutter|FluencyBank|"
-    r"Attitudes Toward Women|available water|water storage|AWS \(%\)|"
+    r"Attitudes Toward Women|available water|water storage|AWS \(%\)|Eurocode|EN 1992|"
     r"Amazon (?:rainforest|basin|river|forest)",
     re.I,
 )
@@ -88,8 +90,18 @@ LIMIT_RE = re.compile(r"computational bottleneck|limited computational resources
 
 def normalise(text: str) -> str:
     """Undo PDF line-break hyphenation ("Ama-\nzon") and collapse line breaks inside sentences."""
-    text = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", text)
-    return text
+    def join(m):
+        left = m.group(1)
+        keep = left.isupper() or any(ch.isdigit() for ch in left)  # AWS-based, EC2-hosted, S3-compatible
+        return f"{left}-{m.group(2)}" if keep else f"{left}{m.group(2)}"
+    return re.sub(r"(\w+)-[ \t]*\n\s*(\w)", join, text)
+
+
+def is_heading_line(text: str, pos: int) -> bool:
+    """A real heading: a short line with no year, DOI or citation punctuation."""
+    end = text.find("\n", pos)
+    line = text[pos:end if end != -1 else len(text)].strip()
+    return len(line) <= 60 and not re.search(r"(?:19|20)\d{2}|doi|et al|\[\d+\]|https?://", line, re.I)
 
 
 def section_zones(text: str) -> list[tuple[int, int, str]]:
@@ -99,7 +111,8 @@ def section_zones(text: str) -> list[tuple[int, int, str]]:
     ref_start = refs[-1] if refs and refs[-1] > n * 0.4 else n
     ref_end = n
     if ref_start < n:
-        after = [m.start() for m in AFTER_REF_HEAD.finditer(text, ref_start + 20)]
+        after = [m.start() for m in AFTER_REF_HEAD.finditer(text, ref_start + 20)
+                 if is_heading_line(text, m.start())]
         ref_end = after[0] if after else n
     acks = [m.start() for m in ACK_HEAD.finditer(text) if m.start() < ref_start]
     ack_start = acks[-1] if acks and acks[-1] > n * 0.3 else ref_start

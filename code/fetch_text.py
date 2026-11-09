@@ -1,7 +1,8 @@
 """Step 2: get the open full text of each candidate, legally and politely.
 
 Sources tried for one work, in order (first text that really mentions AWS/Amazon wins):
-  1. Europe PMC full-text XML (PMCID from OpenAlex, or looked up by DOI in Europe PMC)
+  1. PMC open-access XML from the AWS Open Data bucket pmc-oa-opendata (PMCID from OpenAlex,
+     or from a batch DOI->PMCID lookup with the NCBI ID converter); Europe PMC as fallback
   2. Open-access PDF links listed by OpenAlex (up to 3)
   3. Unpaywall: every open-access PDF location (by DOI)
   4. Semantic Scholar openAccessPdf (by DOI)
@@ -80,7 +81,11 @@ def robots_for(host: str):
         if host in _robots:
             return _robots[host]
     try:
-        r = session.get(f"https://{host}/robots.txt", timeout=20, allow_redirects=True)
+        for attempt in range(3):  # 429 on robots.txt = "come back later", not "disallow"
+            r = session.get(f"https://{host}/robots.txt", timeout=20, allow_redirects=True)
+            if r.status_code != 429:
+                break
+            time.sleep(30 * (attempt + 1))
         if r.status_code == 200:
             rp = urllib.robotparser.RobotFileParser()
             rp.parse(r.text.splitlines())
@@ -191,18 +196,55 @@ def json_get(url: str) -> dict:
 
 # ---------------------------------------------------------------- sources (generators of (source, url, text, why))
 
-def src_europepmc(row):
+PMC_S3 = "https://pmc-oa-opendata.s3.amazonaws.com"  # PMC Article Datasets, Registry of Open Data on AWS
+PMCID_MAP = config.DATA / "interim" / "pmcid_map.parquet"
+_pmcid_by_doi: dict[str, str] = {}
+
+
+def prefetch_pmcids(df: pd.DataFrame) -> None:
+    """DOI -> PMCID for all works at once (NCBI ID converter, 200 ids per call, robots Crawl-delay 1 s)."""
+    global _pmcid_by_doi
+    known = pd.read_parquet(PMCID_MAP) if PMCID_MAP.exists() else pd.DataFrame(columns=["doi", "pmcid"])
+    done = set(known.doi)
+    dois = sorted({d for d in (bare_doi(r) for r in df.itertuples()) if d} - done)
+    rows = []
+    for i in range(0, len(dois), 200):
+        chunk = dois[i:i + 200]
+        data = json_get("https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?format=json"
+                        f"&tool=albertschool-aws-datathon&email={config.MAILTO}&ids=" + ",".join(quote(d) for d in chunk))
+        found = {x.get("requested-id", "").lower(): x.get("pmcid") for x in data.get("records", [])}
+        rows += [{"doi": d, "pmcid": found.get(d.lower())} for d in chunk]
+    if rows:
+        known = pd.concat([known, pd.DataFrame(rows)], ignore_index=True)
+        known.to_parquet(PMCID_MAP, index=False)
+    _pmcid_by_doi = {d.lower(): p for d, p in zip(known.doi, known.pmcid) if isinstance(p, str)}
+    print(f"PMCID map: {len(_pmcid_by_doi):,} DOIs with a PMCID ({len(dois):,} looked up now)")
+
+
+def pmcid_of(row) -> str | None:
     pmc = _s(row.pmcid)
     if pmc:
         pmc = pmc.rsplit("/", 1)[-1]
-        pmc = pmc if pmc.upper().startswith("PMC") else "PMC" + pmc
-    elif bare_doi(row):
-        hit = json_get("https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=lite"
-                       f"&query=DOI:%22{quote(bare_doi(row))}%22")
-        res = (hit.get("resultList") or {}).get("result") or []
-        pmc = next((x.get("pmcid") for x in res if x.get("pmcid") and x.get("inEPMC") == "Y"), None)
+        return pmc if pmc.upper().startswith("PMC") else "PMC" + pmc
+    d = bare_doi(row)
+    return _pmcid_by_doi.get(d.lower()) if d else None
+
+
+def src_europepmc(row):
+    pmc = pmcid_of(row)
     if not pmc:
         return
+    # 1) PMC open-access article on the AWS Open Data bucket (no crawl delay, JATS XML).
+    r, _ = polite_get(f"{PMC_S3}/?list-type=2&prefix={pmc}.")
+    keys = re.findall(r"<Key>([^<]+\.xml)</Key>", r.content.decode("utf-8", "ignore")) if r is not None else []
+    if keys:
+        key = max(keys, key=lambda k: int(re.search(r"\.(\d+)/", k).group(1)))  # latest version
+        url = f"{PMC_S3}/{key}"
+        r, why = polite_get(url)
+        if r is not None and r.status_code == 200 and b"<body" in r.content:
+            yield "pmc_s3", url, xml_to_text(r.content.decode("utf-8", "ignore")), "ok"
+            return
+    # 2) Europe PMC full text (10 s Crawl-delay on www.ebi.ac.uk: only reached when S3 has nothing).
     url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmc}/fullTextXML"
     r, why = polite_get(url)
     if r is not None and r.status_code == 200 and b"<body" in r.content:
@@ -295,6 +337,11 @@ def fetch_main(row, arxiv_q) -> dict | None:
                 reasons.append(f"{source}:{why if text is None else 'too_short'}")
     aid = arxiv_id(row)
     if aid:
+        if fallback:  # keep the fallback text so a restart does not lose it
+            save(row, fallback[2], fallback[0], fallback[1])
+        write_log({**entry(row, "pending_arxiv", reasons="; ".join(reasons)),
+                   "fallback_source": fallback[0] if fallback else None,
+                   "fallback_url": fallback[1] if fallback else None})
         arxiv_q.put((row, aid, reasons, fallback))
         return None
     return finish_failed(row, reasons, fallback)
@@ -341,14 +388,25 @@ def main() -> None:
     a = p.parse_args()
 
     df = pd.read_parquet(a.input)
+    prefetch_pmcids(df)
     log = read_log()
-    if len(log):
-        last = log.drop_duplicates("openalex_id", keep="last").set_index("openalex_id").status
-        done = set(last.index) if not a.retry_failed else set(last[last == "ok"].index)
-        df = df[~df.openalex_id.isin(done)]
-    print(f"{len(df):,} works to fetch")
-
     arxiv_q: queue.Queue = queue.Queue()
+    if len(log):
+        last = log.drop_duplicates("openalex_id", keep="last").set_index("openalex_id")
+        # Works interrupted while waiting for arXiv go straight back to the arXiv queue.
+        pend = last[last.status == "pending_arxiv"]
+        for row in df[df.openalex_id.isin(pend.index)].itertuples():
+            p = pend.loc[row.openalex_id]
+            fb = None
+            if isinstance(p.get("fallback_source"), str) and (TEXT_DIR / f"{row.openalex_id}.txt.gz").exists():
+                with gzip.open(TEXT_DIR / f"{row.openalex_id}.txt.gz", "rt", encoding="utf-8") as f:
+                    fb = (p["fallback_source"], p["fallback_url"], f.read())
+            arxiv_q.put((row, arxiv_id(row), (p.reasons or "").split("; "), fb))
+        status = last.status
+        done = set(status.index) if not a.retry_failed else set(status[status == "ok"].index)
+        df = df[~df.openalex_id.isin(done)]
+    print(f"{len(df):,} works to fetch, {arxiv_q.qsize():,} resumed in the arXiv queue")
+
     stop = threading.Event()
 
     def arxiv_worker():  # single thread: arXiv asks for one connection and 15 s between requests
@@ -382,7 +440,8 @@ def main() -> None:
 
     stem = a.input.rsplit("/", 1)[-1].replace(".parquet", "")
     ids = set(pd.read_parquet(a.input).openalex_id)
-    res = read_log().drop_duplicates("openalex_id", keep="last")
+    res = read_log()
+    res = res[res.status != "pending_arxiv"].drop_duplicates("openalex_id", keep="last")
     res = res[res.openalex_id.isin(ids)]
     res.to_parquet(config.DATA / "interim" / f"fetch_status_{stem}.parquet", index=False)
     print(res.status.value_counts().to_string())

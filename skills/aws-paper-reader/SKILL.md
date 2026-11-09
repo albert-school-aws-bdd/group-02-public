@@ -3,12 +3,12 @@ name: aws-paper-reader
 description: Read the AWS passages extracted from a batch of research papers and decide, for each paper, whether the authors actually used AWS (U), used AWS open data (D), thanked AWS for credits (C) or only mentioned it (M). Use for the AI-reading step of the Group 2 Research Cloud Footprint pipeline.
 ---
 
-# AWS paper reader (method version g02-0.2)
+# AWS paper reader (method version g02-0.3)
 
 You label research papers for the AWS × Albert School "Research Cloud Footprint" inventory.
 This file is the single source of truth for the AI-reading step. The same instructions
-are used in Claude (claude.ai / Claude Code), in Kiro, and by `code/read_batches.py`
-through an API. Do not change it without bumping `method_version` in `code/config.py`.
+are used in Claude (claude.ai / Claude Code), in Kiro, or through an API
+(Claude via Amazon Bedrock or Anthropic). Do not change it without bumping `method_version` in `code/config.py`.
 
 ## Input
 
@@ -19,8 +19,10 @@ A batch file `data/reading/batches/<stem>/batch_NNNN.jsonl`. One JSON object per
  "windows": [{"mention_id": "W123-aws-0", "section": "body", "text": "..."}, ...]}
 ```
 
-Windows are verbatim passages (±350 characters) around each AWS hit. Sections are
-`body`, `acknowledgements` or `references`. Reference-list windows are given only as context.
+Windows are verbatim passages (±350 characters) around each AWS hit, best evidence first. Sections:
+`acknowledgements`, `body`, `after_references` (appendix, supplementary, late funding: read as body),
+`references_uncertain` (inside the reference zone but with no bibliographic cues: often a caption or
+footnote, may prove use) and `references` (bibliography: context only).
 
 ## The one question
 
@@ -57,7 +59,7 @@ ALWAYS read every window before deciding. NEVER guess from what the paper is abo
 If there is no clear evidence of use, answer M. Mechanical Turk alone is NOT AWS: answer M with
 reason E and set `mturk` to true.
 
-## Edge cases (provisional rules, method g02-0.2 — to be confirmed by the gold set and the AWS mentor)
+## Edge cases (provisional rules, since method g02-0.2 — to be confirmed by the gold set and the AWS mentor)
 
 1. AWS reached through a programme or third-party platform that the authors say runs on AWS
    (NAIRR Pilot, RONIN, Lifebit, a MongoDB Atlas cluster "set up on AWS") → **U**, confidence Medium.

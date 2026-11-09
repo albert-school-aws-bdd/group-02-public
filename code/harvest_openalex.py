@@ -21,6 +21,7 @@ Outputs:
 import argparse
 import datetime as dt
 import gzip
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -52,10 +53,15 @@ QUERIES = {
                  f" AND NOT {any_of(config.BARE_EXCLUDE)} AND NOT {any_of(config.EXACT_PHRASES)},"
                  f"fulltext.search:NOT {any_of(config.ALL_PHRASES)}"),
 }
+# Bare "AWS" works that the false-friend exclusion removed (small sample: measures that loss).
+QUERIES["aws_bare_ff"] = (f'fulltext.search.exact:"{config.BARE_ACRONYM}" AND {any_of(config.BARE_EXCLUDE)}'
+                          f" AND NOT {any_of(config.EXACT_PHRASES)},"
+                          f"fulltext.search:NOT {any_of(config.ALL_PHRASES)}")
 # Theses ("beyond papers"): same AWS phrases, dissertations only, random sample.
 QUERIES["aws_theses"] = QUERIES["aws_phrases"]
 QUERY_TYPES = {"aws_theses": THESIS_TYPES}
-SAMPLE_ONLY = {"aws_bare": config.BARE_SAMPLE_PER_YEAR, "aws_theses": config.THESES_SAMPLE_PER_YEAR}
+SAMPLE_ONLY = {"aws_bare": config.BARE_SAMPLE_PER_YEAR, "aws_bare_ff": config.BARE_FF_SAMPLE_PER_YEAR,
+               "aws_theses": config.THESES_SAMPLE_PER_YEAR}
 
 
 def get(params: dict) -> dict:
@@ -92,17 +98,25 @@ def log_population(query: str, year: int, population: int, saved: int, sample: i
                 f"{dt.date.today().isoformat()},{config.METHOD_VERSION}\n")
 
 
-def raw_path(query: str, year: int, sample: int | None) -> Path:
-    return RAW / query / f"{year}{'_sample' if sample else ''}.jsonl.gz"
+def query_filter(query: str, year: int) -> str:
+    return f"{QUERIES[query]},publication_year:{year},{QUERY_TYPES.get(query, TYPES)}"
+
+
+def raw_path(query: str, year: int, sample: int | None, seed: int = 42) -> Path:
+    """The file name carries a hash of the exact filter (and sample size/seed), so a cached
+    harvest made with an older query is never silently reused."""
+    key = f"{query_filter(query, year)}|{sample}|{seed if sample else ''}"
+    tag = hashlib.sha1(key.encode()).hexdigest()[:8]
+    return RAW / query / f"{year}{'_sample' if sample else ''}_{tag}.jsonl.gz"
 
 
 def harvest_year(query: str, year: int, sample: int | None, seed: int) -> Path:
-    out = raw_path(query, year, sample)
+    out = raw_path(query, year, sample, seed)
     if out.exists():  # resumable: a finished year is never fetched twice (frozen list of works)
         return out
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(".part")
-    flt = f"{QUERIES[query]},publication_year:{year},{QUERY_TYPES.get(query, TYPES)}"
+    flt = query_filter(query, year)
     n, population = 0, None
     with gzip.open(tmp, "wt", encoding="utf-8") as f:
         if sample:
@@ -188,12 +202,17 @@ def flatten(w: dict, query: str) -> dict:
     }
 
 
-def build_table(sample_run: int | None, queries: list[str], years: list[int]) -> pd.DataFrame:
+def sample_size(query: str, sample_run: int | None) -> int | None:
+    if query in SAMPLE_ONLY:
+        return min(sample_run, SAMPLE_ONLY[query]) if sample_run else SAMPLE_ONLY[query]
+    return sample_run
+
+
+def build_table(sample_run: int | None, queries: list[str], years: list[int], seed: int) -> pd.DataFrame:
     rows = []
     for query in queries:
-        is_sample = bool(sample_run) or query in SAMPLE_ONLY
         for year in years:
-            path = raw_path(query, year, is_sample)
+            path = raw_path(query, year, sample_size(query, sample_run), seed)
             if not path.exists():
                 continue
             with gzip.open(path, "rt", encoding="utf-8") as f:
@@ -223,13 +242,9 @@ def main() -> None:
         raise SystemExit("Set OPENALEX_API_KEY in .env")
     for query in a.queries:
         for year in a.years:
-            if query in SAMPLE_ONLY:  # always a fixed random sample, even in --full
-                size = min(a.sample, SAMPLE_ONLY[query]) if a.sample else SAMPLE_ONLY[query]
-                harvest_year(query, year, size, a.seed)
-            else:
-                harvest_year(query, year, a.sample, a.seed)
+            harvest_year(query, year, sample_size(query, a.sample), a.seed)
 
-    df = build_table(a.sample, a.queries, a.years)
+    df = build_table(a.sample, a.queries, a.years, a.seed)
     out = OUT.with_name("candidates_sample.parquet") if a.sample else OUT
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(out, index=False)
