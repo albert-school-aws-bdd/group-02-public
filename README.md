@@ -45,6 +45,8 @@ python code/harvest_openalex.py --full
 #    split across computers: --slice k/n ; arXiv allows one connection, so run it on ONE computer
 python code/fetch_text.py --input data/candidates/candidates_2016_2026.parquet --slice 1/6 --arxiv skip
 python code/fetch_text.py --input data/candidates/candidates_2016_2026.parquet --arxiv only     # arXiv computer only
+#    CORE second pass on every failure in the team's shared logs (needs CORE_API_KEY)
+FETCH_LOG_TAG=core python code/fetch_text.py --input data/candidates/candidates_2016_2026.parquet --core-from-shared
 
 # 3. Cut out the passages that mention AWS (mention table) + rules pre-filter
 python code/extract_mentions.py --input data/candidates/candidates_2016_2026.parquet
