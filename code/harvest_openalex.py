@@ -6,6 +6,7 @@ Three query families, each run year by year (2016-2026):
   aws_bare     random sample (~2,000) of works with the bare acronym "AWS" only,
                false friends excluded: used to measure what the phrases miss
   aws_funder   works that OpenAlex lists as funded by Amazon Web Services
+  aws_theses   random sample (~1,000) of dissertations with the AWS phrases ("beyond papers")
   mturk        Mechanical Turk (NOT run by default; only flagged in AWS candidates)
 
 Usage:
@@ -30,7 +31,8 @@ import requests
 import config
 
 API = "https://api.openalex.org/works"
-TYPES = "type:article|preprint"
+TYPES = "type:article|preprint|conference-paper"  # team decision: conference papers included
+THESIS_TYPES = "type:dissertation"
 RAW = config.DATA / "raw" / "openalex"
 OUT = config.DATA / "interim" / "candidates.parquet"
 
@@ -50,7 +52,10 @@ QUERIES = {
                  f" AND NOT {any_of(config.BARE_EXCLUDE)} AND NOT {any_of(config.EXACT_PHRASES)},"
                  f"fulltext.search:NOT {any_of(config.ALL_PHRASES)}"),
 }
-SAMPLE_ONLY = {"aws_bare": config.BARE_SAMPLE_PER_YEAR}
+# Theses ("beyond papers"): same AWS phrases, dissertations only, random sample.
+QUERIES["aws_theses"] = QUERIES["aws_phrases"]
+QUERY_TYPES = {"aws_theses": THESIS_TYPES}
+SAMPLE_ONLY = {"aws_bare": config.BARE_SAMPLE_PER_YEAR, "aws_theses": config.THESES_SAMPLE_PER_YEAR}
 
 
 def get(params: dict) -> dict:
@@ -97,7 +102,7 @@ def harvest_year(query: str, year: int, sample: int | None, seed: int) -> Path:
         return out
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(".part")
-    flt = f"{QUERIES[query]},publication_year:{year},{TYPES}"
+    flt = f"{QUERIES[query]},publication_year:{year},{QUERY_TYPES.get(query, TYPES)}"
     n, population = 0, None
     with gzip.open(tmp, "wt", encoding="utf-8") as f:
         if sample:

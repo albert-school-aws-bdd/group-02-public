@@ -74,6 +74,7 @@ BARE_EXCLUDE = [
     "welding", "who stutter", "alcohol withdrawal", "wind speed",
 ]
 BARE_SAMPLE_PER_YEAR = 182  # ≈ 2 000 au total sur 2016-2026
+THESES_SAMPLE_PER_YEAR = 91  # thèses : échantillon ≈ 1 000 (décision de l'équipe)
 
 # Mechanical Turk : collecté dans une requête et une colonne à part
 # (décision de l'équipe), jamais mélangé aux comptages AWS.
