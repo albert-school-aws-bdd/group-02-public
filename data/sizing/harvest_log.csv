@@ -1,0 +1,5 @@
+query,year,population,saved,sample,seed,date,method_version
+aws_phrases,2016,2022,10,10,42,2026-11-09,g02-0.3
+aws_phrases,2017,2303,10,10,42,2026-11-09,g02-0.3
+aws_phrases,2018,2896,10,10,42,2026-11-09,g02-0.3
+aws_phrases,2019,3515,10,10,42,2026-11-09,g02-0.3
