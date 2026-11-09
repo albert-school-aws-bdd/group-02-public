@@ -65,7 +65,8 @@ def main() -> None:
         return {
             "candidates": len(g),
             "text_read": int(g.full_text_status.isin(["ok", "text_without_aws"]).sum()),
-            "aws_in_body": int((g.n_aws_mentions_body > 0).sum()),
+            # a paper read by AI necessarily had an AWS passage in its body (possibly from another version)
+            "aws_in_body": int(((g.n_aws_mentions_body > 0) | (g.Method == "Read by AI")).sum()),
             "only_refs": int((cls == "Only in the reference list").sum()),
             "ai_read": int((g.Method == "Read by AI").sum()),
             "confirmed": int(g.is_confirmed.sum()),
@@ -88,6 +89,8 @@ def main() -> None:
         "sources": "OpenAlex (search and metadata); open full texts from PubMed Central, publishers' open-access PDFs, "
                    "Unpaywall, Semantic Scholar, repositories, arXiv and CORE",
         "status": "provisional: downloads and AI reading still running",
+        "data_to": str(p.Date.max())[:10],  # last publication date in the harvest (the current year is partial)
+        "share_read": round(float(p.full_text_status.isin(["ok", "text_without_aws"]).mean()), 4),
     }
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(rows):,} confirmed papers, {len(fun)} years -> {OUT}")
