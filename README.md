@@ -67,5 +67,10 @@ python code/make_labelling_app.py
 python code/gold_set.py score --stem candidates_sample
 ```
 
+## To reproduce
+- **Keys (free, personal, never committed):** `OPENALEX_API_KEY` + `OPENALEX_MAILTO` (required), `CORE_API_KEY` (core.ac.uk, for the second pass on failed downloads), `SPRINGER_OA_API_KEY` (optional). Put them in `.env` (see `.env.example`).
+- **From our saved outputs (exact replay, no download):** `python code/build_tables.py` rebuilds `data/papers.parquet` and `data/mentions.parquet` from `data/candidates/`, `data/shared/*/` (passages, rules and fetch logs of every computer run) and `data/reading/` (AI readings).
+- **From scratch:** run steps 1-5 above. Full texts and PDFs are never stored or shared (challenge rules), so a re-run downloads them again; the fetch logs record the exact URL, date and SHA-256 of every text we read, so differences can be traced. Without a CORE key a re-run recovers fewer texts (CORE added 262 texts on the first slice alone).
+
 ## Ground rules we follow
 Open APIs and public data only; robots.txt and crawl delays respected (arXiv: 15 s, one connection); honest User-Agent with a contact e-mail; no PDF stored or shared (only short evidence passages and links); no API key in the code; no Google Scholar, no paywalled sites.
