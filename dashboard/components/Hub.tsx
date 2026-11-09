@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Provisional from "./Provisional";
+import HubWhy from "./HubWhy";
 import { DOT_PLACES } from "@/lib/explore";
 import { W as MW, geo, atlasNames, atlasOf, greyScale } from "@/lib/worldgeo";
 import { countBy, fmt, monthShort, pct, type Funnel, type Meta, type Paper } from "@/lib/explore";
@@ -165,10 +166,10 @@ export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[];
   });
 
   const tiles = [
-    { n: fmt(T.confirmed), l: "papers confirmed", s: "used AWS, used its open data or got its credits" },
+    { n: fmt(T.confirmed), l: "papers confirmed", s: "used AWS, used its open data or got its credits", why: {}, tip: `${fmt(T.confirmed)} confirmed papers.` },
     { n: fmt(T.text_read), l: "full texts read", s: `of ${fmt(T.candidates)} candidates` },
-    { n: svc[0]?.key || "-", l: "most named service", s: svc[0] ? `in ${pct(svc[0].n, papers.length)}% of confirmed papers` : "", mono: true },
-    { n: ctys[0]?.key || "-", l: "top country of the first author", s: ctys[0] ? `${pct(ctys[0].n, withC)}% of papers with a country` : "", mono: true },
+    { n: svc[0]?.key || "-", l: "most named service", s: svc[0] ? `in ${pct(svc[0].n, papers.length)}% of confirmed papers` : "", mono: true, why: svc[0] ? { svc: svc[0].key } : undefined, tip: svc[0] ? `${svc[0].key}: ${fmt(svc[0].n)} confirmed papers.` : "" },
+    { n: ctys[0]?.key || "-", l: "top country of the first author", s: ctys[0] ? `${pct(ctys[0].n, withC)}% of papers with a country` : "", mono: true, why: ctys[0] ? { cty: ctys[0].key } : undefined, tip: ctys[0] ? `${ctys[0].key}: ${fmt(ctys[0].n)} confirmed papers.` : "" },
   ];
 
   const cards = [
@@ -194,7 +195,7 @@ export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[];
         <Provisional meta={meta} />
         <dl className="tiles">
           {tiles.map((t) => (
-            <div className="tile" key={t.l}>
+            <div className="tile" key={t.l} {...(t.why ? { "data-why": JSON.stringify(t.why), "data-tip": t.tip, tabIndex: 0, role: "group", "aria-label": `${t.l}: ${t.n}. ${t.s}` } : {})}>
               <dt>{t.l}</dt>
               <dd className={t.mono ? "tile-w" : ""}>{t.n}</dd>
               <p>{t.s}</p>
@@ -237,6 +238,7 @@ export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[];
           </li>
         </ul>
       </div>
+      <HubWhy y0={y0} y1={y1} />
     </section>
   );
 }

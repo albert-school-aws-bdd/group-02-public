@@ -6,6 +6,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Nav from "../Nav";
 import Footer from "../Footer";
 import Palette from "../Palette";
+import WhyLayer from "../WhyCard";
+import { WHY_SEL, whyDry } from "@/lib/why";
 import SitePanels, { type PanelName } from "../SitePanels";
 import PaperPanel from "../explore/PaperPanel";
 import { toggleSaved, useSaved } from "@/lib/saved";
@@ -190,7 +192,16 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
     [y0, y1],
   );
   const set = useCallback((patch: Partial<Omit<Filters, "x">> & { x?: Record<string, string> }) => router.replace(hrefTo(pathRef.current, patch), { scroll: false }), [router, hrefTo]);
-  const pick = useCallback((patch: Partial<Omit<Filters, "x">> & { x?: Record<string, string> }) => router.push(hrefTo("/papers", patch)), [router, hrefTo]);
+  const pick = useCallback(
+    (patch: Partial<Omit<Filters, "x">> & { x?: Record<string, string> }) => {
+      if (whyDry.on) {
+        whyDry.patch = patch; // the hover card asks what this click would do
+        return;
+      }
+      router.push(hrefTo("/papers", patch));
+    },
+    [router, hrefTo],
+  );
 
   // paper side panel: ?p=<id>; opening pushes a history entry so the browser back button closes it
   const openedHere = useRef(false);
@@ -237,7 +248,7 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
     const t = tip.current;
     if (!t || e.pointerType === "touch") return;
     const el = (e.target as HTMLElement).closest?.("[data-tip]") as HTMLElement | null;
-    if (!el) {
+    if (!el || el.matches(WHY_SEL)) {
       t.style.opacity = "0";
       return;
     }
@@ -299,6 +310,7 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
           <main className="col screen">{children}</main>
           <PaperPanel paper={paper} onClose={closePaper} pageHref={pageHref} />
           <div ref={tip} className="tip" role="tooltip" aria-hidden="true" />
+          <WhyLayer scope=".screens" base={f} all={papers} href={(patch) => hrefTo("/papers", patch)} />
         </div>
       </Chrome>
       </ChartMetaCtx.Provider>
