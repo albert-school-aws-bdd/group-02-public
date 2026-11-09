@@ -79,6 +79,25 @@ Every bar, cell, country or line point is clickable and opens the explorer filte
    - **Services strip**: one line "EC2 412 · S3 230 · SageMaker 95 · …" (top 6 services, computed from papers.json svc).
    Keep generous spacing; nothing overlaps the buttons; fits in one 1440×900 screen and stacks cleanly at 390px.
 
+## Pass 5 changes: separate screens + honest numbers (decided 9 Nov after the critical review)
+Information architecture (replaces the single long Explore scroll):
+- `/` keeps the landing exactly as it is (stages 1-2, navbar). Right after stage 2: a **hub** with 4 key-fact tiles (papers confirmed, full texts read, top service, top country) and **7 cards** (Growth, Services, Fields, Countries, Usage, Funding, Method), each with a computed one-line takeaway and a tiny monochrome preview; plus a wide "Browse all papers" card. Explore button scrolls to the hub.
+- Routes: `/growth`, `/services`, `/fields`, `/countries`, `/usage`, `/funding`, `/method`, `/papers`, and `/papers/[id]` (shareable evidence page; also openable as the side panel from lists, with browser back closing it).
+- Shared layout for these routes: slim bar under the navbar with "← All sections", the screen title, a "Filters" control with visible chips of active filters ("Filters: 2019-2024 · Medicine ×"), and a reset. Filters live in the query string (`?y=2019-2024&fl=Medicine&c=Germany&s=EC2&k=used`) and are carried by every internal link. Method keeps only the year range (say so).
+- Navbar links become: Explore (hub) · Papers · Method · MCP.
+- Each screen = one main chart + its takeaway + the list of matching papers (top 10, "see all" → /papers with filters).
+
+Honest numbers:
+- 2026 is a partial year (data to early November; OpenAlex indexing lags): hatched bar labelled "2026 (to Nov)" everywhere, and takeaways never describe 2025→2026 as a decline or a peak.
+- Next to counts per year, show the **rate**: confirmed ÷ full texts read, per year (second line or small table); it is comparable across years.
+- A discreet but visible "Provisional" banner on the hub and data screens: "Provisional: X % of candidates read so far (download and AI reading still running)", computed from funnel/meta.
+- Shares by country/institution use the papers that have that field as denominator, and say so ("35 % of papers with a country").
+- Plain words instead of jargon: categories "Used AWS / Used AWS open data / Received AWS credits" with one-line definitions; "Strict / Broad" becomes a toggle "Only clear cases / Include borderline cases" with a tooltip (borderline = decision relies on a provisional rule). Never show raw codes (U/D/C, edge, sec).
+- Method funnel: steps must be consistent (read by AI ≤ AWS in body); use a log scale or step labels with values, not a linear bar that turns everything into slivers. Show mention-only reasons in words.
+- Heatmap cells: show n on hover, grey out cells with n < 10.
+- Paper page / panel: always show the date read and the AI model, and a confidence badge.
+- Performance: load papers.json once and cache (or split per year) for the route-based screens.
+
 ## OPEN points
 - Exact title wording.
 - Domain name (default `*.vercel.app`).
