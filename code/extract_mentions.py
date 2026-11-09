@@ -237,6 +237,7 @@ def main() -> None:
         summaries.append(summary)
     m, s = pd.DataFrame(mentions), pd.DataFrame(summaries)
     m["method_version"] = s["method_version"] = config.METHOD_VERSION
+    (config.DATA / "interim").mkdir(parents=True, exist_ok=True)
     m.to_parquet(config.DATA / "interim" / f"mentions_{stem}.parquet", index=False)
     s.to_parquet(config.DATA / "interim" / f"rules_{stem}.parquet", index=False)
     print(f"{len(s)} works read, {len(m)} windows")

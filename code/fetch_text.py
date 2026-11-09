@@ -221,6 +221,7 @@ def prefetch_pmcids(df: pd.DataFrame) -> None:
         rows += [{"doi": d, "pmcid": found.get(d.lower())} for d in chunk]
     if rows:
         known = pd.concat([known, pd.DataFrame(rows)], ignore_index=True)
+        PMCID_MAP.parent.mkdir(parents=True, exist_ok=True)
         known.to_parquet(PMCID_MAP, index=False)
     _pmcid_by_doi = {d.lower(): p for d, p in zip(known.doi, known.pmcid) if isinstance(p, str)}
     print(f"PMCID map: {len(_pmcid_by_doi):,} DOIs with a PMCID ({len(dois):,} looked up now)")
@@ -537,6 +538,7 @@ def main() -> None:
     res = read_log()
     res = res[res.status != "pending_arxiv"].drop_duplicates("openalex_id", keep="last")
     res = res[res.openalex_id.isin(ids)]
+    (config.DATA / "interim").mkdir(parents=True, exist_ok=True)
     res.to_parquet(config.DATA / "interim" / f"fetch_status_{stem}.parquet", index=False)
     print(res.status.value_counts().to_string())
     print(res.text_source.value_counts().to_string())

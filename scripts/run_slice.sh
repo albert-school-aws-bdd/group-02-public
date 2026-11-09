@@ -23,6 +23,7 @@ if [ ! -d .venv ]; then python3 -m venv .venv; fi
 source .venv/bin/activate
 pip install -q -r requirements.txt
 
+mkdir -p data/interim data/raw/text   # not versioned: create them on a fresh clone
 touch .env
 grep -q '^OPENALEX_MAILTO=' .env || echo "OPENALEX_MAILTO=${EMAIL}" >> .env
 
