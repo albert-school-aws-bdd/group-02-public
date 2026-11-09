@@ -1,5 +1,12 @@
 # Run your share of the download (about 3-4 hours, computer on and plugged in)
 
+## Once, before your first run: connect the Terminal to GitHub
+The repository is private: without this step git answers "Repository not found".
+1. Install the GitHub CLI from **cli.github.com** (macOS installer).
+2. In the Terminal: `gh auth login` and answer GitHub.com, HTTPS, Yes, Login with a web browser (copy the code, paste it on the page that opens).
+3. Then: `gh auth setup-git`
+
+## Then paste your line
 Open the **Terminal** (Mac) and paste **your** line. Nothing else to type.
 
 | Person | Command |
@@ -16,7 +23,7 @@ The e-mail is sent to the sites we download from, as the challenge rules ask (ho
 
 ## If something blocks
 - **"git" or "python3" not found (Mac):** macOS offers to install the developer tools. Click Install, wait, then paste your line again. Python can also be installed from python.org.
-- **GitHub asks for a username and password:** the repository is private. Install **GitHub Desktop**, sign in once, then paste your line again (or use a personal access token instead of the password).
+- **"Repository not found" or GitHub asks for a password:** the Terminal is not connected to your GitHub account. Do the "Once, before your first run" step above, then paste your line again.
 - **Windows:** these lines do not work as is. Tell Léo-Paul, who will send a Windows version.
 
 ## Good to know
