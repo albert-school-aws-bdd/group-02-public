@@ -1,0 +1,34 @@
+{
+ "built": "2026-11-09 16:44 UTC",
+ "method_version": "g02-0.4",
+ "totals": {
+  "candidates": 72863,
+  "text_read": 6428,
+  "aws_in_body": 5739,
+  "only_refs": 427,
+  "ai_read": 793,
+  "confirmed": 326,
+  "used": 274,
+  "open_data": 7,
+  "credits": 95,
+  "mention_only": 467,
+  "awaiting_ai": 4885,
+  "not_downloaded": 62886,
+  "no_open_text": 3549
+ },
+ "mention_reasons": {
+  "Technical reference or description of a service": 127,
+  "List of cloud providers": 80,
+  "AWS as a company, market or programme (incl. Mechanical Turk)": 60,
+  "False positive (AWS means something else)": 56,
+  "Comparison or reference price": 46,
+  "Used by a cited work, not by the authors": 36,
+  "Only in references / no AWS mention left": 20,
+  "Future work or recommendation": 18,
+  "Architecture example": 13,
+  "AWS only as affiliation or staff thanked": 9,
+  "Dataset cited but not used": 2
+ },
+ "sources": "OpenAlex (search and metadata); open full texts from PubMed Central, publishers' open-access PDFs, Unpaywall, Semantic Scholar, repositories, arXiv and CORE",
+ "status": "provisional: downloads and AI reading still running"
+}
