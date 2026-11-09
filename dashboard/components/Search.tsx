@@ -1,20 +1,34 @@
 "use client";
 
 import BorderBeam from "./BorderBeam";
+import type { SavedPaper } from "@/lib/data";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 
-type Paper = { id: string; t: string; y: number; link: string };
+type Paper = SavedPaper & { h: string };
 
 let cache: Promise<Paper[]> | null = null;
 const load = () =>
   (cache ??= fetch("/data/papers.json")
-    .then((r) => r.text())
-    .then((txt) => JSON.parse(txt.replace(/:NaN\b/g, ":null")) as Paper[]) // export writes bare NaN
-    .then((a) => a.map((p) => ({ id: p.id, t: p.t, y: p.y, link: p.link }))));
+    .then((r) => r.json() as Promise<Record<string, unknown>[]>)
+    .then((a) =>
+      a.map((p) => ({
+        id: String(p.id),
+        t: String(p.t ?? ""),
+        y: Number(p.y),
+        link: String(p.link ?? ""),
+        h: [p.t, p.s, ...((p.svc as string[]) || []), p.fld, ...((p.cty as string[]) || []), p.y, p.fa, p.venue]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase(),
+      })),
+    ));
 
-export type SearchHandle = { focus: () => void };
+export type SearchHandle = { focus: () => void; fill: (q: string) => void };
 
-const Search = forwardRef<SearchHandle, { total: number; beamActive: boolean; animate: boolean }>(function Search({ total, beamActive, animate }, ref) {
+const Search = forwardRef<
+  SearchHandle,
+  { total: number; beamActive: boolean; animate: boolean; saved: Set<string>; onToggleSave: (p: SavedPaper) => void }
+>(function Search({ total, beamActive, animate, saved, onToggleSave }, ref) {
   const input = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
   const [papers, setPapers] = useState<Paper[]>([]);
@@ -22,7 +36,16 @@ const Search = forwardRef<SearchHandle, { total: number; beamActive: boolean; an
   const [idx, setIdx] = useState(0);
   const [mac, setMac] = useState(false);
 
-  useImperativeHandle(ref, () => ({ focus: () => input.current?.focus({ preventScroll: true }) }));
+  useImperativeHandle(ref, () => ({
+    focus: () => input.current?.focus({ preventScroll: true }),
+    fill: (v: string) => {
+      load().then(setPapers).catch(() => undefined);
+      setQ(v);
+      setIdx(0);
+      setOpen(true);
+      input.current?.focus({ preventScroll: true });
+    },
+  }));
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), []);
 
   const ensure = () => {
@@ -31,16 +54,17 @@ const Search = forwardRef<SearchHandle, { total: number; beamActive: boolean; an
   };
 
   const results = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    if (!s) return [];
-    const out: Paper[] = [];
+    const toks = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!toks.length) return [];
+    const title: Paper[] = [];
+    const other: Paper[] = [];
     for (const p of papers) {
-      if (p.t.toLowerCase().includes(s)) {
-        out.push(p);
-        if (out.length === 8) break;
-      }
+      if (!toks.every((k) => p.h.includes(k))) continue;
+      const inTitle = toks.every((k) => p.t.toLowerCase().includes(k));
+      (inTitle ? title : other).push(p);
+      if (title.length >= 8) break;
     }
-    return out;
+    return [...title, ...other].slice(0, 8);
   }, [q, papers]);
 
   const show = open && q.trim().length > 0;
@@ -77,7 +101,7 @@ const Search = forwardRef<SearchHandle, { total: number; beamActive: boolean; an
           aria-expanded={show}
           aria-controls="search-list"
           aria-autocomplete="list"
-          aria-label="Search papers by title"
+          aria-label="Search papers"
           placeholder={`Search ${total.toLocaleString("en-US")} confirmed papers`}
           autoComplete="off"
           spellCheck={false}
@@ -102,9 +126,9 @@ const Search = forwardRef<SearchHandle, { total: number; beamActive: boolean; an
       </div>
       {show && (
         <ul id="search-list" className="results" role="listbox" aria-label="Matching papers">
-          {results.length === 0 && <li className="result-empty">{papers.length ? "No paper title matches." : "Loading papers"}</li>}
+          {results.length === 0 && <li className="result-empty">{papers.length ? "No paper matches." : "Loading papers"}</li>}
           {results.map((p, i) => (
-            <li key={p.id} role="option" aria-selected={i === idx}>
+            <li key={p.id} role="option" aria-selected={i === idx} className="result-row">
               <a
                 className={`result${i === idx ? " is-on" : ""}`}
                 href={p.link}
@@ -117,6 +141,15 @@ const Search = forwardRef<SearchHandle, { total: number; beamActive: boolean; an
                 <span className="result-t">{p.t}</span>
                 <span className="result-y">{p.y}</span>
               </a>
+              <button
+                type="button"
+                className="save-btn"
+                aria-pressed={saved.has(p.id)}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => onToggleSave({ id: p.id, t: p.t, y: p.y, link: p.link })}
+              >
+                {saved.has(p.id) ? "Saved" : "Save"}
+              </button>
             </li>
           ))}
         </ul>

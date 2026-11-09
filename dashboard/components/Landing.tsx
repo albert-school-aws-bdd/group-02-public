@@ -1,8 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { BgPage, Figure } from "@/lib/data";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { BgPage, Figure, LivePaper, SavedPaper, ServiceCount } from "@/lib/data";
 import PaperBackground from "./PaperBackground";
+import Nav from "./Nav";
+import LiveEvidence from "./LiveEvidence";
+import MiniCurve from "./MiniCurve";
 import Search, { type SearchHandle } from "./Search";
 import SidePanel from "./SidePanel";
 
@@ -33,11 +36,19 @@ function CountUp({ value, run }: { value: number; run: boolean }) {
 export default function Landing({
   figures,
   bg,
+  live,
+  perYear,
+  y0,
+  services,
   total,
   candidates,
 }: {
   figures: Figure[];
   bg: BgPage[];
+  live: LivePaper[];
+  perYear: number[];
+  y0: number;
+  services: ServiceCount[];
   total: number;
   candidates: number;
 }) {
@@ -50,8 +61,34 @@ export default function Landing({
   const [reduced, setReduced] = useState(false);
   const [ready, setReady] = useState(false);
   const [toolsOn, setToolsOn] = useState(false);
-  const [panel, setPanel] = useState<null | "export" | "mcp">(null);
+  const [panel, setPanel] = useState<null | "export" | "mcp" | "saved">(null);
   const closePanel = useCallback(() => setPanel(null), []);
+  const [mac, setMac] = useState(false);
+  const [saved, setSaved] = useState<SavedPaper[]>([]);
+  const savedIds = useMemo(() => new Set(saved.map((p) => p.id)), [saved]);
+
+  useEffect(() => {
+    setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
+    try {
+      const raw = localStorage.getItem("cf-saved");
+      const a = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(a)) setSaved(a.filter((x) => x && typeof x.id === "string"));
+    } catch {
+      /* storage unavailable: saved list lives in memory only */
+    }
+  }, []);
+
+  const toggleSave = useCallback((p: SavedPaper) => {
+    setSaved((cur) => {
+      const next = cur.some((x) => x.id === p.id) ? cur.filter((x) => x.id !== p.id) : [...cur, p];
+      try {
+        localStorage.setItem("cf-saved", JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -92,7 +129,7 @@ export default function Landing({
     const cr = col.getBoundingClientRect();
     const fs = parseFloat(getComputedStyle(title).fontSize);
     const target = window.innerWidth < 640 ? 14 : 18;
-    geo.current = { dx: cr.left - tr.left, dy: cr.top + 26 - tr.top, s: target / fs };
+    geo.current = { dx: 0, dy: cr.top + 18 - tr.top, s: target / fs };
     update();
   }, [update]);
 
@@ -113,38 +150,60 @@ export default function Landing({
     };
   }, [reduced, measure, update]);
 
-  // Cmd/Ctrl K focuses the search bar from anywhere.
+  // Search: jump to stage 2 and focus the bar (Cmd/Ctrl K, navbar icon).
+  const goSearch = useCallback(() => {
+    const wrap = wrapRef.current;
+    const stage = stageRef.current;
+    if (!reduced && wrap && stage) {
+      const top = window.scrollY + wrap.getBoundingClientRect().top;
+      window.scrollTo({ top: top + wrap.offsetHeight - stage.offsetHeight, behavior: "instant" as ScrollBehavior });
+      update();
+    } else {
+      stage?.querySelector(".search-wrap")?.scrollIntoView({ block: "center" });
+    }
+    window.setTimeout(() => searchRef.current?.focus(), 80);
+  }, [reduced, update]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        const wrap = wrapRef.current;
-        const stage = stageRef.current;
-        if (!reduced && wrap && stage) {
-          const top = window.scrollY + wrap.getBoundingClientRect().top;
-          const end = top + wrap.offsetHeight - stage.offsetHeight;
-          if (window.scrollY < end - 4 && window.scrollY >= top - stage.offsetHeight) {
-            window.scrollTo({ top: end, behavior: "instant" as ScrollBehavior });
-            update();
-          }
-        }
-        requestAnimationFrame(() => searchRef.current?.focus());
+        goSearch();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [reduced, update]);
+  }, [goSearch]);
 
-  const explore = () => {
-    document.getElementById("explore")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-  };
+  const scrollToId = (id: string) => () =>
+    document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  const toTop = () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+
+  const explore = scrollToId("explore");
+  const chips = ["Bedrock", "genomics", "quantum", "2024", "Germany"];
+  const svcLine = services;
 
   return (
     <>
+      <Nav
+        savedCount={saved.length}
+        mac={mac}
+        onTop={toTop}
+        onSearch={goSearch}
+        onExplore={explore}
+        onMethod={scrollToId("method")}
+        onData={() => setPanel("export")}
+        onMcp={() => setPanel("mcp")}
+        onSaved={() => setPanel("saved")}
+      />
       <div ref={wrapRef} className={`pin${reduced ? " is-reduced" : ""}`}>
         <div ref={stageRef} className="stage" style={{ "--a": 0, "--b": 0 } as React.CSSProperties}>
           <PaperBackground pages={bg} />
           <div className="veil" aria-hidden="true" />
+          <div className="cue" aria-hidden="true">
+            <span>Scroll</span>
+            <span className="cue-line" />
+          </div>
           <div className="stage-col col">
             <div className="s1">
               <h1 ref={titleRef} className="title">
@@ -159,7 +218,6 @@ export default function Landing({
                   <div className="fig" key={f.label}>
                     <dt className="fig-l">
                       {f.label}
-                      {f.note ? <span className="fig-note">{f.note}</span> : null}
                     </dt>
                     <dd className="fig-n">
                       <CountUp value={f.value} run={ready && !reduced} />
@@ -169,13 +227,8 @@ export default function Landing({
               </dl>
             </div>
 
-            <div className="cue" aria-hidden="true">
-              <span className="cue-line" />
-              <span>Scroll</span>
-            </div>
-
             <div className="tools" data-on={toolsOn || reduced ? "true" : "false"}>
-              <Search ref={searchRef} total={total} beamActive={toolsOn || reduced} animate={!reduced} />
+              <Search ref={searchRef} total={total} beamActive={toolsOn || reduced} animate={!reduced} saved={savedIds} onToggleSave={toggleSave} />
               <div className="btns">
                 <button type="button" className="btn btn-outline" onClick={explore}>
                   Explore
@@ -187,6 +240,28 @@ export default function Landing({
                   Connect MCP
                 </button>
               </div>
+              <div className="chips">
+                <span className="chips-l">Try:</span>
+                {chips.map((c) => (
+                  <button key={c} type="button" className="chip" onClick={() => searchRef.current?.fill(c)}>
+                    {c}
+                  </button>
+                ))}
+              </div>
+              <LiveEvidence papers={live} active={toolsOn || reduced} reduced={reduced} saved={savedIds} onToggleSave={toggleSave} />
+              <div className={`curve-wrap${toolsOn || reduced ? " is-on" : ""}`}>
+                <MiniCurve values={perYear} y0={y0} />
+              </div>
+              <p className="svc-line">
+                {svcLine.map((x, i) => (
+                  <span key={x.name}>
+                    {i ? " · " : null}
+                    <span className="svc">
+                      {x.name} <b>{x.n}</b>
+                    </span>
+                  </span>
+                ))}
+              </p>
             </div>
           </div>
         </div>
@@ -194,6 +269,25 @@ export default function Landing({
 
       <SidePanel open={panel === "export"} title="Export" label="Export data" onClose={closePanel} />
       <SidePanel open={panel === "mcp"} title="Connect MCP" label="Connect through MCP" onClose={closePanel} />
+      <SidePanel open={panel === "saved"} title={`Saved (${saved.length})`} label="Saved papers" onClose={closePanel}>
+        {saved.length === 0 ? (
+          <p className="saved-empty">No saved papers yet. Use Save on the evidence sample or on a search result to keep a paper here.</p>
+        ) : (
+          <ul className="saved-list">
+            {saved.map((p) => (
+              <li key={p.id} className="saved-item">
+                <a href={p.link} target="_blank" rel="noopener noreferrer" className="saved-t">
+                  {p.t}
+                </a>
+                <span className="saved-y">{p.y}</span>
+                <button type="button" className="save-btn" onClick={() => toggleSave(p)} aria-label={`Remove ${p.t} from saved`}>
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </SidePanel>
     </>
   );
 }

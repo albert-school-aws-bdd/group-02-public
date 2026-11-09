@@ -7,11 +7,13 @@ export default function SidePanel({
   title,
   label,
   onClose,
+  children,
 }: {
   open: boolean;
   title: string;
   label: string;
   onClose: () => void;
+  children?: React.ReactNode;
 }) {
   const closeBtn = useRef<HTMLButtonElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
@@ -53,7 +55,7 @@ export default function SidePanel({
             </svg>
           </button>
         </header>
-        <div className="panel-body" />
+        <div className="panel-body">{children}</div>
       </aside>
     </>
   );
