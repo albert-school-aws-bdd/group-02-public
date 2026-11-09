@@ -11,7 +11,9 @@ import Search, { type SearchHandle } from "./Search";
 import SitePanels, { type PanelName } from "./SitePanels";
 import type { Release } from "@/lib/gold";
 import { toggleSaved, useSaved } from "@/lib/saved";
+import { useT } from "@/lib/i18n/react";
 
+import { getLocaleTag } from "@/lib/i18n/locale";
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
@@ -33,7 +35,7 @@ function CountUp({ value, run }: { value: number; run: boolean }) {
     raf = requestAnimationFrame(f);
     return () => cancelAnimationFrame(raf);
   }, [value, run]);
-  return <>{n.toLocaleString("en-US")}</>;
+  return <>{n.toLocaleString(getLocaleTag())}</>;
 }
 
 export default function Landing({
@@ -57,6 +59,7 @@ export default function Landing({
   candidates: number;
   release: Release;
 }) {
+  const t = useT();
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -197,23 +200,23 @@ export default function Landing({
           <PaperBackground pages={bg} />
           <div className="veil" aria-hidden="true" />
           <div className="cue" aria-hidden="true">
-            <span>Scroll</span>
+            <span>{t("Scroll")}</span>
             <span className="cue-line" />
           </div>
           <div className="stage-col col">
             <div className="s1">
               <h1 ref={titleRef} className="title">
-                Who actually ran their research on AWS ?
+                {t("Who actually ran their research on AWS ?")}
               </h1>
               <div className="fade-a lede">
-                <p>{candidates.toLocaleString("en-US")} papers mention AWS, but most only name it in passing.</p>
-                <p>We read the full texts; every number traces to a sentence, a link and the date it was read.</p>
+                <p>{t("{n} papers mention AWS, but most only name it in passing.", { n: candidates.toLocaleString(getLocaleTag()) })}</p>
+                <p>{t("We read the full texts; every number traces to a sentence, a link and the date it was read.")}</p>
               </div>
               <dl className="figures fade-a">
-                {figures.map((f) => (
+                {figures.map((f, fi) => (
                   <div className="fig" key={f.label}>
                     <dt className="fig-l">
-                      {f.label}
+                      {fi === 0 ? t("candidates screened") : fi === 1 ? t("full texts read") : fi === 2 ? t("papers confirmed") : t("years, {range}", { range: f.label.replace(/^years, /, "") })}
                     </dt>
                     <dd className="fig-n">
                       <CountUp value={f.value} run={ready && !reduced} />
@@ -227,28 +230,28 @@ export default function Landing({
               <Search ref={searchRef} total={total} beamActive={toolsOn || reduced} animate={!reduced} saved={savedIds} onToggleSave={toggleSave} />
               <div className="btns">
                 <button type="button" className="btn btn-outline" onClick={explore}>
-                  Explore
+                  {t("Explore")}
                 </button>
                 <button type="button" className="btn btn-outline" aria-haspopup="dialog" onClick={() => setPanel("export")}>
-                  Export
+                  {t("Export")}
                 </button>
                 <button type="button" className="btn btn-fill" aria-haspopup="dialog" onClick={() => setPanel("mcp")}>
-                  Connect MCP
+                  {t("Connect MCP")}
                 </button>
               </div>
               <div className="tools-links">
                 <Link className="tl" href="/check">
-                  Check a paper
+                  {t("Check a paper")}
                 </Link>
                 <Link className="tl" href="/compare">
-                  Compare
+                  {t("Compare")}
                 </Link>
                 <button type="button" className="tl" onClick={() => window.dispatchEvent(new CustomEvent("cf:tour"))}>
-                  Take the 60-second tour
+                  {t("Take the 60-second tour")}
                 </button>
               </div>
               <div className="chips">
-                <span className="chips-l">Try:</span>
+                <span className="chips-l">{t("Try:")}</span>
                 {chips.map((c) => (
                   <button key={c} type="button" className="chip" onClick={() => searchRef.current?.fill(c)}>
                     {c}

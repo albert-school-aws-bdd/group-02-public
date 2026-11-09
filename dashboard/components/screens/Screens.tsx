@@ -10,6 +10,7 @@ import { AwsCredits, OpenData, Stack } from "../explore/Story3";
 import type { Paper, Filters } from "@/lib/explore";
 import type { Ctx } from "../explore/ui";
 import { useScreen } from "./Shell";
+import { useT } from "@/lib/i18n/react";
 
 type Render = (ctx: Ctx, path: string, s: ReturnType<typeof useScreen>) => React.ReactNode;
 
@@ -32,8 +33,9 @@ function Frame({
   seeAll?: Patch;
 }) {
   const s = useScreen();
+  const t = useT();
   if (!s.papers) {
-    return <p className="empty">{s.failed ? "The papers could not be loaded. Reload the page to try again." : "Loading the papers…"}</p>;
+    return <p className="empty">{s.failed ? t("The papers could not be loaded. Reload the page to try again.") : t("Loading the papers…")}</p>;
   }
   return (
     <>
@@ -57,9 +59,10 @@ export const MethodScreen = () => <Frame path="/method" top={false} render={(c, 
 
 export function PapersScreen() {
   const s = useScreen();
+  const t = useT();
   useEffect(() => {
     if (window.location.hash === "#search" && s.papers) document.getElementById("paper-search")?.focus();
   }, [s.papers]);
-  if (!s.papers) return <p className="empty">{s.failed ? "The papers could not be loaded. Reload the page to try again." : "Loading the papers…"}</p>;
+  if (!s.papers) return <p className="empty">{s.failed ? t("The papers could not be loaded. Reload the page to try again.") : t("Loading the papers…")}</p>;
   return <Explorer ctx={s.ctx} />;
 }

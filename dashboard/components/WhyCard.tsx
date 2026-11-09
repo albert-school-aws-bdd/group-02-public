@@ -6,6 +6,8 @@ import { matches, type Filters, type Paper } from "@/lib/explore";
 import { loadPapers } from "@/lib/papers-cache";
 import { patchOf, WHY_SEL, type Patch } from "@/lib/why";
 import { Evidence } from "./explore/ui";
+import { useT } from "@/lib/i18n/react";
+import { getLocaleTag } from "@/lib/i18n/locale";
 
 type Shown = { patch: Patch; title: string; rect: DOMRect; touch: boolean; key: number };
 
@@ -41,6 +43,7 @@ function sample(list: Paper[], seed: string, n: number): Paper[] {
  * shows 2 real evidence sentences of the papers behind that number (rotating every 3 s) and "See all N papers".
  */
 export default function WhyLayer({ scope, base, all, href }: { scope: string; base: Filters; all?: Paper[] | null; href: (patch: Patch) => string }) {
+  const t = useT();
   const [papers, setPapers] = useState<Paper[] | null>(all || null);
   useEffect(() => {
     if (all) setPapers(all);
@@ -237,10 +240,10 @@ export default function WhyLayer({ scope, base, all, href }: { scope: string; ba
       }}
     >
       <p className="why-h">{shown.title}</p>
-      {!match ? <p className="why-n">Loading the papers…</p> : null}
-      {match && !view.length ? <p className="why-n">No paper behind this number.</p> : null}
+      {!match ? <p className="why-n">{t("Loading the papers…")}</p> : null}
+      {match && !view.length ? <p className="why-n">{t("No paper behind this number.")}</p> : null}
       {match ? (
-        <ul className="why-l" aria-label="Evidence sentences of papers behind this number">
+        <ul className="why-l" aria-label={t("Evidence sentences of papers behind this number")}>
           {view.map((p) => (
             <li key={`${tick}-${p.id}`} className="why-i">
               <p className="why-s">
@@ -256,12 +259,12 @@ export default function WhyLayer({ scope, base, all, href }: { scope: string; ba
       {match && match.n > 0 ? (
         <p className="why-f">
           <Link className="why-a" href={match.href} onClick={() => setShown(null)}>
-            See all {match.n.toLocaleString("en-US")} {match.n === 1 ? "paper" : "papers"}
+            {match.n === 1 ? t("See the paper") : t("See all {n} papers", { n: match.n.toLocaleString(getLocaleTag()) })}
           </Link>
-          {pool.length > 2 && !reduced ? <span className="why-r" aria-hidden="true">Samples change every 3 s</span> : null}
+          {pool.length > 2 && !reduced ? <span className="why-r" aria-hidden="true">{t("Samples change every 3 s")}</span> : null}
           {shown.touch ? (
             <button type="button" className="why-x" onClick={() => setShown(null)}>
-              Close
+              {t("Close")}
             </button>
           ) : null}
         </p>

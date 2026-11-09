@@ -1,6 +1,13 @@
 import Link from "next/link";
 import Provisional from "./Provisional";
 import HubWhy from "./HubWhy";
+import HubTile from "./HubTile";
+import { Multi } from "@/lib/i18n/react";
+import { tFor, type Lang, type T } from "@/lib/i18n";
+
+const LANG_LIST: Lang[] = ["en", "fr", "es", "it"];
+/** A text in the four languages, picked on the client (this page is built on the server). */
+const M = (fn: (t: T) => string) => <Multi v={Object.fromEntries(LANG_LIST.map((l) => [l, fn(tFor(l))])) as Record<Lang, string>} />;
 import { DOT_PLACES } from "@/lib/explore";
 import { W as MW, geo, atlasNames, atlasOf, greyScale } from "@/lib/worldgeo";
 import { countBy, fmt, monthShort, pct, type Funnel, type Meta, type Paper } from "@/lib/explore";
@@ -166,40 +173,36 @@ export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[];
   });
 
   const tiles = [
-    { n: fmt(T.confirmed), l: "papers confirmed", s: "used AWS, used its open data or got its credits", why: {}, tip: `${fmt(T.confirmed)} confirmed papers.` },
-    { n: fmt(T.text_read), l: "full texts read", s: `of ${fmt(T.candidates)} candidates` },
-    { n: svc[0]?.key || "-", l: "most named service", s: svc[0] ? `in ${pct(svc[0].n, papers.length)}% of confirmed papers` : "", mono: true, why: svc[0] ? { svc: svc[0].key } : undefined, tip: svc[0] ? `${svc[0].key}: ${fmt(svc[0].n)} confirmed papers.` : "" },
-    { n: ctys[0]?.key || "-", l: "top country of the first author", s: ctys[0] ? `${pct(ctys[0].n, withC)}% of papers with a country` : "", mono: true, why: ctys[0] ? { cty: ctys[0].key } : undefined, tip: ctys[0] ? `${ctys[0].key}: ${fmt(ctys[0].n)} confirmed papers.` : "" },
-  ];
+    { n: fmt(T.confirmed), lk: "papers confirmed", sk: "used AWS, used its open data or got its credits", why: {}, tv: { name: "", n: fmt(T.confirmed) } },
+    { n: fmt(T.text_read), lk: "full texts read", sk: "of {n} candidates", sv: { n: fmt(T.candidates) } },
+    { n: svc[0]?.key || "-", lk: "most named service", sk: "in {p}% of confirmed papers", sv: { p: svc[0] ? pct(svc[0].n, papers.length) : 0 }, mono: true, why: svc[0] ? { svc: svc[0].key } : undefined, tv: { name: svc[0]?.key || "", n: fmt(svc[0]?.n || 0) } },
+    { n: ctys[0]?.key || "-", lk: "top country of the first author", sk: "{p}% of papers with a country", sv: { p: ctys[0] ? pct(ctys[0].n, withC) : 0 }, mono: true, why: ctys[0] ? { cty: ctys[0].key } : undefined, tv: { name: ctys[0]?.key || "", n: fmt(ctys[0]?.n || 0) } },
+  ] as const;
 
   const cards = [
-    { href: "/growth", t: "Growth", take: takeGrowth(papers, y0, y1, dataYear, mon), pv: <GrowthPv rows={yrs} dataYear={dataYear} /> },
-    { href: "/services", t: "Services", take: takeServices(papers), pv: <RankPv vals={svc.slice(0, 9).map((s) => s.n)} /> },
-    { href: "/stack", t: "Services used together", take: takeStack(papers), pv: <HeatPv grid={stackGrid} /> },
-    { href: "/fields", t: "Fields", take: takeFields(papers), pv: <HeatPv grid={heat} /> },
-    { href: "/countries", t: "Countries and institutions", take: takeCountries(papers), pv: <MapPv counts={ctys} />, map: true },
-    { href: "/usage", t: "What AWS is used for", take: takeUsage(papers), pv: <StackPv vals={uses.map((s) => s.n)} /> },
-    { href: "/credits", t: "AWS credits", take: takeAwsCredits(papers), pv: <GrowthPv rows={crYears} dataYear={dataYear} /> },
-    { href: "/open-data", t: "AWS open data", take: takeOpenData(papers), pv: <RankPv vals={odSets.map((s) => s.n)} horizontal /> },
-    { href: "/funding", t: "Credits and funding", take: takeCredits(papers), pv: <LinePv vals={credShare} dataIdx={yrs.findIndex((r) => r.y === dataYear)} /> },
-    { href: "/method", t: "Method and coverage", take: takeMethod(funnel), pv: <FunnelPv vals={[T.candidates, T.text_read, T.aws_in_body, T.ai_read, T.confirmed]} /> },
+    { href: "/growth", t: M((t) => t("Growth")), take: M((t) => takeGrowth(papers, y0, y1, dataYear, mon, t)), pv: <GrowthPv rows={yrs} dataYear={dataYear} /> },
+    { href: "/services", t: M((t) => t("Services")), take: M((t) => takeServices(papers, t)), pv: <RankPv vals={svc.slice(0, 9).map((s) => s.n)} /> },
+    { href: "/stack", t: M((t) => t("Services used together")), take: M((t) => takeStack(papers, t)), pv: <HeatPv grid={stackGrid} /> },
+    { href: "/fields", t: M((t) => t("Fields")), take: M((t) => takeFields(papers, t)), pv: <HeatPv grid={heat} /> },
+    { href: "/countries", t: M((t) => t("Countries and institutions")), take: M((t) => takeCountries(papers, t)), pv: <MapPv counts={ctys} />, map: true },
+    { href: "/usage", t: M((t) => t("What AWS is used for")), take: M((t) => takeUsage(papers, t)), pv: <StackPv vals={uses.map((s) => s.n)} /> },
+    { href: "/credits", t: M((t) => t("AWS credits")), take: M((t) => takeAwsCredits(papers, t)), pv: <GrowthPv rows={crYears} dataYear={dataYear} /> },
+    { href: "/open-data", t: M((t) => t("AWS open data")), take: M((t) => takeOpenData(papers, t)), pv: <RankPv vals={odSets.map((s) => s.n)} horizontal /> },
+    { href: "/funding", t: M((t) => t("Credits and funding")), take: M((t) => takeCredits(papers, t)), pv: <LinePv vals={credShare} dataIdx={yrs.findIndex((r) => r.y === dataYear)} /> },
+    { href: "/method", t: M((t) => t("Method and coverage")), take: M((t) => takeMethod(funnel, t)), pv: <FunnelPv vals={[T.candidates, T.text_read, T.aws_in_body, T.ai_read, T.confirmed]} /> },
   ];
 
   return (
     <section id="hub" className="hub" aria-labelledby="hub-t">
       <div className="col">
         <h2 id="hub-t" className="hub-t">
-          Pick a question
+          {M((t) => t("Pick a question"))}
         </h2>
-        <p className="hub-sub">Each section answers one question with one chart and the papers behind it.</p>
+        <p className="hub-sub">{M((t) => t("Each section answers one question with one chart and the papers behind it."))}</p>
         <Provisional meta={meta} />
         <dl className="tiles">
-          {tiles.map((t) => (
-            <div className="tile" key={t.l} {...(t.why ? { "data-why": JSON.stringify(t.why), "data-tip": t.tip, tabIndex: 0, role: "group", "aria-label": `${t.l}: ${t.n}. ${t.s}` } : {})}>
-              <dt>{t.l}</dt>
-              <dd className={t.mono ? "tile-w" : ""}>{t.n}</dd>
-              <p>{t.s}</p>
-            </div>
+          {tiles.map((x) => (
+            <HubTile key={x.lk} {...x} />
           ))}
         </dl>
         <ul className="cards">
@@ -214,8 +217,8 @@ export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[];
           ))}
           <li className="card-li">
             <Link className="card card-check" href="/check">
-              <h3 className="card-t">Check a paper</h3>
-              <p className="card-take">Paste a DOI or drop a PDF: is the paper in our data, and where does it name AWS? The file never leaves your computer.</p>
+              <h3 className="card-t">{M((t) => t("Check a paper"))}</h3>
+              <p className="card-take">{M((t) => t("Paste a DOI or drop a PDF: is the paper in our data, and where does it name AWS? The file never leaves your computer."))}</p>
               <span className="card-pv card-lines" aria-hidden="true">
                 <i />
                 <i />
@@ -225,8 +228,8 @@ export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[];
           </li>
           <li className="card-li">
             <Link className="card card-check" href="/compare">
-              <h3 className="card-t">Compare</h3>
-              <p className="card-take">Two fields, two countries, two services or two periods side by side, with the same charts and the same scales.</p>
+              <h3 className="card-t">{M((t) => t("Compare"))}</h3>
+              <p className="card-take">{M((t) => t("Two fields, two countries, two services or two periods side by side, with the same charts and the same scales."))}</p>
               <span className="card-pv card-lines" aria-hidden="true">
                 <i />
                 <i />
@@ -236,10 +239,8 @@ export default function Hub({ papers, funnel, meta, y0, y1 }: { papers: Paper[];
           </li>
           <li className="card-li card-wide">
             <Link className="card card-papers" href="/papers">
-              <h3 className="card-t">Browse all papers</h3>
-              <p className="card-take">
-                {fmt(papers.length)} confirmed papers. Search them, filter them, and open the sentence that proves each one, with the link and the date it was read.
-              </p>
+              <h3 className="card-t">{M((t) => t("Browse all papers"))}</h3>
+              <p className="card-take">{M((t) => t("{n} confirmed papers. Search them, filter them, and open the sentence that proves each one, with the link and the date it was read.", { n: fmt(papers.length) }))}</p>
               <span className="card-pv card-lines" aria-hidden="true">
                 <i />
                 <i />

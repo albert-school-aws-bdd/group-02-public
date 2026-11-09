@@ -1,4 +1,5 @@
 // Pure helpers for the Explore story: data shape, filters, hash, aggregation.
+import { getLocaleTag } from "./i18n/locale";
 
 export type Cat = "" | "U" | "D" | "C" | "D!" | "C!";
 
@@ -250,7 +251,14 @@ export function fromParams(sp: { get(k: string): string | null }, y0: number, y1
 
 export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 /** "Nov" for a data_to date such as 2026-11-09. */
-export const monthShort = (iso: string) => MONTHS[Math.max(0, Math.min(11, (Number(iso.slice(5, 7)) || 1) - 1))].slice(0, 3);
+export const monthShort = (iso: string) => {
+  const m = Math.max(0, Math.min(11, (Number(iso.slice(5, 7)) || 1) - 1));
+  try {
+    return new Intl.DateTimeFormat(getLocaleTag(), { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, m, 1)));
+  } catch {
+    return MONTHS[m].slice(0, 3);
+  }
+};
 
 function catOk(p: Paper, c: Cat) {
   switch (c) {
@@ -324,7 +332,7 @@ export function countBy(papers: Paper[], keys: (p: Paper) => string[] | string):
 }
 
 export const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
-export const fmt = (n: number) => n.toLocaleString("en-US");
+export const fmt = (n: number) => n.toLocaleString(getLocaleTag());
 export const plural = (n: number, one: string, many = one + "s") => `${fmt(n)} ${n === 1 ? one : many}`;
 
 export function years(y0: number, y1: number) {

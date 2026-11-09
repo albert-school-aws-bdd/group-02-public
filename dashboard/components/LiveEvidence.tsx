@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { LivePaper, SavedPaper } from "@/lib/data";
+import { useT } from "@/lib/i18n/react";
 
 const TERM = /(Amazon Web Services|AWS|Amazon [A-Z][\w-]+|EC2|S3|SageMaker|Lambda|Bedrock)/;
 
@@ -18,6 +19,7 @@ export default function LiveEvidence({
   saved: Set<string>;
   onToggleSave: (p: SavedPaper) => void;
 }) {
+  const t = useT();
   const [i, setI] = useState(0);
   const [n, setN] = useState(0);
   const cur = papers[i % papers.length];
@@ -59,7 +61,7 @@ export default function LiveEvidence({
   const done = n >= len;
 
   return (
-    <section className="live" aria-label="Live evidence, one confirmed paper at a time">
+    <section className="live" aria-label={t("Live evidence, one confirmed paper at a time")}>
       <div className="ev-box" aria-live="off">
         <p className="ev-ghost" aria-hidden="true">{cur.s}</p>
         <p className="ev-typed">
@@ -78,7 +80,7 @@ export default function LiveEvidence({
           aria-pressed={saved.has(cur.id)}
           onClick={() => onToggleSave({ id: cur.id, t: cur.t, y: cur.y, link: cur.link })}
         >
-          {saved.has(cur.id) ? "Saved" : "Save"}
+          {saved.has(cur.id) ? t("Saved") : t("Save")}
         </button>
       </p>
     </section>

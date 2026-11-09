@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { loadPapers } from "@/lib/papers-cache";
 import type { Paper } from "@/lib/explore";
 import { useNl } from "@/lib/nlview";
+import { useT } from "@/lib/i18n/react";
+import { getLocaleTag } from "@/lib/i18n/locale";
 import NlChips from "./NlChips";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 
@@ -24,6 +26,7 @@ const Search = forwardRef<
   const [idx, setIdx] = useState(0);
   const [mac, setMac] = useState(false);
   const router = useRouter();
+  const t = useT();
 
   useImperativeHandle(ref, () => ({
     focus: () => input.current?.focus({ preventScroll: true }),
@@ -97,8 +100,8 @@ const Search = forwardRef<
           aria-expanded={show}
           aria-controls="search-list"
           aria-autocomplete="list"
-          aria-label="Search papers"
-          placeholder={`Search ${total.toLocaleString("en-US")} confirmed papers`}
+          aria-label={t("Search papers")}
+          placeholder={t("Search {n} confirmed papers", { n: total.toLocaleString(getLocaleTag()) })}
           autoComplete="off"
           spellCheck={false}
           value={q}
@@ -121,7 +124,7 @@ const Search = forwardRef<
         )}
       </div>
       {show && (
-        <ul id="search-list" className="results" role="listbox" aria-label="Matching papers">
+        <ul id="search-list" className="results" role="listbox" aria-label={t("Matching papers")}>
           {nl ? (
             <li role="presentation" className="nl-in">
               <NlChips chips={nl.parsed.chips} />
@@ -140,12 +143,12 @@ const Search = forwardRef<
                   router.push(nl.href);
                 }}
               >
-                <span className="result-t">Show papers: {nl.parsed.chips.map((c) => c.label).join(" · ")}</span>
-                <span className="result-y">{nl.count.toLocaleString("en-US")}</span>
+                <span className="result-t">{t("Show papers: {filters}", { filters: nl.parsed.chips.map((c) => c.label).join(" · ") })}</span>
+                <span className="result-y">{nl.count.toLocaleString(getLocaleTag())}</span>
               </a>
             </li>
           ) : null}
-          {results.length === 0 && !nl && <li className="result-empty">{papers.length ? "No paper matches." : "Loading papers"}</li>}
+          {results.length === 0 && !nl && <li className="result-empty">{papers.length ? t("No paper matches.") : t("Loading papers")}</li>}
           {results.map((p, ri) => {
             const i = ri + lead;
             return (
@@ -169,7 +172,7 @@ const Search = forwardRef<
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => onToggleSave({ id: p.id, t: p.t, y: p.y, link: p.link })}
               >
-                {saved.has(p.id) ? "Saved" : "Save"}
+                {saved.has(p.id) ? t("Saved") : t("Save")}
               </button>
             </li>
             );

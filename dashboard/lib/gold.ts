@@ -1,4 +1,5 @@
 // Gold-set (human check) status, estimated ranges, data releases. Pure helpers, safe on server and client.
+import { getLocaleTag } from "./i18n/locale";
 
 export type Interval = [number, number, number]; // value, low, high (Wilson 95 %)
 export type GoldCat = { precision: Interval; recall: Interval; tp: number; fp: number; fn: number };
@@ -39,11 +40,16 @@ export function estimatedRange(count: number, c: GoldCat | undefined): [number, 
   return [Math.min(count, lo), Math.max(count, hi)];
 }
 
-const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "9 Nov 2026" from 2026-11-09. */
 export function dateTxt(iso: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
-  return m ? `${Number(m[3])} ${MON[Math.max(0, Math.min(11, Number(m[2]) - 1))]} ${m[1]}` : iso || "";
+  if (!m) return iso || "";
+  const tag = getLocaleTag();
+  try {
+    return new Intl.DateTimeFormat(tag === "en-US" ? "en-GB" : tag, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])));
+  } catch {
+    return iso;
+  }
 }
 
 const vnum = (v: string) => v.split(".").map((x) => Number(x) || 0);

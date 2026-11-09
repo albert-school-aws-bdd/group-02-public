@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/react";
 import { useMemo, useState } from "react";
 import { countBy, fmt, pct, plural, years } from "@/lib/explore";
 import type { Paper } from "@/lib/explore";
@@ -120,6 +121,7 @@ export const PartialKey = ({ ctx }: { ctx: Ctx }) =>
 // ---------- /credits ----------
 
 export function AwsCredits({ ctx }: { ctx: Ctx }) {
+  const t = useT();
   const { fp, f, pick } = ctx;
   const cr = fp.filter((p) => p.cat.includes("C"));
   const both = cr.filter((p) => p.cat.includes("U"));
@@ -131,7 +133,7 @@ export function AwsCredits({ ctx }: { ctx: Ctx }) {
   const used = countBy(both, (p) => p.svcS).slice(0, 12);
   const rows = yearSeries(fp, (p) => p.cat.includes("C"), f.y0, f.y1);
   return (
-    <Section id="credits" takeaway={takeAwsCredits(fp)}>
+    <Section id="credits" takeaway={takeAwsCredits(fp, t)}>
       {!fp.length ? (
         <Empty />
       ) : !cr.length ? (
@@ -189,6 +191,7 @@ export function AwsCredits({ ctx }: { ctx: Ctx }) {
 const REGISTRY = (slug: string) => `https://registry.opendata.aws/${slug}/`;
 
 export function OpenData({ ctx }: { ctx: Ctx }) {
+  const t = useT();
   const { fp, f, pick } = ctx;
   const [all, setAll] = useState(false);
   const od = fp.filter((p) => p.cat.includes("D"));
@@ -201,7 +204,7 @@ export function OpenData({ ctx }: { ctx: Ctx }) {
   const flds = countBy(withFld, (p) => p.fld).slice(0, 10);
   const rows = yearSeries(fp, (p) => p.cat.includes("D"), f.y0, f.y1);
   return (
-    <Section id="open-data" takeaway={takeOpenData(fp)}>
+    <Section id="open-data" takeaway={takeOpenData(fp, t)}>
       {!fp.length ? (
         <Empty />
       ) : !od.length ? (
@@ -287,6 +290,7 @@ export function OpenData({ ctx }: { ctx: Ctx }) {
 // ---------- /stack ----------
 
 export function Stack({ ctx }: { ctx: Ctx }) {
+  const t = useT();
   const { fp, pick } = ctx;
   const withSvc = fp.filter((p) => stackSvc(p).length);
   const top = countBy(withSvc, stackSvc).slice(0, 15);
@@ -299,7 +303,7 @@ export function Stack({ ctx }: { ctx: Ctx }) {
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, 10);
   return (
-    <Section id="stack" takeaway={takeStack(fp)}>
+    <Section id="stack" takeaway={takeStack(fp, t)}>
       {!withSvc.length ? (
         <Empty>No paper names a specific service under these filters.</Empty>
       ) : (
@@ -357,6 +361,7 @@ export function Stack({ ctx }: { ctx: Ctx }) {
 // ---------- machine learning and generative AI (on /services) ----------
 
 export function MlTracker({ ctx }: { ctx: Ctx }) {
+  const t = useT();
   const { fp, f, pick } = ctx;
   const yrs = years(f.y0, f.y1);
   const anyMl = (p: Paper) => p.svcS.some((s) => ML_SERVICES.includes(s));
@@ -400,6 +405,7 @@ export function MlTracker({ ctx }: { ctx: Ctx }) {
 const CLOUD_NOTE = "“Named in the same passages” means the other provider appears in the sentences we read about AWS. This is not a market share: we only collected papers that mention AWS.";
 
 export function MultiCloud({ ctx }: { ctx: Ctx }) {
+  const t = useT();
   const { fp, f, pick } = ctx;
   if (!fp.length) return null;
   const anyOc = fp.filter((p) => p.oc.length);

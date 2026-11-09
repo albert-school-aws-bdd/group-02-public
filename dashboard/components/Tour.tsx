@@ -4,11 +4,13 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { usePathname, useRouter } from "next/navigation";
 import { loadPapers } from "@/lib/papers-cache";
 import { fmt, monthShort, type Paper } from "@/lib/explore";
+import { useT } from "@/lib/i18n/react";
+import type { Key, T } from "@/lib/i18n";
 import { takeCountries, takeFields, takeGrowth, takeServices } from "@/lib/takeaways";
 
 type Totals = { candidates: number; text_read: number; confirmed: number };
 type Data = { papers: Paper[]; totals: Totals; y0: number; y1: number; dataYear: number; mon: string };
-type Step = { path: string; sel: string; title: string; text: (d: Data) => string; hash?: string; final?: boolean };
+type Step = { path: string; sel: string; title: Key; text: (d: Data, t: T) => string; hash?: string; final?: boolean };
 
 const SEEN = "cf-tour-seen";
 const remember = () => {
@@ -32,35 +34,36 @@ const STEPS: Step[] = [
     path: "/",
     sel: ".stage-col .title",
     title: "The question",
-    text: (d) => `${fmt(d.totals.candidates)} papers mention AWS, but most only name it in passing. We read ${fmt(d.totals.text_read)} full texts so far and confirmed ${fmt(d.totals.confirmed)} that really used it.`,
+    text: (d, t) => t("{c} papers mention AWS, but most only name it in passing. We read {r} full texts so far and confirmed {k} that really used it.", { c: fmt(d.totals.candidates), r: fmt(d.totals.text_read), k: fmt(d.totals.confirmed) }),
   },
   {
     path: "/",
     sel: "#hub .tiles",
     hash: "hub",
     title: "Pick a question",
-    text: (d) => `Each section answers one question with one chart and the papers behind it. Hover or press and hold a key fact to see sentences from the ${fmt(d.papers.length)} confirmed papers.`,
+    text: (d, t) => t("Each section answers one question with one chart and the papers behind it. Hover or press and hold a key fact to see sentences from the {n} confirmed papers.", { n: fmt(d.papers.length) }),
   },
-  { path: "/growth", sel: ".screen .cframe, .screen .blk", title: "Growth", text: (d) => takeGrowth(d.papers, d.y0, d.y1, d.dataYear, d.mon) },
-  { path: "/services", sel: ".screen .cframe, .screen .blk", title: "Services", text: (d) => takeServices(d.papers) },
-  { path: "/fields", sel: ".screen .cframe, .screen .blk", title: "Fields", text: (d) => takeFields(d.papers) },
-  { path: "/countries", sel: ".screen svg[role=group]", title: "Countries", text: (d) => takeCountries(d.papers) },
+  { path: "/growth", sel: ".screen .cframe, .screen .blk", title: "Growth", text: (d, t) => takeGrowth(d.papers, d.y0, d.y1, d.dataYear, d.mon, t) },
+  { path: "/services", sel: ".screen .cframe, .screen .blk", title: "Services", text: (d, t) => takeServices(d.papers, t) },
+  { path: "/fields", sel: ".screen .cframe, .screen .blk", title: "Fields", text: (d, t) => takeFields(d.papers, t) },
+  { path: "/countries", sel: ".screen svg[role=group]", title: "Countries", text: (d, t) => takeCountries(d.papers, t) },
   {
     path: "/papers",
     sel: ".plist .pr",
     title: "Every paper has its proof",
-    text: (d) => `Each of the ${fmt(d.papers.length)} papers opens onto the sentence that shows AWS was used, with a link to the paper, the date we read it and the AI model that read it.`,
+    text: (d, t) => t("Each of the {n} papers opens onto the sentence that shows AWS was used, with a link to the paper, the date we read it and the AI model that read it.", { n: fmt(d.papers.length) }),
   },
   {
     path: "/check",
     sel: ".chk-grid",
     final: true,
     title: "Now try it yourself",
-    text: () => "Check a paper by DOI or PDF, or connect your own AI assistant to the same data through MCP.",
+    text: (_d, t) => t("Check a paper by DOI or PDF, or connect your own AI assistant to the same data through MCP."),
   },
 ];
 
 export default function Tour() {
+  const t = useT();
   const router = useRouter();
   const pathname = usePathname();
   const [step, setStep] = useState<number | null>(null);
@@ -243,14 +246,14 @@ export default function Tour() {
             className={`tour-card${phone ? " is-phone" : ""}`}
             style={!phone ? { top: cardPos?.top ?? (rect ? -9999 : "30%"), left: cardPos?.left ?? (rect ? -9999 : "50%"), transform: !rect && !cardPos ? "translateX(-50%)" : undefined } : undefined}
             role="dialog"
-            aria-label={`Tour, step ${step! + 1} of ${STEPS.length}: ${cur.title}`}
+            aria-label={t("Tour, step {i} of {n}: {title}", { i: step! + 1, n: STEPS.length, title: t(cur.title) })}
             tabIndex={-1}
           >
             <p className="tour-n">
-              Step {step! + 1} of {STEPS.length}
+              {t("Step {i} of {n}", { i: step! + 1, n: STEPS.length })}
             </p>
-            <h2 className="tour-t">{cur.title}</h2>
-            <p className="tour-p">{cur.text(data)}</p>
+            <h2 className="tour-t">{t(cur.title)}</h2>
+            <p className="tour-p">{cur.text(data, t)}</p>
             <ol className="tour-dots" aria-hidden="true">
               {STEPS.map((_, i) => (
                 <li key={i} className={i === step ? "is-on" : i < step! ? "is-done" : ""} />
@@ -260,7 +263,7 @@ export default function Tour() {
               {cur.final ? (
                 <>
                   <button type="button" className="tour-b tour-b-fill" onClick={close}>
-                    Check a paper
+                    {t("Check a paper")}
                   </button>
                   <button
                     type="button"
@@ -270,23 +273,23 @@ export default function Tour() {
                       window.dispatchEvent(new CustomEvent("cf:panel", { detail: "mcp" }));
                     }}
                   >
-                    Connect MCP
+                    {t("Connect MCP")}
                   </button>
                 </>
               ) : (
                 <button type="button" className="tour-b tour-b-fill" onClick={next}>
-                  Next
+                  {t("Next")}
                 </button>
               )}
               <button type="button" className="tour-b" onClick={back} disabled={step === 0}>
-                Back
+                {t("Back")}
               </button>
               <button type="button" className="tour-b tour-skip" onClick={close}>
-                {cur.final ? "Close" : "Skip tour"}
+                {cur.final ? t("Close") : t("Skip tour")}
               </button>
             </div>
             <p className="tour-k" aria-hidden="true">
-              Arrow keys to move, Esc to leave. Every number is computed from the data.
+              {t("Arrow keys to move, Esc to leave. Every number is computed from the data.")}
             </p>
           </div>
         </div>

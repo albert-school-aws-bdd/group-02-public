@@ -1008,3 +1008,12 @@ a { color: inherit; }
 .tour-toast { position: fixed; z-index: 75; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; background: #000; border: 1px solid #fff; font-size: 0.875rem; max-width: calc(100vw - 32px); }
 .tour-x { width: 28px; height: 28px; background: none; border: 0; font-size: 1.25rem; line-height: 1; color: var(--g2); }
 .tour-x:hover { color: #fff; }
+
+/* language switcher */
+.lang { display: inline-flex; border: 1px solid var(--line); }
+.lang button { height: 32px; min-width: 34px; padding: 0 7px; background: none; border: 0; border-right: 1px solid var(--line-soft); font-family: var(--font-mono), monospace; font-size: 0.6875rem; color: var(--g2); }
+.lang button:last-child { border-right: 0; }
+.lang button:hover { color: #fff; }
+.lang button[aria-pressed="true"] { background: #fff; color: #000; font-weight: 500; }
+.lang-sheet { display: flex; margin: 6px 0 2px; }
+.lang-sheet button { flex: 1; height: 40px; }

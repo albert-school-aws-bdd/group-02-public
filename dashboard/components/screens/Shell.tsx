@@ -7,6 +7,8 @@ import Nav from "../Nav";
 import Footer from "../Footer";
 import Palette from "../Palette";
 import WhyLayer from "../WhyCard";
+import { useLang, useT } from "@/lib/i18n/react";
+import type { T as TFn } from "@/lib/i18n";
 import { WHY_SEL, whyDry } from "@/lib/why";
 import SitePanels, { type PanelName } from "../SitePanels";
 import PaperPanel from "../explore/PaperPanel";
@@ -32,7 +34,7 @@ import {
   type Paper,
 } from "@/lib/explore";
 import { ChartMetaCtx, type ChartMeta, type Ctx } from "../explore/ui";
-import { latestRelease, sourceLine, type Gold, type Release } from "@/lib/gold";
+import { dateTxt, latestRelease, type Gold, type Release } from "@/lib/gold";
 
 export type Opts = { fields: string[]; countries: string[]; services: string[]; datasets: { slug: string; name: string }[] };
 
@@ -58,7 +60,7 @@ export const useScreen = () => {
   return v;
 };
 
-const TITLES: Record<string, string> = {
+const TITLES: Record<string, import("@/lib/i18n").Key> = {
   "/growth": "Growth",
   "/services": "Services",
   "/fields": "Fields",
@@ -81,7 +83,7 @@ const merge = (c: Filters, patch: Partial<Omit<Filters, "x">> & { x?: Record<str
 export default function Shell({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; meta: Meta; gold: Gold; releases: Release[]; children: React.ReactNode }) {
   const release = latestRelease(releases);
   return (
-    <Suspense fallback={<Chrome plain release={release}>{<div className="col screen"><p className="empty">Loading…</p></div>}</Chrome>}>
+    <Suspense fallback={<Chrome plain release={release}>{<div className="col screen"><p className="empty"><LoadingText /></p></div>}</Chrome>}>
       <Inner funnel={funnel} meta={meta} gold={gold} releases={releases}>
         {children}
       </Inner>
@@ -153,7 +155,12 @@ function Chrome({
   );
 }
 
+function LoadingText() {
+  return <>{useT()("Loading…")}</>;
+}
+
 function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; meta: Meta; gold: Gold; releases: Release[]; children: React.ReactNode }) {
+  const t = useT();
   const release = useMemo(() => latestRelease(releases), [releases]);
   const router = useRouter();
   const pathname = usePathname();
@@ -261,16 +268,16 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
     t.style.opacity = "1";
   };
 
-  const title = TITLES[pathname] || "";
+  const title = TITLES[pathname] ? t(TITLES[pathname]) : "";
   const chartMeta = useMemo<ChartMeta>(() => {
-    const chips = buildChips(f, y0, y1, opts.datasets, false).map((c) => c.label);
+    const chips = buildChips(f, y0, y1, opts.datasets, false, t).map((c) => c.label);
     return {
-      screen: (TITLES[pathname] || pathname.replace(/^\//, "") || "chart"),
-      source: sourceLine(release),
-      filters: chips.length ? `Filters: ${chips.join(" · ")}` : "No filter: all confirmed papers",
+      screen: (TITLES[pathname] ? TITLES[pathname] : pathname.replace(/^\//, "") || "chart"),
+      source: t("Source: Research Cloud Footprint, data v{v}, {date}", { v: release.version, date: dateTxt(release.date) }),
+      filters: chips.length ? `${t("Filters:")} ${chips.join(" · ")}` : t("No filter: all confirmed papers"),
       gold,
     };
-  }, [f, y0, y1, opts.datasets, pathname, release, gold]);
+  }, [f, y0, y1, opts.datasets, pathname, release, gold, t]);
   const pageHref = paper ? `/papers/${encodeURIComponent(paper.id)}${hrefTo("/x").slice(2)}` : undefined;
 
   return (
@@ -282,7 +289,7 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
             <div className="sbar">
               <div className="col">
                 <Link className="back" href={hrefTo("/papers")}>
-                  <span aria-hidden="true">←</span> All papers
+                  <span aria-hidden="true">←</span> {t("All papers")}
                 </Link>
               </div>
             </div>
@@ -290,7 +297,7 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
             <div className="sbar">
               <div className="col">
                 <Link className="back" href="/#hub">
-                  <span aria-hidden="true">←</span> All sections
+                  <span aria-hidden="true">←</span> {t("All sections")}
                 </Link>
                 <h1 className="screen-t">{title}</h1>
               </div>
@@ -299,7 +306,7 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
             <div className="sbar">
               <div className="col">
                 <Link className="back" href="/method">
-                  <span aria-hidden="true">←</span> Method and coverage
+                  <span aria-hidden="true">←</span> {t("Method and coverage")}
                 </Link>
                 <h1 className="screen-t">{title}</h1>
               </div>
@@ -323,6 +330,8 @@ type Patch = Partial<Omit<Filters, "x">> & { x?: Record<string, string> };
 
 /** "Interesting view? Share it": the filters are already in the link. Native share sheet on phones, copy elsewhere. */
 function ShareBar({ title, count }: { title: string; count: number | null }) {
+  const t = useT();
+  const { lang } = useLang();
   const [msg, setMsg] = useState("");
   const [native, setNative] = useState(false);
   useEffect(() => {
@@ -341,13 +350,14 @@ function ShareBar({ title, count }: { title: string; count: number | null }) {
     const u = new URL(window.location.href);
     u.searchParams.delete("p");
     u.hash = "";
+    if (lang !== "en") u.searchParams.set("lang", lang);
     return u.toString();
   };
   const go = async () => {
     const link = url();
     if (native) {
       try {
-        await navigator.share({ title: `${title} · Cloud Footprint`, text: count !== null ? `${fmt(count)} confirmed papers that used AWS` : undefined, url: link });
+        await navigator.share({ title: `${title} · Cloud Footprint`, text: count !== null ? t("{n} confirmed papers that used AWS", { n: fmt(count) }) : undefined, url: link });
         return;
       } catch (e) {
         if ((e as Error)?.name === "AbortError") return;
@@ -355,7 +365,7 @@ function ShareBar({ title, count }: { title: string; count: number | null }) {
     }
     try {
       await navigator.clipboard.writeText(link);
-      setMsg("Link copied");
+      setMsg(t("Link copied"));
     } catch {
       const ta = document.createElement("textarea");
       ta.value = link;
@@ -366,9 +376,9 @@ function ShareBar({ title, count }: { title: string; count: number | null }) {
       ta.select();
       try {
         document.execCommand("copy");
-        setMsg("Link copied");
+        setMsg(t("Link copied"));
       } catch {
-        setMsg("Copy the address from your browser bar");
+        setMsg(t("Copy the address from your browser bar"));
       }
       document.body.removeChild(ta);
     }
@@ -376,9 +386,9 @@ function ShareBar({ title, count }: { title: string; count: number | null }) {
   return (
     <div className="share">
       <div className="col share-in">
-        <p className="share-t">Interesting view? Share it</p>
+        <p className="share-t">{t("Interesting view? Share it")}</p>
         <button type="button" className="share-b" onClick={go}>
-          {native ? "Share" : "Copy link"}
+          {native ? t("Share") : t("Copy link")}
         </button>
         <span className="share-m" role="status" aria-live="polite">
           {msg}
@@ -389,7 +399,7 @@ function ShareBar({ title, count }: { title: string; count: number | null }) {
 }
 
 /** The active filters as removable chips, in plain words. */
-function buildChips(f: Filters, y0: number, y1: number, datasets: Opts["datasets"], papersScreen: boolean) {
+function buildChips(f: Filters, y0: number, y1: number, datasets: Opts["datasets"], papersScreen: boolean, t: TFn) {
   const chips: { k: string; label: string; clear: Patch; cmp?: string }[] = [];
   // "Compare with...": this value becomes the first side, the other filters are shared
   const cmp = (by: string, a: string, drop: Patch) => {
@@ -403,14 +413,14 @@ function buildChips(f: Filters, y0: number, y1: number, datasets: Opts["datasets
   if (f.fld) chips.push({ k: "fld", label: f.fld, clear: { fld: "" }, cmp: cmp("fl", f.fld, { fld: "" }) });
   if (f.cty) chips.push({ k: "cty", label: f.cty, clear: { cty: "" }, cmp: cmp("c", f.cty, { cty: "" }) });
   if (f.svc) chips.push({ k: "svc", label: f.svc, clear: { svc: "" }, cmp: cmp("s", f.svc, { svc: "" }) });
-  if (f.svc2) chips.push({ k: "svc2", label: `Also names: ${f.svc2}`, clear: { svc2: "" } });
-  if (f.od) chips.push({ k: "od", label: `Open dataset: ${datasets.find((d) => d.slug === f.od)?.name || f.od}`, clear: { od: "" } });
-  if (f.oc) chips.push({ k: "oc", label: f.oc === "any" ? "Names another cloud" : `Also names: ${f.oc}`, clear: { oc: "" } });
-  if (f.cat) chips.push({ k: "cat", label: catName(f.cat), clear: { cat: "" } });
-  if (f.strict) chips.push({ k: "strict", label: "Only clear cases", clear: { strict: false } });
+  if (f.svc2) chips.push({ k: "svc2", label: t("Also names: {x}", { x: f.svc2 }), clear: { svc2: "" } });
+  if (f.od) chips.push({ k: "od", label: t("Open dataset: {x}", { x: datasets.find((d) => d.slug === f.od)?.name || f.od }), clear: { od: "" } });
+  if (f.oc) chips.push({ k: "oc", label: f.oc === "any" ? t("Names another cloud") : t("Also names: {x}", { x: f.oc }), clear: { oc: "" } });
+  if (f.cat) chips.push({ k: "cat", label: t.d(catName(f.cat)), clear: { cat: "" } });
+  if (f.strict) chips.push({ k: "strict", label: t("Only clear cases"), clear: { strict: false } });
   for (const [k, v] of Object.entries(f.x)) {
     if (!v || (k === "q" && papersScreen)) continue;
-    chips.push({ k: `x${k}`, label: `${X_LABEL[k]}: ${k === "edge" ? edgeName(v) : v}`, clear: { x: { [k]: "" } } });
+    chips.push({ k: `x${k}`, label: `${t.d(X_LABEL[k])}: ${k === "edge" ? t.d(edgeName(v)) : v}`, clear: { x: { [k]: "" } } });
   }
   return chips;
 }
@@ -438,6 +448,7 @@ function ScreenBar({
   count: number | null;
   total: number | null;
 }) {
+  const t = useT();
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -445,48 +456,48 @@ function ScreenBar({
   for (let y = y0; y <= y1; y++) yrs.push(y);
   const dirty = !isDefault(f, y0, y1);
 
-  const chips = buildChips(f, y0, y1, opts.datasets, papersScreen);
+  const chips = buildChips(f, y0, y1, opts.datasets, papersScreen, t);
 
   return (
     <div className="sbar">
       <div className="col">
         <div className="sbar-top">
           <Link className="back" href="/#hub">
-            <span aria-hidden="true">←</span> All sections
+            <span aria-hidden="true">←</span> {t("All sections")}
           </Link>
           <div className="sbar-ctl">
             {count !== null && total !== null ? (
               <p className="fcount" aria-live="polite">
-                <b>{fmt(count)}</b> of {fmt(total)} papers
+                <b>{fmt(count)}</b> {t("of {total} papers", { total: fmt(total) })}
               </p>
             ) : null}
             <button type="button" className="fbar-toggle" onClick={() => window.dispatchEvent(new CustomEvent("cf:panel", { detail: "export" }))} aria-haspopup="dialog">
-              Export
+              {t("Export")}
             </button>
             <button type="button" className="fbar-toggle" aria-expanded={open} aria-controls="fbar-grid" onClick={() => setOpen((o) => !o)}>
-              Filters{chips.length ? ` (${chips.length})` : ""}
+              {chips.length ? t("Filters ({n})", { n: chips.length }) : t("Filters")}
             </button>
             <button type="button" className="freset" disabled={!dirty} onClick={() => router.replace(pathname, { scroll: false })}>
-              Reset
+              {t("Reset")}
             </button>
           </div>
         </div>
         <h1 className="screen-t">{title}</h1>
         {chips.length ? (
           <div className="chipsx-wrap">
-            <span className="chipsx-l">Filters:</span>
-            <ul className="chipsx" aria-label="Active filters">
+            <span className="chipsx-l">{t("Filters:")}</span>
+            <ul className="chipsx" aria-label={t("Active filters")}>
               {chips.map((c) => (
                 <li key={c.k} className="chipsx-li">
-                  <button type="button" onClick={() => set(c.clear)} aria-label={`Remove filter ${c.label}`}>
+                  <button type="button" onClick={() => set(c.clear)} aria-label={t("Remove filter {label}", { label: c.label })}>
                     {c.label}
                     <svg width="9" height="9" viewBox="0 0 14 14" aria-hidden="true">
                       <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" strokeWidth="2" fill="none" />
                     </svg>
                   </button>
                   {c.cmp ? (
-                    <Link className="chip-cmp" href={c.cmp} aria-label={`Compare ${c.label} with another`}>
-                      Compare with…
+                    <Link className="chip-cmp" href={c.cmp} aria-label={t("Compare {label} with another", { label: c.label })}>
+                      {t("Compare with…")}
                     </Link>
                   ) : null}
                 </li>
@@ -496,15 +507,15 @@ function ScreenBar({
         ) : null}
         <div id="fbar-grid" className={`fgrid${open ? " is-open" : ""}`}>
           <span className="fyears">
-            <select aria-label="From year" value={f.y0} onChange={(e) => set({ y0: +e.target.value, y1: Math.max(+e.target.value, f.y1) })}>
+            <select aria-label={t("From year")} value={f.y0} onChange={(e) => set({ y0: +e.target.value, y1: Math.max(+e.target.value, f.y1) })}>
               {yrs.map((y) => (
                 <option key={y} value={y}>
                   {y}
                 </option>
               ))}
             </select>
-            <span aria-hidden="true">to</span>
-            <select aria-label="To year" value={f.y1} onChange={(e) => set({ y1: +e.target.value, y0: Math.min(+e.target.value, f.y0) })}>
+            <span aria-hidden="true">{t("to")}</span>
+            <select aria-label={t("To year")} value={f.y1} onChange={(e) => set({ y1: +e.target.value, y0: Math.min(+e.target.value, f.y0) })}>
               {yrs.map((y) => (
                 <option key={y} value={y}>
                   {y}
@@ -513,50 +524,50 @@ function ScreenBar({
             </select>
           </span>
           {method ? (
-            <p className="fnote">Method uses the year range only.</p>
+            <p className="fnote">{t("Method uses the year range only.")}</p>
           ) : (
             <>
-              <select aria-label="Field" value={f.fld} onChange={(e) => set({ fld: e.target.value })}>
-                <option value="">All fields</option>
+              <select aria-label={t("Field")} value={f.fld} onChange={(e) => set({ fld: e.target.value })}>
+                <option value="">{t("All fields")}</option>
                 {(opts.fields.includes(f.fld) || !f.fld ? opts.fields : [f.fld, ...opts.fields]).map((o) => (
                   <option key={o} value={o}>
                     {o}
                   </option>
                 ))}
               </select>
-              <select aria-label="Country of the first author" value={f.cty} onChange={(e) => set({ cty: e.target.value })}>
-                <option value="">All countries</option>
+              <select aria-label={t("Country of the first author")} value={f.cty} onChange={(e) => set({ cty: e.target.value })}>
+                <option value="">{t("All countries")}</option>
                 {(opts.countries.includes(f.cty) || !f.cty ? opts.countries : [f.cty, ...opts.countries]).map((o) => (
                   <option key={o} value={o}>
                     {o}
                   </option>
                 ))}
               </select>
-              <select aria-label="Service" value={f.svc} onChange={(e) => set({ svc: e.target.value })}>
-                <option value="">All services</option>
+              <select aria-label={t("Service")} value={f.svc} onChange={(e) => set({ svc: e.target.value })}>
+                <option value="">{t("All services")}</option>
                 {(opts.services.includes(f.svc) || !f.svc ? opts.services : [f.svc, ...opts.services]).map((o) => (
                   <option key={o} value={o}>
                     {o}
                   </option>
                 ))}
               </select>
-              <select aria-label="Category" value={f.cat} onChange={(e) => set({ cat: e.target.value as Cat })}>
+              <select aria-label={t("Category")} value={f.cat} onChange={(e) => set({ cat: e.target.value as Cat })}>
                 {CATS.map((c) => (
                   <option key={c} value={c}>
-                    {catName(c)}
+                    {t.d(catName(c))}
                   </option>
                 ))}
               </select>
               <span className="seg-wrap">
-                <span className="seg" role="group" aria-label="Which cases to count">
+                <span className="seg" role="group" aria-label={t("Which cases to count")}>
                   <button type="button" aria-pressed={f.strict} onClick={() => set({ strict: true })}>
-                    Only clear cases
+                    {t("Only clear cases")}
                   </button>
                   <button type="button" aria-pressed={!f.strict} onClick={() => set({ strict: false })}>
-                    Include borderline cases
+                    {t("Include borderline cases")}
                   </button>
                 </span>
-                <button type="button" className="info" data-tip={STRICT_TIP} aria-label={`What is a borderline case? ${STRICT_TIP}`} title={STRICT_TIP}>
+                <button type="button" className="info" data-tip={t.d(STRICT_TIP)} aria-label={t("What is a borderline case? {tip}", { tip: t.d(STRICT_TIP) })} title={t.d(STRICT_TIP)}>
                   i
                 </button>
               </span>

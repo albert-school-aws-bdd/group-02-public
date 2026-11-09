@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/react";
 import { useMemo, useState } from "react";
 import { DOT_PLACES, countBy, fmt, plural } from "@/lib/explore";
 import { W, geo, atlasNames, atlasOf, greyScale } from "@/lib/worldgeo";
@@ -95,6 +96,7 @@ function WorldMap({ counts, onPick }: { counts: Map<string, number>; onPick: (c:
 }
 
 export function Geo({ ctx }: { ctx: Ctx }) {
+  const t = useT();
   const { fp, pick } = ctx;
   const ctys = countBy(fp, (p) => p.cty);
   const counts = useMemo(() => new Map(ctys.map((c) => [c.key, c.n])), [ctys]);
@@ -107,7 +109,7 @@ export function Geo({ ctx }: { ctx: Ctx }) {
   const noInst = fp.filter((p) => !p.instT.length).length;
   const insts = countBy(fp, (p) => p.faAff).slice(0, 10);
   return (
-    <Section id="countries" takeaway={takeCountries(fp)}>
+    <Section id="countries" takeaway={takeCountries(fp, t)}>
       {!ctys.length ? (
         <Empty />
       ) : (

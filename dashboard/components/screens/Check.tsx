@@ -9,6 +9,8 @@ import { readPdf } from "@/lib/pdftext";
 import { CatTags, ConfBadge } from "../explore/PaperPanel";
 import { Evidence } from "../explore/ui";
 import { fmt, type Paper } from "@/lib/explore";
+import { useT } from "@/lib/i18n/react";
+import type { Key, T as TFn } from "@/lib/i18n";
 
 const MAX_PAGES = 400;
 const MAX_MB = 80;
@@ -17,7 +19,7 @@ type Found =
   | { state: "none"; what: string }
   | { state: "known"; row: CandRow; paper: Paper | null; viaPdf?: string };
 
-const SECTION_TXT: Record<Section, { label: string; counts: boolean }> = {
+const SECTION_TXT: Record<Section, { label: Key; counts: boolean }> = {
   body: { label: "Body of the paper", counts: true },
   acknowledgements: { label: "Acknowledgements", counts: true },
   references: { label: "Reference list", counts: false },
@@ -25,7 +27,7 @@ const SECTION_TXT: Record<Section, { label: string; counts: boolean }> = {
   after_references: { label: "After the reference list", counts: true },
 };
 
-const KNOWN: Record<string, { head: string; body: string }> = {
+const KNOWN: Record<string, { head: Key; body: Key }> = {
   M: { head: "We read it: AWS is only mentioned", body: "The full text names AWS (for example in a list of providers or as a future option), but nothing shows that the authors used it. So it is not counted." },
   R: { head: "We read it: AWS only appears in the reference list", body: "The only AWS terms sit in the bibliography, so the paper is not counted." },
   N: { head: "We read it: no AWS term in the open text", body: "The paper reached our list through a search match, but the open text we read has no AWS term. It is not counted." },
@@ -35,6 +37,7 @@ const KNOWN: Record<string, { head: string; body: string }> = {
 
 export function CheckScreen() {
   const s = useScreen();
+  const t = useT();
   const [idx, setIdx] = useState<CandIndex | null>(null);
   const [idxErr, setIdxErr] = useState(false);
   const [q, setQ] = useState("");
@@ -94,11 +97,11 @@ export function CheckScreen() {
     setPdfFound(null);
     setShowAll(false);
     if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") {
-      setPdfErr("This does not look like a PDF. Drop a .pdf file.");
+      setPdfErr(t("This does not look like a PDF. Drop a .pdf file."));
       return;
     }
     if (file.size > MAX_MB * 1024 * 1024) {
-      setPdfErr(`This file is larger than ${MAX_MB} MB. Try a smaller PDF.`);
+      setPdfErr(t("This file is larger than {mb} MB. Try a smaller PDF.", { mb: MAX_MB }));
       return;
     }
     setBusy({ done: 0, total: 0 });
@@ -118,7 +121,7 @@ export function CheckScreen() {
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "";
-      setPdfErr(/password/i.test(msg) ? "This PDF is protected by a password, so we cannot read it." : "We could not read this file. It may be damaged or not a real PDF.");
+      setPdfErr(/password/i.test(msg) ? t("This PDF is protected by a password, so we cannot read it.") : t("We could not read this file. It may be damaged or not a real PDF."));
     } finally {
       setBusy(null);
     }
@@ -128,17 +131,15 @@ export function CheckScreen() {
 
   return (
     <div className="chk">
-      <p className="chk-lede">
-        Is a paper in our data? Paste its DOI or OpenAlex id, or drop its PDF to see where it names AWS. We only read papers whose text mentions AWS, 2016 to 2026.
-      </p>
+      <p className="chk-lede">{t("Is a paper in our data? Paste its DOI or OpenAlex id, or drop its PDF to see where it names AWS. We only read papers whose text mentions AWS, 2016 to 2026.")}</p>
       <div className="chk-grid">
         <section className="chk-card" aria-labelledby="chk-a">
           <h2 id="chk-a" className="chk-h">
-            Look a paper up
+            {t("Look a paper up")}
           </h2>
           <form onSubmit={submit} className="chk-form">
             <label htmlFor="chk-in" className="chk-l">
-              DOI, OpenAlex id, or a doi.org / openalex.org link
+              {t("DOI, OpenAlex id, or a doi.org / openalex.org link")}
             </label>
             <div className="chk-row">
               <input
@@ -153,20 +154,20 @@ export function CheckScreen() {
                 onChange={(e) => setQ(e.target.value)}
               />
               <button type="submit" className="btn-s chk-go">
-                Check
+                {t("Check")}
               </button>
             </div>
           </form>
           <div role="status" aria-live="polite" className="chk-out">
-            {idxErr ? <p className="chk-note">The candidate list could not be loaded. Reload the page to try again.</p> : null}
-            {bad ? <p className="chk-note">We could not find a DOI or an OpenAlex id in “{asked}”. A DOI looks like 10.1234/abcd, an OpenAlex id like W2105685537.</p> : null}
-            {found ? <FoundCard f={found} total={idx?.total} hrefTo={s.hrefTo} /> : null}
+            {idxErr ? <p className="chk-note">{t("The candidate list could not be loaded. Reload the page to try again.")}</p> : null}
+            {bad ? <p className="chk-note">{t("We could not find a DOI or an OpenAlex id in “{q}”. A DOI looks like 10.1234/abcd, an OpenAlex id like W2105685537.", { q: asked || "" })}</p> : null}
+            {found ? <FoundCard f={found} total={idx?.total} hrefTo={s.hrefTo} t={t} /> : null}
           </div>
         </section>
 
         <section className="chk-card" aria-labelledby="chk-b">
           <h2 id="chk-b" className="chk-h">
-            Check a PDF
+            {t("Check a PDF")}
           </h2>
           <label
             className={`chk-drop${drag ? " is-drag" : ""}${busy ? " is-busy" : ""}`}
@@ -185,14 +186,14 @@ export function CheckScreen() {
               className="sr-only"
               type="file"
               accept="application/pdf,.pdf"
-              aria-label="Choose a PDF file to check"
+              aria-label={t("Choose a PDF file to check")}
               onChange={(e) => {
                 onFile(e.target.files?.[0]);
                 e.target.value = "";
               }}
             />
-            <span className="chk-drop-t">{busy ? (busy.total ? `Reading page ${busy.done} of ${busy.total}` : "Opening the file") : "Drop a PDF here or choose a file"}</span>
-            <span className="chk-drop-s">The file never leaves your computer: it is read in your browser and nothing is uploaded.</span>
+            <span className="chk-drop-t">{busy ? (busy.total ? t("Reading page {done} of {total}", { done: busy.done, total: busy.total }) : t("Opening the file")) : t("Drop a PDF here or choose a file")}</span>
+            <span className="chk-drop-s">{t("The file never leaves your computer: it is read in your browser and nothing is uploaded.")}</span>
           </label>
           {pdfErr ? (
             <p className="chk-note" role="alert">
@@ -205,40 +206,40 @@ export function CheckScreen() {
       {pdf ? (
         <section className="chk-res" aria-labelledby="chk-r" aria-live="polite">
           <h2 id="chk-r" className="chk-h">
-            Passages that name AWS in {pdf.name}
+            {t("Passages that name AWS in {name}", { name: pdf.name })}
           </h2>
           <p className="chk-meta">
-            {fmt(pdf.pages)} {pdf.pages === 1 ? "page" : "pages"} read · {fmt(pdf.a.passages.length)} {pdf.a.passages.length === 1 ? "passage" : "passages"}
-            {pdf.a.passages.length ? ` (${fmt(pdf.a.passages.filter((p) => p.section !== "references").length)} outside the reference list)` : ""}
-            {pdf.a.mturk ? ` · ${pdf.a.mturk} Mechanical Turk ${pdf.a.mturk === 1 ? "mention" : "mentions"}, never counted as AWS` : ""}
+            {pdf.pages === 1 ? t("1 page read") : t("{n} pages read", { n: fmt(pdf.pages) })} · {pdf.a.passages.length === 1 ? t("1 passage") : t("{n} passages", { n: fmt(pdf.a.passages.length) })}
+            {pdf.a.passages.length ? ` ${t("({n} outside the reference list)", { n: fmt(pdf.a.passages.filter((p) => p.section !== "references").length) })}` : ""}
+            {pdf.a.mturk ? ` · ${pdf.a.mturk === 1 ? t("1 Mechanical Turk mention, never counted as AWS") : t("{n} Mechanical Turk mentions, never counted as AWS", { n: pdf.a.mturk })}` : ""}
           </p>
           {scanned ? (
             <div className="chk-box">
               <p>
-                <b>We could not read text in this PDF.</b> It looks like a scan (pictures of pages), so there is no text to search. Run it through OCR, or use a PDF you downloaded from the publisher or from an open repository.
+                <b>{t("We could not read text in this PDF.")}</b> {t("It looks like a scan (pictures of pages), so there is no text to search. Run it through OCR, or use a PDF you downloaded from the publisher or from an open repository.")}
               </p>
             </div>
           ) : (
             <>
-              <Verdict a={pdf.a} />
+              <Verdict a={pdf.a} t={t} />
               {pdf.doi ? (
                 <div className="chk-doi">
                   <p className="chk-l">
-                    DOI found in the PDF: <span className="mono">{pdf.doi}</span>
+                    {t("DOI found in the PDF:")} <span className="mono">{pdf.doi}</span>
                   </p>
-                  {pdfFound ? <FoundCard f={pdfFound} total={idx?.total} hrefTo={s.hrefTo} /> : null}
+                  {pdfFound ? <FoundCard f={pdfFound} total={idx?.total} hrefTo={s.hrefTo} t={t} /> : null}
                 </div>
               ) : null}
               {pdf.a.passages.length ? (
                 <ol className="chk-list">
                   {(showAll ? pdf.a.passages : pdf.a.passages.slice(0, 12)).map((p, i) => (
-                    <PassageItem key={i} n={i + 1} p={p} />
+                    <PassageItem key={i} n={i + 1} p={p} t={t} />
                   ))}
                 </ol>
               ) : null}
               {pdf.a.passages.length > 12 && !showAll ? (
                 <button type="button" className="btn-s" onClick={() => setShowAll(true)}>
-                  Show all {fmt(pdf.a.passages.length)} passages
+                  {t("Show all {n} passages", { n: fmt(pdf.a.passages.length) })}
                 </button>
               ) : null}
             </>
@@ -249,12 +250,12 @@ export function CheckScreen() {
   );
 }
 
-function FoundCard({ f, total, hrefTo }: { f: Found; total?: number; hrefTo: (p: string) => string }) {
+function FoundCard({ f, total, hrefTo, t }: { f: Found; total?: number; hrefTo: (p: string) => string; t: TFn }) {
   if (f.state === "none") {
     return (
       <div className="chk-box">
         <p>
-          <b>Not in our {total ? fmt(total) : "72,863"} candidates.</b> Our search only collects papers whose text mentions AWS, 2016 to 2026. This one is not in that list, so we know nothing about it ({f.what}).
+          <b>{t("Not in our {n} candidates.", { n: total ? fmt(total) : "72,863" })}</b> {t("Our search only collects papers whose text mentions AWS, 2016 to 2026. This one is not in that list, so we know nothing about it ({what}).", { what: f.what })}
         </p>
       </div>
     );
@@ -263,11 +264,11 @@ function FoundCard({ f, total, hrefTo }: { f: Found; total?: number; hrefTo: (p:
   const links = (
     <p className="chk-links">
       <a className="lnk" href={`https://openalex.org/W${row.id}`} target="_blank" rel="noopener noreferrer">
-        OpenAlex record
+        {t("OpenAlex record")}
       </a>
       {row.doi ? (
         <a className="lnk" href={`https://doi.org/${row.doi}`} target="_blank" rel="noopener noreferrer">
-          DOI link
+          {t("DOI link")}
         </a>
       ) : null}
     </p>
@@ -276,7 +277,7 @@ function FoundCard({ f, total, hrefTo }: { f: Found; total?: number; hrefTo: (p:
     return (
       <div className="chk-box chk-yes">
         <p>
-          <b>Confirmed: this paper is in our data.</b> {row.y ? `Published ${row.y}.` : ""}
+          <b>{t("Confirmed: this paper is in our data.")}</b> {row.y ? t("Published {y}.", { y: row.y }) : ""}
         </p>
         {paper ? (
           <>
@@ -290,12 +291,12 @@ function FoundCard({ f, total, hrefTo }: { f: Found; total?: number; hrefTo: (p:
             </p>
             <p className="chk-links">
               <Link className="btn-s" href={hrefTo(`/papers/${encodeURIComponent(paper.id)}`)}>
-                Open its evidence page
+                {t("Open its evidence page")}
               </Link>
             </p>
           </>
         ) : (
-          <p className="chk-note">Loading its card…</p>
+          <p className="chk-note">{t("Loading its card…")}</p>
         )}
         {links}
       </div>
@@ -305,50 +306,50 @@ function FoundCard({ f, total, hrefTo }: { f: Found; total?: number; hrefTo: (p:
   return (
     <div className="chk-box">
       <p>
-        <b>{k.head}.</b> {row.y ? `Published ${row.y}. ` : ""}
-        {k.body}
+        <b>{t(k.head)}.</b> {row.y ? `${t("Published {y}.", { y: row.y })} ` : ""}
+        {t(k.body)}
       </p>
       {links}
     </div>
   );
 }
 
-function Verdict({ a }: { a: Analysis }) {
+function Verdict({ a, t }: { a: Analysis; t: TFn }) {
   const v = a.verdict;
-  const CAT: Record<string, string> = { U: "Used AWS", D: "Used AWS open data", C: "Received AWS credits" };
+  const CAT: Record<string, string> = { U: t("Used AWS"), D: t("Used AWS open data"), C: t("Received AWS credits") };
   let head = "";
   let body = "";
   switch (v.state) {
     case "no_aws_hit":
-      head = "No AWS term found";
-      body = "The text names no AWS service, no instance type and no AWS link. Our rules would not count this paper.";
+      head = t("No AWS term found");
+      body = t("The text names no AWS service, no instance type and no AWS link. Our rules would not count this paper.");
       break;
     case "only_refs":
-      head = "AWS appears only in the reference list";
-      body = "Every AWS term sits in the bibliography, which never counts. Our rules would not count this paper.";
+      head = t("AWS appears only in the reference list");
+      body = t("Every AWS term sits in the bibliography, which never counts. Our rules would not count this paper.");
       break;
     case "only_false_friends":
-      head = "Only look-alike uses of the letters AWS";
-      body = "The hits sit next to words such as weather station, welding or Amazon rainforest, so they are set aside. Our rules would not count this paper.";
+      head = t("Only look-alike uses of the letters AWS");
+      body = t("The hits sit next to words such as weather station, welding or Amazon rainforest, so they are set aside. Our rules would not count this paper.");
       break;
     case "mention":
-      head = "AWS is only mentioned";
-      body = "The passages name AWS, but nothing in them says the authors ran or stored something there. Our rules would not count this paper.";
+      head = t("AWS is only mentioned");
+      body = t("The passages name AWS, but nothing in them says the authors ran or stored something there. Our rules would not count this paper.");
       break;
     default:
-      head = `Would be read as: ${v.codes.map((c) => CAT[c]).join(" · ")}`;
-      body = v.reasons.join(" ");
+      head = t("Would be read as: {cats}", { cats: v.codes.map((c) => CAT[c]).join(" · ") });
+      body = v.codes.map((c) => (c === "C" ? t("It thanks AWS or names AWS credits, an award or funding.") : c === "D" ? t("It points to the AWS open data registry or to an s3:// data location.") : t("It describes running or storing something on AWS, or names an instance type."))).join(" ");
   }
   return (
     <div className="chk-box chk-verdict">
       <p className="chk-vh">{head}</p>
       <p>{body}</p>
-      <p className="chk-warn">Preview by our keyword rules, not the AI reading: the AI reading and the human gold set decide what we count.</p>
+      <p className="chk-warn">{t("Preview by our keyword rules, not the AI reading: the AI reading and the human gold set decide what we count.")}</p>
     </div>
   );
 }
 
-function PassageItem({ n, p }: { n: number; p: Passage }) {
+function PassageItem({ n, p, t }: { n: number; p: Passage; t: TFn }) {
   const sec = SECTION_TXT[p.section];
   const parts = useMemo(() => {
     const out: { t: string; hit: boolean }[] = [];
@@ -366,9 +367,9 @@ function PassageItem({ n, p }: { n: number; p: Passage }) {
     <li className={`chk-p${sec.counts ? "" : " is-off"}`}>
       <p className="chk-ph">
         <span className="mono">#{n}</span>
-        <span className="tag">{sec.label}</span>
-        {!sec.counts ? <span className="chk-pn">does not count</span> : null}
-        {p.falseFriend ? <span className="chk-pn">looks like a false friend, set aside</span> : null}
+        <span className="tag">{t(sec.label)}</span>
+        {!sec.counts ? <span className="chk-pn">{t("does not count")}</span> : null}
+        {p.falseFriend ? <span className="chk-pn">{t("looks like a false friend, set aside")}</span> : null}
       </p>
       <p className="chk-pt2">
         {parts.map((x, i) => (x.hit ? <mark key={i}>{x.t}</mark> : <span key={i}>{x.t}</span>))}

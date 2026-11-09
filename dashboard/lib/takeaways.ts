@@ -1,5 +1,9 @@
 // One-line takeaways, computed from the data. Used by the hub (all papers) and by every screen (filtered papers).
-import { countBy, fmt, pct, plural, type Filters, type Funnel, type Paper } from "./explore";
+import { countBy, fmt, pct, type Filters, type Funnel, type Paper } from "./explore";
+import type { T } from "./i18n";
+
+const cp = (t: T, n: number) => (n === 1 ? t("{n} confirmed paper", { n: fmt(n) }) : t("{n} confirmed papers", { n: fmt(n) }));
+const pp = (t: T, n: number) => (n === 1 ? t("{n} paper", { n: fmt(n) }) : t("{n} papers", { n: fmt(n) }));
 
 export type YearRow = { y: number; u: number; d: number; c: number; n: number };
 
@@ -19,62 +23,75 @@ export function yearRows(fp: Paper[], y0: number, y1: number): YearRow[] {
   return rows;
 }
 
-export function takeGrowth(fp: Paper[], y0: number, y1: number, dataYear: number, mon: string): string {
-  if (!fp.length) return "No confirmed paper matches the current filters.";
+export function takeGrowth(fp: Paper[], y0: number, y1: number, dataYear: number, mon: string, t: T): string {
+  if (!fp.length) return t("No confirmed paper matches the current filters.");
   const rows = yearRows(fp, y0, y1).filter((r) => r.n > 0);
   const first = rows[0];
   const full = rows.filter((r) => r.y < dataYear);
   const part = rows.find((r) => r.y === dataYear);
   const lastFull = full[full.length - 1];
-  const tail = part ? ` ${dataYear} (to ${mon}) is a partial year: ${fmt(part.n)} so far.` : "";
+  const tail = part ? ` ${t("{y} (to {mon}) is a partial year: {n} so far.", { y: dataYear, mon, n: fmt(part.n) })}` : "";
   if (!lastFull || first.y === lastFull.y) {
-    return part && !lastFull ? `${plural(part.n, "confirmed paper")} so far in ${dataYear} (to ${mon}), a partial year.` : `${plural(fp.length, "confirmed paper")} in ${first.y}.${tail}`;
+    return part && !lastFull ? t("{c} so far in {y} (to {mon}), a partial year.", { c: cp(t, part.n), y: dataYear, mon }) : `${t("{c} in {y}.", { c: cp(t, fp.length), y: first.y })}${tail}`;
   }
-  return `${plural(fp.length, "confirmed paper")}: from ${fmt(first.n)} in ${first.y} to ${fmt(lastFull.n)} in ${lastFull.y}.${tail}`;
+  return `${t("{c}: from {a} in {ya} to {b} in {yb}.", { c: cp(t, fp.length), a: fmt(first.n), ya: first.y, b: fmt(lastFull.n), yb: lastFull.y })}${tail}`;
 }
 
-export function takeServices(fp: Paper[]): string {
+export function takeServices(fp: Paper[], t: T): string {
   const top = countBy(fp, (p) => p.svcS).slice(0, 3);
-  if (!top.length) return "No service is named in the papers that match these filters.";
+  if (!top.length) return t("No service is named in the papers that match these filters.");
   const a = top[0], b = top[1], c = top[2];
-  return `${a.key} is named in ${pct(a.n, fp.length)}% of confirmed papers${b ? `, ${b.key} in ${pct(b.n, fp.length)}%` : ""}${c ? ` and ${c.key} in ${pct(c.n, fp.length)}%` : ""}.`;
+  const P = (n: number) => `${pct(n, fp.length)}`;
+  if (c) return t("{a} is named in {pa}% of confirmed papers, {b} in {pb}% and {c} in {pc}%.", { a: a.key, pa: P(a.n), b: b.key, pb: P(b.n), c: c.key, pc: P(c.n) });
+  if (b) return t("{a} is named in {pa}% of confirmed papers, {b} in {pb}%.", { a: a.key, pa: P(a.n), b: b.key, pb: P(b.n) });
+  return t("{a} is named in {pa}% of confirmed papers.", { a: a.key, pa: P(a.n) });
 }
 
-export function takeFields(fp: Paper[]): string {
+export function takeFields(fp: Paper[], t: T): string {
   const all = countBy(fp, (p) => p.fld);
-  if (!all.length) return "No field to show for the current filters.";
+  if (!all.length) return t("No field to show for the current filters.");
   const b = all[1];
-  return `${all[0].key} accounts for ${pct(all[0].n, fp.length)}% of confirmed papers${b ? `, followed by ${b.key} (${pct(b.n, fp.length)}%)` : ""}. ${plural(all.length, "field")} appear in all.`;
+  const n = all.length === 1 ? t("{n} field appears in all.", { n: fmt(all.length) }) : t("{n} fields appear in all.", { n: fmt(all.length) });
+  const lead = b
+    ? t("{a} accounts for {pa}% of confirmed papers, followed by {b} ({pb}%).", { a: all[0].key, pa: pct(all[0].n, fp.length), b: b.key, pb: pct(b.n, fp.length) })
+    : t("{a} accounts for {pa}% of confirmed papers.", { a: all[0].key, pa: pct(all[0].n, fp.length) });
+  return `${lead} ${n}`;
 }
 
-export function takeCountries(fp: Paper[]): string {
+export function takeCountries(fp: Paper[], t: T): string {
   const ctys = countBy(fp, (p) => p.cty);
   const withC = fp.filter((p) => p.cty.length).length;
-  if (!ctys.length) return "No country is recorded for the papers that match these filters.";
+  if (!ctys.length) return t("No country is recorded for the papers that match these filters.");
   const [a, b, c] = ctys;
-  return `${a.key} leads with ${plural(a.n, "paper")} (${pct(a.n, withC)}% of the ${fmt(withC)} papers with a country)${b ? `, then ${b.key}${c ? ` and ${c.key}` : ""}` : ""}. First authors are based in ${plural(ctys.length, "country", "countries")}.`;
+  const head = t("{a} leads with {n} ({p}% of the {w} papers with a country)", { a: a.key, n: pp(t, a.n), p: pct(a.n, withC), w: fmt(withC) });
+  const then = b ? (c ? t(", then {b} and {c}", { b: b.key, c: c.key }) : t(", then {b}", { b: b.key })) : "";
+  const tail = ctys.length === 1 ? t("First authors are based in {n} country.", { n: fmt(ctys.length) }) : t("First authors are based in {n} countries.", { n: fmt(ctys.length) });
+  return `${head}${then}. ${tail}`;
 }
 
 const lc = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-export function takeUsage(fp: Paper[]): string {
+export function takeUsage(fp: Paper[], t: T): string {
   const uses = countBy(fp, (p) => p.use);
-  if (!uses.length) return "No type of use to show for the current filters.";
+  if (!uses.length) return t("No type of use to show for the current filters.");
   const [a, b] = uses;
-  return `${a.key} is the most common use (${pct(a.n, fp.length)}% of papers)${b ? `, ahead of ${lc(b.key)} (${pct(b.n, fp.length)}%)` : ""}.`;
+  return b
+    ? t("{a} is the most common use ({pa}% of papers), ahead of {b} ({pb}%).", { a: a.key, pa: pct(a.n, fp.length), b: lc(b.key), pb: pct(b.n, fp.length) })
+    : t("{a} is the most common use ({pa}% of papers).", { a: a.key, pa: pct(a.n, fp.length) });
 }
 
-export function takeCredits(fp: Paper[]): string {
-  if (!fp.length) return "No paper matches the current filters.";
+export function takeCredits(fp: Paper[], t: T): string {
+  if (!fp.length) return t("No paper matches the current filters.");
   const cr = fp.filter((p) => p.cat.includes("C")).length;
   const awsFunder = fp.filter((p) => p.fundL.some((x) => /amazon web services|^aws$/i.test(x))).length;
-  return `${plural(cr, "paper")} (${pct(cr, fp.length)}%) thank AWS for credits or support${awsFunder ? `, and ${fmt(awsFunder)} list Amazon Web Services among their funders` : ""}.`;
+  const base = t("{n} ({p}%) thank AWS for credits or support", { n: pp(t, cr), p: pct(cr, fp.length) });
+  return awsFunder ? t("{base}, and {n} list Amazon Web Services among their funders.", { base, n: fmt(awsFunder) }) : `${base}.`;
 }
 
-export function takeMethod(rows: Funnel[]): string {
+export function takeMethod(rows: Funnel[], t: T): string {
   const sum = (k: keyof Funnel) => rows.reduce((a, r) => a + (r[k] as number), 0);
   const inText = sum("aws_in_body");
-  if (!inText) return "No full text was read for these years.";
-  return `Of ${fmt(inText)} full texts that name AWS, ${fmt(sum("confirmed"))} (${pct(sum("confirmed"), inText)}%) show real use; ${fmt(sum("mention_only"))} only mention it.`;
+  if (!inText) return t("No full text was read for these years.");
+  return t("Of {a} full texts that name AWS, {b} ({p}%) show real use; {c} only mention it.", { a: fmt(inText), b: fmt(sum("confirmed")), p: pct(sum("confirmed"), inText), c: fmt(sum("mention_only")) });
 }
 
 export const rate = (r: Funnel) => (r.text_read ? r.confirmed / r.text_read : 0);
@@ -90,22 +107,22 @@ export const ML_SERVICES = ["SageMaker", "Bedrock", "Rekognition", "Comprehend",
 
 export const isOpenDataSvc = (s: string) => /^open data$/i.test(s);
 
-export function takeAwsCredits(fp: Paper[]): string {
-  if (!fp.length) return "No confirmed paper matches the current filters.";
+export function takeAwsCredits(fp: Paper[], t: T): string {
+  if (!fp.length) return t("No confirmed paper matches the current filters.");
   const cr = fp.filter((p) => p.cat.includes("C"));
-  if (!cr.length) return `None of the ${fmt(fp.length)} confirmed papers that match these filters received AWS credits.`;
+  if (!cr.length) return t("None of the {n} confirmed papers that match these filters received AWS credits.", { n: fmt(fp.length) });
   const both = cr.filter((p) => p.cat.includes("U")).length;
-  return `${plural(cr.length, "paper")} (${pct(cr.length, fp.length)}% of ${fmt(fp.length)} confirmed papers) received AWS credits. ${fmt(both)} of them (${pct(both, cr.length)}%) also report using AWS.`;
+  return `${t("{n} ({p}% of {t} confirmed papers) received AWS credits.", { n: pp(t, cr.length), p: pct(cr.length, fp.length), t: fmt(fp.length) })} ${t("{b} of them ({pb}%) also report using AWS.", { b: fmt(both), pb: pct(both, cr.length) })}`;
 }
 
-export function takeOpenData(fp: Paper[]): string {
+export function takeOpenData(fp: Paper[], t: T): string {
   const od = fp.filter((p) => p.cat.includes("D"));
-  if (!od.length) return `None of the ${fmt(fp.length)} confirmed papers that match these filters used AWS open data.`;
+  if (!od.length) return t("None of the {n} confirmed papers that match these filters used AWS open data.", { n: fmt(fp.length) });
   const named = od.filter((p) => p.od.length);
   const top = countBy(named, (p) => p.od.map((d) => d.slug));
   const nm = new Map(named.flatMap((p) => p.od.map((d) => [d.slug, d.name] as const)));
-  const lead = top[0] ? ` The most named is ${nm.get(top[0].key) || top[0].key} (${plural(top[0].n, "paper")}).` : "";
-  return `${fmt(named.length)} of ${fmt(od.length)} open-data papers (${pct(named.length, od.length)}%) name the dataset they used.${lead}`;
+  const lead = top[0] ? ` ${t("The most named is {name} ({n}).", { name: nm.get(top[0].key) || top[0].key, n: pp(t, top[0].n) })}` : "";
+  return `${t("{a} of {b} open-data papers ({p}%) name the dataset they used.", { a: fmt(named.length), b: fmt(od.length), p: pct(named.length, od.length) })}${lead}`;
 }
 
 /** Services of one paper that count in the co-usage matrix (no open data, no unspecified AWS). */
@@ -121,11 +138,11 @@ export function pairCounts(fp: Paper[], only?: Set<string>): Map<string, number>
 }
 export const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
 
-export function takeStack(fp: Paper[]): string {
+export function takeStack(fp: Paper[], t: T): string {
   const withSvc = fp.filter((p) => stackSvc(p).length);
-  if (!withSvc.length) return "No paper names a specific service under these filters.";
+  if (!withSvc.length) return t("No paper names a specific service under these filters.");
   const multi = withSvc.filter((p) => stackSvc(p).length > 1).length;
   const top = [...pairCounts(withSvc).entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
-  const lead = top ? `${top[0].replace("|", " and ")} are named together most often, in ${plural(top[1], "paper")}. ` : "";
-  return `${lead}${fmt(multi)} of the ${fmt(withSvc.length)} papers that name a specific service (${pct(multi, withSvc.length)}%) name two or more.`;
+  const lead = top ? `${t("{pair} are named together most often, in {n}.", { pair: top[0].replace("|", ` ${t("and")} `), n: pp(t, top[1]) })} ` : "";
+  return `${lead}${t("{a} of the {b} papers that name a specific service ({p}%) name two or more.", { a: fmt(multi), b: fmt(withSvc.length), p: pct(multi, withSvc.length) })}`;
 }

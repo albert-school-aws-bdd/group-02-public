@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/react";
 import { useState } from "react";
 import { scaleLinear } from "d3-scale";
 import { max } from "d3-array";
@@ -10,6 +11,7 @@ import { estimatedRange, isScored } from "@/lib/gold";
 import { MlTracker } from "./Story3";
 
 export function Growth({ ctx, funnel }: { ctx: Ctx; funnel: Funnel[] }) {
+  const t = useT();
   const { fp, f, pick, dataYear, mon, gold } = ctx;
   const [showRange, setShowRange] = useState(false);
   const rows = yearRows(fp, f.y0, f.y1);
@@ -49,7 +51,7 @@ export function Growth({ ctx, funnel }: { ctx: Ctx; funnel: Funnel[] }) {
     </span>
   );
   return (
-    <Section id="growth" takeaway={takeGrowth(fp, f.y0, f.y1, dataYear, mon)}>
+    <Section id="growth" takeaway={takeGrowth(fp, f.y0, f.y1, dataYear, mon, t)}>
       {scored && fp.length ? (
         <div className="range-tog">
           <button type="button" className="btn-s" aria-pressed={showRange} onClick={() => setShowRange((v) => !v)}>
@@ -189,6 +191,7 @@ export function Growth({ ctx, funnel }: { ctx: Ctx; funnel: Funnel[] }) {
 }
 
 export function Services({ ctx }: { ctx: Ctx }) {
+  const t = useT();
   const { fp, f, pick } = ctx;
   const all = countBy(fp, (p) => p.svcS);
   const top = all.slice(0, 14);
@@ -201,7 +204,7 @@ export function Services({ ctx }: { ctx: Ctx }) {
   let maxShare = 0.0001;
   for (const r of heatRows) for (const y of ys) maxShare = Math.max(maxShare, (cnt.get(`${r.key}|${y}`) || 0) / (yTot.get(y) || 1));
   return (
-    <Section id="services" takeaway={takeServices(fp)}>
+    <Section id="services" takeaway={takeServices(fp, t)}>
       {!top.length ? (
         <Empty />
       ) : (
@@ -238,6 +241,7 @@ export function Services({ ctx }: { ctx: Ctx }) {
 }
 
 export function Fields({ ctx }: { ctx: Ctx }) {
+  const t = useT();
   const { fp, f, pick } = ctx;
   const allF = countBy(fp, (p) => p.fld);
   const flds = allF.slice(0, 10);
@@ -250,7 +254,7 @@ export function Fields({ ctx }: { ctx: Ctx }) {
   const sc = new Map<string, number>();
   for (const p of fp) for (const s of p.svcS) sc.set(`${p.fld}|${s}`, (sc.get(`${p.fld}|${s}`) || 0) + 1);
   return (
-    <Section id="fields" takeaway={takeFields(fp)}>
+    <Section id="fields" takeaway={takeFields(fp, t)}>
       {!flds.length ? (
         <Empty />
       ) : (

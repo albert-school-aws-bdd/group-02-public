@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/react";
 import { line } from "d3-shape";
 import { scaleLinear } from "d3-scale";
 import { countBy, edgeName, fmt, matches, pct, plural, years } from "@/lib/explore";
@@ -11,6 +12,7 @@ import { MultiCloud } from "./Story3";
 import { GOLD_LABEL, dateTxt, isScored, pctTxt, rangeTxt, type Gold } from "@/lib/gold";
 
 export function Usage({ ctx }: { ctx: Ctx }) {
+  const t = useT();
   const { fp, f, pick } = ctx;
   const uses = countBy(fp, (p) => p.use);
   const hows = countBy(fp, (p) => p.how);
@@ -24,7 +26,7 @@ export function Usage({ ctx }: { ctx: Ctx }) {
   let ms = 0.0001;
   for (const r of rows) for (const y of ys) ms = Math.max(ms, (cnt.get(`${r.key}|${y}`) || 0) / (yTot.get(y) || 1));
   return (
-    <Section id="usage" takeaway={takeUsage(fp)}>
+    <Section id="usage" takeaway={takeUsage(fp, t)}>
       {!uses.length ? (
         <Empty />
       ) : (
@@ -61,6 +63,7 @@ export function Usage({ ctx }: { ctx: Ctx }) {
 }
 
 export function Credits({ ctx }: { ctx: Ctx }) {
+  const t = useT();
   const { fp, f, pick, open, dataYear, mon } = ctx;
   const ys = years(f.y0, f.y1);
   const cr = fp.filter((p) => p.cat.includes("C"));
@@ -78,7 +81,7 @@ export function Credits({ ctx }: { ctx: Ctx }) {
   const path = line<(typeof pts)[number]>().x((d) => x(d.y)).y((d) => y(d.s))(pts) || "";
   const examples = [...cr].sort((a, b) => (a.date < b.date ? 1 : -1)).filter((p) => p.s.length < 320).slice(0, 3);
   return (
-    <Section id="funding" takeaway={takeCredits(fp)}>
+    <Section id="funding" takeaway={takeCredits(fp, t)}>
       {!fp.length ? (
         <Empty />
       ) : (
@@ -150,6 +153,7 @@ export function Credits({ ctx }: { ctx: Ctx }) {
 }
 
 export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta: Meta }) {
+  const t = useT();
   const { f, all, pick, dataYear, mon } = ctx;
   const rows = funnel.filter((r) => r.y >= f.y0 && r.y <= f.y1);
   const sum = (k: keyof Funnel) => rows.reduce((a, r) => a + (r[k] as number), 0);
@@ -174,7 +178,7 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
   const tickVals = Array.from({ length: LOGMAX + 1 }, (_, i) => 10 ** i);
   const ylab = (y: number) => (y === dataYear ? `${y} (to ${mon})` : String(y));
   return (
-    <Section id="method" takeaway={takeMethod(rows)}>
+    <Section id="method" takeaway={takeMethod(rows, t)}>
       <p className="lede2">
         We start from every paper OpenAlex lists as mentioning AWS, read the open full texts, and keep a paper only if a sentence shows the authors used AWS, opened AWS open data or thanked AWS for credits. Only the year range applies on this screen.
       </p>
