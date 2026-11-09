@@ -8,6 +8,7 @@ import LiveEvidence from "./LiveEvidence";
 import MiniCurve from "./MiniCurve";
 import Search, { type SearchHandle } from "./Search";
 import SidePanel from "./SidePanel";
+import { toggleSaved, useSaved } from "@/lib/saved";
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -64,31 +65,14 @@ export default function Landing({
   const [panel, setPanel] = useState<null | "export" | "mcp" | "saved">(null);
   const closePanel = useCallback(() => setPanel(null), []);
   const [mac, setMac] = useState(false);
-  const [saved, setSaved] = useState<SavedPaper[]>([]);
+  const saved = useSaved();
   const savedIds = useMemo(() => new Set(saved.map((p) => p.id)), [saved]);
 
   useEffect(() => {
     setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
-    try {
-      const raw = localStorage.getItem("cf-saved");
-      const a = raw ? JSON.parse(raw) : [];
-      if (Array.isArray(a)) setSaved(a.filter((x) => x && typeof x.id === "string"));
-    } catch {
-      /* storage unavailable: saved list lives in memory only */
-    }
   }, []);
 
-  const toggleSave = useCallback((p: SavedPaper) => {
-    setSaved((cur) => {
-      const next = cur.some((x) => x.id === p.id) ? cur.filter((x) => x.id !== p.id) : [...cur, p];
-      try {
-        localStorage.setItem("cf-saved", JSON.stringify(next));
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
-  }, []);
+  const toggleSave = toggleSaved;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");

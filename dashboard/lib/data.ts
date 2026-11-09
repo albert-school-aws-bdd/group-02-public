@@ -97,3 +97,10 @@ export function getLandingData() {
   ];
   return { figures, bg, live, perYear, services, total: papers.length, candidates: meta.totals.candidates, y0, y1 };
 }
+
+export function getExploreData() {
+  return {
+    funnel: readJson<import("./explore").Funnel[]>("funnel.json"),
+    meta: readJson<import("./explore").Meta>("meta.json"),
+  };
+}

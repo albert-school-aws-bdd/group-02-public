@@ -1,18 +1,15 @@
 import Landing from "@/components/Landing";
-import { getLandingData } from "@/lib/data";
+import Explore from "@/components/Explore";
+import { getExploreData, getLandingData } from "@/lib/data";
 
 export default function Page() {
   const d = getLandingData();
+  const ex = getExploreData();
   return (
     <>
       <main>
         <Landing figures={d.figures} bg={d.bg} live={d.live} perYear={d.perYear} y0={d.y0} services={d.services} total={d.total} candidates={d.candidates} />
-        <section id="explore" className="explore" aria-labelledby="explore-title">
-          <div className="col">
-            <h2 id="explore-title" className="explore-title">Explore (coming next)</h2>
-            <h2 id="method" className="explore-title method-ph">Method (coming next)</h2>
-          </div>
-        </section>
+        <Explore funnel={ex.funnel} meta={ex.meta} />
       </main>
       <footer className="footer">
         <div className="col">
