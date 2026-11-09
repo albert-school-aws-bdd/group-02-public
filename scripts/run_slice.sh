@@ -43,6 +43,9 @@ fi
 python code/extract_mentions.py --input "$INPUT" --tag "$TAG"
 
 # Share the short passages + provenance log only.
+# A Mac where git was never used has no author name: set one for this repository only.
+git config user.email >/dev/null || git config user.email "${EMAIL}"
+git config user.name >/dev/null || git config user.name "${EMAIL%%@*}"
 mkdir -p "data/shared/${TAG}"
 cp "data/interim/fetch_log_${TAG}.jsonl" "data/shared/${TAG}/fetch_log.jsonl"
 cp "data/interim/mentions_${TAG}.parquet" "data/shared/${TAG}/mentions.parquet"
