@@ -61,7 +61,18 @@ input[type=text] { flex: 1 1 180px; min-width: 0; }
 .err { color: var(--accent); font-weight: 600; }
 details.guide { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
 details.guide summary { cursor: pointer; font-weight: 600; }
-details.guide ul { line-height: 1.6; padding-left: 18px; margin: 8px 0 0; max-width: 70ch; }
+details.guide ul, details.guide ol { line-height: 1.6; padding-left: 18px; margin: 8px 0 0; max-width: 70ch; }
+.g-steps { margin-top: 10px !important; }
+.g-cat { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; display: grid; gap: 6px; }
+.g-cat h3 { font-size: .95rem; margin: 0; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.g-cat h3 b { font-family: var(--f-mono); background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 0 7px; }
+.g-def { margin: 0; color: var(--muted); line-height: 1.5; max-width: 70ch; }
+.g-ex { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: baseline; margin: 2px 0 0; }
+.g-ex q { font: italic 400 .95rem/1.5 var(--f-read); quotes: "“" "”"; overflow-wrap: anywhere; }
+.g-ex .why { grid-column: 2; margin: -4px 0 4px; font-size: .85rem; color: var(--muted); }
+.tag { font: 600 .72rem var(--f-mono); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+.tag.yes { background: var(--ok-soft); color: var(--ok); }
+.tag.no { background: var(--line); color: var(--ink); }
 .pick { display: grid; gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
 @media (prefers-reduced-motion: reduce) { .progress i { transition: none; } }
 </style>
@@ -80,11 +91,9 @@ details.guide ul { line-height: 1.6; padding-left: 18px; margin: 8px 0 0; max-wi
     </label>
   </div>
 
-  <details class="guide">
+  <details class="guide" id="guide" open>
     <summary data-i="guideT"></summary>
-    <ul>
-      <li data-i="gU"></li><li data-i="gD"></li><li data-i="gC"></li><li data-i="gM"></li><li data-i="gX"></li>
-    </ul>
+    <div id="guideBody"></div>
   </details>
 
   <section class="pick" id="pick" hidden>
@@ -129,6 +138,7 @@ details.guide ul { line-height: 1.6; padding-left: 18px; margin: 8px 0 0; max-wi
       <button id="prev" data-i="prev"></button>
       <button class="go" id="save" data-i="save"></button>
       <button id="skip" data-i="skip"></button>
+      <button class="ghost" id="help" data-i="help"></button>
     </div>
   </div>
 </div>
@@ -209,6 +219,126 @@ const T = {
     sec: { body: "Cuerpo del texto", acknowledgements: "Agradecimientos", references: "Bibliografía", references_uncertain: "Zona de bibliografía (¿leyenda?)", after_references: "Después de la bibliografía" },
     R: { P: "lista de proveedores cloud", R: "referencia, descripción de un servicio", S: "ejemplo de arquitectura", K: "comparación o precio de referencia", F: "trabajo futuro, recomendación", E: "AWS como empresa, mercado, Mechanical Turk", D: "dataset citado pero no usado", X: "falso amigo (meteorología, soldadura…)", N: "ya no queda mención de AWS", A: "afiliación, empleado de AWS", W: "usado por un trabajo citado" } },
 };
+// Labelling guide. Example sentences stay in English (the papers are in English); explanations are translated.
+// Same definitions as skills/aws-paper-reader/SKILL.md, so human and AI labels are comparable.
+const EX = {
+  U: [["We trained all models on an Amazon EC2 p3.8xlarge instance (4 NVIDIA V100 GPUs).", "U"],
+      ["Raw sequencing reads were stored in Amazon S3 and processed with AWS Batch.", "U"],
+      ["Each prompt was sent to Claude 3 Haiku through the Amazon Bedrock API.", "U"],
+      ["Experiments ran on RONIN, a research computing platform built on AWS.", "U"],
+      ["Smith et al. [12] trained a similar model on AWS EC2.", "M · W"]],
+  D: [["Sentinel-2 scenes were downloaded from the Registry of Open Data on AWS (s3://sentinel-cogs).", "D"],
+      ["GOES-16 imagery was obtained from the NOAA open data bucket on AWS.", "D"],
+      ["Our dataset is publicly available through the AWS Open Data Sponsorship Program.", "D"],
+      ["The SpaceNet dataset is also hosted on AWS [8].", "M · D"]],
+  C: [["This work was supported by AWS Cloud Credits for Research.", "C"],
+      ["We thank Amazon Web Services for providing computing credits.", "C"],
+      ["This research was funded by an Amazon Research Award.", "C"],
+      ["We thank J. Smith (Amazon Web Services) for helpful discussions.", "M · A"]],
+  M: [["Popular cloud providers include AWS, Microsoft Azure and Google Cloud.", "M · P"],
+      ["Amazon S3 is an object storage service designed for 99.999999999% durability.", "M · R"],
+      ["For instance, such an application could run on AWS Lambda behind an API gateway.", "M · S"],
+      ["This corresponds to about $800 when mapped to AWS on-demand pricing.", "M · K"],
+      ["In future work, we plan to deploy the system on AWS.", "M · F"],
+      ["Participants were recruited on Amazon Mechanical Turk.", "M · E"],
+      ["The xView dataset is available on AWS [21].", "M · D"],
+      ["Data came from four automatic weather stations (AWS) in the valley.", "M · X"],
+      ["(the only AWS match is a paper title in the reference list)", "M · N"],
+      ["J. Smith is with Amazon Web Services, Seattle, WA, USA.", "M · A"],
+      ["Smith et al. [12] trained a similar model on AWS EC2.", "M · W"]],
+  T: [["We deployed the service on AWS, Azure and GCP and compared their latency.", "U"],
+      ["We thank AWS for hosting the computing infrastructure.", "U + C"],
+      ["Table 2: our setup, 8 × EC2 g5.xlarge instances. (shown in a reference-zone passage)", "U"],
+      ["Passage 1 lists cloud providers; passage 3 says “all jobs ran on Amazon EC2”.", "U"],
+      ["“the system may use cloud resources such as AWS” and nothing else", "M · F"]],
+};
+const G = {
+  en: { guideT: "How to label, with examples (read this first)", help: "Guide",
+    note: "Example sentences are in English, like the papers. Green tag = counts as use; grey tag = mention only (M) with its reason letter.",
+    steps: ["Read the highlighted passages. Decide from what the authors themselves did, never from the title.",
+      "They ran, trained, hosted, stored or called something on AWS → U.",
+      "They downloaded or published data from the Registry of Open Data on AWS → D.",
+      "They thank AWS or Amazon for credits, a grant or an award → C.",
+      "None of the three → M, and pick the reason. U, D and C can be combined (e.g. U + C)."],
+    h: { U: "Used AWS", D: "Open data on AWS", C: "Credits or funding", M: "Mention only (does not count)", T: "Tricky cases" },
+    d: { U: "The authors themselves ran, trained, hosted, deployed, stored or accessed something on AWS (EC2, S3, SageMaker, Bedrock, Lambda, Batch, Braket…).",
+      D: "They used or published data from the Registry of Open Data on AWS (opendata.aws, a public s3:// bucket) and say they accessed it.",
+      C: "They received credits, a grant, an award or support from AWS or Amazon, usually in the acknowledgements. No service needs to be named.",
+      M: "AWS is named, but the authors did not use it. Choose the reason that fits best.",
+      T: "The cases where people disagree most often." },
+    w: { U: ["Their own computation runs on EC2.", "Their data is stored and processed on AWS.", "Calling an AWS AI API in the experiments counts.", "A platform they say runs on AWS counts: choose “Fairly sure”.", "A cited work used AWS, not the authors."],
+      D: ["They accessed a public dataset hosted by AWS Open Data.", "Same: a public open-data bucket on AWS.", "They published their own data there.", "Dataset named, but they never say they used it."],
+      C: ["Credits from AWS.", "Thanks for credits counts even without a named service.", "An Amazon award counts: “Fairly sure” unless it clearly funds this work.", "Thanking an AWS employee is not funding."],
+      M: ["AWS only in a list of providers, in the background.", "Describes the service, no use.", "Architecture example only.", "AWS price used as a reference, not their own spending.", "Not done yet.", "Mechanical Turk is not AWS (E also covers AWS as a company or market).", "Dataset cited, not used.", "“AWS” means something else.", "Nothing left about the authors' own work.", "Affiliation only.", "Used by a cited work."],
+      T: ["A list of providers inside their own experiments counts as U (in a background section it is M · P).", "Hosting thanks = use and support: select both U and C.", "A passage tagged reference zone can still prove use if it is clearly their own setup: U, “Fairly sure”.", "One passage that proves use is enough, even if the others are mere mentions.", "Vague wording with no evidence of use stays M. In real doubt: “Doubtful” and a note."] } },
+  fr: { guideT: "Comment étiqueter, avec des exemples (à lire d'abord)", help: "Guide",
+    note: "Les phrases d'exemple sont en anglais, comme les articles. Étiquette verte = compte comme une utilisation ; étiquette grise = simple mention (M) avec la lettre de la raison.",
+    steps: ["Lisez les passages surlignés. Décidez d'après ce que les auteurs eux-mêmes ont fait, jamais d'après le titre.",
+      "Ils ont exécuté, entraîné, hébergé, stocké ou appelé quelque chose sur AWS → U.",
+      "Ils ont téléchargé ou publié des données du registre des données ouvertes AWS → D.",
+      "Ils remercient AWS ou Amazon pour des crédits, une subvention ou un prix → C.",
+      "Aucun des trois → M, et choisissez la raison. U, D et C peuvent se cumuler (ex. U + C)."],
+    h: { U: "A utilisé AWS", D: "Données ouvertes sur AWS", C: "Crédits ou financement", M: "Simple mention (ne compte pas)", T: "Cas difficiles" },
+    d: { U: "Les auteurs eux-mêmes ont exécuté, entraîné, hébergé, déployé, stocké ou consulté quelque chose sur AWS (EC2, S3, SageMaker, Bedrock, Lambda, Batch, Braket…).",
+      D: "Ils ont utilisé ou publié des données du registre des données ouvertes AWS (opendata.aws, un bucket public s3://) et disent y avoir accédé.",
+      C: "Ils ont reçu des crédits, une subvention, un prix ou un soutien d'AWS ou d'Amazon, en général dans les remerciements. Aucun service n'a besoin d'être cité.",
+      M: "AWS est nommé, mais les auteurs ne l'ont pas utilisé. Choisissez la raison qui correspond le mieux.",
+      T: "Les cas sur lesquels on se trompe le plus souvent." },
+    w: { U: ["Leurs propres calculs tournent sur EC2.", "Leurs données sont stockées et traitées sur AWS.", "Appeler une API d'IA d'AWS dans leurs expériences compte.", "Une plateforme dont ils disent qu'elle tourne sur AWS compte : choisissez « Plutôt sûr ».", "C'est un travail cité qui a utilisé AWS, pas les auteurs."],
+      D: ["Ils ont accédé à un jeu de données public hébergé par AWS Open Data.", "Idem : un bucket public de données ouvertes sur AWS.", "Ils y ont publié leurs propres données.", "Jeu de données cité, mais ils ne disent jamais l'avoir utilisé."],
+      C: ["Des crédits d'AWS.", "Des remerciements pour des crédits comptent même sans service nommé.", "Un prix Amazon compte : « Plutôt sûr », sauf s'il finance clairement ce travail.", "Remercier un employé d'AWS n'est pas un financement."],
+      M: ["AWS seulement dans une liste de fournisseurs, en contexte.", "Décrit le service, sans l'utiliser.", "Simple exemple d'architecture.", "Prix AWS pris comme référence, pas leurs propres dépenses.", "Pas encore fait.", "Mechanical Turk n'est pas AWS (E couvre aussi AWS en tant qu'entreprise ou marché).", "Jeu de données cité, pas utilisé.", "« AWS » veut dire autre chose.", "Rien sur le travail des auteurs eux-mêmes.", "Affiliation seulement.", "Utilisé par un travail cité."],
+      T: ["Une liste de fournisseurs dans leurs propres expériences compte comme U (dans une partie de contexte, c'est M · P).", "Remercier pour l'hébergement = utilisation et soutien : cochez U et C.", "Un passage marqué zone bibliographie peut quand même prouver l'utilisation s'il décrit clairement leur propre installation : U, « Plutôt sûr ».", "Un seul passage qui prouve l'utilisation suffit, même si les autres sont de simples mentions.", "Une formulation vague, sans preuve d'utilisation, reste M. En cas de vrai doute : « Doute » et une note."] } },
+  it: { guideT: "Come etichettare, con esempi (da leggere prima)", help: "Guida",
+    note: "Le frasi di esempio sono in inglese, come gli articoli. Etichetta verde = conta come uso; etichetta grigia = solo menzione (M) con la lettera del motivo.",
+    steps: ["Leggete i passaggi evidenziati. Decidete in base a ciò che hanno fatto gli autori stessi, mai in base al titolo.",
+      "Hanno eseguito, addestrato, ospitato, archiviato o chiamato qualcosa su AWS → U.",
+      "Hanno scaricato o pubblicato dati del Registry of Open Data on AWS → D.",
+      "Ringraziano AWS o Amazon per crediti, un finanziamento o un premio → C.",
+      "Nessuno dei tre → M, e scegliete il motivo. U, D e C si possono combinare (es. U + C)."],
+    h: { U: "Ha usato AWS", D: "Dati aperti su AWS", C: "Crediti o finanziamento", M: "Solo menzione (non conta)", T: "Casi difficili" },
+    d: { U: "Gli autori stessi hanno eseguito, addestrato, ospitato, distribuito, archiviato o consultato qualcosa su AWS (EC2, S3, SageMaker, Bedrock, Lambda, Batch, Braket…).",
+      D: "Hanno usato o pubblicato dati del Registry of Open Data on AWS (opendata.aws, un bucket pubblico s3://) e dicono di avervi avuto accesso.",
+      C: "Hanno ricevuto crediti, un finanziamento, un premio o un supporto da AWS o Amazon, di solito nei ringraziamenti. Non serve che sia nominato un servizio.",
+      M: "AWS è nominato, ma gli autori non l'hanno usato. Scegliete il motivo più adatto.",
+      T: "I casi su cui si sbaglia più spesso." },
+    w: { U: ["I loro calcoli girano su EC2.", "I loro dati sono archiviati ed elaborati su AWS.", "Chiamare un'API di IA di AWS negli esperimenti conta.", "Una piattaforma che dicono basata su AWS conta: scegliete \"Abbastanza sicuro\".", "È un lavoro citato ad aver usato AWS, non gli autori."],
+      D: ["Hanno usato un dataset pubblico ospitato da AWS Open Data.", "Idem: un bucket pubblico di dati aperti su AWS.", "Vi hanno pubblicato i propri dati.", "Dataset citato, ma non dicono mai di averlo usato."],
+      C: ["Crediti da AWS.", "Ringraziare per i crediti conta anche senza un servizio nominato.", "Un premio Amazon conta: \"Abbastanza sicuro\", salvo che finanzi chiaramente questo lavoro.", "Ringraziare un dipendente AWS non è un finanziamento."],
+      M: ["AWS solo in un elenco di fornitori, come contesto.", "Descrive il servizio, senza usarlo.", "Solo esempio di architettura.", "Prezzo AWS usato come riferimento, non una loro spesa.", "Non ancora fatto.", "Mechanical Turk non è AWS (E copre anche AWS come azienda o mercato).", "Dataset citato, non usato.", "\"AWS\" significa altro.", "Niente sul lavoro degli autori stessi.", "Solo affiliazione.", "Usato da un lavoro citato."],
+      T: ["Un elenco di fornitori dentro i loro esperimenti conta come U (in una parte di contesto è M · P).", "Ringraziare per l'hosting = uso e supporto: selezionate U e C.", "Un passaggio della zona bibliografia può comunque provare l'uso se descrive chiaramente la loro configurazione: U, \"Abbastanza sicuro\".", "Basta un passaggio che provi l'uso, anche se gli altri sono semplici menzioni.", "Una formulazione vaga, senza prova d'uso, resta M. In caso di vero dubbio: \"Dubbio\" e una nota."] } },
+  es: { guideT: "Cómo etiquetar, con ejemplos (leed esto primero)", help: "Guía",
+    note: "Las frases de ejemplo están en inglés, como los artículos. Etiqueta verde = cuenta como uso; etiqueta gris = solo mención (M) con la letra del motivo.",
+    steps: ["Leed los pasajes resaltados. Decidid según lo que hicieron los propios autores, nunca según el título.",
+      "Ejecutaron, entrenaron, alojaron, almacenaron o llamaron algo en AWS → U.",
+      "Descargaron o publicaron datos del Registry of Open Data on AWS → D.",
+      "Agradecen a AWS o a Amazon créditos, una subvención o un premio → C.",
+      "Ninguno de los tres → M, y elegid el motivo. U, D y C se pueden combinar (p. ej. U + C)."],
+    h: { U: "Usó AWS", D: "Datos abiertos en AWS", C: "Créditos o financiación", M: "Solo mención (no cuenta)", T: "Casos difíciles" },
+    d: { U: "Los propios autores ejecutaron, entrenaron, alojaron, desplegaron, almacenaron o consultaron algo en AWS (EC2, S3, SageMaker, Bedrock, Lambda, Batch, Braket…).",
+      D: "Usaron o publicaron datos del Registry of Open Data on AWS (opendata.aws, un bucket público s3://) y dicen haber accedido a ellos.",
+      C: "Recibieron créditos, una subvención, un premio o un apoyo de AWS o de Amazon, normalmente en los agradecimientos. No hace falta que se nombre un servicio.",
+      M: "Se nombra AWS, pero los autores no lo usaron. Elegid el motivo que mejor encaje.",
+      T: "Los casos en los que más nos equivocamos." },
+    w: { U: ["Sus propios cálculos se ejecutan en EC2.", "Sus datos se almacenan y procesan en AWS.", "Llamar a una API de IA de AWS en sus experimentos cuenta.", "Una plataforma que dicen que funciona sobre AWS cuenta: elegid \"Bastante seguro\".", "Fue un trabajo citado el que usó AWS, no los autores."],
+      D: ["Accedieron a un dataset público alojado por AWS Open Data.", "Igual: un bucket público de datos abiertos en AWS.", "Publicaron allí sus propios datos.", "Dataset citado, pero nunca dicen haberlo usado."],
+      C: ["Créditos de AWS.", "Agradecer créditos cuenta aunque no se nombre ningún servicio.", "Un premio de Amazon cuenta: \"Bastante seguro\", salvo que financie claramente este trabajo.", "Agradecer a un empleado de AWS no es financiación."],
+      M: ["AWS solo en una lista de proveedores, como contexto.", "Describe el servicio, sin usarlo.", "Solo un ejemplo de arquitectura.", "Precio de AWS como referencia, no su propio gasto.", "Todavía no se ha hecho.", "Mechanical Turk no es AWS (E también cubre AWS como empresa o mercado).", "Dataset citado, no usado.", "\"AWS\" significa otra cosa.", "Nada sobre el trabajo de los propios autores.", "Solo afiliación.", "Usado por un trabajo citado."],
+      T: ["Una lista de proveedores dentro de sus propios experimentos cuenta como U (en una parte de contexto es M · P).", "Agradecer el alojamiento = uso y apoyo: marcad U y C.", "Un pasaje de la zona de bibliografía puede probar el uso si describe claramente su propia configuración: U, \"Bastante seguro\".", "Basta un pasaje que pruebe el uso, aunque los demás sean simples menciones.", "Una formulación vaga, sin prueba de uso, sigue siendo M. En caso de duda real: \"Duda\" y una nota."] } },
+};
+for (const k of Object.keys(G)) { T[k].guideT = G[k].guideT; T[k].help = G[k].help; }
+function renderGuide() {
+  const g = G[lang];
+  const ex = (k) => EX[k].map(([s, tag], n) =>
+    `<span class="tag ${tag.startsWith("M") ? "no" : "yes"}">${esc(tag)}</span><q lang="en">${esc(s)}</q>` +
+    `<span class="why">${esc(g.w[k][n])}</span>`).join("");
+  $("guideBody").innerHTML =
+    `<ol class="g-steps">${g.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` +
+    `<p class="g-def" style="margin-top:8px">${esc(g.note)}</p>` +
+    ["U", "D", "C", "M", "T"].map((k) =>
+      `<section class="g-cat"><h3>${k !== "T" ? `<b>${k}</b>` : ""}${esc(g.h[k])}</h3>` +
+      `<p class="g-def">${esc(g.d[k])}</p><div class="g-ex">${ex(k)}</div></section>`).join("");
+}
 const LANG_NAME = { en: "English", fr: "French", it: "Italian", es: "Spanish" };
 const $ = (id) => document.getElementById(id);
 const HL = /(Amazon Web Services|\bAWS\b|\bAmazon [A-Z][\w-]+|\bEC2\b|\bS3\b|SageMaker|Bedrock|Braket|Registry of Open Data|opendata\.aws|s3:\/\/\S+|\b[a-z]{1,4}\d[a-z]{0,4}\.\d{0,3}x?large\b|Mechanical Turk|MTurk)/g;
@@ -227,6 +357,7 @@ function applyLang() {
   $("lang").value = lang;
   document.querySelectorAll("[data-i]").forEach((el) => { const v = t()[el.dataset.i]; if (typeof v === "string") el.textContent = v; });
   $("notes").placeholder = t().notes;
+  renderGuide();
   $("reason").innerHTML = `<option value="">${esc(t().pickR)}</option>` +
     Object.entries(t().R).map(([k, v]) => `<option value="${k}">${k} · ${esc(v)}</option>`).join("");
   const names = Object.keys(DATA.tasks).sort();
@@ -279,6 +410,7 @@ document.querySelectorAll(".cat").forEach((b) => b.addEventListener("click", () 
 }));
 document.querySelectorAll(".conf").forEach((b) => b.addEventListener("click", () => { cur.conf = b.dataset.v; paint(); }));
 $("reason").addEventListener("change", (e) => { cur.reason = e.target.value; paint(); });
+$("help").addEventListener("click", () => { $("guide").open = true; $("guide").scrollIntoView({ behavior: "smooth", block: "start" }); });
 $("prev").addEventListener("click", () => { if (i > 0) { i--; render(); } });
 $("skip").addEventListener("click", () => { if (i < list.length - 1) { i++; render(); } });
 
@@ -317,6 +449,7 @@ function startAs(name) {
   list = DATA.tasks[name] || [];
   $("me").textContent = name;
   $("pick").hidden = true; $("sheet").hidden = false; $("dock").hidden = false;
+  if (Object.keys(store.items).length) $("guide").open = false;   // returning annotators go straight to the cards
   const firstTodo = list.findIndex((p) => !store.items[p]);
   i = firstTodo >= 0 ? firstTodo : 0;
   render();
