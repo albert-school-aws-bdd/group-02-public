@@ -13,6 +13,7 @@ import { WHY_SEL, whyDry } from "@/lib/why";
 import SitePanels, { type PanelName } from "../SitePanels";
 import PaperPanel from "../explore/PaperPanel";
 import ShareCard from "../ShareCard";
+import Select from "../Select";
 import { viewCore } from "@/lib/viewcore";
 import { toggleSaved, useSaved } from "@/lib/saved";
 import { loadPapers, cachedPapers } from "@/lib/papers-cache";
@@ -479,57 +480,18 @@ function ScreenBar({
         ) : null}
         <div id="fbar-grid" className={`fgrid${open ? " is-open" : ""}`}>
           <span className="fyears">
-            <select aria-label={t("From year")} value={f.y0} onChange={(e) => set({ y0: +e.target.value, y1: Math.max(+e.target.value, f.y1) })}>
-              {yrs.map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
+            <Select mono label={t("From year")} value={String(f.y0)} options={yrs.map((y) => ({ value: String(y), label: String(y) }))} onChange={(v) => set({ y0: +v, y1: Math.max(+v, f.y1) })} />
             <span aria-hidden="true">{t("to")}</span>
-            <select aria-label={t("To year")} value={f.y1} onChange={(e) => set({ y1: +e.target.value, y0: Math.min(+e.target.value, f.y0) })}>
-              {yrs.map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
+            <Select mono label={t("To year")} value={String(f.y1)} options={yrs.map((y) => ({ value: String(y), label: String(y) }))} onChange={(v) => set({ y1: +v, y0: Math.min(+v, f.y0) })} />
           </span>
           {method ? (
             <p className="fnote">{t("Method uses the year range only.")}</p>
           ) : (
             <>
-              <select aria-label={t("Field")} value={f.fld} onChange={(e) => set({ fld: e.target.value })}>
-                <option value="">{t("All fields")}</option>
-                {(opts.fields.includes(f.fld) || !f.fld ? opts.fields : [f.fld, ...opts.fields]).map((o) => (
-                  <option key={o} value={o}>
-                    {o}
-                  </option>
-                ))}
-              </select>
-              <select aria-label={t("Country of the first author")} value={f.cty} onChange={(e) => set({ cty: e.target.value })}>
-                <option value="">{t("All countries")}</option>
-                {(opts.countries.includes(f.cty) || !f.cty ? opts.countries : [f.cty, ...opts.countries]).map((o) => (
-                  <option key={o} value={o}>
-                    {o}
-                  </option>
-                ))}
-              </select>
-              <select aria-label={t("Service")} value={f.svc} onChange={(e) => set({ svc: e.target.value })}>
-                <option value="">{t("All services")}</option>
-                {(opts.services.includes(f.svc) || !f.svc ? opts.services : [f.svc, ...opts.services]).map((o) => (
-                  <option key={o} value={o}>
-                    {o}
-                  </option>
-                ))}
-              </select>
-              <select aria-label={t("Category")} value={f.cat} onChange={(e) => set({ cat: e.target.value as Cat })}>
-                {CATS.map((c) => (
-                  <option key={c} value={c}>
-                    {t.d(catName(c))}
-                  </option>
-                ))}
-              </select>
+              <Select label={t("Field")} value={f.fld} options={[{ value: "", label: t("All fields") }, ...(opts.fields.includes(f.fld) || !f.fld ? opts.fields : [f.fld, ...opts.fields]).map((o) => ({ value: o, label: o }))]} onChange={(v) => set({ fld: v })} />
+              <Select label={t("Country of the first author")} value={f.cty} options={[{ value: "", label: t("All countries") }, ...(opts.countries.includes(f.cty) || !f.cty ? opts.countries : [f.cty, ...opts.countries]).map((o) => ({ value: o, label: o }))]} onChange={(v) => set({ cty: v })} />
+              <Select label={t("Service")} value={f.svc} options={[{ value: "", label: t("All services") }, ...(opts.services.includes(f.svc) || !f.svc ? opts.services : [f.svc, ...opts.services]).map((o) => ({ value: o, label: o }))]} onChange={(v) => set({ svc: v })} />
+              <Select label={t("Category")} value={f.cat} options={CATS.map((c) => ({ value: c, label: t.d(catName(c)) }))} onChange={(v) => set({ cat: v as Cat })} />
               <span className="seg-wrap">
                 <span className="seg" role="group" aria-label={t("Which cases to count")}>
                   <button type="button" aria-pressed={f.strict} onClick={() => set({ strict: true })}>

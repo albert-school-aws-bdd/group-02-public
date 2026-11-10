@@ -1,5 +1,6 @@
 "use client";
 
+import Select from "../Select";
 import Link from "next/link";
 import { useCallback, useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -85,16 +86,15 @@ export function CompareScreen() {
           return by === "y" ? (
             <YearPick key={side} t={t} side={side} value={v} y0={y0} y1={y1} onChange={(nv) => go({ [side]: nv })} />
           ) : (
-            <label key={side} className="cmp-sel">
+            <div key={side} className="cmp-sel">
               <span>{t((`${side === "a" ? "First" : "Second"} ${DIMS.find((d) => d.key === by)!.noun}`) as Key)}</span>
-              <select value={v} onChange={(e) => go({ [side]: e.target.value })}>
-                {(options.includes(v) || !v ? options : [v, ...options]).map((o) => (
-                  <option key={o} value={o}>
-                    {t.d(o)}
-                  </option>
-                ))}
-              </select>
-            </label>
+              <Select
+                label={t((`${side === "a" ? "First" : "Second"} ${DIMS.find((d) => d.key === by)!.noun}`) as Key)}
+                value={v}
+                options={(options.includes(v) || !v ? options : [v, ...options]).map((o) => ({ value: o, label: t.d(o) }))}
+                onChange={(nv) => go({ [side]: nv })}
+              />
+            </div>
           );
         })}
       </div>
@@ -115,21 +115,9 @@ function YearPick({ t, side, value, y0, y1, onChange }: { t: T; side: "a" | "b";
     <div className="cmp-sel cmp-years">
       <span>{t(side === "a" ? "First year range" : "Second year range")}</span>
       <span className="cmp-yrs">
-        <select aria-label={t(side === "a" ? "First range, from" : "Second range, from")} value={from} onChange={(e) => onChange(`${+e.target.value}-${Math.max(+e.target.value, to)}`)}>
-          {ys.map((y) => (
-            <option key={y} value={y}>
-              {y}
-            </option>
-          ))}
-        </select>
+        <Select mono label={t(side === "a" ? "First range, from" : "Second range, from")} value={String(from)} options={ys.map((y) => ({ value: String(y), label: String(y) }))} onChange={(v) => onChange(`${+v}-${Math.max(+v, to)}`)} />
         <span aria-hidden="true">{t("to")}</span>
-        <select aria-label={t(side === "a" ? "First range, to" : "Second range, to")} value={to} onChange={(e) => onChange(`${Math.min(from, +e.target.value)}-${+e.target.value}`)}>
-          {ys.map((y) => (
-            <option key={y} value={y}>
-              {y}
-            </option>
-          ))}
-        </select>
+        <Select mono label={t(side === "a" ? "First range, to" : "Second range, to")} value={String(to)} options={ys.map((y) => ({ value: String(y), label: String(y) }))} onChange={(v) => onChange(`${Math.min(from, +v)}-${+v}`)} />
       </span>
     </div>
   );

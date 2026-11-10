@@ -174,4 +174,7 @@ export const dictChrome = {
   "{a} against {b}": ["{a} contre {b}", "{a} frente a {b}", "{a} contro {b}"],
   "Scan to open this view": ["Scannez pour ouvrir cette vue", "Escanea para abrir esta vista", "Inquadra per aprire questa vista"],
   "Every number traced to a sentence, a link and the date it was read": ["Chaque chiffre est relié à une phrase, à un lien et à la date de lecture", "Cada cifra se enlaza con una frase, un enlace y la fecha de lectura", "Ogni numero è collegato a una frase, a un link e alla data di lettura"],
+  // dropdown
+  "Type to filter": ["Saisir pour filtrer", "Escribe para filtrar", "Digita per filtrare"],
+  "No match": ["Aucun résultat", "Sin resultados", "Nessun risultato"],
 } as const satisfies Record<string, E>;

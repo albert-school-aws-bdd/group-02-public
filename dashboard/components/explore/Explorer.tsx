@@ -1,5 +1,6 @@
 "use client";
 
+import Select from "../Select";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { fmt, type Paper } from "@/lib/explore";
@@ -120,11 +121,7 @@ export default function Explorer({ ctx }: { ctx: Ctx }) {
           </svg>
           <input id="paper-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Search title, evidence, author, venue, service")} aria-label={t("Search the papers")} />
         </div>
-        <select aria-label={t("Sort")} value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-          <option value="new">{t("Newest first")}</option>
-          <option value="old">{t("Oldest first")}</option>
-          <option value="az">{t("Title, A to Z")}</option>
-        </select>
+        <Select label={t("Sort")} value={sort} options={[{ value: "new", label: t("Newest first") }, { value: "old", label: t("Oldest first") }, { value: "az", label: t("Title, A to Z") }]} onChange={(v) => setSort(v as Sort)} />
       </div>
       {!slice.length ? (
         <Empty>{t("No paper matches. Remove a filter or change the search text.")}</Empty>
