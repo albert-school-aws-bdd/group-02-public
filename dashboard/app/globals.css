@@ -12,6 +12,15 @@
 
 *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
 
+/* custom scrollbar, site-wide. Firefox gets scrollbar-width/color; WebKit and Blink get ::-webkit-scrollbar (Chrome ignores it if the standard properties are set, hence the @supports guard) */
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.4) #000; } }
+*::-webkit-scrollbar { width: 8px; height: 8px; background: #000; }
+*::-webkit-scrollbar-track { background: #000; }
+*::-webkit-scrollbar-corner { background: #000; }
+*::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.34); border-radius: 999px; border: 2px solid #000; min-height: 36px; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.7); border-width: 1px; }
+*::-webkit-scrollbar-thumb:active { background: #fff; border-width: 1px; }
+
 html { background: var(--bg); color-scheme: dark; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
