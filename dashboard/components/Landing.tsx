@@ -149,7 +149,7 @@ export default function Landing({
   }, [reduced, measure, update]);
 
   // Search: jump to stage 2 and focus the bar (Cmd/Ctrl K, navbar icon).
-  const goSearch = useCallback(() => {
+  const goSearch = useCallback((focus = true) => {
     const wrap = wrapRef.current;
     const stage = stageRef.current;
     if (!reduced && wrap && stage) {
@@ -159,14 +159,25 @@ export default function Landing({
     } else {
       stage?.querySelector(".search-wrap")?.scrollIntoView({ block: "center" });
     }
-    window.setTimeout(() => searchRef.current?.focus(), 80);
+    if (focus) window.setTimeout(() => searchRef.current?.focus(), 80);
   }, [reduced, update]);
+
+  // the guided tour jumps to the search stage and types an example query
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = ((e as CustomEvent).detail || {}) as { stage?: boolean; q?: string };
+      if (d.stage) goSearch(false);
+      if (typeof d.q === "string") searchRef.current?.fill(d.q, true);
+    };
+    window.addEventListener("cf:tour-search", on);
+    return () => window.removeEventListener("cf:tour-search", on);
+  }, [goSearch]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        goSearch();
+        goSearch(true);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -187,7 +198,7 @@ export default function Landing({
         savedCount={saved.length}
         mac={mac}
         onTop={toTop}
-        onSearch={goSearch}
+        onSearch={() => goSearch(true)}
         onExplore={explore}
         papersHref="/papers"
         methodHref="/method"

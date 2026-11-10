@@ -17,6 +17,8 @@ type Props = {
   version: string;
   releaseDate: string;
   getUrl: () => string;
+  /** Shown by the guided tour: no focus move, no trap, no scroll lock, not clickable. */
+  passive?: boolean;
 };
 
 const FOCUSABLE = 'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
@@ -89,7 +91,7 @@ function Mini({ view }: { view: View }) {
 }
 
 /** A pass in the style of a wallet ticket: header, perforation, body (number, filters, mini chart, QR). */
-export default function ShareCard({ open, onClose, view, filters, title, screen, version, releaseDate, getUrl }: Props) {
+export default function ShareCard({ open, onClose, view, filters, title, screen, version, releaseDate, getUrl, passive }: Props) {
   const t = useT();
   const { lang } = useLang();
   const [mounted, setMounted] = useState(false);
@@ -132,7 +134,7 @@ export default function ShareCard({ open, onClose, view, filters, title, screen,
 
   // lock the page scroll while the card is up, move focus into it, trap Tab, close on Esc
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted || passive) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const first = dialog.current?.querySelector<HTMLElement>("[data-first]");
@@ -162,7 +164,7 @@ export default function ShareCard({ open, onClose, view, filters, title, screen,
       document.body.style.overflow = prev;
       document.removeEventListener("keydown", onKey, true);
     };
-  }, [mounted, onClose]);
+  }, [mounted, onClose, passive]);
 
   useEffect(() => {
     if (!msg && !copied) return;
@@ -233,8 +235,8 @@ export default function ShareCard({ open, onClose, view, filters, title, screen,
   const today = dateTxt(new Date().toISOString());
 
   return (
-    <div className={`pass-back${shown ? " is-in" : ""}`} onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={dialog} className="pass-stack" role="dialog" aria-modal="true" aria-label={t("Share this view")}>
+    <div className={`pass-back${shown ? " is-in" : ""}${passive ? " is-passive" : ""}`} onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div ref={dialog} className="pass-stack" role={passive ? "img" : "dialog"} aria-modal={passive ? undefined : true} aria-label={t("Share this view")}>
         <div ref={card} className="pass">
           <div className="pass-sheen" data-nodl aria-hidden="true" />
           <header className="pass-head">

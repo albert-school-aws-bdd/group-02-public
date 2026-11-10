@@ -1045,23 +1045,28 @@ a { color: inherit; }
 .chip-cmp { display: inline-flex; align-items: center; height: 28px; padding: 0 9px; border: 1px solid var(--line); border-left: 0; font-size: 0.75rem; color: var(--g3); text-decoration: none; white-space: nowrap; }
 .chip-cmp:hover { color: #fff; border-color: #fff; }
 
-/* guided tour */
-.tour { position: fixed; inset: 0; z-index: 80; }
-.tour-block { position: absolute; inset: 0; }
-.tour-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.8); }
-.tour-spot { position: absolute; border: 2px solid #fff; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.8); pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) { .tour-spot { transition: top 0.35s ease, left 0.35s ease, width 0.35s ease, height 0.35s ease; } }
-.tour-card { position: absolute; width: min(420px, calc(100vw - 32px)); padding: 20px 22px 16px; background: #000; border: 1px solid #fff; }
+/* guided tour: the layers have their own z-index so the hover card and the share card can sit between the dimming and the caption */
+.tour { display: contents; }
+.tour-block { position: fixed; inset: 0; z-index: 80; pointer-events: auto; }
+.tour-dim { position: fixed; inset: 0; z-index: 81; background: rgba(0, 0, 0, 0.8); pointer-events: none; }
+.tour-spot { position: fixed; left: 0; top: 0; z-index: 81; border: 2px solid #fff; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.8); pointer-events: none; will-change: transform, width, height; transition: box-shadow 0.3s ease; }
+.tour-spot.is-clear { box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0); }
+.tour-spot.is-closed { border-color: transparent; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.8); }
+.tour.is-primed .tour-spot { transition: border-color 0.2s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), width 0.55s cubic-bezier(0.22, 1, 0.36, 1), height 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease; }
+.tour-card { position: fixed; left: 0; top: 0; z-index: 95; pointer-events: auto; width: min(400px, calc(100vw - 32px)); padding: 18px 20px 14px; background: #000; border: 1px solid #fff; }
+.tour.is-primed .tour-card.is-set:not(.is-phone) { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
 .tour-card:focus { outline: none; }
-.tour-card.is-phone { position: fixed; left: 16px; right: 16px; bottom: 16px; top: auto; width: auto; }
+.tour-card.is-phone { left: 12px; right: 12px; bottom: 12px; top: auto; width: auto; padding: 14px 16px 12px; }
+.tour-card.is-phone .tour-k { display: none; }
+.tour-in { min-height: 5.6em; }
 .tour-n { font-family: var(--font-mono), monospace; font-size: 0.6875rem; color: var(--g2); }
-.tour-t { margin-top: 6px; font-family: var(--font-title), sans-serif; font-weight: 500; font-size: 1.125rem; letter-spacing: -0.015em; line-height: 1.25; }
-.tour-p { margin-top: 10px; font-size: 0.9375rem; line-height: 1.5; color: #e6e6e6; }
-.tour-dots { list-style: none; padding: 0; display: flex; gap: 6px; margin-top: 14px; }
-.tour-dots li { width: 18px; height: 3px; background: rgba(255, 255, 255, 0.25); }
+.tour-t { margin-top: 6px; font-family: var(--font-title), sans-serif; font-weight: 500; font-size: 1.0625rem; letter-spacing: -0.015em; line-height: 1.25; }
+.tour-p { margin-top: 8px; font-size: 0.9rem; line-height: 1.5; color: #e6e6e6; }
+.tour-dots { list-style: none; padding: 0; display: flex; gap: 4px; margin-top: 12px; }
+.tour-dots li { flex: 1; max-width: 22px; height: 3px; background: rgba(255, 255, 255, 0.25); transition: background-color 0.3s ease; }
 .tour-dots li.is-done { background: rgba(255, 255, 255, 0.6); }
 .tour-dots li.is-on { background: #fff; }
-.tour-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tour-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .tour-b { height: 36px; padding: 0 14px; background: none; border: 1px solid var(--line); color: #fff; font-size: 0.8125rem; }
 .tour-b:hover:not(:disabled) { border-color: #fff; }
 .tour-b:disabled { opacity: 0.35; cursor: default; }
@@ -1069,6 +1074,10 @@ a { color: inherit; }
 .tour-b-fill:hover { background: #d9d9d9 !important; }
 .tour-skip { margin-left: auto; border-color: transparent; color: var(--g2); }
 .tour-k { margin-top: 10px; font-size: 0.6875rem; color: var(--g3); }
+@media (prefers-reduced-motion: no-preference) { .tour.is-primed .tour-in { animation: tourin 0.28s ease both; } }
+@keyframes tourin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tour-spot, .tour.is-primed .tour-spot, .tour.is-primed .tour-card.is-set { transition: none; } }
+html.tour-on .why { z-index: 90; }
 .tour-toast { position: fixed; z-index: 75; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; background: #000; border: 1px solid #fff; font-size: 0.875rem; max-width: calc(100vw - 32px); }
 .tour-x { width: 28px; height: 28px; background: none; border: 0; font-size: 1.25rem; line-height: 1; color: var(--g2); }
 .tour-x:hover { color: #fff; }
@@ -1097,3 +1106,17 @@ a { color: inherit; }
 html:not(.cursor-on) .cur { display: none; }
 html.cursor-on, html.cursor-on * { cursor: none !important; }
 html.cursor-on :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="file"]), textarea, [contenteditable=""], [contenteditable="true"]) { cursor: text !important; }
+
+/* the card shown during the tour: not clickable, compact on a phone */
+.pass-back.is-passive { pointer-events: none; }
+@media (max-width: 700px) {
+  .pass-back.is-passive .pass-stack { zoom: 0.82; }
+  .pass-back.is-passive { align-items: flex-start; padding-top: 62px; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pass-back.is-passive .pass-act, .pass-back.is-passive .pass-msg { display: none; }
+  .pass-back.is-passive .pass-bars { height: 52px; }
+  .pass-back.is-passive .pass-head { padding-block: 14px 10px; }
+  .pass-back.is-passive .pass-body { padding-bottom: 14px; }
+  .pass-back.is-passive .pass-big { font-size: 2.4rem; }
+  .pass-back.is-passive .pass-foot { margin-top: 12px; }
+  .pass-back.is-passive .pass-qr { width: 84px; height: 84px; }
+}

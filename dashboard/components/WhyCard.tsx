@@ -158,6 +158,17 @@ export default function WhyLayer({ scope, base, all, href }: { scope: string; ba
     const onScroll = () => {
       if (!over.current) setShown((s) => (s && !s.touch ? null : s));
     };
+    // the guided tour opens or closes the card on a given element
+    const onTourOpen = (e: Event) => {
+      const el = (e as CustomEvent<Element | null>).detail;
+      if (el) open(el, false);
+    };
+    const onTourClose = () => {
+      cur.current = null;
+      setShown(null);
+    };
+    window.addEventListener("cf:why", onTourOpen);
+    window.addEventListener("cf:why-close", onTourClose);
     document.addEventListener("pointerover", onOver);
     document.addEventListener("pointerout", onOut);
     document.addEventListener("focusin", onFocus);
@@ -172,6 +183,8 @@ export default function WhyLayer({ scope, base, all, href }: { scope: string; ba
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       clear();
+      window.removeEventListener("cf:why", onTourOpen);
+      window.removeEventListener("cf:why-close", onTourClose);
       document.removeEventListener("pointerover", onOver);
       document.removeEventListener("pointerout", onOut);
       document.removeEventListener("focusin", onFocus);

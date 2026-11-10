@@ -336,7 +336,18 @@ function ShareBar({ screen, title, papers, f, release, y0, y1, dataYear, mon, da
   const { lang } = useLang();
   const sp = useSearchParams();
   const [open, setOpen] = useState(false);
+  const [passive, setPassive] = useState(false);
   const close = useCallback(() => setOpen(false), []);
+  // the guided tour shows the card without taking over the keyboard
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = ((e as CustomEvent).detail || {}) as { open?: boolean };
+      setPassive(!!d.open);
+      setOpen(!!d.open);
+    };
+    window.addEventListener("cf:share", on);
+    return () => window.removeEventListener("cf:share", on);
+  }, []);
   const getUrl = useCallback(() => {
     const u = new URL(window.location.href);
     u.searchParams.delete("p");
@@ -350,11 +361,11 @@ function ShareBar({ screen, title, papers, f, release, y0, y1, dataYear, mon, da
     <div className="col share">
       <div className="share-in">
         <p className="share-t">{t("Interesting view? Share it")}</p>
-        <button type="button" className="share-b" onClick={() => setOpen(true)} aria-haspopup="dialog" disabled={!papers}>
+        <button type="button" className="share-b" onClick={() => { setPassive(false); setOpen(true); }} aria-haspopup="dialog" disabled={!papers}>
           {t("Share it")}
         </button>
       </div>
-      <ShareCard open={open} onClose={close} view={view} filters={words} title={title} screen={screen} version={release.version} releaseDate={release.date} getUrl={getUrl} />
+      <ShareCard open={open} onClose={close} view={view} filters={words} title={title} screen={screen} version={release.version} releaseDate={release.date} getUrl={getUrl} passive={passive} />
     </div>
   );
 }

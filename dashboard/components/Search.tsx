@@ -13,7 +13,7 @@ import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState }
 
 const load = loadPapers;
 
-export type SearchHandle = { focus: () => void; fill: (q: string) => void };
+export type SearchHandle = { focus: () => void; fill: (q: string, quiet?: boolean) => void };
 
 const Search = forwardRef<
   SearchHandle,
@@ -30,12 +30,12 @@ const Search = forwardRef<
 
   useImperativeHandle(ref, () => ({
     focus: () => input.current?.focus({ preventScroll: true }),
-    fill: (v: string) => {
+    fill: (v: string, quiet?: boolean) => {
       load().then(setPapers).catch(() => undefined);
       setQ(v);
       setIdx(0);
-      setOpen(true);
-      input.current?.focus({ preventScroll: true });
+      setOpen(!!v || !quiet);
+      if (!quiet) input.current?.focus({ preventScroll: true });
     },
   }));
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), []);
