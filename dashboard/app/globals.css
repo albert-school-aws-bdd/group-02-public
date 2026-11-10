@@ -1081,3 +1081,19 @@ a { color: inherit; }
 .lang button[aria-pressed="true"] { background: #fff; color: #000; font-weight: 500; }
 .lang-sheet { display: flex; margin: 6px 0 2px; }
 .lang-sheet button { flex: 1; height: 40px; }
+
+/* custom cursor: fine pointer and no reduced motion only (the component adds .cursor-on). The native cursor stays in text fields. */
+.cur { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; mix-blend-mode: difference; }
+.cur-dot, .cur-ring { position: fixed; left: 0; top: 0; pointer-events: none; will-change: transform; transition: opacity 0.18s ease; }
+.cur-in { position: absolute; display: block; }
+.cur-dot .cur-in { left: -3px; top: -3px; width: 6px; height: 6px; background: #fff; border-radius: 50% !important; transition: transform 0.2s ease; }
+.cur-ring .cur-in { left: -15px; top: -15px; width: 30px; height: 30px; border: 1px solid #fff; border-radius: 50% !important; display: flex; align-items: center; justify-content: center; transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2), background-color 0.2s ease; }
+.cur-q { font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1; color: #000; opacity: 0; transform: translateY(3px) scale(0.6); transition: opacity 0.18s ease, transform 0.22s ease; }
+.cur-ring[data-m="hot"] .cur-in { transform: scale(1.5); }
+.cur-ring[data-m="why"] .cur-in { transform: scale(1.75); background: #fff; }
+.cur-ring[data-m="why"] .cur-q { opacity: 1; transform: none; }
+.cur-ring.is-down .cur-in { transform: scale(0.8); }
+.cur-dot[data-m="why"] .cur-in { transform: scale(0); }
+html:not(.cursor-on) .cur { display: none; }
+html.cursor-on, html.cursor-on * { cursor: none !important; }
+html.cursor-on :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="file"]), textarea, [contenteditable=""], [contenteditable="true"]) { cursor: text !important; }

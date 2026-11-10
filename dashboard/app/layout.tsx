@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Unbounded, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Tour from "@/components/Tour";
+import Cursor from "@/components/Cursor";
 import { LangProvider } from "@/lib/i18n/react";
 import { SITE_URL } from "@/lib/site";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LangProvider>
           {children}
           <Tour />
+          <Cursor />
         </LangProvider>
       </body>
     </html>
