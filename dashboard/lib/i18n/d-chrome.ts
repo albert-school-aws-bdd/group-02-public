@@ -160,4 +160,18 @@ export const dictChrome = {
   "Dismiss": ["Ignorer", "Descartar", "Ignora"],
   "Source: Research Cloud Footprint, data v{v}, {date}": ["Source : Research Cloud Footprint, données v{v}, {date}", "Fuente: Research Cloud Footprint, datos v{v}, {date}", "Fonte: Research Cloud Footprint, dati v{v}, {date}"],
   "No filter: all confirmed papers": ["Aucun filtre : tous les articles confirmés", "Sin filtro: todos los artículos confirmados", "Nessun filtro: tutti gli articoli confermati"],
+  // share card
+  "Share it": ["Partager la vue", "Compartir la vista", "Condividi la vista"],
+  "Share this view": ["Partager cette vue", "Compartir esta vista", "Condividi questa vista"],
+  "Copied": ["Copié", "Copiado", "Copiato"],
+  "Download as image": ["Télécharger l’image", "Descargar como imagen", "Scarica come immagine"],
+  "Preparing the image…": ["Préparation de l’image…", "Preparando la imagen…", "Preparazione dell’immagine…"],
+  "The image could not be created.": ["L’image n’a pas pu être créée.", "No se pudo crear la imagen.", "Non è stato possibile creare l’immagine."],
+  "Research papers that used AWS, 2016-2026": ["Articles de recherche ayant utilisé AWS, 2016-2026", "Artículos de investigación que usaron AWS, 2016-2026", "Articoli di ricerca che hanno usato AWS, 2016-2026"],
+  "of {total} confirmed papers that used AWS": ["sur {total} articles confirmés ayant utilisé AWS", "de {total} artículos confirmados que usaron AWS", "su {total} articoli confermati che hanno usato AWS"],
+  "confirmed papers that used AWS": ["articles confirmés ayant utilisé AWS", "artículos confirmados que usaron AWS", "articoli confermati che hanno usato AWS"],
+  "confirmed papers each": ["articles confirmés de chaque côté", "artículos confirmados por lado", "articoli confermati per lato"],
+  "{a} against {b}": ["{a} contre {b}", "{a} frente a {b}", "{a} contro {b}"],
+  "Scan to open this view": ["Scannez pour ouvrir cette vue", "Escanea para abrir esta vista", "Inquadra per aprire questa vista"],
+  "Every number traced to a sentence, a link and the date it was read": ["Chaque chiffre est relié à une phrase, à un lien et à la date de lecture", "Cada cifra se enlaza con una frase, un enlace y la fecha de lectura", "Ogni numero è collegato a una frase, a un link e alla data di lettura"],
 } as const satisfies Record<string, E>;

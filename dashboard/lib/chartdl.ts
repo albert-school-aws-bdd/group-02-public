@@ -7,6 +7,7 @@
 const PROPS = [
   "display", "position", "top", "right", "bottom", "left", "width", "height", "min-width", "min-height", "max-width", "max-height",
   "margin-top", "margin-right", "margin-bottom", "margin-left", "padding-top", "padding-right", "padding-bottom", "padding-left",
+  "border-top-left-radius", "border-top-right-radius", "border-bottom-left-radius", "border-bottom-right-radius",
   "border-top-width", "border-right-width", "border-bottom-width", "border-left-width", "border-top-style", "border-right-style", "border-bottom-style", "border-left-style",
   "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "outline-width", "outline-style", "outline-color", "outline-offset",
   "background-color", "background-image", "background-size", "background-position", "background-repeat", "color", "opacity", "box-shadow", "box-sizing",
@@ -186,4 +187,55 @@ export async function downloadChart(node: HTMLElement, info: ChartInfo, screen: 
   } finally {
     /* nothing to release: the image comes from a data URL */
   }
+}
+
+/**
+ * A DOM node (the share card) as a PNG, drawn the same way as the charts: styled clone inside a self-contained SVG
+ * (foreignObject) on a black margin, then a canvas at 2x. `tweak` can adjust the clone before it is serialised.
+ */
+export async function nodeToPng(node: HTMLElement, opts: { pad?: number; scale?: number; tweak?: (clone: HTMLElement) => void } = {}): Promise<Blob> {
+  const pad = opts.pad ?? 32;
+  const scale = opts.scale ?? 2;
+  const rect = node.getBoundingClientRect();
+  const cw = Math.ceil(rect.width);
+  const ch = Math.ceil(rect.height);
+  const clone = cloneStyled(node) as HTMLElement;
+  clone.style.margin = "0";
+  clone.style.width = `${cw}px`;
+  clone.style.height = `${ch}px`;
+  clone.style.transform = "none";
+  clone.style.opacity = "1";
+  opts.tweak?.(clone);
+  const w = cw + pad * 2;
+  const h = ch + pad * 2;
+  const fonts = await embeddedFonts().catch(() => "");
+  const xhtml = new XMLSerializer().serializeToString(clone);
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
+    `<style>${fonts}</style>` +
+    `<rect width="${w}" height="${h}" fill="#000"/>` +
+    `<foreignObject x="${pad}" y="${pad}" width="${cw}" height="${ch}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${cw}px;height:${ch}px;">${xhtml}</div></foreignObject>` +
+    `</svg>`;
+  const img = new Image();
+  await new Promise<void>((ok, bad) => {
+    img.onload = () => ok();
+    img.onerror = () => bad(new Error("image"));
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  });
+  const cv = document.createElement("canvas");
+  cv.width = w * scale;
+  cv.height = h * scale;
+  const g = cv.getContext("2d");
+  if (!g) throw new Error("canvas");
+  g.fillStyle = "#000";
+  g.fillRect(0, 0, cv.width, cv.height);
+  g.scale(scale, scale);
+  g.drawImage(img, 0, 0, w, h);
+  const blob = await new Promise<Blob | null>((ok) => cv.toBlob(ok, "image/png"));
+  if (!blob) throw new Error("blob");
+  return blob;
+}
+
+export async function downloadNodePng(node: HTMLElement, screen: string, part: string, opts?: Parameters<typeof nodeToPng>[1]): Promise<void> {
+  save(await nodeToPng(node, opts), fileName(screen, "png", part));
 }

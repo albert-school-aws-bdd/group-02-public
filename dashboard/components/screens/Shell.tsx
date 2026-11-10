@@ -12,6 +12,8 @@ import type { T as TFn } from "@/lib/i18n";
 import { WHY_SEL, whyDry } from "@/lib/why";
 import SitePanels, { type PanelName } from "../SitePanels";
 import PaperPanel from "../explore/PaperPanel";
+import ShareCard from "../ShareCard";
+import { viewCore } from "@/lib/viewcore";
 import { toggleSaved, useSaved } from "@/lib/saved";
 import { loadPapers, cachedPapers } from "@/lib/papers-cache";
 import {
@@ -314,7 +316,7 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
           ) : (
             <ScreenBar title={title} f={f} set={set} opts={opts} y0={y0} y1={y1} method={isMethod} papersScreen={pathname === "/papers"} count={papers ? fp.length : null} total={papers ? papers.length : null} />
           )}
-          {!isPaperPage && !isReleases && (pathname === "/papers" || pathname === "/compare" || (!isTool && !isDefault(f, y0, y1))) ? <ShareBar title={title} count={papers ? fp.length : null} /> : null}
+          {!isPaperPage && !isReleases && (pathname === "/papers" || pathname === "/compare" || (!isTool && !isDefault(f, y0, y1))) ? <ShareBar screen={pathname.replace(/^\//, "") || "home"} title={title} papers={papers} f={f} release={release} y0={y0} y1={y1} dataYear={dataYear} mon={mon} datasets={opts.datasets} /> : null}
           <main className="col screen">{children}</main>
           <PaperPanel paper={paper} onClose={closePaper} pageHref={pageHref} />
           <div ref={tip} className="tip" role="tooltip" aria-hidden="true" />
@@ -328,72 +330,31 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
 
 type Patch = Partial<Omit<Filters, "x">> & { x?: Record<string, string> };
 
-/** "Interesting view? Share it": the filters are already in the link. Native share sheet on phones, copy elsewhere. */
-function ShareBar({ title, count }: { title: string; count: number | null }) {
+/** "Interesting view? Share it": one button, as wide as the content column, that opens the share card. */
+function ShareBar({ screen, title, papers, f, release, y0, y1, dataYear, mon, datasets }: { screen: string; title: string; papers: Paper[] | null; f: Filters; release: Release; y0: number; y1: number; dataYear: number; mon: string; datasets: Opts["datasets"] }) {
   const t = useT();
   const { lang } = useLang();
-  const [msg, setMsg] = useState("");
-  const [native, setNative] = useState(false);
-  useEffect(() => {
-    try {
-      setNative(typeof navigator.share === "function" && window.matchMedia("(pointer: coarse)").matches);
-    } catch {
-      setNative(false);
-    }
-  }, []);
-  useEffect(() => {
-    if (!msg) return;
-    const t = window.setTimeout(() => setMsg(""), 3000);
-    return () => window.clearTimeout(t);
-  }, [msg]);
-  const url = () => {
+  const sp = useSearchParams();
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
+  const getUrl = useCallback(() => {
     const u = new URL(window.location.href);
     u.searchParams.delete("p");
     u.hash = "";
     if (lang !== "en") u.searchParams.set("lang", lang);
     return u.toString();
-  };
-  const go = async () => {
-    const link = url();
-    if (native) {
-      try {
-        await navigator.share({ title: `${title} · Cloud Footprint`, text: count !== null ? t("{n} confirmed papers that used AWS", { n: fmt(count) }) : undefined, url: link });
-        return;
-      } catch (e) {
-        if ((e as Error)?.name === "AbortError") return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(link);
-      setMsg(t("Link copied"));
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = link;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        setMsg(t("Link copied"));
-      } catch {
-        setMsg(t("Copy the address from your browser bar"));
-      }
-      document.body.removeChild(ta);
-    }
-  };
+  }, [lang]);
+  const view = useMemo(() => (open && papers ? viewCore(screen, sp, papers, y0, y1, dataYear, mon) : null), [open, papers, screen, sp, y0, y1, dataYear, mon]);
+  const words = useMemo(() => buildChips(f, y0, y1, datasets, screen === "papers", t).map((c) => c.label), [f, y0, y1, datasets, screen, t]);
   return (
-    <div className="share">
-      <div className="col share-in">
+    <div className="col share">
+      <div className="share-in">
         <p className="share-t">{t("Interesting view? Share it")}</p>
-        <button type="button" className="share-b" onClick={go}>
-          {native ? t("Share") : t("Copy link")}
+        <button type="button" className="share-b" onClick={() => setOpen(true)} aria-haspopup="dialog" disabled={!papers}>
+          {t("Share it")}
         </button>
-        <span className="share-m" role="status" aria-live="polite">
-          {msg}
-        </span>
       </div>
+      <ShareCard open={open} onClose={close} view={view} filters={words} title={title} screen={screen} version={release.version} releaseDate={release.date} getUrl={getUrl} />
     </div>
   );
 }

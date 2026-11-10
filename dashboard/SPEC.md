@@ -160,6 +160,8 @@ Do the items in this order (8.7 last, it touches every screen). Keep the existin
 - Captions short (1-2 lines), translated in the 4 languages.
 - Test it in Playwright (Chromium): record a video of the whole tour (recordVideo) at 1440x900 and also run it at 390 wide; check every step finds its target, there are no console errors, no layout jump (compare spotlight rect before/after settle), and each step settles in under 600 ms after navigation. Fix until smooth.
 
+9.6 **Custom dropdown instead of native `<select>`** (added 10 Nov, after 9.5). Replace every native `<select>` on the site (filter bar: years, field, country, service, category; Compare pickers; any other) with one custom dropdown component: black panel, thin white/grey border, square corners, site fonts, selected option marked, hover/active states, small open animation (none with reduced motion), type-ahead search when the list has more than about 8 options, keyboard (arrows, Enter, Esc, Home/End), aria combobox/listbox semantics, closes on outside click, opens upward when there is no room below, full-width sheet on phone is fine. Strings translated in the 4 languages.
+
 ## OPEN points
 - Exact title wording.
 - Domain name (default `*.vercel.app`).
