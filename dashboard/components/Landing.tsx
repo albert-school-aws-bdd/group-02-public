@@ -235,9 +235,6 @@ export default function Landing({
                 <button type="button" className="btn btn-outline" aria-haspopup="dialog" onClick={() => setPanel("export")}>
                   {t("Export")}
                 </button>
-                <button type="button" className="btn btn-fill" aria-haspopup="dialog" onClick={() => setPanel("mcp")}>
-                  {t("Connect MCP")}
-                </button>
               </div>
               <div className="tools-links">
                 <Link className="tl" href="/check">
