@@ -9,6 +9,7 @@ import LiveEvidence from "./LiveEvidence";
 import MiniCurve from "./MiniCurve";
 import Search, { type SearchHandle } from "./Search";
 import SitePanels, { type PanelName } from "./SitePanels";
+import Palette from "./Palette";
 import type { Release } from "@/lib/gold";
 import { toggleSaved, useSaved } from "@/lib/saved";
 import { useT } from "@/lib/i18n/react";
@@ -70,6 +71,7 @@ export default function Landing({
   const [ready, setReady] = useState(false);
   const [toolsOn, setToolsOn] = useState(false);
   const [panel, setPanel] = useState<PanelName>(null);
+  const [pal, setPal] = useState(false);
   const closePanel = useCallback(() => setPanel(null), []);
   const [mac, setMac] = useState(false);
   const saved = useSaved();
@@ -162,27 +164,16 @@ export default function Landing({
     if (focus) window.setTimeout(() => searchRef.current?.focus(), 80);
   }, [reduced, update]);
 
-  // the guided tour jumps to the search stage and types an example query
-  useEffect(() => {
-    const on = (e: Event) => {
-      const d = ((e as CustomEvent).detail || {}) as { stage?: boolean; q?: string };
-      if (d.stage) goSearch(false);
-      if (typeof d.q === "string") searchRef.current?.fill(d.q, true);
-    };
-    window.addEventListener("cf:tour-search", on);
-    return () => window.removeEventListener("cf:tour-search", on);
-  }, [goSearch]);
-
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        goSearch(true);
+        setPal(true); // a search pop-up over the page: the page stays where it is
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [goSearch]);
+  }, []);
 
   const scrollToId = (id: string) => () =>
     document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
@@ -198,7 +189,7 @@ export default function Landing({
         savedCount={saved.length}
         mac={mac}
         onTop={toTop}
-        onSearch={() => goSearch(true)}
+        onSearch={() => setPal(true)}
         onExplore={explore}
         papersHref="/papers"
         methodHref="/method"
@@ -246,6 +237,9 @@ export default function Landing({
                 <button type="button" className="btn btn-outline" aria-haspopup="dialog" onClick={() => setPanel("export")}>
                   {t("Export")}
                 </button>
+                <button type="button" className="btn btn-fill" aria-haspopup="dialog" onClick={() => setPanel("mcp")}>
+                  {t("Connect MCP")}
+                </button>
               </div>
               <div className="tools-links">
                 <Link className="tl" href="/check">
@@ -254,9 +248,6 @@ export default function Landing({
                 <Link className="tl" href="/compare">
                   {t("Compare")}
                 </Link>
-                <button type="button" className="tl" onClick={() => window.dispatchEvent(new CustomEvent("cf:tour"))}>
-                  {t("Take the 60-second tour")}
-                </button>
               </div>
               <div className="chips">
                 <span className="chips-l">{t("Try:")}</span>
@@ -285,6 +276,7 @@ export default function Landing({
         </div>
       </div>
 
+      <Palette open={pal} onClose={() => setPal(false)} />
       <SitePanels panel={panel} onClose={closePanel} saved={saved} onToggleSave={toggleSave} release={release} />
     </>
   );

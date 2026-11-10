@@ -6,12 +6,13 @@ import { loadPapers } from "@/lib/papers-cache";
 import { countBy, type Paper } from "@/lib/explore";
 import { useNl } from "@/lib/nlview";
 import NlChips from "./NlChips";
+import BorderBeam from "./BorderBeam";
 import { useT } from "@/lib/i18n/react";
 import { getLocaleTag } from "@/lib/i18n/locale";
 
 type Row = { key: string; kind: "paper" | "filter" | "nl"; label: string; sub: string; href: string };
 
-/** Command palette for the inner screens: papers by words, plus services, fields and countries as filters. */
+/** Search pop-up (Cmd K / Ctrl K, navbar search) on every page, over the page without moving it: papers by words, plus services, fields and countries as filters. */
 export default function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const router = useRouter();
   const t = useT();
@@ -97,6 +98,7 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
       <div className="pal-scrim" onClick={onClose} aria-hidden="true" />
       <div className="pal-box">
         <div className="search pal-field">
+          <BorderBeam active animate={!(typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)} />
           <svg className="search-ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
             <circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" strokeWidth="1.5" fill="none" />
             <path d="M11.5 11.5L16 16" stroke="currentColor" strokeWidth="1.5" />

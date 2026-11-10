@@ -74,7 +74,6 @@ export default function Nav({
           <button type="button" className="nav-link nav-saved" onClick={onSaved} aria-haspopup="dialog">
             {t("Saved")} <span className="nav-count">{savedCount}</span>
           </button>
-          <button type="button" className="nav-cta" onClick={onMcp} aria-haspopup="dialog">{t("Connect MCP")}</button>
           <LangSwitch />
         </div>
         <div className="nav-phone">
@@ -111,11 +110,9 @@ export default function Nav({
         <Link className="sheet-link" href={methodHref} onClick={() => setMenu(false)}>{t("Method")}</Link>
         <button type="button" className="sheet-link" onClick={go(onExport)}>{t("Data")}</button>
         <button type="button" className="sheet-link" onClick={go(onMcp)}>{t("MCP")}</button>
-        <button type="button" className="sheet-link" onClick={go(() => window.dispatchEvent(new CustomEvent("cf:tour")))}>{t("Take the 60-second tour")}</button>
         <button type="button" className="sheet-link" onClick={go(onSaved)}>
           {t("Saved")} <span className="nav-count">{savedCount}</span>
         </button>
-        <button type="button" className="btn btn-fill sheet-cta" onClick={go(onMcp)}>{t("Connect MCP")}</button>
         <LangSwitch className="lang-sheet" />
       </div>
     </header>

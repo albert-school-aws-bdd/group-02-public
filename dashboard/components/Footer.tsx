@@ -18,9 +18,6 @@ export default function Footer({ release }: { release: Release }) {
           <Link className="foot-a" href="/releases">
             {t("Data releases")}
           </Link>
-          <button type="button" className="foot-a" onClick={() => window.dispatchEvent(new CustomEvent("cf:tour"))}>
-            {t("Take the tour")}
-          </button>
           <button type="button" className="foot-a" onClick={() => window.dispatchEvent(new CustomEvent("cf:panel", { detail: "cite" }))} aria-haspopup="dialog">
             {t("Cite this dataset")}
           </button>
