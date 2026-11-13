@@ -65,6 +65,6 @@ Copy-Item "data/interim/mentions_$Tag.parquet" "$Out/mentions.parquet" -Force
 Copy-Item "data/interim/rules_$Tag.parquet" "$Out/rules.parquet" -Force
 git add $Out; Check "git add"
 git commit -m "Full-text pass ${Tag}: passages and provenance log" | Out-Null   # nothing new to commit is fine
-git pull --rebase -q; Check "git pull"
+git pull --rebase --autostash -q; Check "git pull"
 git push -q; Check "git push"
 Write-Host "Done: $Tag shared on GitHub. You can run this again later to resume or retry."

@@ -52,5 +52,5 @@ cp "data/interim/mentions_${TAG}.parquet" "data/shared/${TAG}/mentions.parquet"
 cp "data/interim/rules_${TAG}.parquet" "data/shared/${TAG}/rules.parquet"
 git add "data/shared/${TAG}"
 git commit -m "Full-text pass ${TAG}: passages and provenance log" || true
-git pull --rebase -q && git push -q
+git pull --rebase --autostash -q && git push -q
 echo "Done: ${TAG} shared on GitHub. You can run this again later to resume or retry."
