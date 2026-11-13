@@ -4,10 +4,12 @@ import PaperPage from "@/components/screens/PaperPage";
 import { getPapersRaw } from "@/lib/data";
 import { derive } from "@/lib/explore";
 
-export const dynamicParams = false;
+// 19,000+ papers: pages are rendered on first visit and then cached (pre-rendering them all weighed 2 GB).
+export const dynamicParams = true;
+export const revalidate = false;
 
 export function generateStaticParams() {
-  return getPapersRaw().map((p) => ({ id: String(p.id) }));
+  return [];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {

@@ -9,5 +9,16 @@
   "gold_set": "pending",
   "version": "0.1",
   "note": "First public release: slice 3 of 6 and the CORE pass read; other slices and the gold set to come."
+ },
+ {
+  "date": "2026-11-14",
+  "method_version": "g02-0.4",
+  "candidates": 72863,
+  "text_read": 52341,
+  "confirmed": 19120,
+  "share_read": 0.7183,
+  "gold_set": "scored",
+  "version": "0.2",
+  "note": "All 6 slices, arXiv and CORE read; 46,633 papers read by AI (Haiku 5.5 for 88%); human gold set of 323 papers scored."
  }
 ]

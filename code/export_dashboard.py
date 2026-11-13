@@ -181,7 +181,7 @@ def main() -> None:
         "mention_reasons": reasons[reasons != ""].value_counts().to_dict(),
         "sources": "OpenAlex (search and metadata); open full texts from PubMed Central, publishers' open-access PDFs, "
                    "Unpaywall, Semantic Scholar, repositories, arXiv and CORE",
-        "status": "provisional: downloads and AI reading still running",
+        "status": "complete: all 6 slices, arXiv and CORE downloaded; every paper with an AWS passage in its body read by AI",
         "data_to": str(p.date_metadata_retrieved.max())[:10],  # OpenAlex harvest date: the current year is partial
         "share_read": round(float(p.full_text_status.isin(["ok", "text_without_aws"]).mean()), 4),
     }
