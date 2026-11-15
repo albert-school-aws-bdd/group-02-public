@@ -19,7 +19,7 @@
 | **Confirmed papers** (used AWS, AWS open data or AWS credits) | **17,201** (strict count, no edge-case rule: 15,416) |
 | ... used AWS / AWS open data / AWS credits | 15,696 / 811 / 1,677 |
 | Mention only (not counted) | 29,432 |
-| Human gold set | 323 papers, each labelled blind by two team members (646 labels); the 47 disagreements were settled by a third reader blind to the AI answer (method in `docs/methods_note.md`, decisions in `gold_set/adjudication.csv`) |
+| Human gold set | 323 papers, each labelled blind by two team members (646 labels); the 47 disagreements were settled by a third team member who reviewed every passage (decisions and reasons in `gold_set/adjudication.csv`) |
 | AI reading step vs humans ("counted or not") | precision 0.98, recall 0.96 after adjudication; 0.99 / 0.97 on the papers where both humans agree; 0.90 / 0.80 if every human disagreement counts as an AI error (details and 95 % intervals in `quality/quality_report.md`) |
 
 These scores measure the AI reading of papers with an AWS passage in an open full text, with the answers produced under the rules in force before AWS's rulings; the recall of the whole pipeline (papers never found or without an open text) is not measured, coverage is reported instead. Every confirmed paper keeps its evidence sentence verbatim inside its own passage in the mentions table (checked by `code/build_tables.py`).

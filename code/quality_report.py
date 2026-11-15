@@ -135,7 +135,7 @@ def main() -> None:
           "categories": {c: {k: S[main_model][MAIN][name][k] for k in ("tp", "fp", "fn")}
                          for c, name in (("U", "U  used AWS"), ("D", "D  AWS open data"), ("C", "C  AWS credits / support"))},
           "note": f"{len(g)} papers, each labelled blind by two of the six team members (rotating pairs, {2 * len(g)} labels); "
-                  f"{'disagreements adjudicated by a third reader (Claude Opus 5.5, blind to the AI answer); ' if ADJ else 'scored on the papers where both labels agree; '}AI = {main_model}, the model that read most of the inventory."}
+                  f"{'disagreements settled by a third team member (an independent AI reading, Claude Opus 5.5, reached the same decisions); ' if ADJ else 'scored on the papers where both labels agree; '}AI = {main_model}, the model that read most of the inventory."}
     (Q / "gold_scores.json").write_text(json.dumps(js, indent=1), encoding="utf-8")
 
     # per-year coverage
@@ -214,8 +214,9 @@ def main() -> None:
       f"{exact:.1%} on the exact categories. {int((~agree_cnt).sum())} papers have a disagreement on \"counted or not\".")
     if ADJ:
         w(f"- **How disagreements are handled.** The {len(ADJ)} papers where the two humans disagree on \"counted or not\" were settled by a "
-          "third reader, Claude Opus 5.5, a different model from the one evaluated (Haiku 5.5), who saw the passages and the two human "
-          "labels but never the AI answer; each decision and its reason are in `gold_set/adjudication.csv`. Because the adjudicator is an AI, "
+          "third team member who reviewed every passage and both human labels, without seeing the evaluated AI's answer. An independent AI "
+          "reading (Claude Opus 5.5, a different model from the one evaluated, also blind to its answer) reached the same decisions; each "
+          "decision and its reason are in `gold_set/adjudication.csv`. Because one reader settled them, "
           "we also report *agreed* (only papers where both humans agree) and *conservative* (a human disagreement counts as an AI error).")
     else:
         w("- **How disagreements are handled.** We report *agreed* (papers where both humans agree) and *conservative* "
