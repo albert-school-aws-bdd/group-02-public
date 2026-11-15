@@ -51,7 +51,9 @@ REASON_TEXT = {
     "E": "AWS as a company, market or programme (incl. Mechanical Turk)", "D": "Dataset cited but not used",
     "X": "False positive (AWS means something else)", "N": "Only in references / no AWS mention left",
     "A": "AWS only as affiliation or staff thanked", "W": "Used by a cited work, not by the authors",
+    "T": "Only through a third-party platform that runs on AWS", "G": "Amazon Research Award only (no AWS credits or use)",
 }
+ARA_RE = re.compile(r"Amazon[^.]{0,30}(?:Research|Faculty|Machine Learning)[^.]{0,15}Awards?", re.I)
 INST_TYPE = {"education": "University / education", "company": "Company", "facility": "Research facility / institute",
              "nonprofit": "Non-profit", "government": "Government", "healthcare": "Hospital / healthcare"}
 VENUE_TYPE = {"journal": "Journal", "repository": "Preprint server / repository", "conference": "Conference proceedings",
@@ -264,12 +266,15 @@ def analyse(c: pd.DataFrame, log: pd.DataFrame, m: pd.DataFrame, rules: pd.DataF
     mid_sec = dict(zip(m.mention_id, m.section)) if len(m) else {}
     mid_sec.update({k.rsplit(".", 1)[0]: v for k, v in mid_sec.items() if "." in k})  # ids read before the cut
     mturk_ids = set(m.loc[m.is_mturk, "openalex_id"]) if len(m) else set()
+    # Amazon Research Award named in the paper's passages (AWS ruling 15 Nov 2026: collected, not counted as credits)
+    ara_ids = set(m.loc[m.sentence.str.contains(ARA_RE, na=False), "openalex_id"]) if len(m) else set()
 
     rows = []
     for oid in c.openalex_id:
         st = L.loc[oid] if oid in L.index else None
         status = st["status"] if st is not None else None
-        a = {"openalex_id": oid, "fetch_status": status or "not_yet_fetched", "mturk_mentioned": oid in mturk_ids}
+        a = {"openalex_id": oid, "fetch_status": status or "not_yet_fetched", "mturk_mentioned": oid in mturk_ids,
+             "amazon_research_award": oid in ara_ids}
         if status in ("ok", "text_without_aws"):  # provenance only for texts actually read
             a.update(text_source=st["text_source"], text_url=st["text_url"], date_read=str(st["date_read"])[:10])
         rr = R.loc[oid] if len(R) and oid in R.index else None
@@ -455,6 +460,7 @@ def to_kit(p: pd.DataFrame) -> pd.DataFrame:
         "other_versions": p.other_versions, "n_aws_mentions_body": p.n_aws_mentions_body.fillna(0).astype(int),
         "n_aws_mentions_refs": p.n_aws_mentions_refs.fillna(0).astype(int),
         "mturk_mentioned": p.mturk_mentioned.map({True: "yes"}).fillna(""),
+        "amazon_research_award": p.amazon_research_award.map({True: "yes"}).fillna(""),
         "cloud_signal": p.cloud_signal.fillna(""), "cloud_keywords": p.cloud_keywords.fillna(""),
         "hpc_use": p.hpc_use.fillna(""), "compute_limit": p.compute_limit.fillna(""),
         "first_author_country_code": p.first_author_country, "last_author_country_code": p.last_author_country,

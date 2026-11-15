@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 
-METHOD_VERSION = "g02-0.4"
+METHOD_VERSION = "g02-0.5"
 YEARS = list(range(2016, 2027))
 
 # Minimal .env loader, no extra dependency.

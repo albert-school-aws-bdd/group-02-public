@@ -184,6 +184,10 @@ def main() -> None:
         "status": "complete: all 6 slices, arXiv and CORE downloaded; every paper with an AWS passage in its body read by AI",
         "data_to": str(p.date_metadata_retrieved.max())[:10],  # OpenAlex harvest date: the current year is partial
         "share_read": round(float(p.full_text_status.isin(["ok", "text_without_aws"]).mean()), 4),
+        # AWS rulings of 15 Nov 2026: Amazon Research Award collected but not counted as credits;
+        # Mechanical Turk counts, but MTurk papers that do not mention AWS were not harvested (population below)
+        "amazon_research_award_papers": int(p.amazon_research_award.eq("yes").sum()) if "amazon_research_award" in p else 0,
+        "mturk_population_openalex": int(pd.read_csv(config.DATA / "sizing" / "mturk_population.csv").iloc[:, 1].sum()),
     }
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
 

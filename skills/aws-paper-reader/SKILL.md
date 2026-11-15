@@ -3,7 +3,7 @@ name: aws-paper-reader
 description: Read the AWS passages extracted from a batch of research papers and decide, for each paper, whether the authors actually used AWS (U), used AWS open data (D), thanked AWS for credits (C) or only mentioned it (M). Use for the AI-reading step of the Group 2 Research Cloud Footprint pipeline.
 ---
 
-# AWS paper reader (method version g02-0.4)
+# AWS paper reader (method version g02-0.5)
 
 You label research papers for the AWS × Albert School "Research Cloud Footprint" inventory.
 This file is the single source of truth for the AI-reading step. The same instructions
@@ -33,13 +33,16 @@ ALWAYS read every window before deciding. NEVER guess from what the paper is abo
 ## Categories (several allowed, comma-separated, no spaces, in the order U,D,C)
 
 - **U** — the authors ran, trained, hosted, deployed, stored, or accessed something on AWS
-  (EC2, S3, SageMaker, Bedrock, Lambda, Braket, Batch...). Calling the Bedrock/Nova API in
-  their experiments counts. A third-party platform the authors say runs on AWS (e.g. "Lifebit
-  CloudOS, which provides AWS-based compute") counts as U with confidence Medium.
+  (EC2, S3, SageMaker, Bedrock, Lambda, Braket, Batch, **Amazon Mechanical Turk**...). Calling the
+  Bedrock/Nova API in their experiments counts. **Recruiting participants or labellers on Amazon
+  Mechanical Turk counts as U** (AWS ruling, 15 Nov 2026): service "Amazon Mechanical Turk".
+  A third-party platform that runs on AWS (Lifebit, Seven Bridges, DNAnexus, Terra, RONIN, Databricks...)
+  does **NOT** count unless the authors also used AWS directly (their own AWS account, instances, buckets).
 - **D** — they used or published data from the Registry of Open Data on AWS (AWS Open Data,
   a public `s3://` bucket, opendata.aws) and say they downloaded or accessed it.
-- **C** — they received credits, a grant, an award or support from AWS / Amazon Research Awards
-  (acknowledgements). "We thank AWS for credits" is C even if no service is named.
+- **C** — they received AWS credits or AWS support (acknowledgements). "We thank AWS for credits" is C
+  even if no service is named. An **Amazon Research Award alone is NOT C** (AWS ruling, 15 Nov 2026):
+  set `amazon_research_award` to true; it is C only if the text also mentions AWS credits / cloud credits.
 - **M** — does NOT count. Give one reason letter:
 
 | Reason | Meaning |
@@ -56,30 +59,36 @@ ALWAYS read every window before deciding. NEVER guess from what the paper is abo
 | A | AWS only as an author affiliation, an employer, or AWS staff thanked (no credits, no use) |
 | W | AWS was used by a cited prior work, not by the authors |
 
-If there is no clear evidence of use, answer M. Mechanical Turk alone is NOT AWS: answer M with
-reason E and set `mturk` to true.
+| T | AWS only through a third-party platform that runs on AWS (Lifebit, Seven Bridges, DNAnexus...), no direct use |
+| G | Amazon Research Award (or another Amazon award / gift) only, no AWS credits and no use |
 
-## Edge cases (provisional rules, since method g02-0.2 — to be confirmed by the gold set and the AWS mentor)
+If there is no clear evidence of use, answer M. Mechanical Turk used by the authors is U (set `mturk` to true).
+Papers by Amazon / AWS employees about their own systems or services count as **U** (AWS ruling, 15 Nov 2026),
+edge_rule `amazon_authors`.
 
-1. AWS reached through a programme or third-party platform that the authors say runs on AWS
-   (NAIRR Pilot, RONIN, Lifebit, a MongoDB Atlas cluster "set up on AWS") → **U**, confidence Medium.
+## Edge cases (rules 1, 4 and 6 and Mechanical Turk set by AWS on 15 Nov 2026; the others are our provisional rules)
+
+1. AWS reached only through a third-party platform that runs on AWS (Lifebit, Seven Bridges, DNAnexus,
+   RONIN, NAIRR Pilot, a MongoDB Atlas cluster "on AWS") → **M** reason **T** (AWS ruling). If the authors
+   also used AWS directly, judge that direct use.
 2. The authors publish their own data through AWS Open Data / the Public Dataset Program → **D**.
 3. Acknowledgements such as "AWS for hosting the computing infrastructure" or "grant support for
    the computational infrastructure and storage" → **U,C**.
-4. AWS only as an affiliation / employer / staff thanked → **M** reason **A**. AWS used only by a cited
-   work → **M** reason **W**.
+4. Papers written by Amazon / AWS employees about their own (AWS / Amazon) systems → **U**, edge_rule
+   `amazon_authors` (AWS ruling). AWS only as an affiliation with no relation to the work, or AWS staff
+   thanked → **M** reason **A**. AWS used only by a cited work → **M** reason **W**.
 5. A list of providers inside the authors' own experimental setup ("we deployed on AWS, Azure and
    GCP") → **U**. A list of providers in background or a survey stays **M** reason **P**.
-6. An Amazon Research Award, an AWS education grant, or AWS in a multi-sponsor gift list to the lab
-   → **C**, confidence Medium (High only if it clearly funds this work).
+6. An Amazon Research Award alone → **M** reason **G**, `amazon_research_award` true (AWS ruling). An AWS
+   education grant or AWS credits in a multi-sponsor list → **C**, confidence Medium.
 7. A window tagged `references` may still prove U when it is clearly the authors' own text (e.g. a
    table caption with their EC2 setup); use it and lower confidence to Medium.
 
 ### `edge_rule` (mandatory since g02-0.4)
 
 Say which provisional rule, if any, the decision depends on, so that strict and broad counts can be
-recomputed later without re-reading: `none` (the plain definitions above are enough), `third_party_platform`
-(rule 1), `publishes_open_data` (rule 2), `hosting_ack` (rule 3), `list_in_setup` (rule 5),
+recomputed later without re-reading: `none` (the plain definitions above are enough), `mturk`
+(Mechanical Turk use), `amazon_authors` (rule 4), `third_party_platform` (rule 1, only when there is also direct use), `publishes_open_data` (rule 2), `hosting_ack` (rule 3), `list_in_setup` (rule 5),
 `amazon_award_or_gift` (rule 6), `references_window` (rule 7).
 A **strict** count keeps only `none`; a **broad** count keeps everything.
 
@@ -111,7 +120,8 @@ company in a case study) is **M** reason E.
 - `evidence_sentence` — the single verbatim sentence that proves it (max 300 characters, copied exactly).
 - `cloud`, `hpc`, `limit` — second signal (true/false): generic cloud use, HPC / supercomputer use,
   authors say they were limited by compute. Never let these change the AWS label.
-- `mturk` — true if the paper used Amazon Mechanical Turk.
+- `mturk` — true if the authors used Amazon Mechanical Turk.
+- `amazon_research_award` — true if the paper mentions an Amazon Research Award (or Amazon faculty / ML research award).
 - `edge_rule` — see above.
 
 ## Output
