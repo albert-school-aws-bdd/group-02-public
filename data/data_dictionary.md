@@ -75,7 +75,7 @@ Not analysed:
 | evidence_from_version | When another version of the paper (e.g. its preprint) was the one read |
 | other_versions | OpenAlex ids merged into this row (also in `duplicates.csv`) |
 | n_aws_mentions_body / _refs | Number of AWS passages outside / inside the reference list |
-| mturk_mentioned | `yes` if Mechanical Turk appears in the text (kept apart, never counted as AWS) |
+| mturk_mentioned | `yes` if Mechanical Turk appears in the text. Since method g02-0.5 (AWS ruling, 15 Nov 2026) Mechanical Turk used by the authors counts as AWS use (service "Amazon Mechanical Turk") |
 | cloud_signal, cloud_keywords, hpc_use, compute_limit | Second signal (kit doc 03, planned fields), from rules and AI |
 | first/last_author_country_code | ISO country codes |
 | funder_ids, pmcid | OpenAlex funder ids, PubMed Central id |
@@ -111,3 +111,5 @@ The published version keeps the row (and its year); the best analysis among the 
 ## Provenance rule
 
 Each work keeps one fetch-log entry: the best outcome (ok > AWS term not found > failed > no open copy > waiting for arXiv), then the latest. Its passages, rules and AI reading are used only if they come from the same computer run as that entry (`produced_by`), so the sentence, the link and the date always refer to the same text. `build_tables.py` prints a TRACEABILITY PROBLEM line if a confirmed paper lacks a sentence, a link or a date.
+
+| `amazon_research_award` | "yes" if the paper's passages name an Amazon Research Award (or Amazon faculty / ML research award). Collected, not counted as AWS credits (AWS ruling, 15 Nov 2026). |

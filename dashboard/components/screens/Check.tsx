@@ -220,7 +220,7 @@ export function CheckScreen() {
           <p className="chk-meta">
             {pdf.pages === 1 ? t("1 page read") : t("{n} pages read", { n: fmt(pdf.pages) })} · {pdf.a.passages.length === 1 ? t("1 passage") : t("{n} passages", { n: fmt(pdf.a.passages.length) })}
             {pdf.a.passages.length ? ` ${t("({n} outside the reference list)", { n: fmt(pdf.a.passages.filter((p) => p.section !== "references").length) })}` : ""}
-            {pdf.a.mturk ? ` · ${pdf.a.mturk === 1 ? t("1 Mechanical Turk mention, never counted as AWS") : t("{n} Mechanical Turk mentions, never counted as AWS", { n: pdf.a.mturk })}` : ""}
+            {pdf.a.mturk ? ` · ${pdf.a.mturk === 1 ? t("1 Mechanical Turk mention (counts as AWS use when the authors used it)") : t("{n} Mechanical Turk mentions (count as AWS use when the authors used it)", { n: pdf.a.mturk })}` : ""}
           </p>
           {scanned ? (
             <div className="chk-box">

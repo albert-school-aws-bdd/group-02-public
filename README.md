@@ -5,20 +5,26 @@
 **Question:** which research papers published in 2016-2026 actually *used* Amazon Web Services (not just mentioned it), and how did that change over ten years? Every number must trace back to a sentence in a paper, a link and the date it was read.
 
 ## About our tool
-- What it does: *(to be completed with the dashboard)*
-- Link to the live tool: *(to be completed)*
-- How to run it: see "Run the pipeline end to end" below
-- Where the data comes from: OpenAlex (search and metadata), open full texts from PMC (AWS Open Data bucket), Springer Nature OA, publishers' open-access PDFs, Unpaywall, Semantic Scholar, repository landing pages, arXiv and CORE. Details in `docs/` and `data/sizing/`.
+- **What it does:** a public website that answers, for 2016-2026, *which research papers actually used AWS, how, where and in which fields*. Every number opens the list of papers behind it, and every paper shows the verbatim sentence that proves it, the link to the text we read and the date we read it. It also lets anyone check a new paper (paste a DOI or drop a PDF), compare fields, countries or services, export the data, and query it from Claude, ChatGPT or any MCP client through our MCP server.
+- **Live tool:** https://aws-research-footprint.vercel.app (MCP server: https://aws-research-footprint.vercel.app/api/mcp)
+- **How to run it:** the website needs no Python: `cd dashboard && npm install && npm run dev` (it reads `dashboard/public/data/`). The data pipeline is below ("Run the pipeline end to end").
+- **Where the data comes from:** OpenAlex (search and metadata); open full texts from PubMed Central, publishers' open-access PDFs, Unpaywall, Semantic Scholar, repository landing pages, arXiv and CORE. No PDF or full text is stored: only the short passages around each AWS term, with their link and date.
 
-## Current status (9 Nov 2026)
-| Step | Status |
+## Results (data release v0.3, 15 Nov 2026, method g02-0.5)
+| | |
 |---|---|
-| Harvest (OpenAlex) | Done: **73,266 candidate works**, 2016-2026 (`data/candidates/candidates_2016_2026.parquet`, population per query family and year in `data/sizing/harvest_log.csv`) |
-| Full-text download | Tested on a 636-work sample (72% of core works read); full run in progress on the team's computers |
-| Passage extraction + AI reading | Tested on the sample (323 papers read, `data/reading/`) |
-| Human gold set | Labelling page ready (`gold_set/`), labels in progress |
-| Inventory + mentions table | Script ready (`code/build_tables.py` -> `data/papers.parquet`, `data/mentions.parquet`, CSV per year in `data/csv/`, `data/data_dictionary.md`); rebuilt as the team's results arrive |
-| Quality report, dashboard, insights | To do |
+| Candidate papers (OpenAlex, 2016-2026) | 72,863 |
+| Open full texts read | 52,341 (72 %) |
+| Papers with an AWS passage in the body, all read by AI | 46,633 |
+| **Confirmed papers** (used AWS, AWS open data or AWS credits) | **17,738** |
+| ... used AWS / AWS open data / AWS credits | 15,949 / 810 / 2,029 |
+| Mention only (not counted) | 28,895 |
+| Human gold set | 323 papers labelled blind by two people each (646 labels); disagreements adjudicated |
+| AI reading vs humans ("counted or not") | precision 0.98 [0.94-0.99], recall 0.96 [0.92-0.98] |
+
+AWS's rulings of 15 Nov 2026 (Mechanical Turk counts; AWS-based platforms alone do not; Amazon authors on their own systems count; an Amazon Research Award alone is not credits) are applied (method g02-0.5). Mechanical Turk papers that do not mention AWS (56,542 in OpenAlex) arrived too late to be harvested and are reported separately in the quality report.
+
+Deliverables: inventory `data/papers.parquet` (+ CSV per year in `data/csv/`, dictionary in `data/data_dictionary.md`), mentions table `data/mentions.parquet`, human gold set `gold_set/labels_human.csv` (+ `assignment.csv`, `adjudication.csv`), quality report `quality/quality_report.md`, analysis note `docs/analysis_note.md`, methods note `docs/methods_note.md`, dashboard `dashboard/` (live link above).
 
 ## Repository layout
 ```
@@ -26,10 +32,10 @@ code/        pipeline scripts (no API keys inside)
 skills/      aws-paper-reader: the AI-reading instructions (usable in Claude, Kiro or through an API)
 .kiro/       the same skill + steering for Kiro (how to read batches in Kiro: docs/read_with_kiro.md)
 data/        candidates, sizing, reading results (texts and PDFs are never versioned)
-gold_set/    gold-set draw, blind cards, labelling page; later gold_labels.csv + agreement.md
-quality/     quality report (to come)
-dashboard/   dashboard source or link (to come)
-docs/        questions for the AWS mentor; later insights, methods note, pitch
+gold_set/    gold-set draw, blind cards, labelling page, human labels, adjudication of disagreements
+quality/     quality report and gold-set scores (rebuilt by code/quality_report.py)
+dashboard/   the website and MCP server (Next.js, deployed on Vercel)
+docs/        analysis note, methods note, numbers behind the analysis, team guides
 ```
 
 ## Run the pipeline end to end
@@ -63,10 +69,19 @@ python code/reading_batches.py make --stem all
 python code/reading_batches.py check --stem all --batch 137   # after reading one batch (Claude, Kiro...)
 python code/reading_batches.py load --stem all && python code/build_tables.py
 
-# 6. Gold set: draw, label on the labelling page, score
+#    reading many batches at once with headless Claude runs (same skill, same check), e.g. 14 in parallel:
+seq 137 1158 | xargs -P 14 -I{} bash scripts/read_batch_headless.sh {}
+#    after a change of method, re-read only the papers concerned (here: the AWS rulings of 15 Nov 2026)
+seq 0 101 | STEM=rules05 xargs -P 14 -I{} bash scripts/read_batch_headless.sh {}
+
+# 6. Gold set: draw, label on the labelling page, then quality report (precision / recall with 95 % intervals)
 python code/gold_set.py draw --stem candidates_sample --n 323 --annotators Susanna Lena Leo-Paul Victor Cristian Esteban
 python code/make_labelling_app.py
-python code/gold_set.py score --stem candidates_sample
+python code/quality_report.py
+
+# 7. Website data, analysis numbers, deploy
+python code/export_dashboard.py && python code/insights.py
+bash scripts/deploy_site.sh
 ```
 
 ## To reproduce

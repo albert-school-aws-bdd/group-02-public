@@ -267,7 +267,7 @@ def analyse(c: pd.DataFrame, log: pd.DataFrame, m: pd.DataFrame, rules: pd.DataF
     mid_sec.update({k.rsplit(".", 1)[0]: v for k, v in mid_sec.items() if "." in k})  # ids read before the cut
     mturk_ids = set(m.loc[m.is_mturk, "openalex_id"]) if len(m) else set()
     # Amazon Research Award named in the paper's passages (AWS ruling 15 Nov 2026: collected, not counted as credits)
-    ara_ids = set(m.loc[m.sentence.str.contains(ARA_RE, na=False), "openalex_id"]) if len(m) else set()
+    ara_ids = set(m.loc[m.window.str.contains(ARA_RE, na=False), "openalex_id"]) if len(m) else set()
 
     rows = []
     for oid in c.openalex_id:

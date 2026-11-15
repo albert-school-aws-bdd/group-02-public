@@ -20,5 +20,16 @@
   "gold_set": "scored",
   "version": "0.2",
   "note": "All 6 slices, arXiv and CORE read; 46,633 papers read by AI (Haiku 5.5 for 88%); human gold set of 323 papers scored."
+ },
+ {
+  "date": "2026-11-15",
+  "method_version": "g02-0.5",
+  "candidates": 72863,
+  "text_read": 52341,
+  "confirmed": 17738,
+  "share_read": 0.7183,
+  "gold_set": "scored",
+  "version": "0.3",
+  "note": "Method g02-0.5 after AWS's rulings of 15 Nov (Mechanical Turk counts; AWS-based platforms alone do not; Amazon authors on their own systems count; Amazon Research Award alone is not credits): 4,050 papers re-read; gold-set disagreements adjudicated."
  }
 ]

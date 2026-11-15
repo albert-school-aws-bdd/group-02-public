@@ -1,24 +1,24 @@
 {
- "n": 245,
+ "n": 323,
  "agreement": 0.8545,
- "date": "2026-11-14",
+ "date": "2026-11-15",
  "model": "Claude Haiku 5.5",
  "categories": {
   "U": {
-   "tp": 88,
-   "fp": 1,
-   "fn": 4
+   "tp": 108,
+   "fp": 3,
+   "fn": 6
   },
   "D": {
-   "tp": 1,
+   "tp": 3,
    "fp": 1,
    "fn": 0
   },
   "C": {
-   "tp": 47,
-   "fp": 2,
+   "tp": 64,
+   "fp": 3,
    "fn": 0
   }
  },
- "note": "323 papers labelled blind by two of six members (rotating pairs); scored on the 245 where both labels agree exactly; AI = Claude Haiku 5.5, the model that read 88% of the inventory."
+ "note": "323 papers, each labelled blind by two of the six team members (rotating pairs, 646 labels); disagreements adjudicated by a third reader (Claude Opus 5.5, blind to the AI answer); AI = Claude Haiku 5.5, the model that read most of the inventory."
 }
