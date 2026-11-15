@@ -1,0 +1,324 @@
+paper_id,year,field,label_a,label_b,label_final,confidence,reason_if_M,services,notes
+W7112551477,2025,"Social Sciences > Business, Management and Accounting > Business and International Management",M,M,M,High,E,,
+W2969904142,2020,"Physical Sciences > Physics and Astronomy > Atomic and Molecular Physics, and Optics","U,C",U,"U,C",Medium,,Amazon EC2,categories differed; final = union of both labels (rule in agreement.md)
+W2762061832,2017,Life Sciences > Agricultural and Biological Sciences > Plant Science,M,M,M,High,X,,
+W4321488229,2023,Physical Sciences > Computer Science > Human-Computer Interaction,U,U,U,High,,Amazon Polly,
+W7225212063,2022,Physical Sciences > Computer Science > Artificial Intelligence,C,C,C,Medium,,AWS credits / support,
+W2950448185,2019,Physical Sciences > Computer Science > Computer Vision and Pattern Recognition,"U,C",C,"U,C",Medium,,"AWS credits / support, AWS (service not specified)",categories differed; final = union of both labels (rule in agreement.md)
+W4200482588,2021,Social Sciences > Social Sciences > Education,U,M,U,Medium,,AWS (service not specified),settled by a third reader: The course coordinator 'set up a sandpit environment in Amazon Web Services to successfully test the use of Numbas with Moodle' as part of the described implementation.
+W2734583446,2017,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,P,,
+W2400475880,2016,Physical Sciences > Computer Science > Artificial Intelligence,C,C,C,Medium,,AWS credits / support,
+W3047765991,2020,Physical Sciences > Computer Science > Information Systems,U,U,U,Medium,,"AWS Lambda, Amazon DynamoDB",
+W7225069962,2026,Physical Sciences > Computer Science > Hardware and Architecture,M,"U,D",M,Medium,F,,settled by a third reader: AWS Lambda appears only as background and as planned extension: 'The final phase involves studying how to estimate the energy consumption of AWS Lambda functions'.
+W4407921410,2025,Health Sciences > Medicine > Health Informatics,C,C,C,High,,AWS credits / support,
+W3211073828,2021,Physical Sciences > Computer Science > Artificial Intelligence,U,U,U,High,,Amazon EC2,
+W4408915872,2025,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,P,,
+W3087075804,2020,Physical Sciences > Engineering > Ocean Engineering,U,M,M,Medium,X,,"settled by a third reader: 'aws' here is the Archimedes Wave Swing in a citation ('Linear pm generator system for wave energy conversion in the aws'), not Amazon Web Services."
+W4409894748,2025,Life Sciences > Agricultural and Biological Sciences > Plant Science,U,U,U,High,,Amazon EC2,
+W3178906852,2020,Physical Sciences > Computer Science > Hardware and Architecture,M,C,M,Medium,R,,"settled by a third reader: Only a technical reference to documentation: '[9] AWS EC2 web site, https://aws.amazon.com/ec2/instancetypes/'; no use or credits."
+W3125144362,2021,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,W,,
+W4399755326,2023,"Social Sciences > Business, Management and Accounting > Management Information Systems",M,M,M,Medium,R,,
+W7122823473,2026,"Life Sciences > Biochemistry, Genetics and Molecular Biology > Molecular Biology",C,C,C,Medium,,,
+W4415042426,2025,Physical Sciences > Computer Science > Artificial Intelligence,M,C,M,Medium,A,,"settled by a third reader: AWS staff thanked only: 'We thank our colleagues from Amazon Lab126, Amazon Web Services ... for offering their expertise and time'."
+W2884830791,2018,Physical Sciences > Computer Science > Artificial Intelligence,M,M,M,High,W,,
+W3177473096,2021,Physical Sciences > Computer Science > Artificial Intelligence,"U,C",C,"U,C",Medium,,"AWS credits / support, AWS (service not specified)",categories differed; final = union of both labels (rule in agreement.md)
+W4210477515,2022,Health Sciences > Medicine > Epidemiology,"U,C","U,C","U,C",High,,"AWS credits / support, AWS (service not specified)",
+W4312988836,2022,Physical Sciences > Computer Science > Artificial Intelligence,"U,C",U,"U,C",Medium,,"AWS credits / support, AWS (service not specified), Amazon Mechanical Turk",categories differed; final = union of both labels (rule in agreement.md)
+W2950181225,2017,Physical Sciences > Computer Science > Computer Vision and Pattern Recognition,C,C,C,High,,AWS credits / support,
+W2919760576,2018,Physical Sciences > Computer Science > Computer Networks and Communications,U,D,"U,D",Medium,,Amazon EC2,categories differed; final = union of both labels (rule in agreement.md)
+W4411659443,2024,Physical Sciences > Computer Science > Information Systems,M,U,M,Medium,R,,settled by a third reader: The paper describes services without reporting its own runs: 'AWS offers a suite of tools meant for serverless data processing'.
+W4295942156,2022,Physical Sciences > Physics and Astronomy > Instrumentation,U,U,U,High,,"AWS (service not specified), AWS Open Data (Registry of Open Data), AWS open data (Registry of Open Data)",
+W2788992245,2018,Physical Sciences > Computer Science > Information Systems,"U,C",C,"U,C",Medium,,"AWS credits / support, Amazon EC2",categories differed; final = union of both labels (rule in agreement.md)
+W4220960791,2022,Physical Sciences > Computer Science > Software,M,M,M,Medium,R,,
+W4386609582,2023,Physical Sciences > Computer Science > Artificial Intelligence,U,U,U,Medium,,Amazon S3,
+W4416949822,2025,Physical Sciences > Computer Science > Artificial Intelligence,"U,C","U,C","U,C",High,,"AWS credits / support, Amazon Braket",
+W7151433526,2026,Physical Sciences > Computer Science > Artificial Intelligence,U,U,U,High,,Amazon Bedrock,
+W4388981057,2023,Physical Sciences > Computer Science > Information Systems,U,U,U,Medium,,"AWS Lambda, Amazon CloudWatch, Amazon DynamoDB, AWS Serverless Application Repository, AWS CloudFormation",
+W4401414442,2024,Physical Sciences > Physics and Astronomy > Astronomy and Astrophysics,"U,C",C,"U,C",Medium,,AWS credits / support,categories differed; final = union of both labels (rule in agreement.md)
+W3034196671,2020,Physical Sciences > Computer Science > Artificial Intelligence,C,C,C,Medium,,Amazon Mechanical Turk,
+W3200095033,2021,Health Sciences > Medicine > Oncology,M,M,M,High,X,,
+W7216414114,2026,Physical Sciences > Computer Science > Computer Networks and Communications,M,U,M,Medium,N,,settled by a third reader: AWS appears only in a bibliography entry ('Optimization of Data Security Protection with Full SSL Inspection on AWS').
+W2765648398,2017,Physical Sciences > Computer Science > Artificial Intelligence,U,U,U,High,,Amazon EC2,
+W3163990482,2021,,U,U,U,Medium,,,
+W7222869592,2026,Physical Sciences > Engineering > Mechanical Engineering,M,M,M,Medium,X,,
+W3009893473,2020,Physical Sciences > Computer Science > Artificial Intelligence,M,M,M,Medium,X,,
+W3201844522,2022,Physical Sciences > Computer Science > Artificial Intelligence,U,U,U,Medium,,Amazon Braket,
+W7172206352,2026,Physical Sciences > Computer Science > Information Systems,M,U,M,Medium,P,,settled by a third reader: The assessed stack is Azure; AWS is only listed beside GCP: 'The same paths appear across every stack: AWS: ... GCP: ...'.
+W2911169065,2018,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,Amazon EC2,
+W2950471994,2016,Life Sciences > Neuroscience > Cognitive Neuroscience,C,C,C,High,,"AWS credits / support, AWS (service not specified)",
+W7132518938,2023,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,"Amazon EC2, Amazon EMR, Amazon S3, AWS CloudFormation, Amazon RDS",
+W4388520183,2023,"Life Sciences > Pharmacology, Toxicology and Pharmaceutics > Drug Discovery","U,C","U,C","U,C",Medium,,"AWS credits / support, AWS (service not specified)",
+W7168375208,2026,Physical Sciences > Engineering > Control and Systems Engineering,M,U,M,Medium,S,,"settled by a third reader: AWS is a described reference architecture ('AWS asosida qurilgan bashoratli tahlil tizimi' with S3, SageMaker, QuickSight) with no report of the authors running it."
+W4376872596,2023,"Life Sciences > Biochemistry, Genetics and Molecular Biology > Molecular Biology","U,C",C,"U,C",Medium,,AWS credits / support,categories differed; final = union of both labels (rule in agreement.md)
+W3092531837,2020,Physical Sciences > Environmental Science > Environmental Engineering,M,M,M,High,X,,
+W4391542777,2024,"Physical Sciences > Physics and Astronomy > Atomic and Molecular Physics, and Optics",C,C,C,Medium,,AWS credits / support,
+W4412510721,2024,Physical Sciences > Computer Science > Information Systems,M,U,M,Medium,S,,"settled by a third reader: S3 is only an example technology: 'Secure off-chain storage (e.g., IPFS, AWS S3 with encryption)'."
+W7221532284,2026,Physical Sciences > Computer Science > Artificial Intelligence,U,M,M,Medium,S,,"settled by a third reader: 'aws' is a tool family in a simulated ecosystem ('STAC and TRACE use the same simulated ecosystem'), not real AWS use."
+W4320342906,2023,Physical Sciences > Computer Science > Artificial Intelligence,C,C,C,Medium,,,
+W4312536613,2022,Physical Sciences > Computer Science > Computer Vision and Pattern Recognition,C,C,C,High,,AWS credits / support,
+W2341993109,2016,Physical Sciences > Engineering > Biomedical Engineering,M,M,M,Medium,X,,
+W2268485603,2016,Physical Sciences > Computer Science > Computer Networks and Communications,U,U,U,High,,"Amazon S3, Amazon EC2, AWS Auto Scaling",
+W2887461256,2019,Social Sciences > Decision Sciences > Information Systems and Management,M,U,M,Medium,R,,settled by a third reader: Only the aws-sdk-cpp package is mentioned while packaging software: 'For aws-sdk-cpp it was necessary to override the compiler back to gcc7'.
+W2942580059,2019,Physical Sciences > Computer Science > Artificial Intelligence,M,M,M,Medium,A,,
+W2999794056,2020,"Physical Sciences > Environmental Science > Management, Monitoring, Policy and Law",C,C,C,Medium,,AWS credits / support,
+W2531774641,2016,Physical Sciences > Computer Science > Information Systems,M,M,M,High,R,,
+W2309996657,2016,Physical Sciences > Computer Science > Information Systems,M,M,M,High,E,,
+W7112271652,2024,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,P,,
+W2951804919,2019,Physical Sciences > Computer Science > Artificial Intelligence,"U,C","U,C","U,C",Medium,,"AWS credits / support, AWS (service not specified)",
+W7119275887,2024,Social Sciences > Social Sciences > Sociology and Political Science,M,M,M,High,E,,
+W3093817044,2020,Physical Sciences > Computer Science > Computer Networks and Communications,M,M,M,Medium,W,,
+W7153275774,2025,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,R,,
+W7170142176,2026,Physical Sciences > Computer Science > Computational Theory and Mathematics,C,C,C,Medium,,AWS credits / support,
+W4303627865,2022,Social Sciences > Social Sciences > Education,U,U,U,Medium,,"Amazon EC2, Amazon RDS, Amazon S3, Amazon EFS, Amazon CloudFront",
+W2914685305,2019,"Physical Sciences > Environmental Science > Management, Monitoring, Policy and Law",U,U,U,Medium,,Amazon EC2,
+W4411318266,2025,Physical Sciences > Computer Science > Computer Networks and Communications,M,M,M,Medium,P,,
+W2804656147,2018,Social Sciences > Decision Sciences > Management Science and Operations Research,C,C,C,High,,,
+W2940028519,2019,Physical Sciences > Computer Science > Information Systems,M,C,M,Medium,R,,settled by a third reader: AWS autoscaling is analysed from documentation: 'выполнен анализ облачных систем с закрытым исходным кодом: Amazon AWS и VMware vSphere [4]'.
+W2970403389,2019,Physical Sciences > Computer Science > Signal Processing,U,U,U,High,,Amazon EC2,
+W2797657734,2018,Physical Sciences > Computer Science > Computer Networks and Communications,M,M,M,Medium,P,,
+W4405728358,2024,Physical Sciences > Computer Science > Artificial Intelligence,M,M,M,High,R,,
+W7204870938,2026,Physical Sciences > Computer Science > Signal Processing,M,M,M,Medium,E,,
+W3026575350,2016,Physical Sciences > Computer Science > Information Systems,M,U,M,Medium,K,,settled by a third reader: EC2 serves as pricing reference/example: 'Cloud vendors like Amazon EC2 (Amazon) and Rackspace provide a price list of various resources'.
+W4389087222,2023,Physical Sciences > Computer Science > Computer Vision and Pattern Recognition,M,M,M,Medium,N,,
+W7120380164,2024,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,AWS (service not specified),
+W2970010459,2019,Physical Sciences > Computer Science > Artificial Intelligence,C,C,C,Medium,,,
+W2403642051,2016,Physical Sciences > Earth and Planetary Sciences > Atmospheric Science,M,D,M,Medium,X,,settled by a third reader: AWS means 'automatic weather stations (AWS)' throughout.
+W3103504023,2021,Physical Sciences > Physics and Astronomy > Condensed Matter Physics,M,M,M,Medium,A,,
+W4412079787,2025,"Social Sciences > Business, Management and Accounting > Marketing",U,M,M,Medium,N,,settled by a third reader: AWS appears only in a reference-list title ('Chatbot ... utilizando AWS y Facebook Messenger') with no use by the authors.
+W2944232152,2019,Physical Sciences > Computer Science > Artificial Intelligence,U,D,"U,D",Medium,,Amazon EC2,categories differed; final = union of both labels (rule in agreement.md)
+W2921173483,2019,"Life Sciences > Biochemistry, Genetics and Molecular Biology > Biophysics",U,U,U,Medium,,Amazon EC2,
+W4285791570,2022,"Health Sciences > Medicine > Radiology, Nuclear Medicine and Imaging",U,U,U,High,,Amazon EC2,
+W7147146956,2016,Physical Sciences > Computer Science > Information Systems,M,U,M,Medium,R,,settled by a third reader: Background description only: 'Le fournisseur d'IaaS public le plus populaire est Amazon Elastic Compute Cloud (EC2)'.
+W3201643340,2021,Physical Sciences > Computer Science > Computer Vision and Pattern Recognition,U,U,U,High,,Amazon EC2,
+W7127968268,2026,Social Sciences > Decision Sciences > Management Science and Operations Research,U,U,U,High,,Amazon EC2,
+W2903518096,2017,Physical Sciences > Engineering > Electrical and Electronic Engineering,U,U,U,High,,"AWS Lambda, Amazon DynamoDB",
+W4401330349,2024,Physical Sciences > Computer Science > Information Systems,U,U,U,Medium,,AWS (service not specified),
+W4285804386,2022,Physical Sciences > Computer Science > Artificial Intelligence,M,M,M,High,R,,
+W4387425757,2023,Physical Sciences > Computer Science > Artificial Intelligence,M,C,M,Medium,E,,settled by a third reader: AWS appears only as a certification programme: 'ChatGPT would pass the AWS Certified Cloud Practitioner exam'.
+W3000128834,2020,,"U,C","U,C","U,C",High,,,
+W4416034953,2025,Physical Sciences > Computer Science > Artificial Intelligence,C,C,C,Medium,,,
+W7140405555,2026,Physical Sciences > Computer Science > Information Systems,"U,C",C,"U,C",Medium,,"AWS credits / support, AWS (service not specified)",categories differed; final = union of both labels (rule in agreement.md)
+W3165569398,2020,Social Sciences > Decision Sciences > General Decision Sciences,U,M,U,Medium,,Amazon Mechanical Turk,settled by a third reader: Mechanical Turk recruitment counts as U: 'Participants (N = 202) were recruited on Amazon's Mechanical Turk platform'.
+W2982583503,2020,Physical Sciences > Physics and Astronomy > Statistical and Nonlinear Physics,M,M,M,Medium,X,,
+W7203961129,2026,Physical Sciences > Computer Science > Software,U,U,U,High,,AWS Lambda,
+W2948058882,2018,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,P,,
+W7135159399,2025,Social Sciences > Social Sciences > Education,M,M,M,Medium,X,,
+W7199371428,2016,Physical Sciences > Computer Science > Information Systems,U,U,U,Medium,,Amazon EMR,
+W7135317818,2024,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,"Amazon EC2, Amazon S3",
+W3161103462,2021,"Social Sciences > Business, Management and Accounting > Marketing",M,M,M,Medium,R,,
+W2619064347,2017,Physical Sciences > Computer Science > Information Systems,M,M,M,High,R,,
+W3023148590,2020,"Life Sciences > Biochemistry, Genetics and Molecular Biology > Molecular Biology","U,C","U,C","U,C",Medium,,"AWS credits / support, AWS (service not specified)",
+W2950290978,2016,Life Sciences > Neuroscience > Cognitive Neuroscience,"U,C","D,C","U,D,C",Medium,,"AWS credits / support, Amazon EC2",categories differed; final = union of both labels (rule in agreement.md)
+W3098161475,2020,"Life Sciences > Biochemistry, Genetics and Molecular Biology > Molecular Biology",U,"U,C","U,C",Medium,,AWS (service not specified),categories differed; final = union of both labels (rule in agreement.md)
+W7148877992,2018,Physical Sciences > Computer Science > Computer Networks and Communications,M,M,M,Medium,N,,
+W7163552154,2026,Physical Sciences > Engineering > Mechanical Engineering,M,M,M,Medium,X,,
+W7224844967,2026,"Social Sciences > Business, Management and Accounting > Strategy and Management",M,M,M,Medium,P,,
+W2972781166,2019,"Physical Sciences > Environmental Science > Health, Toxicology and Mutagenesis",C,C,C,High,,AWS credits / support,
+W2337636498,2016,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,"Amazon EC2, Amazon EMR",
+W4402329847,2024,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,R,,
+W2898054301,2018,Physical Sciences > Computer Science > Artificial Intelligence,"U,C","U,C","U,C",High,,"AWS credits / support, AWS (service not specified)",
+W3199427948,2021,Physical Sciences > Computer Science > Artificial Intelligence,M,M,M,Medium,P,,
+W3185251071,2021,Physical Sciences > Earth and Planetary Sciences > Atmospheric Science,M,D,M,Medium,X,,settled by a third reader: AWS means 'rain gauges (XEMA) from automatic weather stations (AWS)'.
+W3211483158,2021,Physical Sciences > Computer Science > Artificial Intelligence,C,"U,C","U,C",Medium,,"AWS credits / support, AWS (service not specified)",categories differed; final = union of both labels (rule in agreement.md)
+W7224042615,2019,Social Sciences > Social Sciences > Transportation,M,M,M,Medium,P,,
+W2608612081,2017,Physical Sciences > Computer Science > Signal Processing,C,C,C,High,,AWS credits / support,
+W7166532207,2026,Physical Sciences > Computer Science > Artificial Intelligence,U,U,U,High,,Amazon SageMaker,
+W4390438340,2023,Physical Sciences > Computer Science > Artificial Intelligence,U,U,U,Medium,,Amazon EC2,
+W3012023297,2018,Physical Sciences > Computer Science > Artificial Intelligence,"U,C","U,C","U,C",High,,"AWS credits / support, Amazon EC2",
+W2621380712,2017,Physical Sciences > Engineering > Mechanics of Materials,M,M,M,High,X,,
+W4403338427,2024,"Life Sciences > Biochemistry, Genetics and Molecular Biology > Molecular Biology","U,C",C,"U,C",Medium,,AWS credits / support,categories differed; final = union of both labels (rule in agreement.md)
+W3003998188,2018,Life Sciences > Agricultural and Biological Sciences > Soil Science,M,M,M,High,X,,
+W4300508125,2018,Physical Sciences > Environmental Science > Global and Planetary Change,M,M,M,Medium,X,,
+W7169692008,2026,"Social Sciences > Business, Management and Accounting > Strategy and Management",U,U,U,Medium,,,
+W3097549322,2021,Physical Sciences > Physics and Astronomy > Nuclear and High Energy Physics,M,M,M,Medium,X,,
+W3160168893,2021,Physical Sciences > Computer Science > Software,U,U,U,High,,AWS (service not specified),
+W4327695206,2023,Physical Sciences > Engineering > Industrial and Manufacturing Engineering,M,M,M,High,P,,
+W2887094724,2018,Physical Sciences > Environmental Science > Global and Planetary Change,M,U,M,Medium,X,,settled by a third reader: AWS means 'a scientific-grade automatic weather station (AWS)'.
+W7160286982,2026,Physical Sciences > Computer Science > Computer Vision and Pattern Recognition,C,C,C,Medium,,,
+W2520049931,2016,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,AWS (service not specified),
+W2735093675,2017,Social Sciences > Decision Sciences > Information Systems and Management,U,U,U,High,,Amazon EC2,
+W34969044,2017,Social Sciences > Arts and Humanities > Language and Linguistics,M,M,M,High,X,,
+W3027728611,2020,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,S,,
+W7150784819,2021,Physical Sciences > Computer Science > Hardware and Architecture,M,C,M,Medium,A,,settled by a third reader: AWS staff thanked and an internship host only: 'Sean McLaughlin and the Automated Reasoning Group at Amazon Web Services'.
+W3004055177,2018,Physical Sciences > Computer Science > Information Systems,M,M,M,High,W,,
+W2989884735,2019,Physical Sciences > Computer Science > Software,U,M,M,Medium,S,,settled by a third reader: S3 appears only in a technology-choice table ('Amazon S3 ... alkuvaiheen valinta olemassa olevan osaamisen takia') with no evidence it was deployed.
+W7214702269,2026,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,S,,
+W7125128768,2026,Physical Sciences > Computer Science > Artificial Intelligence,M,M,M,Medium,K,,
+W2536152991,2016,Physical Sciences > Computer Science > Hardware and Architecture,U,M,U,Medium,,AWS Device Farm,"settled by a third reader: The 'Android devices used in the experiment' table is sourced from the AWS Device Farm device list ('https://aws.amazon.com/device-farm/device-list/'), indicating the devices were reached via Device Farm."
+W4283164126,2022,Physical Sciences > Earth and Planetary Sciences > Atmospheric Science,M,M,M,High,X,,
+W7209294788,2025,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,E,,
+W4415479319,2025,Physical Sciences > Computer Science > Information Systems,M,U,M,Medium,S,,"settled by a third reader: A proposed framework from 'secondary qualitative data analysis' that 'combines encrypted AWS storage, permissioned blockchain logging', with no implementation."
+W2584505300,2017,Physical Sciences > Computer Science > Hardware and Architecture,U,U,U,High,,"Amazon EC2, Amazon EBS",
+W2913270177,2019,Physical Sciences > Engineering > Control and Systems Engineering,M,M,M,High,W,,
+W7125513769,2026,"Social Sciences > Economics, Econometrics and Finance > Economics and Econometrics",M,M,M,High,X,,
+W4388182665,2023,Physical Sciences > Engineering > Ocean Engineering,M,M,M,High,X,,
+W3163635056,2020,Physical Sciences > Computer Science > Information Systems,U,U,U,Medium,,"AWS Elastic Beanstalk, Amazon S3",
+W3126558537,2020,Physical Sciences > Computer Science > Computer Networks and Communications,M,M,M,Medium,P,,
+W4206441833,2021,Social Sciences > Arts and Humanities > Language and Linguistics,M,M,M,High,X,,
+W3206347645,2021,Physical Sciences > Computer Science > Artificial Intelligence,M,M,M,Medium,R,,
+W4415186724,2025,Physical Sciences > Environmental Science > Ecology,D,D,D,High,,"AWS Open Data (Registry of Open Data), AWS open data (Registry of Open Data)",
+W2950177178,2017,"Life Sciences > Biochemistry, Genetics and Molecular Biology > Molecular Biology","U,C",U,"U,C",Medium,,"AWS credits / support, Amazon EC2",categories differed; final = union of both labels (rule in agreement.md)
+W2528667108,2016,Physical Sciences > Engineering > Mechanical Engineering,M,M,M,Medium,X,,
+W2605512869,2017,Physical Sciences > Computer Science > Signal Processing,U,U,U,High,,Amazon EC2,
+W4393952239,2024,Physical Sciences > Computer Science > Computer Networks and Communications,U,M,U,Medium,,Amazon EC2,"settled by a third reader: Benchmarks were run on 'an c5.24xlarge AWS EC2 instance (96 vCPU @ 3.6 GHz, 192 GiB RAM)'."
+W4388539566,2023,Life Sciences > Agricultural and Biological Sciences > Plant Science,M,M,M,High,P,,
+W966619136,2021,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,Amazon RDS,
+W4399895333,2024,Physical Sciences > Computer Science > Human-Computer Interaction,M,M,M,Medium,R,,
+W2933858663,2019,Physical Sciences > Computer Science > Artificial Intelligence,M,C,C,Medium,,AWS credits / support,settled by a third reader: 'This work was supported ... by AWS Cloud Credits for Research.'
+W3044296211,2021,Physical Sciences > Earth and Planetary Sciences > Atmospheric Science,M,M,M,High,X,,
+W2789942450,2018,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,Amazon EC2,
+W7166653661,2026,Physical Sciences > Computer Science > Artificial Intelligence,C,"U,C","U,C",Medium,,"AWS credits / support, AWS (service not specified)",categories differed; final = union of both labels (rule in agreement.md)
+W4308105855,2022,Physical Sciences > Engineering > Mechanical Engineering,M,U,M,Medium,X,,settled by a third reader: AWS is the American Welding Society specification: 'filler wire ... was AWS A5.36 E71T-1M'.
+W7147346756,2026,Physical Sciences > Computer Science > Computer Graphics and Computer-Aided Design,U,U,U,Medium,,,
+W4415798983,2024,Physical Sciences > Computer Science > Artificial Intelligence,C,C,C,High,,,
+W3159897166,2021,Physical Sciences > Computer Science > Hardware and Architecture,M,M,M,Medium,N,,
+W2613111960,2017,Physical Sciences > Computer Science > Artificial Intelligence,U,D,"U,D",Medium,,Amazon EC2,categories differed; final = union of both labels (rule in agreement.md)
+W2719119486,2017,Physical Sciences > Computer Science > Software,"U,C",U,"U,C",Medium,,Amazon EC2,categories differed; final = union of both labels (rule in agreement.md)
+W2606520630,2017,Physical Sciences > Computer Science > Computer Vision and Pattern Recognition,C,C,C,High,,AWS credits / support,
+W2963525295,2017,Physical Sciences > Computer Science > Artificial Intelligence,C,C,C,Medium,,AWS credits / support,
+W4389305501,2023,Physical Sciences > Environmental Science > Global and Planetary Change,M,M,M,Medium,X,,
+W7153674653,2026,Physical Sciences > Computer Science > Hardware and Architecture,U,M,U,Medium,,Amazon EC2,settled by a third reader: 'The proposed method implementing the vector addition is also evaluated on AWS F1 PCIe and XC7Z020 SoC FPGAs.'
+W3039851996,2020,"Health Sciences > Medicine > Radiology, Nuclear Medicine and Imaging",U,U,U,Medium,,"Amazon SageMaker, Amazon EC2",
+W4294706436,2022,Life Sciences > Agricultural and Biological Sciences > Soil Science,M,M,M,High,X,,
+W4366399864,2023,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,R,,
+W4393361498,2024,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,AWS Lambda,
+W2750934038,2017,"Life Sciences > Biochemistry, Genetics and Molecular Biology > Genetics","U,C","U,C","U,C",High,,"AWS credits / support, Amazon RDS, Amazon EC2, Amazon S3",
+W3107485598,2020,Physical Sciences > Computer Science > Artificial Intelligence,C,C,C,High,,AWS credits / support,
+W7110660986,2022,Physical Sciences > Computer Science > Artificial Intelligence,U,U,U,High,,Amazon EC2,
+W7133834190,2026,Physical Sciences > Computer Science > Information Systems,M,M,M,High,R,,
+W2982486741,2019,Physical Sciences > Engineering > Control and Systems Engineering,M,M,M,Medium,R,,
+W2968345828,2019,Physical Sciences > Earth and Planetary Sciences > Atmospheric Science,M,M,M,High,X,,
+W4385994225,2023,Physical Sciences > Earth and Planetary Sciences > Atmospheric Science,M,M,M,High,X,,
+W7132606001,2024,"Social Sciences > Business, Management and Accounting > Management Information Systems",M,M,M,High,R,,
+W7146003531,2018,Physical Sciences > Computer Science > Information Systems,U,U,U,Medium,,Amazon EC2,
+W4415796264,2024,Physical Sciences > Computer Science > Information Systems,C,C,C,Medium,,AWS credits / support,
+W4206152710,2021,Physical Sciences > Engineering > Civil and Structural Engineering,U,"U,D","U,D",Medium,,Amazon EC2,categories differed; final = union of both labels (rule in agreement.md)
+W2794770543,2018,Physical Sciences > Computer Science > Information Systems,U,U,U,Medium,,,
+W2755071523,2017,Physical Sciences > Computer Science > Artificial Intelligence,M,M,M,High,F,,
+W2906773779,2018,Physical Sciences > Computer Science > Hardware and Architecture,"U,C","U,C","U,C",High,,"AWS credits / support, Amazon EC2",
+W2950489610,2018,"Life Sciences > Biochemistry, Genetics and Molecular Biology > Molecular Biology","U,C","U,C","U,C",Medium,,"AWS credits / support, Amazon EC2, Amazon S3",
+W3164860130,2020,Physical Sciences > Computer Science > Computer Networks and Communications,M,M,M,Medium,R,,
+W3089728758,2020,Health Sciences > Medicine > Clinical Neurology,C,C,C,High,,,
+W2765775596,2017,Social Sciences > Decision Sciences > Information Systems and Management,M,U,M,Medium,W,,"settled by a third reader: A review reporting other works' runs: 'In [22], the pipeline runs on a cluster of AWS c3.8xlarge ... nodes'."
+W4404029152,2024,Physical Sciences > Computer Science > Information Systems,M,M,M,High,N,,
+W7219522648,2022,"Life Sciences > Biochemistry, Genetics and Molecular Biology > Molecular Biology","U,D",D,"U,D",Medium,,"AWS Open Data (Registry of Open Data), AWS open data (Registry of Open Data)",categories differed; final = union of both labels (rule in agreement.md)
+W4388409550,2023,"Life Sciences > Pharmacology, Toxicology and Pharmaceutics > Drug Discovery",C,C,C,Medium,,,
+W4408147405,2025,Social Sciences > Decision Sciences > Information Systems and Management,M,M,M,Medium,R,,
+W2895976713,2018,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,R,,
+W4297231576,2022,Physical Sciences > Earth and Planetary Sciences > Atmospheric Science,M,M,M,High,X,,
+W7148200350,2025,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,"Amazon EC2, Amazon S3, Amazon CloudWatch, AWS Auto Scaling, AWS IAM",
+W2922627740,2019,Life Sciences > Agricultural and Biological Sciences > Agronomy and Crop Science,M,M,M,Medium,X,,
+W7223257279,2024,Physical Sciences > Computer Science > Artificial Intelligence,M,M,M,Medium,R,,
+W4281756667,2022,Physical Sciences > Computer Science > Artificial Intelligence,"U,C","U,C","U,C",High,,"AWS credits / support, Amazon Braket, Amazon S3",
+W3107113496,2020,Physical Sciences > Environmental Science > Global and Planetary Change,M,M,M,Medium,P,,
+W4210800473,2022,Physical Sciences > Environmental Science > Water Science and Technology,"U,C","U,C","U,C",High,,"AWS credits / support, Amazon SageMaker",
+W4300594366,2022,Physical Sciences > Environmental Science > Global and Planetary Change,C,"U,C","U,C",Medium,,AWS credits / support,categories differed; final = union of both labels (rule in agreement.md)
+W2608901320,2017,Physical Sciences > Computer Science > Information Systems,"U,C",U,"U,C",Medium,,"AWS credits / support, Amazon EC2, Amazon S3, Amazon EBS, Amazon Route 53",categories differed; final = union of both labels (rule in agreement.md)
+W3040266255,2020,Physical Sciences > Engineering > Building and Construction,U,U,U,Medium,,Amazon DynamoDB,
+W7165672074,2026,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,"AWS Elastic Beanstalk, AWS CodeCommit, AWS CodeBuild, AWS CodePipeline, Amazon EC2",
+W7140061289,2025,Physical Sciences > Computer Science > Information Systems,U,U,U,Medium,,"Amazon EC2, Amazon RDS, Amazon S3, Amazon Route 53, Elastic Load Balancing, AWS Certificate Manager, Amazon CloudWatch",
+W7104249335,2024,Health Sciences > Health Professions > General Health Professions,U,M,U,Medium,,AWS (service not specified),"settled by a third reader: Study data 'ont dû être anonymisées et stockées sur des serveurs sécurisés, comme AWS (Amazon Web Services), avec un accès strictement limité à l'équipe de recherche'."
+W2911320681,2019,Physical Sciences > Engineering > Ocean Engineering,U,U,U,High,,Amazon EC2,
+W2953780789,2020,"Social Sciences > Economics, Econometrics and Finance > Finance",C,M,M,Medium,E,,"settled by a third reader: AWS appears only as a partner of a programme ('Think Forward Initiative ... a partnership between ING Bank, Deloitte, Dell Technologies, Amazon Web Services'), with no credits or use."
+W2913981859,2019,Physical Sciences > Environmental Science > Environmental Engineering,U,U,U,High,,AWS (service not specified),
+W7208774421,2026,Physical Sciences > Computer Science > Computer Networks and Communications,U,U,U,Medium,,"AWS Lambda, Amazon DynamoDB, Amazon SNS, Amazon S3, AWS CloudTrail, Amazon GuardDuty, Amazon CloudWatch, AWS IAM",
+W4408232726,2025,Physical Sciences > Computer Science > Computer Networks and Communications,M,D,M,Medium,P,,"settled by a third reader: Survey background listing providers: 'Cloud platforms such as Google Cloud Platform, AWS, and Microsoft Azure offer access to large datasets'."
+W4409110438,2025,Physical Sciences > Computer Science > Computer Networks and Communications,U,U,U,Medium,,,
+W2987473824,2019,Physical Sciences > Computer Science > Artificial Intelligence,"U,C","U,C","U,C",High,,"AWS credits / support, AWS (service not specified)",
+W7225303288,2026,Physical Sciences > Computer Science > Hardware and Architecture,U,U,U,High,,Amazon EC2,
+W2943483362,2019,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,Amazon EC2,
+W3038334557,2020,Social Sciences > Social Sciences > Education,M,M,M,Medium,P,,
+W4384695854,2023,Physical Sciences > Engineering > Electrical and Electronic Engineering,M,M,M,Medium,R,,
+W2503082455,2016,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,K,,
+W4367046915,2023,Physical Sciences > Computer Science > Computer Networks and Communications,C,C,C,High,,AWS credits / support,
+W3022706373,2020,Physical Sciences > Computer Science > Artificial Intelligence,C,C,C,Medium,,AWS credits / support,
+W3197052919,2021,Physical Sciences > Computer Science > Artificial Intelligence,M,M,M,High,R,,
+W7207291043,2023,Social Sciences > Psychology > Applied Psychology,U,U,U,High,,AWS (service not specified),
+W2924709923,2018,Physical Sciences > Computer Science > Information Systems,U,U,U,Medium,,Amazon EC2,
+W3210750380,2021,Social Sciences > Social Sciences > Transportation,U,U,U,Medium,,,
+W2913572094,2016,Physical Sciences > Earth and Planetary Sciences > Atmospheric Science,M,M,M,Medium,X,,
+W4406502801,2024,"Social Sciences > Business, Management and Accounting > Accounting",M,M,M,Medium,P,,
+W4412721864,2025,Physical Sciences > Engineering > Electrical and Electronic Engineering,U,U,U,Medium,,Amazon EC2,
+W4404001585,2024,Social Sciences > Social Sciences > Education,M,M,M,High,P,,
+W4402616223,2024,"Health Sciences > Medicine > Radiology, Nuclear Medicine and Imaging",U,U,U,High,,"Amazon SageMaker, Amazon S3",
+W4403110895,2024,Physical Sciences > Computer Science > Artificial Intelligence,M,M,M,High,R,,
+W4386375007,2023,Physical Sciences > Engineering > Mechanical Engineering,M,M,M,Medium,X,,
+W7161307603,2026,Physical Sciences > Computer Science > Information Systems,M,U,M,Medium,W,,"settled by a third reader: AWS used by cited studies only: 'Kuzlu et al. [9] and Pongnumkul et al. [12], each utilized their networks with AWS EC2'."
+W2982042968,2019,Physical Sciences > Computer Science > Hardware and Architecture,"U,C",M,"U,C",Medium,,"AWS credits / support, Amazon EC2",settled by a third reader: Experiments ran on AWS ('Vivado screenshot of the experimental setup on AWS') and 'We also thank Amazon for donating AWS EC2 research credits.'
+W7151002815,2022,Physical Sciences > Computer Science > Computer Networks and Communications,M,M,M,High,N,,
+W7221225709,2026,Physical Sciences > Computer Science > Computer Science Applications,U,U,U,High,,"Amazon S3, Amazon CloudFront, Amazon Cognito, Amazon API Gateway, AWS Lambda, Amazon DynamoDB, AWS CloudTrail",
+W7220753161,2021,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,"Amazon EC2, Amazon RDS, Amazon S3, Amazon CloudFront, Amazon Route 53, Amazon ECR, Amazon VPC",
+W2766222205,2017,Physical Sciences > Earth and Planetary Sciences > Atmospheric Science,M,M,M,High,X,,
+W4407613252,2025,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,R,,
+W3120923229,2021,"Life Sciences > Biochemistry, Genetics and Molecular Biology > Molecular Biology","D,C",D,"D,C",Medium,,"AWS Open Data (Registry of Open Data), AWS open data (Registry of Open Data)",categories differed; final = union of both labels (rule in agreement.md)
+W2254461656,2016,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,Amazon EC2,
+W4415157076,2025,Social Sciences > Social Sciences > Education,M,M,M,High,X,,
+W3165364318,2021,"Social Sciences > Business, Management and Accounting > Strategy and Management",M,C,M,Medium,S,,settled by a third reader: Only a proposed design: 'Below is the architecture we propose based on AWS technologies'.
+W4410880749,2025,Physical Sciences > Engineering > Mechanical Engineering,M,M,M,High,X,,
+W7165005280,2026,Physical Sciences > Environmental Science > Environmental Engineering,M,"U,C",M,Medium,F,,settled by a third reader: Listed as future work: 'Cloud deployment (AWS/Azure) for scalability and multi-user access'.
+W3164200512,2021,Social Sciences > Social Sciences > Law,U,U,U,High,,AWS (service not specified),
+W2793428498,2018,Physical Sciences > Engineering > Automotive Engineering,U,U,U,High,,Amazon EC2,
+W4315779447,2023,"Physical Sciences > Physics and Astronomy > Atomic and Molecular Physics, and Optics",U,"U,C","U,C",Medium,,"AWS credits / support, Amazon Braket",categories differed; final = union of both labels (rule in agreement.md)
+W4396669776,2024,"Health Sciences > Medicine > Radiology, Nuclear Medicine and Imaging","U,C","U,C","U,C",High,,"AWS credits / support, Amazon Rekognition",
+W4415249964,2026,Physical Sciences > Physics and Astronomy > Condensed Matter Physics,C,C,C,Medium,,AWS credits / support,
+W2339665324,2016,Physical Sciences > Engineering > Ocean Engineering,M,M,M,Medium,X,,
+W2902521079,2018,Physical Sciences > Environmental Science > Environmental Engineering,M,M,M,Medium,X,,
+W4393940868,2024,Physical Sciences > Computer Science > Information Systems,U,U,U,Medium,,AWS (service not specified),
+W2895941352,2018,Physical Sciences > Engineering > Ocean Engineering,U,U,U,High,,,
+W4391228080,2019,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,R,,
+W3096282943,2020,Health Sciences > Medicine > Oncology,M,M,M,Medium,X,,
+W4403619759,2024,Physical Sciences > Mathematics > Statistics and Probability,C,U,"U,C",Medium,,,categories differed; final = union of both labels (rule in agreement.md)
+W2973700270,2019,Physical Sciences > Computer Science > Information Systems,M,U,U,Medium,,Amazon S3,settled by a third reader: The authors' system was tested on AWS: 'The S3 interface has been sucessfully tested with Amazon Web Services'.
+W3163989696,2020,Physical Sciences > Computer Science > Information Systems,U,U,U,Medium,,AWS Lambda,
+W2887176001,2017,Physical Sciences > Computer Science > Computer Networks and Communications,M,M,M,Medium,W,,
+W4396914038,2024,Social Sciences > Social Sciences > Law,M,M,M,High,K,,
+W4389538792,2019,Physical Sciences > Engineering > Mechanical Engineering,M,M,M,Medium,X,,
+W3128269666,2021,Social Sciences > Social Sciences > Political Science and International Relations,M,M,M,Medium,X,,
+W7127916429,2021,Physical Sciences > Computer Science > Hardware and Architecture,U,M,U,Medium,,Amazon EC2,"settled by a third reader: Provider list in their own setup: 'Public cloud segments were provisioned using virtual machines running the VM-Series NGFWs on major cloud platforms, including AWS, Azure, and GCP'."
+W3113485817,2020,"Social Sciences > Business, Management and Accounting > Accounting",M,M,M,High,R,,
+W7132064553,2021,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,R,,
+W4327640420,2023,Health Sciences > Medicine > Health Informatics,M,M,M,Medium,E,,
+W7132873615,2024,Physical Sciences > Computer Science > Information Systems,M,U,U,Medium,,"Amazon EC2, Amazon S3, Amazon RDS",settled by a third reader: Hands-on use of AWS is documented: 'Subida y descarga de archivos al bucket con aws s3' and connecting an AWS instance to S3 and RDS.
+W7110542005,2023,Physical Sciences > Computer Science > Artificial Intelligence,D,M,M,Medium,R,,"settled by a third reader: Only descriptions/listings: 'Amazon Kinesis [127] is one of the Amazon web services', and the Registry of Open Data is merely listed, not used."
+W2744363267,2017,Physical Sciences > Earth and Planetary Sciences > Earth-Surface Processes,M,M,M,High,X,,
+W7160949386,2026,Physical Sciences > Computer Science > Computer Vision and Pattern Recognition,M,M,M,Medium,P,,
+W4394890083,2023,Social Sciences > Social Sciences > Sociology and Political Science,M,M,M,Medium,X,,
+W7220347715,2025,"Physical Sciences > Engineering > Safety, Risk, Reliability and Quality",M,M,M,Medium,S,,
+W4415337864,2025,"Physical Sciences > Physics and Astronomy > Atomic and Molecular Physics, and Optics",C,C,C,Medium,,AWS credits / support,
+W3203245039,2021,Physical Sciences > Computer Science > Artificial Intelligence,C,C,C,Medium,,AWS credits / support,
+W3129183852,2021,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,Amazon Redshift,
+W4200300096,2021,Life Sciences > Immunology and Microbiology > Microbiology,C,"U,C","U,C",Medium,,"AWS credits / support, AWS (service not specified)",categories differed; final = union of both labels (rule in agreement.md)
+W3181392997,2021,Physical Sciences > Computer Science > Information Systems,U,"U,D,C","U,D,C",Medium,,"AWS Lambda, Amazon S3",categories differed; final = union of both labels (rule in agreement.md)
+W3137748180,2021,Health Sciences > Medicine > Infectious Diseases,"U,C",C,"U,C",Medium,,AWS credits / support,categories differed; final = union of both labels (rule in agreement.md)
+W4403232374,2024,Health Sciences > Health Professions > Emergency Medical Services,U,U,U,High,,"AWS Lambda, Amazon DynamoDB, Amazon S3",
+W4386421155,2023,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,"AWS Lambda, Amazon EC2, Amazon S3, Amazon ElastiCache",
+W3015038256,2019,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,P,,
+W4285069737,2022,Physical Sciences > Computer Science > Artificial Intelligence,U,"U,C","U,C",Medium,,"AWS credits / support, Amazon EC2",categories differed; final = union of both labels (rule in agreement.md)
+W4414869219,2025,Physical Sciences > Engineering > Mechanical Engineering,M,M,M,Medium,X,,
+W7217630678,2020,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,Amazon Rekognition,
+W7155580223,2025,Social Sciences > Arts and Humanities > Conservation,M,M,M,Medium,P,,
+W3152342827,2021,Physical Sciences > Computer Science > Computer Networks and Communications,U,M,U,Medium,,Amazon EC2,"settled by a third reader: 'docker containers were deployed on Google Cloud, AWS, and Microsoft Azure with the use of T-Pot'."
+W7133003879,2025,Physical Sciences > Computer Science > Computational Theory and Mathematics,M,M,M,Medium,W,,
+W3037505008,2020,"Health Sciences > Medicine > Radiology, Nuclear Medicine and Imaging",C,"U,C","U,C",Medium,,,categories differed; final = union of both labels (rule in agreement.md)
+W2899065054,2018,Health Sciences > Health Professions > Occupational Therapy,M,M,M,Medium,F,,
+W3011323947,2020,Physical Sciences > Computer Science > Information Systems,U,U,U,High,,Amazon Redshift,
+W4306315856,2022,Physical Sciences > Computer Science > Hardware and Architecture,M,M,M,Medium,W,,
+W4396525881,2023,Physical Sciences > Engineering > Mechanical Engineering,M,M,M,Medium,X,,
+W7132865619,2024,Physical Sciences > Computer Science > Information Systems,U,M,U,Medium,,Amazon Bedrock,"settled by a third reader: The study's LLMs run via AWS: 'tutkimuksessa keskitytään pääosin AWS:n tarjoamiin kielimalleihin' (Jamba, Llama 3, Mistral, Titan on AWS)."
+W4391182418,2023,Physical Sciences > Computer Science > Hardware and Architecture,M,M,M,Medium,R,,
+W4232363794,2016,Physical Sciences > Computer Science > Computer Vision and Pattern Recognition,U,U,U,High,,Amazon EC2,
+W2959755401,2019,Physical Sciences > Computer Science > Computational Theory and Mathematics,C,C,C,Medium,,AWS credits / support,
+W2740760908,2017,Social Sciences > Social Sciences > Linguistics and Language,C,M,M,Medium,X,,"settled by a third reader: 'AWS' is a project name: 'the Software Campus project AWS under grant No. 01|S12054' (BMBF), not Amazon."
+W7135041094,2026,"Physical Sciences > Physics and Astronomy > Atomic and Molecular Physics, and Optics",C,C,C,Medium,,AWS credits / support,
+W2802743033,2018,Physical Sciences > Computer Science > Computer Networks and Communications,U,D,"U,D",Medium,,,categories differed; final = union of both labels (rule in agreement.md)
+W2777998415,2017,Physical Sciences > Computer Science > Information Systems,M,M,M,Medium,P,,
+W3069599463,2020,Physical Sciences > Environmental Science > Global and Planetary Change,M,M,M,High,X,,
+W7171405753,2026,"Physical Sciences > Physics and Astronomy > Atomic and Molecular Physics, and Optics",C,M,C,Medium,,AWS credits / support,"settled by a third reader: Multi-sponsor acknowledgement includes AWS support: 'and by Amazon Web Services, AWS Quantum Program'."
+W3082594736,2020,"Social Sciences > Business, Management and Accounting > Organizational Behavior and Human Resource Management",M,M,M,High,R,,
+W2755023547,2017,Physical Sciences > Computer Science > Information Systems,M,U,M,Medium,K,,"settled by a third reader: Costs are computed from pricing models, not reported S3 runs: 'The evaluation uses the AWS S3 and Google Cloud Storage pricing models'."
+W4412543539,2025,Physical Sciences > Computer Science > Software,U,U,U,High,,Amazon EC2,
+W4399664227,2024,"Physical Sciences > Engineering > Safety, Risk, Reliability and Quality",M,M,M,Medium,R,,
+W4281713460,2022,Life Sciences > Neuroscience > Cognitive Neuroscience,U,U,U,Medium,,"AWS credits / support, AWS (service not specified)",
+W3173947338,2021,Physical Sciences > Computer Science > Artificial Intelligence,M,M,M,Medium,A,,
+W2995180250,2019,Physical Sciences > Computer Science > Computer Networks and Communications,U,U,U,High,,Amazon EC2,
+W4406051612,2024,Physical Sciences > Computer Science > Computer Networks and Communications,M,D,M,Medium,W,,"settled by a third reader: AWS was used by the dataset creators, not shown as the authors' platform or Registry access: 'This dataset included the AWS network's collected traffic'."
