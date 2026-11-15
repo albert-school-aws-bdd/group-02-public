@@ -1,0 +1,48 @@
+openalex_id,adjudicated_categories,mention_reason,sides_with,evidence_mention_id,rationale
+W4200482588,U,,A,W4200482588-aws-0,The course coordinator 'set up a sandpit environment in Amazon Web Services to successfully test the use of Numbas with Moodle' as part of the described implementation.
+W7225069962,M,F,neither,W7225069962-aws-5,AWS Lambda appears only as background and as planned extension: 'The final phase involves studying how to estimate the energy consumption of AWS Lambda functions'.
+W3087075804,M,X,neither,W3087075804-aws-0,"'aws' here is the Archimedes Wave Swing in a citation ('Linear pm generator system for wave energy conversion in the aws'), not Amazon Web Services."
+W3178906852,M,R,A,W3178906852-aws-0,"Only a technical reference to documentation: '[9] AWS EC2 web site, https://aws.amazon.com/ec2/instancetypes/'; no use or credits."
+W4415042426,M,A,A,W4415042426-aws-0,"AWS staff thanked only: 'We thank our colleagues from Amazon Lab126, Amazon Web Services ... for offering their expertise and time'."
+W4411659443,M,R,neither,W4411659443-aws-3,The paper describes services without reporting its own runs: 'AWS offers a suite of tools meant for serverless data processing'.
+W7216414114,M,N,A,W7216414114-aws-0,AWS appears only in a bibliography entry ('Optimization of Data Security Protection with Full SSL Inspection on AWS').
+W7172206352,M,P,neither,W7172206352-aws-1,The assessed stack is Azure; AWS is only listed beside GCP: 'The same paths appear across every stack: AWS: ... GCP: ...'.
+W7168375208,M,S,A,W7168375208-aws-2,"AWS is a described reference architecture ('AWS asosida qurilgan bashoratli tahlil tizimi' with S3, SageMaker, QuickSight) with no report of the authors running it."
+W4412510721,M,S,A,W4412510721-aws-0,"S3 is only an example technology: 'Secure off-chain storage (e.g., IPFS, AWS S3 with encryption)'."
+W7221532284,M,S,B,W7221532284-aws-2,"'aws' is a tool family in a simulated ecosystem ('STAC and TRACE use the same simulated ecosystem'), not real AWS use."
+W2887461256,M,R,A,W2887461256-aws-0,Only the aws-sdk-cpp package is mentioned while packaging software: 'For aws-sdk-cpp it was necessary to override the compiler back to gcc7'.
+W2940028519,M,R,neither,W2940028519-aws-0,AWS autoscaling is analysed from documentation: 'выполнен анализ облачных систем с закрытым исходным кодом: Amazon AWS и VMware vSphere [4]'.
+W3026575350,M,K,A,W3026575350-aws-0,EC2 serves as pricing reference/example: 'Cloud vendors like Amazon EC2 (Amazon) and Rackspace provide a price list of various resources'.
+W2403642051,M,X,A,W2403642051-aws-0,AWS means 'automatic weather stations (AWS)' throughout.
+W4412079787,M,N,B,W4412079787-aws-0,AWS appears only in a reference-list title ('Chatbot ... utilizando AWS y Facebook Messenger') with no use by the authors.
+W7147146956,M,R,neither,W7147146956-aws-0,Background description only: 'Le fournisseur d'IaaS public le plus populaire est Amazon Elastic Compute Cloud (EC2)'.
+W4387425757,M,E,A,W4387425757-aws-0,AWS appears only as a certification programme: 'ChatGPT would pass the AWS Certified Cloud Practitioner exam'.
+W3165569398,U,,A,W3165569398-mturk-0,Mechanical Turk recruitment counts as U: 'Participants (N = 202) were recruited on Amazon's Mechanical Turk platform'.
+W3185251071,M,X,A,W3185251071-aws-0,AWS means 'rain gauges (XEMA) from automatic weather stations (AWS)'.
+W2887094724,M,X,A,W2887094724-aws-0,AWS means 'a scientific-grade automatic weather station (AWS)'.
+W7150784819,M,A,A,W7150784819-aws-0,AWS staff thanked and an internship host only: 'Sean McLaughlin and the Automated Reasoning Group at Amazon Web Services'.
+W2989884735,M,S,neither,W2989884735-aws-0,S3 appears only in a technology-choice table ('Amazon S3 ... alkuvaiheen valinta olemassa olevan osaamisen takia') with no evidence it was deployed.
+W2536152991,U,,A,W2536152991-aws-1,"The 'Android devices used in the experiment' table is sourced from the AWS Device Farm device list ('https://aws.amazon.com/device-farm/device-list/'), indicating the devices were reached via Device Farm."
+W4415479319,M,S,neither,W4415479319-aws-0,"A proposed framework from 'secondary qualitative data analysis' that 'combines encrypted AWS storage, permissioned blockchain logging', with no implementation."
+W4393952239,U,,A,W4393952239-aws-1,"Benchmarks were run on 'an c5.24xlarge AWS EC2 instance (96 vCPU @ 3.6 GHz, 192 GiB RAM)'."
+W2933858663,C,,B,W2933858663-aws-0,'This work was supported ... by AWS Cloud Credits for Research.'
+W4308105855,M,X,A,W4308105855-aws-0,AWS is the American Welding Society specification: 'filler wire ... was AWS A5.36 E71T-1M'.
+W7153674653,U,,A,W7153674653-aws-6,'The proposed method implementing the vector addition is also evaluated on AWS F1 PCIe and XC7Z020 SoC FPGAs.'
+W2765775596,M,W,A,W2765775596-aws-2,"A review reporting other works' runs: 'In [22], the pipeline runs on a cluster of AWS c3.8xlarge ... nodes'."
+W7104249335,U,,A,W7104249335-aws-1,"Study data 'ont dû être anonymisées et stockées sur des serveurs sécurisés, comme AWS (Amazon Web Services), avec un accès strictement limité à l'équipe de recherche'."
+W2953780789,M,E,neither,W2953780789-aws-0,"AWS appears only as a partner of a programme ('Think Forward Initiative ... a partnership between ING Bank, Deloitte, Dell Technologies, Amazon Web Services'), with no credits or use."
+W4408232726,M,P,A,W4408232726-aws-0,"Survey background listing providers: 'Cloud platforms such as Google Cloud Platform, AWS, and Microsoft Azure offer access to large datasets'."
+W7161307603,M,W,A,W7161307603-aws-0,"AWS used by cited studies only: 'Kuzlu et al. [9] and Pongnumkul et al. [12], each utilized their networks with AWS EC2'."
+W2982042968,"U,C",,A,W2982042968-aws-7,Experiments ran on AWS ('Vivado screenshot of the experimental setup on AWS') and 'We also thank Amazon for donating AWS EC2 research credits.'
+W3165364318,M,S,A,W3165364318-aws-2,Only a proposed design: 'Below is the architecture we propose based on AWS technologies'.
+W7165005280,M,F,A,W7165005280-aws-0,Listed as future work: 'Cloud deployment (AWS/Azure) for scalability and multi-user access'.
+W2973700270,U,,B,W2973700270-aws-0,The authors' system was tested on AWS: 'The S3 interface has been sucessfully tested with Amazon Web Services'.
+W7127916429,U,,A,W7127916429-aws-1,"Provider list in their own setup: 'Public cloud segments were provisioned using virtual machines running the VM-Series NGFWs on major cloud platforms, including AWS, Azure, and GCP'."
+W7132873615,U,,B,W7132873615-aws-4,Hands-on use of AWS is documented: 'Subida y descarga de archivos al bucket con aws s3' and connecting an AWS instance to S3 and RDS.
+W7110542005,M,R,B,W7110542005-aws-1,"Only descriptions/listings: 'Amazon Kinesis [127] is one of the Amazon web services', and the Registry of Open Data is merely listed, not used."
+W3152342827,U,,A,W3152342827-aws-7,"'docker containers were deployed on Google Cloud, AWS, and Microsoft Azure with the use of T-Pot'."
+W7132865619,U,,A,W7132865619-aws-4,"The study's LLMs run via AWS: 'tutkimuksessa keskitytään pääosin AWS:n tarjoamiin kielimalleihin' (Jamba, Llama 3, Mistral, Titan on AWS)."
+W2740760908,M,X,B,W2740760908-aws-0,"'AWS' is a project name: 'the Software Campus project AWS under grant No. 01|S12054' (BMBF), not Amazon."
+W7171405753,C,,A,W7171405753-aws-0,"Multi-sponsor acknowledgement includes AWS support: 'and by Amazon Web Services, AWS Quantum Program'."
+W2755023547,M,K,A,W2755023547-aws-4,"Costs are computed from pricing models, not reported S3 runs: 'The evaluation uses the AWS S3 and Google Cloud Storage pricing models'."
+W4406051612,M,W,A,W4406051612-aws-3,"AWS was used by the dataset creators, not shown as the authors' platform or Registry access: 'This dataset included the AWS network's collected traffic'."
