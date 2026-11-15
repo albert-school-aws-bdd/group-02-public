@@ -63,7 +63,7 @@ def main() -> None:
     w("")
     w("## Fields (OpenAlex domain and field)")
     w("")
-    dom = d.dom.fillna("").replace("", "Unknown").value_counts()
+    dom = d.dom.fillna("").replace(["", "nan"], "Unknown").value_counts()
     w("| Domain | Papers | Share | Share 2016-2019 | Share 2022-2025 |")
     w("|---|---|---|---|---|")
     for k, n in dom.items():

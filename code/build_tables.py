@@ -202,8 +202,8 @@ def split_long(m: pd.DataFrame, keep: dict | None = None) -> pd.DataFrame:
             out.append(d)
             continue
         rx = MTURK_RE if d["is_mturk"] else AWS_RE
-        hits = [(h.start(), h.end()) for h in rx.finditer(w)]
-        hits += [x for x in (locate(w, snt) for snt in keep.get(d["mention_id"], [])) if x]
+        kept = [x for x in (locate(w, snt) for snt in keep.get(d["mention_id"], [])) if x]
+        hits = [(h.start(), h.end()) for h in rx.finditer(w)] + kept
         spans = []
         for hs, he in sorted(hits):
             s, e = max(0, hs - HALF), min(len(w), he + HALF)
@@ -215,6 +215,13 @@ def split_long(m: pd.DataFrame, keep: dict | None = None) -> pd.DataFrame:
                 spans.append([s, e])
         if not spans:  # cannot happen in practice; keep the start of the passage
             spans = [[0, MAX_WINDOW]]
+        for ks, ke in kept:  # an evidence sentence is never split between two pieces
+            for i, sp in enumerate(spans):
+                if sp[0] <= ks < sp[1] and ke > sp[1]:
+                    sp[1] = ke
+                    for nxt in spans[i + 1:]:
+                        nxt[0] = max(nxt[0], ke)
+            spans = [sp for sp in spans if sp[1] > sp[0]]
         for k, (s, e) in enumerate(spans):
             piece = w[s:e]
             terms = "; ".join(dict.fromkeys(x.group(0) for x in rx.finditer(piece)))
@@ -519,6 +526,19 @@ def main() -> None:
     if len(rd) and len(m0):
         # cut again, keeping a piece around every evidence sentence, then point each reading to the piece that holds it
         base = rd.evidence_mention_id.fillna("").str.replace(r"\.\d+$", "", regex=True)
+        W0 = dict(zip(m0.mention_id, m0.window))
+        by_paper: dict = {}
+        for mid, oid in zip(m0.mention_id, m0.openalex_id):
+            by_paper.setdefault(oid, []).append(mid)
+        def home(b: str, oid: str, snt: str) -> str:
+            # the reader sometimes names a neighbouring passage: use the passage of the same paper that holds the sentence
+            if b in W0 and locate(W0[b], snt):
+                return b
+            for mid in by_paper.get(oid, []):
+                if locate(W0[mid], snt):
+                    return mid
+            return b
+        base = pd.Series([home(b, o, snt) for b, o, snt in zip(base, rd.openalex_id, rd.evidence_sentence.fillna(""))], index=rd.index)
         keep: dict = {}
         for b, snt in zip(base, rd.evidence_sentence.fillna("")):
             keep.setdefault(b, []).append(snt)

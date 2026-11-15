@@ -26,10 +26,10 @@
   "method_version": "g02-0.5",
   "candidates": 72863,
   "text_read": 52341,
-  "confirmed": 17738,
+  "confirmed": 17201,
   "share_read": 0.7183,
   "gold_set": "scored",
   "version": "0.3",
-  "note": "Method g02-0.5 after AWS's rulings of 15 Nov (Mechanical Turk counts; AWS-based platforms alone do not; Amazon authors on their own systems count; Amazon Research Award alone is not credits): 4,050 papers re-read; gold-set disagreements adjudicated."
+  "note": "Method g02-0.5 after AWS's rulings of 15 Nov (Mechanical Turk counts; AWS-based platforms alone do not; Amazon authors on their own systems count; Amazon Research Award alone is not credits): 5,165 papers re-read; gold-set disagreements adjudicated; every evidence sentence checked verbatim in its passage."
  }
 ]

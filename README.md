@@ -16,13 +16,15 @@
 | Candidate papers (OpenAlex, 2016-2026) | 72,863 |
 | Open full texts read | 52,341 (72 %) |
 | Papers with an AWS passage in the body, all read by AI | 46,633 |
-| **Confirmed papers** (used AWS, AWS open data or AWS credits) | **17,738** |
-| ... used AWS / AWS open data / AWS credits | 15,949 / 810 / 2,029 |
-| Mention only (not counted) | 28,895 |
-| Human gold set | 323 papers labelled blind by two people each (646 labels); disagreements adjudicated |
-| AI reading vs humans ("counted or not") | precision 0.98 [0.94-0.99], recall 0.96 [0.92-0.98] |
+| **Confirmed papers** (used AWS, AWS open data or AWS credits) | **17,201** (strict count, no edge-case rule: 15,416) |
+| ... used AWS / AWS open data / AWS credits | 15,696 / 811 / 1,677 |
+| Mention only (not counted) | 29,432 |
+| Human gold set | 323 papers, each labelled blind by two people (646 labels); target ~500 not reached; 47 disagreements adjudicated by a third reader, an AI model (Claude Opus 5.5) blind to the AI answer |
+| AI reading step vs humans ("counted or not") | precision 0.98, recall 0.96 after adjudication; 0.99 / 0.97 on the papers where both humans agree; 0.90 / 0.80 if every human disagreement counts as an AI error (details and 95 % intervals in `quality/quality_report.md`) |
 
-AWS's rulings of 15 Nov 2026 (Mechanical Turk counts; AWS-based platforms alone do not; Amazon authors on their own systems count; an Amazon Research Award alone is not credits) are applied (method g02-0.5). Mechanical Turk papers that do not mention AWS (56,542 in OpenAlex) arrived too late to be harvested and are reported separately in the quality report.
+These scores measure the AI reading of papers with an AWS passage in an open full text, with the answers produced under the rules in force before AWS's rulings; the recall of the whole pipeline (papers never found or without an open text) is not measured, coverage is reported instead. Every confirmed paper keeps its evidence sentence verbatim inside its own passage in the mentions table (checked by `code/build_tables.py`).
+
+AWS's rulings of 15 Nov 2026 (e-mail recorded in `docs/questions_for_mentor.md`: Mechanical Turk counts; AWS-based platforms alone do not; Amazon authors on their own systems count; an Amazon Research Award alone is not credits) are applied: 5,165 papers were read again. Mechanical Turk papers that do not mention AWS (56,542 in OpenAlex) could not be harvested before the deadline and are reported separately.
 
 Deliverables: inventory `data/papers.parquet` (+ CSV per year in `data/csv/`, dictionary in `data/data_dictionary.md`), mentions table `data/mentions.parquet`, human gold set `gold_set/labels_human.csv` (+ `assignment.csv`, `adjudication.csv`), quality report `quality/quality_report.md`, analysis note `docs/analysis_note.md`, methods note `docs/methods_note.md`, dashboard `dashboard/` (live link above).
 
