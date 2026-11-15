@@ -63,7 +63,7 @@ def main() -> None:
     w("")
     w("## Fields (OpenAlex domain and field)")
     w("")
-    dom = d.dom.fillna("Unknown").value_counts()
+    dom = d.dom.fillna("").replace("", "Unknown").value_counts()
     w("| Domain | Papers | Share | Share 2016-2019 | Share 2022-2025 |")
     w("|---|---|---|---|---|")
     for k, n in dom.items():
@@ -110,7 +110,9 @@ def main() -> None:
     w("")
     w("## Institution type (first author)")
     w("")
-    for k, n in d.inst.fillna("Unknown").value_counts().items():
+    inst = d.inst.fillna("").replace("", "Unknown").where(lambda x: x.isin(["University / education", "Company",
+            "Research facility / institute", "Healthcare", "Government", "Nonprofit", "Unknown"]), "Other or several types")
+    for k, n in inst.value_counts().items():
         w(f"- {k}: {n:,} ({share(n, len(d))})")
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("written", OUT)

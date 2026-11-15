@@ -179,9 +179,21 @@ def keep_matching(df: pd.DataFrame, log: pd.DataFrame) -> pd.DataFrame:
     return df.drop_duplicates([c for c in ("mention_id", "openalex_id") if c in df][:1], keep="last")
 
 
-def split_long(m: pd.DataFrame) -> pd.DataFrame:
+def locate(w: str, sentence: str):
+    """Span of an evidence sentence inside a passage, ignoring whitespace differences (None if absent)."""
+    words = str(sentence or "").split()
+    if not words:
+        return None
+    h = re.search(r"\s+".join(re.escape(x) for x in words), w)
+    return (h.start(), h.end()) if h else None
+
+
+def split_long(m: pd.DataFrame, keep: dict | None = None) -> pd.DataFrame:
     """Cut passages longer than MAX_WINDOW around their hits, so every passage stays readable.
-    Pieces are verbatim, non-overlapping slices of the original passage (mention_id gets a .k suffix)."""
+    Pieces are verbatim, non-overlapping slices of the original passage (mention_id gets a .k suffix).
+    `keep` maps a passage id to the evidence sentences read in it: a piece is always kept around each of them,
+    so every confirmed paper's sentence stays inside its own passage."""
+    keep = keep or {}
     out = []
     for r in m.itertuples(index=False):
         d = r._asdict()
@@ -190,9 +202,11 @@ def split_long(m: pd.DataFrame) -> pd.DataFrame:
             out.append(d)
             continue
         rx = MTURK_RE if d["is_mturk"] else AWS_RE
+        hits = [(h.start(), h.end()) for h in rx.finditer(w)]
+        hits += [x for x in (locate(w, snt) for snt in keep.get(d["mention_id"], [])) if x]
         spans = []
-        for h in rx.finditer(w):
-            s, e = max(0, h.start() - HALF), min(len(w), h.end() + HALF)
+        for hs, he in sorted(hits):
+            s, e = max(0, hs - HALF), min(len(w), he + HALF)
             if spans and s <= spans[-1][1] and e - spans[-1][0] <= MAX_WINDOW:
                 spans[-1][1] = e
             else:
@@ -209,9 +223,9 @@ def split_long(m: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-def load_mentions(log: pd.DataFrame) -> pd.DataFrame:
+def load_mentions(log: pd.DataFrame, split: bool = True) -> pd.DataFrame:
     m = keep_matching(load_parquets("*/mentions.parquet", "mentions_*.parquet"), log)
-    return split_long(m) if len(m) else m
+    return split_long(m) if (len(m) and split) else m
 
 
 def load_readings(m: pd.DataFrame) -> pd.DataFrame:
@@ -498,9 +512,27 @@ def main() -> None:
     c = pd.read_parquet(DATA / "candidates" / "candidates_2016_2026.parquet")
     c["sample_weight"] = sample_weights(c)
     log = load_logs()
-    m = load_mentions(log)
+    m0 = load_mentions(log, split=False)
+    m = split_long(m0) if len(m0) else m0
     rules = load_parquets("*/rules.parquet", "rules_*.parquet")
     rd = load_readings(m)
+    if len(rd) and len(m0):
+        # cut again, keeping a piece around every evidence sentence, then point each reading to the piece that holds it
+        base = rd.evidence_mention_id.fillna("").str.replace(r"\.\d+$", "", regex=True)
+        keep: dict = {}
+        for b, snt in zip(base, rd.evidence_sentence.fillna("")):
+            keep.setdefault(b, []).append(snt)
+        m = split_long(m0, keep)
+        W = dict(zip(m.mention_id, m.window))
+        pieces: dict = {}
+        for mid in m.mention_id:
+            pieces.setdefault(re.sub(r"\.\d+$", "", mid), []).append(mid)
+        def remap(b: str, snt: str, cur: str) -> str:
+            for mid in pieces.get(b, []):
+                if locate(W[mid], snt):
+                    return mid
+            return cur
+        rd["evidence_mention_id"] = [remap(b, snt, cur) for b, snt, cur in zip(base, rd.evidence_sentence.fillna(""), rd.evidence_mention_id)]
     an = analyse(c, log, m, rules, rd)
     papers, dups = dedupe(c, an)
     kit = to_kit(papers)

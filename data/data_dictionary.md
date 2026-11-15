@@ -4,9 +4,9 @@ Built by `python code/build_tables.py` from the candidates, the team's fetch log
 
 | File | One row per | Rows |
 |---|---|---|
-| `data/papers.parquet` (+ `data/csv/papers_<year>.csv`) | paper (versions of the same paper merged) | ~72,500 |
-| `data/mentions.parquet` (+ `data/csv/mentions_<year>.csv`) | AWS (or Mechanical Turk) passage found in an open full text | grows as texts arrive |
-| `data/duplicates.csv` | work merged into another version of the same paper | ~750 |
+| `data/papers.parquet` (+ `data/csv/papers_<year>.csv`) | paper (versions of the same paper merged) | 72,863 |
+| `data/mentions.parquet` (+ `data/csv/mentions_<year>.csv`) | AWS (or Mechanical Turk) passage found in an open full text | 169,980 |
+| `data/duplicates.csv` | work merged into another version of the same paper | 403 |
 
 CSV files are split by year (one file would pass GitHub's 100 MB limit) and saved in UTF-8 with BOM, so Excel opens them correctly.
 
@@ -28,7 +28,7 @@ Same names, meanings and values as the pilot (kit `docs/03_data_dictionary.md`),
 | 18 | PDF | URL of the open text actually read (PMC, publisher PDF, arXiv, CORE…); empty if no text was read |
 | 19 | How AWS is cited | AI reason for a mention, in words (adds "affiliation" and "used by a cited work") |
 | 20-21 | Country | Country names (ISO codes kept in `*_country_code`) |
-| 24 | Type of use | The kit's values, plus three finer AI values: `Large simulations / HPC`, `Genomics and imaging pipelines`. Kit rules only if the AI gave none |
+| 24 | Type of use | The kit's values, plus two finer AI values: `Large simulations / HPC`, `Genomics and imaging pipelines`. Kit rules only if the AI gave none |
 | 25-26 | How described / details | AI reading; details detected in the evidence sentence with the kit's labels |
 | 28 | Venue type | Adds `Conference proceedings` and `Book` |
 | 30 | Also on a preprint server | `yes` if OpenAlex says so or a preprint version was merged into this row |
@@ -41,12 +41,9 @@ Not analysed:
 
 | Value | Meaning |
 |---|---|
-| Not analysed: awaiting AI reading | Text read and AWS passages found in the body; AI reading not done yet (the rules' guess is in `rules_class`) |
 | Not analysed: download failed | An open copy exists but every source refused or failed (403, robots.txt, not a PDF…) |
 | Not analysed: no open full text | No open copy found anywhere |
 | Not analysed: AWS term not found in the open text | Text read, but none of our AWS terms appears in it (OpenAlex matched on something we do not see, e.g. a different version) |
-| Not analysed: text downloaded, passages not yet shared | Text on a team computer, passages not yet pushed to GitHub |
-| Not analysed: not yet downloaded | Download still to run |
 
 ## papers: fields required by the kit on top of the 31
 
@@ -75,6 +72,7 @@ Not analysed:
 | evidence_from_version | When another version of the paper (e.g. its preprint) was the one read |
 | other_versions | OpenAlex ids merged into this row (also in `duplicates.csv`) |
 | n_aws_mentions_body / _refs | Number of AWS passages outside / inside the reference list |
+| amazon_research_award | `yes` if the paper's passages name an Amazon Research Award (or Amazon faculty / ML research award). Collected, not counted as AWS credits (AWS ruling, 15 Nov 2026) |
 | mturk_mentioned | `yes` if Mechanical Turk appears in the text. Since method g02-0.5 (AWS ruling, 15 Nov 2026) Mechanical Turk used by the authors counts as AWS use (service "Amazon Mechanical Turk") |
 | cloud_signal, cloud_keywords, hpc_use, compute_limit | Second signal (kit doc 03, planned fields), from rules and AI |
 | first/last_author_country_code | ISO country codes |
@@ -97,7 +95,7 @@ Not analysed:
 | false_friend_hint | Every hit sits next to a false-friend word (weather station, welding…) |
 | char_pos | Position of the passage in the text |
 | text_source, text_url, date_read | Where and when the text was read |
-| method_version | Version of the extraction |
+| method_version | Version of the passage extraction (g02-0.4; the extraction did not change in g02-0.5, only the AI-reading rules did) |
 | produced_by | File the passage came from (which computer's run) |
 
 ## duplicates
@@ -111,5 +109,3 @@ The published version keeps the row (and its year); the best analysis among the 
 ## Provenance rule
 
 Each work keeps one fetch-log entry: the best outcome (ok > AWS term not found > failed > no open copy > waiting for arXiv), then the latest. Its passages, rules and AI reading are used only if they come from the same computer run as that entry (`produced_by`), so the sentence, the link and the date always refer to the same text. `build_tables.py` prints a TRACEABILITY PROBLEM line if a confirmed paper lacks a sentence, a link or a date.
-
-| `amazon_research_award` | "yes" if the paper's passages name an Amazon Research Award (or Amazon faculty / ML research award). Collected, not counted as AWS credits (AWS ruling, 15 Nov 2026). |
