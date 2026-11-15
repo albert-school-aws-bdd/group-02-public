@@ -115,7 +115,8 @@ def main() -> None:
     kappa = (agree_cnt.mean() - pe) / (1 - pe)
     exact = (both.l1 == both.l2).mean()
 
-    models = {"Claude Haiku 5.5": "gold_haiku", "Claude Sonnet 5.5": "gold_sonnet"}
+    models = {"Claude Haiku 5.5": "gold_haiku", "Claude Sonnet 5.5": "gold_sonnet",
+              "Claude Haiku 5.5, final rules g02-0.5": "gold_haiku05"}
     opus = pd.read_parquet(config.DATA / "reading" / "readings_candidates_sample.parquet")
     reads = {k: model_reads(v) for k, v in models.items()}
     reads["Claude Opus 5.5"] = {r.openalex_id: cats(r.categories) for r in opus.itertuples()}
@@ -226,10 +227,29 @@ def main() -> None:
     w("")
     w("| Reader | Category | Precision (adjudicated) | Recall (adjudicated) | Precision (agreed only) | Recall (agreed only) | Precision (conservative) | Recall (conservative) |")
     w("|---|---|---|---|---|---|---|---|")
-    for m in [main_model, "Claude Sonnet 5.5", "Claude Opus 5.5", "Keyword rules only"]:
+    for m in [main_model, "Claude Haiku 5.5, final rules g02-0.5", "Claude Sonnet 5.5", "Claude Opus 5.5", "Keyword rules only"]:
         for k in S[m]["agreed"]:
             d, a, c = S[m]["adjudicated"][k], S[m]["agreed"][k], S[m]["conservative"][k]
             w(f"| {m} | {k} | {fmt(d['precision'])} | {fmt(d['recall'])} | {fmt(a['precision'])} | {fmt(a['recall'])} | {fmt(c['precision'])} | {fmt(c['recall'])} |")
+    w("")
+    # papers the humans counted but the final-rules reading does not, because of an AWS ruling (award only, platform only)
+    ruled = 0
+    for f in glob.glob(str(config.DATA / "reading" / "results" / "gold_haiku05" / "batch_*.jsonl")):
+        for line in open(f, encoding="utf-8"):
+            j = json.loads(line)
+            if not counted(cats(j["categories"])) and j.get("reason_if_m") in ("G", "T"):
+                r = g[g.id == j["openalex_id"]].iloc[0]
+                labs = [x for x in (r.l1, r.l2) if x is not None]
+                if any(counted(x) for x in labs):
+                    ruled += 1
+    w(f"In that row, {ruled} of the papers counted by the humans are now read as mention only *because of an AWS ruling* "
+      "(Amazon Research Award alone, or AWS reached only through a third-party platform): the humans labelled them under the first "
+      "rules, so these are rule changes, not reading errors. The first row (same model, rules in force when the humans labelled) "
+      "is the like-for-like comparison.")
+    w("")
+    w("The row \"final rules g02-0.5\" is the same 323 papers read again with the method in force after AWS's rulings of 15 Nov; "
+      "the human labels were given under the first rules, so the few papers concerned by a ruling (Mechanical Turk, Amazon Research "
+      "Award, platforms) can count as disagreements in that row.")
     w("")
     w(f"The three models agree with each other on almost every gold paper; {main_model} read most of the inventory because it is "
       "about three times cheaper for the same accuracy. AWS open data (D) is rare in the gold set, so its precision and recall are "
@@ -263,6 +283,11 @@ def main() -> None:
     w("|---|---|")
     for k, v in evsec.items():
         w(f"| {k} | {v:,} |")
+    w("")
+    ind = int(conf.evidence_names_aws.eq("no").sum()) if "evidence_names_aws" in conf else 0
+    w(f"In {len(conf) - ind:,} confirmed papers ({100 * (len(conf) - ind) / len(conf):.1f} %) the evidence sentence itself names AWS; in "
+      f"{ind:,} the evidence is indirect (the AWS term is elsewhere in the same passage, e.g. an instance type or a region), flagged "
+      "in the column `evidence_names_aws` = no.")
     w("")
     w("A sentence found after or inside the reference list is usually an acknowledgement, a data-availability statement or an "
       "appendix written by the authors (the AI must say so; rule `references_window` when it relies on such a window).")

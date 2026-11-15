@@ -556,6 +556,10 @@ def main() -> None:
     an = analyse(c, log, m, rules, rd)
     papers, dups = dedupe(c, an)
     kit = to_kit(papers)
+    # "yes" when the evidence sentence itself names AWS (or Mechanical Turk); "no" = indirect evidence: the AWS term is
+    # elsewhere in the same passage (e.g. "c4.8xlarge instances", "eu-west-1"), reported in the quality report
+    ev = kit["Sentence describing the use (verbatim from the paper)"].fillna("")
+    kit["evidence_names_aws"] = (ev.str.contains(AWS_RE) | ev.str.contains(MTURK_RE)).map({True: "yes", False: "no"}).where(ev != "", "")
     mt = mentions_table(m, c, log, papers)
 
     kit.to_parquet(DATA / "papers.parquet", index=False, compression="zstd")

@@ -28,6 +28,20 @@ AWS's rulings of 15 Nov 2026 (e-mail recorded in `docs/questions_for_mentor.md`:
 
 Deliverables: inventory `data/papers.parquet` (+ CSV per year in `data/csv/`, dictionary in `data/data_dictionary.md`), mentions table `data/mentions.parquet`, human gold set `gold_set/labels_human.csv` (+ `assignment.csv`, `adjudication.csv`), quality report `quality/quality_report.md`, analysis note `docs/analysis_note.md`, methods note `docs/methods_note.md`, dashboard `dashboard/` (live link above).
 
+## Where to find what (for reviewers)
+
+| You want to check... | Where |
+|---|---|
+| Any number on the site, down to the papers behind it | Click the chart, bar, map country or matrix cell: it opens the list of papers; each paper page shows its verbatim sentence, the link to the text read and the date read (e.g. `/papers`, `/papers/<OpenAlex id>`) |
+| How we count, accuracy of the AI reading, gold set | `/method` on the site; `docs/methods_note.md`; `quality/quality_report.md` |
+| Data releases | `/releases` on the site; `data/releases.json` |
+| Screens | `/growth` (by year), `/services`, `/stack` (services used together), `/fields`, `/countries` (world map), `/usage` (type of use, other clouds), `/funding` and `/credits`, `/open-data`, `/compare`, `/check` (check any paper by DOI or PDF) |
+| The inventory and the mentions table | `data/papers.parquet`, `data/mentions.parquet` (CSV per year in `data/csv/`); every column is described in `data/data_dictionary.md` |
+| The 31 fields of the kit (doc 03) | the first 31 columns of `data/papers.parquet`, in the kit's order (from `DOI / link` to `Open-access status`), then the required `year`, `source`, `method_version`, `date_read`; our extra columns come after |
+| Human gold set | `gold_set/labels_human.csv` (646 labels), `gold_set/assignment.csv`, `gold_set/adjudication.csv` |
+| The reading method given to the AI | `skills/aws-paper-reader/SKILL.md` (version g02-0.5) |
+| Query the data from an AI assistant | MCP server `https://aws-research-footprint.vercel.app/api/mcp` (tools: `search_papers`, `get_paper`, `stats`, `method`); setup steps in the site's "Connect MCP" panel |
+
 ## Repository layout
 ```
 code/        pipeline scripts (no API keys inside)

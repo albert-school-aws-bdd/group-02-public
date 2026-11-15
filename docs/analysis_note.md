@@ -4,7 +4,7 @@
 
 ## What we counted
 
-Among 72,863 candidate papers found in OpenAlex, we read the 52,341 that have an open full text (72 %), had all 46,633 with an AWS passage in the body read by AI following one written method, and confirmed **17,201 papers that actually used AWS** (15,416 without relying on any edge-case rule): 15,696 ran, stored or deployed something on AWS, 811 used AWS open data and 1,677 received AWS credits or support. 29,432 papers only mention AWS (a list of providers, a reference, future work...) and are not counted. On 323 papers labelled blind by two people each, the AI reading step has a precision of 0.98 and a recall of 0.96 on "counted or not" (disagreements between the two humans settled by a third, AI, reader; 0.90 / 0.80 in the most conservative reading).
+Among 72,863 candidate papers found in OpenAlex, we read the 52,341 that have an open full text (72 %), had all 46,633 with an AWS passage in the body read by AI following one written method, and confirmed **17,201 papers that actually used AWS** (15,416 without relying on any edge-case rule): 15,696 ran, stored or deployed something on AWS, 811 used AWS open data and 1,677 received AWS credits or support. 29,432 papers only mention AWS (a list of providers, a reference, future work...) and are not counted. All counts are lower bounds: the 28 % of candidates without a readable open full text are reported, never guessed. On 323 papers labelled blind by two people each, the AI reading step has a precision of 0.98 and a recall of 0.96 on "counted or not" (disagreements between the two humans settled by a third, AI, reader; 0.90 / 0.80 in the most conservative reading).
 
 ## The trend
 

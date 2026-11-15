@@ -39,6 +39,10 @@ Out of 72,863 candidate papers (2016-2026), 52,341 had an open full text that we
 | Claude Haiku 5.5 | U  used AWS | 0.97 [0.92-0.99] | 0.95 [0.89-0.98] | 0.98 [0.93-0.99] | 0.96 [0.90-0.98] | 0.80 [0.72-0.86] | 0.74 [0.66-0.81] |
 | Claude Haiku 5.5 | D  AWS open data | 0.75 [0.30-0.95] | 1.00 [0.44-1.00] | 0.75 [0.30-0.95] | 1.00 [0.44-1.00] | 0.75 [0.30-0.95] | 0.19 [0.07-0.43] |
 | Claude Haiku 5.5 | C  AWS credits / support | 0.96 [0.88-0.98] | 1.00 [0.94-1.00] | 0.97 [0.89-0.99] | 1.00 [0.94-1.00] | 0.85 [0.75-0.91] | 0.81 [0.71-0.89] |
+| Claude Haiku 5.5, final rules g02-0.5 | Counted (U, D or C) | 0.95 [0.91-0.98] | 0.86 [0.80-0.90] | 0.96 [0.92-0.98] | 0.85 [0.78-0.89] | 0.86 [0.80-0.91] | 0.71 [0.64-0.77] |
+| Claude Haiku 5.5, final rules g02-0.5 | U  used AWS | 0.93 [0.87-0.96] | 0.91 [0.85-0.95] | 0.93 [0.86-0.97] | 0.90 [0.83-0.95] | 0.75 [0.66-0.82] | 0.71 [0.62-0.78] |
+| Claude Haiku 5.5, final rules g02-0.5 | D  AWS open data | 1.00 [0.44-1.00] | 1.00 [0.44-1.00] | 1.00 [0.44-1.00] | 1.00 [0.44-1.00] | 1.00 [0.44-1.00] | 0.19 [0.07-0.43] |
+| Claude Haiku 5.5, final rules g02-0.5 | C  AWS credits / support | 0.96 [0.86-0.99] | 0.73 [0.62-0.83] | 0.96 [0.85-0.99] | 0.72 [0.60-0.82] | 0.81 [0.69-0.90] | 0.58 [0.47-0.68] |
 | Claude Sonnet 5.5 | Counted (U, D or C) | 0.99 [0.97-1.00] | 0.95 [0.90-0.97] | 1.00 [0.97-1.00] | 0.96 [0.91-0.98] | 0.92 [0.87-0.95] | 0.78 [0.72-0.84] |
 | Claude Sonnet 5.5 | U  used AWS | 0.99 [0.95-1.00] | 0.94 [0.88-0.97] | 0.99 [0.94-1.00] | 0.95 [0.89-0.98] | 0.82 [0.74-0.88] | 0.72 [0.64-0.79] |
 | Claude Sonnet 5.5 | D  AWS open data | 1.00 [0.44-1.00] | 1.00 [0.44-1.00] | 1.00 [0.44-1.00] | 1.00 [0.44-1.00] | 1.00 [0.44-1.00] | 0.19 [0.07-0.43] |
@@ -48,6 +52,10 @@ Out of 72,863 candidate papers (2016-2026), 52,341 had an open full text that we
 | Claude Opus 5.5 | D  AWS open data | 0.75 [0.30-0.95] | 1.00 [0.44-1.00] | 0.75 [0.30-0.95] | 1.00 [0.44-1.00] | 0.75 [0.30-0.95] | 0.19 [0.07-0.43] |
 | Claude Opus 5.5 | C  AWS credits / support | 0.95 [0.87-0.98] | 0.98 [0.92-1.00] | 0.97 [0.89-0.99] | 0.98 [0.91-1.00] | 0.85 [0.74-0.91] | 0.80 [0.70-0.87] |
 | Keyword rules only | Counted (U, D or C) | 0.78 [0.71-0.84] | 0.68 [0.61-0.75] | 0.81 [0.73-0.87] | 0.71 [0.63-0.77] | 0.74 [0.66-0.80] | 0.58 [0.51-0.65] |
+
+In that row, 19 of the papers counted by the humans are now read as mention only *because of an AWS ruling* (Amazon Research Award alone, or AWS reached only through a third-party platform): the humans labelled them under the first rules, so these are rule changes, not reading errors. The first row (same model, rules in force when the humans labelled) is the like-for-like comparison.
+
+The row "final rules g02-0.5" is the same 323 papers read again with the method in force after AWS's rulings of 15 Nov; the human labels were given under the first rules, so the few papers concerned by a ruling (Mechanical Turk, Amazon Research Award, platforms) can count as disagreements in that row.
 
 The three models agree with each other on almost every gold paper; Claude Haiku 5.5 read most of the inventory because it is about three times cheaper for the same accuracy. AWS open data (D) is rare in the gold set, so its precision and recall are not measured with any useful precision.
 
@@ -98,6 +106,8 @@ Some decisions depend on an edge-case rule (written in `skills/aws-paper-reader/
 | after_references | 321 |
 | references_uncertain | 260 |
 | references | 9 |
+
+In 16,843 confirmed papers (97.9 %) the evidence sentence itself names AWS; in 358 the evidence is indirect (the AWS term is elsewhere in the same passage, e.g. an instance type or a region), flagged in the column `evidence_names_aws` = no.
 
 A sentence found after or inside the reference list is usually an acknowledgement, a data-availability statement or an appendix written by the authors (the AI must say so; rule `references_window` when it relies on such a window).
 

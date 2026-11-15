@@ -72,6 +72,7 @@ Not analysed:
 | evidence_from_version | When another version of the paper (e.g. its preprint) was the one read |
 | other_versions | OpenAlex ids merged into this row (also in `duplicates.csv`) |
 | n_aws_mentions_body / _refs | Number of AWS passages outside / inside the reference list |
+| evidence_names_aws | `yes` if the evidence sentence itself names AWS; `no` = indirect evidence (the AWS term is elsewhere in the same passage, e.g. an instance type or a region) |
 | amazon_research_award | `yes` if the paper's passages name an Amazon Research Award (or Amazon faculty / ML research award). Collected, not counted as AWS credits (AWS ruling, 15 Nov 2026) |
 | mturk_mentioned | `yes` if Mechanical Turk appears in the text. Since method g02-0.5 (AWS ruling, 15 Nov 2026) Mechanical Turk used by the authors counts as AWS use (service "Amazon Mechanical Turk") |
 | cloud_signal, cloud_keywords, hpc_use, compute_limit | Second signal (kit doc 03, planned fields), from rules and AI |

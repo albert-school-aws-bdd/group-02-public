@@ -213,6 +213,7 @@ export default function Landing({
               <div className="fade-a lede">
                 <p>{t("{n} papers mention AWS, but most only name it in passing.", { n: candidates.toLocaleString(getLocaleTag()) })}</p>
                 <p>{t("We read the full texts; every number traces to a sentence, a link and the date it was read.")}</p>
+                <p className="lede-note">{t("Counts are a lower bound: papers without an open full text cannot be read and are never guessed.")}</p>
               </div>
               <dl className="figures fade-a">
                 {figures.map((f, fi) => (

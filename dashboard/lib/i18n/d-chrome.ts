@@ -173,6 +173,7 @@ export const dictChrome = {
   "confirmed papers each": ["articles confirmés de chaque côté", "artículos confirmados por lado", "articoli confermati per lato"],
   "{a} against {b}": ["{a} contre {b}", "{a} frente a {b}", "{a} contro {b}"],
   "Scan to open this view": ["Scannez pour ouvrir cette vue", "Escanea para abrir esta vista", "Inquadra per aprire questa vista"],
+  "Counts are a lower bound: papers without an open full text cannot be read and are never guessed.": ["Les chiffres sont un minimum : les articles sans texte intégral ouvert ne peuvent pas être lus et ne sont jamais devinés.", "Las cifras son un mínimo: los artículos sin texto completo abierto no pueden leerse y nunca se suponen.", "I numeri sono un minimo: gli articoli senza testo completo aperto non possono essere letti e non vengono mai stimati."],
   "Every number traced to a sentence, a link and the date it was read": ["Chaque chiffre est relié à une phrase, à un lien et à la date de lecture", "Cada cifra se enlaza con una frase, un enlace y la fecha de lectura", "Ogni numero è collegato a una frase, a un link e alla data di lettura"],
   // dropdown
   "Type to filter": ["Saisir pour filtrer", "Escribe para filtrar", "Digita per filtrare"],
