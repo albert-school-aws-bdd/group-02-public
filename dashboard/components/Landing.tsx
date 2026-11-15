@@ -211,7 +211,7 @@ export default function Landing({
                 {t("Who actually ran their research on AWS ?")}
               </h1>
               <div className="fade-a lede">
-                <p>{t("{n} papers mention AWS, but most only name it in passing.", { n: candidates.toLocaleString(getLocaleTag()) })}</p>
+                <p>{t("{n} candidate papers screened; most only name AWS in passing.", { n: candidates.toLocaleString(getLocaleTag()) })}</p>
                 <p>{t("We read the full texts; every number traces to a sentence, a link and the date it was read.")}</p>
                 <p className="lede-note">{t("Counts are a lower bound: papers without an open full text cannot be read and are never guessed.")}</p>
               </div>

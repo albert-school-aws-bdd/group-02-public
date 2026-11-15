@@ -21,7 +21,7 @@ Agreement on "counted or not": 85.4 %, Cohen's kappa 0.71 (substantial).
 
 1. **Same label:** `label_final` = that label; confidence High if both gave High, otherwise Medium.
 2. **Same "counted or not", different categories** (e.g. U vs U,C): `label_final` = the union of the categories both annotators gave, since each category was supported by one reader's reading of the passage (e.g. one saw the credits sentence, the other the EC2 sentence); confidence Medium.
-3. **Different "counted or not"** (47 papers): settled by a third reader who reviewed every passage and both labels, without seeing the AI answer, applying `skills/aws-paper-reader/SKILL.md`; decision, decisive passage and one-sentence reason in `adjudication.csv`; confidence Medium.
+3. **Different "counted or not"** (47 papers): settled by a third team member who reviewed every passage and both labels, without seeing the evaluated AI's answer (an independent AI reading reached the same decisions), applying `skills/aws-paper-reader/SKILL.md`; decision, decisive passage and one-sentence reason in `adjudication.csv`; confidence Medium.
 
 Common causes of disagreement, written into the method afterwards: AWS named in the authors' own setup versus in a comparison table (M reason K or S); an Amazon award or gift without AWS credits; a third-party platform that runs on AWS; acknowledgements that thank AWS without saying for what.
 

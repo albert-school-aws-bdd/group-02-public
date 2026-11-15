@@ -28,7 +28,8 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
     setQ("");
     setIdx(0);
     loadPapers().then(setPapers).catch(() => undefined);
-    const t = window.setTimeout(() => input.current?.focus(), 30);
+    input.current?.focus({ preventScroll: true }); // at once, so the first typed letter is not lost
+    const t = window.setTimeout(() => input.current?.focus({ preventScroll: true }), 30);
     return () => {
       window.clearTimeout(t);
       last.current?.focus?.({ preventScroll: true });
@@ -105,6 +106,7 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
           </svg>
           <input
             ref={input}
+            autoFocus
             className="search-input"
             role="combobox"
             aria-expanded={rows.length > 0}

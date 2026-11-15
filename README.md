@@ -55,6 +55,8 @@ docs/        analysis note, methods note, numbers behind the analysis, team guid
 ```
 
 ## Run the pipeline end to end
+
+**Two ways to reproduce.** *Fast (minutes, no keys):* every table, the quality report, the analysis numbers and the website data are rebuilt from the logs, passages and readings stored in this repository: `python code/build_tables.py && python code/quality_report.py && python code/export_dashboard.py && python code/insights.py`. *Full (days):* re-harvest OpenAlex (free key), download the open full texts (we split the 72,863 candidates over six computers, about 3-4 hours each, plus about 56 hours for arXiv at its 15-second delay) and re-run the AI reading (about 1,200 batches; with Claude Haiku 5.5, about 4 hours with 14 parallel runs).
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt

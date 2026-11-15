@@ -315,7 +315,7 @@ export function method() {
       method_version: s.meta.method_version,
     },
     limits: [
-      `Provisional: only ${Math.round(s.meta.share_read * 1000) / 10} percent of candidates had their full text read so far; counts will grow and are lower bounds, not totals.`,
+      `Lower bound: ${Math.round(s.meta.share_read * 1000) / 10} percent of candidates had an open full text that was read; the others cannot be classified and are listed, never guessed.`,
       "Only papers with an open full text can be read; closed-access papers are missing, which biases fields and countries.",
       partialNote(s),
       "Compare years with confirmed_per_full_text_read, not raw counts.",

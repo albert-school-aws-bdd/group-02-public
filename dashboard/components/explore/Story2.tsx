@@ -158,11 +158,11 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
   const rows = funnel.filter((r) => r.y >= f.y0 && r.y <= f.y1);
   const sum = (k: keyof Funnel) => rows.reduce((a, r) => a + (r[k] as number), 0);
   const stages = [
-    { key: "candidates", label: "Candidates screened", n: sum("candidates") },
-    { key: "text_read", label: "Full text read", n: sum("text_read") },
-    { key: "aws_in_body", label: "AWS named in the text", n: sum("aws_in_body") },
-    { key: "ai_read", label: "Read by AI", n: sum("ai_read") },
-    { key: "confirmed", label: "Confirmed use", n: sum("confirmed") },
+    { key: "candidates", label: t("Candidates screened"), n: sum("candidates") },
+    { key: "text_read", label: t("Full text read"), n: sum("text_read") },
+    { key: "aws_in_body", label: t("AWS named in the text"), n: sum("aws_in_body") },
+    { key: "ai_read", label: t("Read by AI"), n: sum("ai_read") },
+    { key: "confirmed", label: t("Confirmed use"), n: sum("confirmed") },
   ];
   const LOGMAX = Math.max(1, Math.ceil(Math.log10(Math.max(10, stages[0].n))));
   const bar = (n: number) => (n > 0 ? Math.max(1.5, (Math.log10(n) / LOGMAX) * 100) : 0);
@@ -180,10 +180,10 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
   return (
     <Section id="method" takeaway={takeMethod(rows, t)}>
       <p className="lede2">
-        We start from every paper OpenAlex lists as mentioning AWS, read the open full texts, and keep a paper only if a sentence shows the authors used AWS, opened AWS open data or thanked AWS for credits. Only the year range applies on this screen.
+        {t("We start from every paper OpenAlex lists as mentioning AWS, read the open full texts, and keep a paper only if a sentence shows the authors used AWS, opened AWS open data or thanked AWS for credits. Only the year range applies on this screen.")}
       </p>
       <div className="two">
-        <Block dl title="From candidates to confirmed papers" note="Bar length is on a log scale: each tick is ten times the one before, so every step stays readable.">
+        <Block dl title={t("From candidates to confirmed papers")} note={t("Bar length is on a log scale: each tick is ten times the one before, so every step stays readable.")}>
           <ul className="fn">
             {stages.map((s, i) => (
               <li key={s.key}>
@@ -193,7 +193,7 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
                 </span>
                 <span className="hb-n">
                   {fmt(s.n)}
-                  <i>{i ? `${pct(s.n, stages[i - 1].n)}% of previous` : ""}</i>
+                  <i>{i ? t("{p}% of previous", { p: pct(s.n, stages[i - 1].n) }) : ""}</i>
                 </span>
               </li>
             ))}
@@ -210,7 +210,7 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
             <span />
           </div>
         </Block>
-        <Block dl title="Coverage of the candidates" note="Most candidates have no open full text yet, or are still queued for download.">
+        <Block dl title={t("Coverage of the candidates")} note={t("Candidates without an open full text cannot be read: they are listed, never guessed.")}>
           <div className="cov" role="img" aria-label={`Full text read ${fmt(stages[1].n)}, no open text ${fmt(noText)}, not downloaded yet ${fmt(notDl)}`}>
             <span className="k-U draw-x" style={{ flexGrow: stages[1].n, ["--d" as string]: "0ms" }} data-tip={`Full text read: ${fmt(stages[1].n)}`} />
             <span className="k-C draw-x" style={{ flexGrow: noText, ["--d" as string]: "120ms" }} data-tip={`No open full text: ${fmt(noText)}`} />
@@ -218,26 +218,26 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
           </div>
           <Legend
             items={[
-              { cls: "k-U", label: `Full text read: ${fmt(stages[1].n)} (${pct(stages[1].n, cand)}%)` },
-              { cls: "k-C", label: `No open full text: ${fmt(noText)} (${pct(noText, cand)}%)` },
-              { cls: "k-D", label: `Not downloaded yet: ${fmt(notDl)} (${pct(notDl, cand)}%)` },
+              { cls: "k-U", label: `${t("Full text read")}: ${fmt(stages[1].n)} (${pct(stages[1].n, cand)}%)` },
+              { cls: "k-C", label: `${t("No open full text")}: ${fmt(noText)} (${pct(noText, cand)}%)` },
+              ...(notDl ? [{ cls: "k-D", label: `${t("Not downloaded yet")}: ${fmt(notDl)} (${pct(notDl, cand)}%)` }] : []),
             ]}
           />
         </Block>
       </div>
-      <Block title="Year by year" note={`The last column divides confirmed papers by full texts read, so years are comparable. ${dataYear} covers data to ${mon}.`}>
+      <Block title={t("Year by year")} note={t("The last column divides confirmed papers by full texts read, so years are comparable. {y} covers data to {m}", { y: dataYear, m: mon }) + (String(mon).endsWith(".") ? "" : ".")}>
         <div className="tbl-wrap">
           <table className="tbl">
             <thead>
               <tr>
-                <th scope="col">Year</th>
-                <th scope="col">Candidates</th>
-                <th scope="col">Full text read</th>
-                <th scope="col">AWS in text</th>
-                <th scope="col">Read by AI</th>
-                <th scope="col">Confirmed</th>
-                <th scope="col">Used AWS / open data / credits</th>
-                <th scope="col">Confirmed ÷ read</th>
+                <th scope="col">{t("Year")}</th>
+                <th scope="col">{t("Candidates")}</th>
+                <th scope="col">{t("Full text read")}</th>
+                <th scope="col">{t("AWS in text")}</th>
+                <th scope="col">{t("Read by AI")}</th>
+                <th scope="col">{t("Confirmed")}</th>
+                <th scope="col">{t("Used AWS / open data / credits")}</th>
+                <th scope="col">{t("Confirmed ÷ read")}</th>
               </tr>
             </thead>
             <tbody>
@@ -264,7 +264,7 @@ export function Method({ ctx, funnel, meta }: { ctx: Ctx; funnel: Funnel[]; meta
         </div>
       </Block>
       <div className="two">
-        <Block dl title="Why a mention does not count" note={`${fmt(reasonTotal)} papers name AWS without using it. All years.`}>
+        <Block dl title={t("Why a mention does not count")} note={t("{n} papers name AWS without using it. All years.", { n: fmt(reasonTotal) })}>
           <HBars rows={reasons.map(([k, n]) => ({ key: k, label: k, n }))} total={reasonTotal} noun="papers" />
         </Block>
         <Block dl title="Clear and borderline cases" note={`${fmt(strictN)} of ${fmt(base.length)} confirmed papers are clear cases. The other ${fmt(border)} are borderline: our decision relies on a provisional rule. The toggle on the other screens keeps or leaves them out.`}>

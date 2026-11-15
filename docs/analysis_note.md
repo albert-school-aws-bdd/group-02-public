@@ -4,7 +4,7 @@
 
 ## What we counted
 
-Among 72,863 candidate papers found in OpenAlex, we read the 52,341 that have an open full text (72 %), had all 46,633 with an AWS passage in the body read by AI following one written method, and confirmed **17,201 papers that actually used AWS** (15,416 without relying on any edge-case rule): 15,696 ran, stored or deployed something on AWS, 811 used AWS open data and 1,677 received AWS credits or support. 29,432 papers only mention AWS (a list of providers, a reference, future work...) and are not counted. All counts are lower bounds: the 28 % of candidates without a readable open full text are reported, never guessed. On 323 papers labelled blind by two people each, the AI reading step has a precision of 0.98 and a recall of 0.96 on "counted or not" (disagreements between the two humans settled by a third, AI, reader; 0.90 / 0.80 in the most conservative reading).
+Among 72,863 candidate papers found in OpenAlex, we read the 52,341 that have an open full text (72 %), had all 46,633 with an AWS passage in the body read by AI following one written method, and confirmed **17,201 papers that actually used AWS** (15,416 without relying on any edge-case rule): 15,696 ran, stored or deployed something on AWS, 811 used AWS open data and 1,677 received AWS credits or support. 29,432 papers only mention AWS (a list of providers, a reference, future work...) and are not counted. All counts are lower bounds: the 28 % of candidates without a readable open full text are reported, never guessed. On 323 papers labelled blind by two people each, the AI reading step has a precision of 0.98 and a recall of 0.96 on "counted or not" (disagreements between the two humans settled by a third team member, with an independent AI reading reaching the same decisions; 0.90 / 0.80 in the most conservative reading).
 
 ## The trend
 
@@ -25,7 +25,7 @@ The number of confirmed papers grew about six-fold from 2016 to 2025 (2026: 3,00
 
 Two side observations. Among the 1,677 papers that thank AWS for credits or support, half (50 %) also report using AWS in the paper itself. And at least 18 % of confirmed papers name another provider in the same passages (Microsoft Azure 2,431, Google Cloud 2,184); this is not a market share, since we only collected papers that mention AWS.
 
-## Vision 2030
+## Vision 2030 (illustrative)
 
 If confirmed papers keep growing as in 2016-2025 (about 1.8 times every three years), they could reach about 8,000 per year by 2030 (2,959 × 1.8^(5/3)); this assumes the same search, the same share of open texts and the same reading rules. The mix should keep shifting from infrastructure (EC2) to managed services and generative AI (Bedrock, SageMaker), from computer science towards health and social sciences, and from the United States towards India and Brazil. Measuring it will get harder: cloud and AI services are often used without being named, and mentions grow faster than uses, so counting from text needs a reading step like ours, not keyword counts.
 
