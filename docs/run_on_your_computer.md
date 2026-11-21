@@ -63,3 +63,18 @@ What the line does: downloads or updates the repository, installs the Python pac
 - Slices are random mixes of all years, so a late computer never leaves a whole year missing.
 - Stop it any time (Ctrl+C) and paste the same line again later: it resumes where it stopped.
 - At the end it pushes **only** short evidence passages and the provenance log to `data/shared/`. Full texts stay on your computer (challenge rules) and can be deleted after 15 November (folder `data/raw/`).
+
+## Mechanical Turk pass (21-22 Nov 2026)
+
+AWS ruled on 15 Nov that Amazon Mechanical Turk counts as AWS use. OpenAlex lists 59,040 works mentioning Mechanical Turk in 2016-2026; 58,202 are not yet in our candidates (`data/candidates/candidates_mturk.parquet`). Same six slices, about 9,700 works each. No separate arXiv computer this time: each computer falls back on arXiv itself, one request every 15 s. Expect 5-8 h; the computer must stay on and connected (the script keeps it awake). Safe to stop and restart.
+
+| Who | Command |
+|---|---|
+| Susanna (Mac) | `cd ~ && ([ -d group-02 ] \|\| git clone https://github.com/albert-school-aws-bdd/group-02.git) && cd group-02 && git pull -q && INPUT=data/candidates/candidates_mturk.parquet bash scripts/run_slice.sh 1 6 you@albertschool.com` |
+| Léna (Mac) | `cd ~ && ([ -d group-02 ] \|\| git clone https://github.com/albert-school-aws-bdd/group-02.git) && cd group-02 && git pull -q && INPUT=data/candidates/candidates_mturk.parquet bash scripts/run_slice.sh 2 6 you@albertschool.com` |
+| Léo-Paul (Mac) | `cd ~ && ([ -d group-02 ] \|\| git clone https://github.com/albert-school-aws-bdd/group-02.git) && cd group-02 && git pull -q && INPUT=data/candidates/candidates_mturk.parquet bash scripts/run_slice.sh 3 6 you@albertschool.com` |
+| Victor (Mac) | `cd ~ && ([ -d group-02 ] \|\| git clone https://github.com/albert-school-aws-bdd/group-02.git) && cd group-02 && git pull -q && INPUT=data/candidates/candidates_mturk.parquet bash scripts/run_slice.sh 4 6 you@albertschool.com` |
+| Cristian (Windows, PowerShell) | `cd ~; if (-not (Test-Path group-02)) { git clone https://github.com/albert-school-aws-bdd/group-02.git }; cd group-02; git pull -q; powershell -ExecutionPolicy Bypass -File scripts\run_slice.ps1 5 6 you@albertschool.com -InputFile data/candidates/candidates_mturk.parquet` |
+| Esteban (Windows, PowerShell) | `cd ~; if (-not (Test-Path group-02)) { git clone https://github.com/albert-school-aws-bdd/group-02.git }; cd group-02; git pull -q; powershell -ExecutionPolicy Bypass -File scripts\run_slice.ps1 6 6 you@albertschool.com -InputFile data/candidates/candidates_mturk.parquet` |
+
+At the end the script prints `Done: mturk_slice<k>of6 shared on GitHub.` and has pushed only the short passages and the provenance log.

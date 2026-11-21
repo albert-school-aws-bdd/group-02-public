@@ -39,7 +39,9 @@ export FETCH_LOG_TAG="$TAG"
 if [ "$SLICE" = "arxiv" ]; then
   $KEEP python code/fetch_text.py --input "$INPUT" --arxiv only
 else
-  $KEEP python code/fetch_text.py --input "$INPUT" --slice "${SLICE}/${N}" --arxiv skip
+  # Mechanical Turk pass: no separate arXiv computer, each computer falls back on arXiv itself (15 s per request each)
+  ARX=$([ -n "$PREFIX" ] && echo include || echo skip)
+  $KEEP python code/fetch_text.py --input "$INPUT" --slice "${SLICE}/${N}" --arxiv "$ARX"
 fi
 
 python code/extract_mentions.py --input "$INPUT" --tag "$TAG" --logs "fetch_log_${TAG}.jsonl"   # only this run's texts

@@ -50,7 +50,9 @@ try {
     if ($Slice -eq "arxiv") {
         & $VPy code/fetch_text.py --input $Input_ --arxiv only; Check "Download"
     } else {
-        & $VPy code/fetch_text.py --input $Input_ --slice "$Slice/$N" --arxiv skip; Check "Download"
+        # Mechanical Turk pass: no separate arXiv computer, each computer falls back on arXiv itself
+        $Arx = if ($Prefix) { "include" } else { "skip" }
+        & $VPy code/fetch_text.py --input $Input_ --slice "$Slice/$N" --arxiv $Arx; Check "Download"
     }
     & $VPy code/extract_mentions.py --input $Input_ --tag $Tag --logs "fetch_log_$Tag.jsonl"; Check "Passage extraction"
 } finally {
