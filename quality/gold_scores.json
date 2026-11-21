@@ -1,7 +1,7 @@
 {
- "n": 323,
+ "n": 533,
  "agreement": 0.8545,
- "date": "2026-11-15",
+ "date": "2026-11-21",
  "model": "Claude Haiku 5.5",
  "categories": {
   "U": {
@@ -20,5 +20,5 @@
    "fn": 0
   }
  },
- "note": "323 papers, each labelled blind by two of the six team members (rotating pairs, 646 labels); disagreements settled by a third team member (an independent AI reading, Claude Opus 5.5, reached the same decisions); AI = Claude Haiku 5.5, the model that read most of the inventory."
+ "note": "533 papers, each labelled blind by two of the six team members (rotating pairs, 1066 labels); disagreements settled by a third team member (an independent AI reading, Claude Opus 5.5, reached the same decisions); AI = Claude Haiku 5.5, the model that read most of the inventory."
 }

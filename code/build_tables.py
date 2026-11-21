@@ -277,7 +277,12 @@ AI_TYPE_TO_KIT = {  # the reader's short labels -> the kit's labels (doc 03); th
     "Machine-learning training or inference": "Machine-learning training or inference (SageMaker, GPUs, Trainium)",
     "Storing and processing data": "Storing and processing data (S3, Glue, Athena…)",
     "Quantum computing": "Quantum computing (Braket)",
+    "AI services through an API": "Deploying an application (serverless, containers, databases, AI APIs)",
+    "AI services through an API (Rekognition, Polly, Transcribe…)": "Deploying an application (serverless, containers, databases, AI APIs)",
+    "AI services through an API (Rekognition...)": "Deploying an application (serverless, containers, databases, AI APIs)",
+    "AWS named without a specific service.": "AWS named without a specific service",
 }
+HOW_FIX = {"Description of system architecture": "Description of the system architecture"}
 
 
 def analyse(c: pd.DataFrame, log: pd.DataFrame, m: pd.DataFrame, rules: pd.DataFrame, rd: pd.DataFrame) -> pd.DataFrame:
@@ -323,7 +328,7 @@ def analyse(c: pd.DataFrame, log: pd.DataFrame, m: pd.DataFrame, rules: pd.DataF
                 text = f"{ev.evidence_sentence} {ev.services}"
                 a.update(classification=classification(confirmed), services="; ".join(svc),
                          type_of_use=AI_TYPE_TO_KIT.get(ev.type_of_use, ev.type_of_use) or type_of_use(confirmed, text),
-                         how_described=ev.how_cited or "", details=details_from(f"{ev.evidence_sentence} {ev.details}"),
+                         how_described=HOW_FIX.get(ev.how_cited, ev.how_cited) or "", details=details_from(f"{ev.evidence_sentence} {ev.details}"),
                          instance_details=ev.details)
             else:
                 a.update(classification=NOT_COUNTED, how_mentioned=REASON_TEXT.get(ev.reason_if_m, ""),
@@ -412,21 +417,19 @@ def to_kit(p: pd.DataFrame) -> pd.DataFrame:
     confirmed = cats.str.match(CONFIRMED)
 
     def services(r):
-        s = [x for x in str(r.services).split("; ") if x] if isinstance(r.services, str) else []
+        s = [x for x in str(r.services).split("; ") if x and x != "AWS (service not specified)"] if isinstance(r.services, str) else []
         if "AWS credits / support" in r.classification:
             s = ["AWS credits / support"] + s
         if "AWS open data" in r.classification:
             s.append("AWS open data (Registry of Open Data)")
-        if "Used AWS" in r.classification and not [x for x in s if x not in ("AWS credits / support", "AWS open data (Registry of Open Data)")]:
-            s.append("AWS (service not specified)")
         return ", ".join(dict.fromkeys(s))
 
     def cost(r):
-        if not re.match(CONFIRMED, r.classification) or r.classification == "AWS credits / support":
-            return "Not applicable"
-        if "Machine / instance type" in str(r.details):
-            return "Partial: machine type given, hours and volume missing. Estimate not calculated"
-        return "Cannot be estimated from the paper's data"
+        # No placeholder: only a cost the paper itself states is reported (the sentence is the evidence);
+        # otherwise the field stays empty, so the published fill rate is the real one.
+        if re.match(CONFIRMED, r.classification) and "Cost" in str(r.details):
+            return "Amount stated in the paper (see the sentence)"
+        return ""
 
     def funders(r):
         f = [x for x in str(r.funders or "").split("; ") if x and x != "None"]
@@ -460,7 +463,7 @@ def to_kit(p: pd.DataFrame) -> pd.DataFrame:
         "Type of use (confirmed uses)": p.type_of_use.where(confirmed, "").fillna(""),
         "How the use is described (confirmed uses)": (p.how_described.where(confirmed, "").fillna("") if "how_described" in p else ""),
         "Details given in the sentence": p.details.where(confirmed, "").fillna(""),
-        "Journal / venue": p.venue, "Venue type": p.venue_type.map(VENUE_TYPE).fillna("Unknown"),
+        "Journal / venue": p.venue, "Venue type": p.venue_type.map(VENUE_TYPE).fillna(""),
         "Publisher": p.publisher, "Also on a preprint server": p.also_on_preprint_server.map({True: "yes"}).fillna(""),
         "Open-access status": p.oa_status,
         # required by the kit README on top of the 31 fields

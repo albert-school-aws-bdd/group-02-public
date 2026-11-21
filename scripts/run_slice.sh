@@ -5,6 +5,7 @@
 # Usage (from the repository root):
 #   bash scripts/run_slice.sh 3 6 you@albertschool.com          # slice 3 of 6, no arXiv
 #   bash scripts/run_slice.sh arxiv 6 you@albertschool.com      # the ONE computer that does arXiv
+#   INPUT=data/candidates/candidates_mturk.parquet bash scripts/run_slice.sh 3 6 you@albertschool.com   # Mechanical Turk pass
 #
 # Safe to stop and restart at any time: finished works are never fetched twice.
 set -euo pipefail
@@ -12,8 +13,9 @@ set -euo pipefail
 SLICE="${1:?slice number (1..N) or 'arxiv'}"
 N="${2:-6}"
 EMAIL="${3:?your contact e-mail (sent to the sites we download from, as the rules ask)}"
-INPUT="data/candidates/candidates_2016_2026.parquet"
-TAG=$([ "$SLICE" = "arxiv" ] && echo "arxiv" || echo "slice${SLICE}of${N}")
+INPUT="${INPUT:-data/candidates/candidates_2016_2026.parquet}"   # INPUT=data/candidates/candidates_mturk.parquet for the Mechanical Turk pass
+PREFIX=$(case "$INPUT" in *mturk*) echo "mturk_";; esac)
+TAG=${PREFIX}$([ "$SLICE" = "arxiv" ] && echo "arxiv" || echo "slice${SLICE}of${N}")
 
 cd "$(dirname "$0")/.."
 command -v python3 >/dev/null || { echo "Install Python 3 first (python.org)"; exit 1; }

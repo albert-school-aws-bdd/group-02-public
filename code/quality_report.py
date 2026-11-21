@@ -312,7 +312,23 @@ def main() -> None:
       "added to the inventory. The pipeline handles them as one more query family (`mturk` in `code/harvest_openalex.py`): with more "
       "time, the same steps (download on the team's computers, passages, AI reading) would add them.")
     w("")
-    w("## 6. Known limits")
+    w("## 6. Fill rate of the 31 kit fields (confirmed papers)")
+    w("")
+    w("A field is filled only when the paper or OpenAlex gives the information: no placeholder text (\"cannot be estimated\", "
+      "\"service not specified\", \"unknown\") is counted as a value. Fields about mentions are empty for confirmed papers by design.")
+    w("")
+    conf = p[p.is_confirmed]
+    kit = conf.iloc[:, :31].astype(str).replace({"nan": "", "None": ""}).apply(lambda s: s.str.strip() != "")
+    w(f"| Field | Filled ({len(conf):,} confirmed papers) |")
+    w("|---|---|")
+    for col, v in kit.mean().items():
+        w(f"| {col} | {v:.0%} |")
+    w("")
+    w(f"Mean over the 31 fields: {kit.mean().mean():.0%}. Affiliations, countries and institution types come from OpenAlex "
+      "(missing for about a quarter of papers); an AWS cost is reported only when the paper states an amount; \"Details\" lists "
+      "machine types, regions, model names or amounts when the sentence gives them.")
+    w("")
+    w("## 7. Known limits")
     w("")
     w("- Only open full texts can be read (PubMed Central, publishers' open-access PDFs, Unpaywall, Semantic Scholar, repositories, "
       "arXiv, CORE). Papers behind a paywall are counted as \"no open full text\", never guessed.")
@@ -327,7 +343,7 @@ def main() -> None:
     w("- 2026 is partial; OpenAlex indexing of recent papers lags.")
     w("")
     if len(models_used):
-        w("## 7. Who read what")
+        w("## 8. Who read what")
         w("")
         w("| AI model | Papers |")
         w("|---|---|")

@@ -57,7 +57,7 @@ LOG = config.DATA / "interim" / (f"fetch_log_{_os.environ['FETCH_LOG_TAG']}.json
                                  if _os.environ.get("FETCH_LOG_TAG") else "fetch_log.jsonl")
 MAX_BYTES = 30 * 1024 * 1024
 MIN_CHARS = 2000
-AWS_IN_TEXT = re.compile(r"\bAWS\b|Amazon", re.I)
+AWS_IN_TEXT = re.compile(r"\bAWS\b|Amazon|Mechanical Turk|\bMTurk\b", re.I)  # MTurk counts as AWS use (AWS, 15 Nov)
 DELAY = defaultdict(lambda: 1.0, {"www.ebi.ac.uk": 0.15, "api.semanticscholar.org": 1.1})
 
 session = requests.Session()

@@ -4,16 +4,19 @@
 #
 # Usage (from the repository root, in PowerShell):
 #   powershell -ExecutionPolicy Bypass -File scripts\run_slice.ps1 5 6 you@albertschool.com
+#   powershell -ExecutionPolicy Bypass -File scripts\run_slice.ps1 5 6 you@albertschool.com -InputFile data/candidates/candidates_mturk.parquet   # Mechanical Turk pass
 #
 # Safe to stop (Ctrl+C) and restart at any time: finished works are never fetched twice.
 param(
     [Parameter(Mandatory = $true)][string]$Slice,
     [int]$N = 6,
-    [Parameter(Mandatory = $true)][string]$Email
+    [Parameter(Mandatory = $true)][string]$Email,
+    [string]$InputFile = "data/candidates/candidates_2016_2026.parquet"   # data/candidates/candidates_mturk.parquet for the Mechanical Turk pass
 )
 $ErrorActionPreference = "Stop"
-$Input_ = "data/candidates/candidates_2016_2026.parquet"
-$Tag = if ($Slice -eq "arxiv") { "arxiv" } else { "slice$($Slice)of$N" }
+$Input_ = $InputFile
+$Prefix = if ($Input_ -like "*mturk*") { "mturk_" } else { "" }
+$Tag = $Prefix + $(if ($Slice -eq "arxiv") { "arxiv" } else { "slice$($Slice)of$N" })
 
 Set-Location (Join-Path $PSScriptRoot "..")
 $env:PYTHONUTF8 = "1"   # UTF-8 everywhere, whatever the Windows code page
