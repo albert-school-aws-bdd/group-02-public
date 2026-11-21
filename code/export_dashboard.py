@@ -12,6 +12,7 @@ Usage:
 
 import datetime as dt
 import json
+import os
 import math
 import re
 import unicodedata
@@ -227,7 +228,7 @@ def main() -> None:
     keys = ("method_version", "candidates", "text_read", "confirmed", "gold_set")
     if not rels or any(rels[-1].get(k) != entry[k] for k in keys):
         entry["version"] = f"0.{len(rels) + 1}"
-        entry["note"] = ""
+        entry["note"] = os.environ.get("RELEASE_NOTE", "")
         rels.append(entry)
         rel_file.write_text(json.dumps(rels, indent=1), encoding="utf-8")
     (OUT / "releases.json").write_text(json.dumps(rels, indent=1), encoding="utf-8")

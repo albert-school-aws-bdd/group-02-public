@@ -1,0 +1,81 @@
+# Weekly refresh of the inventory and the website (see code/refresh.py for the steps).
+# Runs every Monday at 04:17 UTC, or by hand: GitHub > Actions > "Weekly refresh" > Run workflow.
+# Secrets (GitHub > Settings > Secrets and variables > Actions): never written in this repository.
+#   OPENALEX_API_KEY, OPENALEX_MAILTO            harvest (required)
+#   ANTHROPIC_API_KEY                            AI reading with the written method (required for reading)
+#   CORE_API_KEY, SPRINGER_OA_API_KEY            extra open-text sources (optional)
+#   VERCEL_TOKEN                                 website deploy (optional: skipped if missing)
+#   RESEND_API_KEY, ALERTS_FROM, ALERTS_SECRET   theme alerts (optional: skipped if missing)
+name: Weekly refresh
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      max_new:
+        description: "Cap on new works (empty = no cap; e.g. 20 for a test run)"
+        required: false
+      no_alerts:
+        description: "Do not send e-mail alerts"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+      OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CORE_API_KEY: ${{ secrets.CORE_API_KEY }}
+      SPRINGER_OA_API_KEY: ${{ secrets.SPRINGER_OA_API_KEY }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      ALERTS_FROM: ${{ secrets.ALERTS_FROM }}
+      ALERTS_SECRET: ${{ secrets.ALERTS_SECRET }}
+      READ_LOG_DIR: /tmp
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: team_WNHgkg2vyHdiMZuYfpdEA3Ja        # project identifiers, not secrets
+      VERCEL_PROJECT_ID: prj_sRFFGbsxphY29ERFmaOkC2FfJTOw
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          npm install -g @anthropic-ai/claude-code
+          mkdir -p data/interim data/raw/text
+      - name: Refresh (harvest, open texts, passages, AI reading, rebuild, alerts)
+        run: |
+          ARGS=""
+          [ -n "${{ inputs.max_new }}" ] && ARGS="$ARGS --max-new ${{ inputs.max_new }}"
+          [ "${{ inputs.no_alerts }}" = "true" ] && ARGS="$ARGS --no-alerts"
+          [ -z "$ANTHROPIC_API_KEY" ] && ARGS="$ARGS --no-read"
+          python code/refresh.py $ARGS
+      - name: Commit the new data (passages, logs, readings, tables; never texts or PDFs)
+        run: |
+          git config user.name "refresh-bot"
+          git config user.email "refresh-bot@users.noreply.github.com"
+          git add -A data/shared data/candidates data/reading data/csv data/papers.parquet data/mentions.parquet \
+            data/releases.json data/refresh_state.json data/sizing dashboard/public/data docs/insights_numbers.md quality
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -m "Weekly refresh $(date -u +%F): $(python -c 'import json;s=json.load(open("data/refresh_state.json"));print(s["new_works"],"new works,",s["new_confirmed"],"new confirmed papers")')"
+          git pull --rebase -q && git push -q
+      - name: Deploy the website
+        if: env.VERCEL_TOKEN != ''
+        working-directory: dashboard
+        run: npx --yes vercel deploy --prod --yes --token "$VERCEL_TOKEN"

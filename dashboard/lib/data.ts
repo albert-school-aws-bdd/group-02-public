@@ -125,3 +125,13 @@ let raw: Record<string, unknown>[] | null = null;
 export function getPapersRaw(): Record<string, unknown>[] {
   return (raw ??= readJson<Record<string, unknown>[]>("papers.json"));
 }
+
+export type RefreshState = { last_run: string | null; years_scanned?: number[]; new_works?: number; new_confirmed?: number };
+/** Last automatic refresh (written by code/refresh.py). */
+export function getRefresh(): RefreshState {
+  try {
+    return readJson<RefreshState>("refresh.json");
+  } catch {
+    return { last_run: null };
+  }
+}
