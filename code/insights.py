@@ -6,6 +6,7 @@ Usage:
     python code/insights.py
 """
 
+import datetime as dt
 import json
 
 import pandas as pd
@@ -35,6 +36,23 @@ def main() -> None:
     w("|---|---|---|---|---|---|---|")
     for r in fun.itertuples():
         w(f"| {r.y} | {r.confirmed:,} | {r.used:,} | {r.open_data:,} | {r.credits:,} | {r.text_read:,} | {share(r.confirmed, r.text_read)} |")
+    w("")
+    # Normalised view (Yaz, 21 Nov): divide by the share of candidates read, and annualise the partial year.
+    cut = dt.date(2026, 11, 9)
+    frac26 = (cut - dt.date(2026, 1, 1)).days / 365
+    w("### Normalised by the share of candidates read (2026 annualised)")
+    w("")
+    w(f"Confirmed papers if every candidate had an open text, assuming unread candidates use AWS at the same rate as read ones "
+      f"(confirmed / share of candidates read). 2026 covers {frac26:.0%} of the year (to {cut:%d %b}); its annualised figure divides by "
+      "that share and is a projection, not a count (OpenAlex also indexes recent papers with a lag).")
+    w("")
+    w("| Year | Candidates | Share read | Confirmed | Normalised | Normalised, annualised |")
+    w("|---|---|---|---|---|---|")
+    for r in fun.itertuples():
+        sr = r.text_read / r.candidates
+        norm = r.confirmed / sr
+        ann = norm / frac26 if r.y == 2026 else norm
+        w(f"| {r.y} | {r.candidates:,} | {sr:.0%} | {r.confirmed:,} | {norm:,.0f} | {ann:,.0f}{' (projection)' if r.y == 2026 else ''} |")
     w("")
 
     def period(y0, y1):
