@@ -14,7 +14,7 @@ SLICE="${1:?slice number (1..N) or 'arxiv'}"
 N="${2:-6}"
 EMAIL="${3:?your contact e-mail (sent to the sites we download from, as the rules ask)}"
 INPUT="${INPUT:-data/candidates/candidates_2016_2026.parquet}"   # INPUT=data/candidates/candidates_mturk.parquet for the Mechanical Turk pass
-PREFIX=$(case "$INPUT" in *mturk*) echo "mturk_";; esac)
+PREFIX=""; [[ "$INPUT" == *mturk* ]] && PREFIX="mturk_"   # macOS bash 3.2: no case inside $( )
 TAG=${PREFIX}$([ "$SLICE" = "arxiv" ] && echo "arxiv" || echo "slice${SLICE}of${N}")
 
 cd "$(dirname "$0")/.."
