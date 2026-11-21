@@ -161,7 +161,7 @@ const T = {
     readOnly: "Read only", noStore: "The page cannot reach the storage. Open it in claude.ai while signed in.",
     noAccess: "Sign in to claude.ai and ask Léo-Paul for \"can interact\" access to save your labels.",
     saveErr: (c) => `Saving failed (${c}). Check your connection, then save this card again.`, readErr: (c) => `Could not read your labels (${c}).`,
-    trErr: "Translation is not available right now.", untitled: "(untitled)", cards: (n) => `${n} cards`,
+    trErr: "Translation is not available right now.", nowin: "Our extraction found no AWS passage in the text we read. Open the paper with the link above and search it for \"AWS\" and \"Amazon\". If the authors used AWS, AWS open data or AWS credits, choose U, D or C; otherwise choose M (reason X if AWS does not appear at all).", untitled: "(untitled)", cards: (n) => `${n} cards`,
     sec: { body: "Body text", acknowledgements: "Acknowledgements", references: "Reference list", references_uncertain: "Reference zone (caption?)", after_references: "After the reference list" },
     R: { P: "list of cloud providers", R: "reference, description of a service", S: "architecture example", K: "comparison or reference price", F: "future work, recommendation", E: "AWS as a company, market, Mechanical Turk", D: "dataset cited but not used", X: "false friend (weather, welding…)", N: "no AWS mention left", A: "affiliation, AWS employee", W: "used by a cited work" } },
   fr: { h1: "Gold set AWS", sub: "Lisez les passages, puis dites si les auteurs ont réellement utilisé AWS. Décidez à partir des phrases, jamais du titre. L'avis de l'IA et celui de votre binôme sont cachés.",
@@ -179,7 +179,7 @@ const T = {
     readOnly: "Lecture seule", noStore: "La page n'arrive pas à joindre l'espace de stockage. Ouvrez-la dans claude.ai en étant connecté.",
     noAccess: "Connectez-vous à claude.ai et demandez à Léo-Paul un accès « peut interagir » pour enregistrer vos étiquettes.",
     saveErr: (c) => `L'enregistrement a échoué (${c}). Vérifiez votre connexion puis réenregistrez cette fiche.`, readErr: (c) => `Lecture de vos étiquettes impossible (${c}).`,
-    trErr: "La traduction n'est pas disponible pour le moment.", untitled: "(sans titre)", cards: (n) => `${n} fiches`,
+    trErr: "La traduction n'est pas disponible pour le moment.", nowin: "Notre extraction n'a trouvé aucun passage AWS dans le texte lu. Ouvre l'article avec le lien ci-dessus et cherche « AWS » et « Amazon ». Si les auteurs ont utilisé AWS, des données ouvertes AWS ou des crédits AWS, choisis U, D ou C ; sinon choisis M (raison X si AWS n'apparaît pas du tout).", untitled: "(sans titre)", cards: (n) => `${n} fiches`,
     sec: { body: "Corps du texte", acknowledgements: "Remerciements", references: "Bibliographie", references_uncertain: "Zone bibliographie (légende ?)", after_references: "Après la bibliographie" },
     R: { P: "liste de fournisseurs", R: "référence, description d'un service", S: "exemple d'architecture", K: "comparaison ou prix de référence", F: "travaux futurs, recommandation", E: "AWS entreprise, marché, Mechanical Turk", D: "jeu de données cité mais pas utilisé", X: "faux ami (météo, soudage…)", N: "plus aucune mention d'AWS", A: "affiliation, employé AWS", W: "utilisé par un travail cité" } },
   it: { h1: "Gold set AWS", sub: "Leggete i passaggi, poi dite se gli autori hanno davvero usato AWS. Decidete in base alle frasi, mai al titolo. Le etichette dell'IA e del vostro compagno sono nascoste.",
@@ -197,7 +197,7 @@ const T = {
     readOnly: "Sola lettura", noStore: "La pagina non riesce a raggiungere l'archivio. Apritela in claude.ai dopo aver effettuato l'accesso.",
     noAccess: "Accedete a claude.ai e chiedete a Léo-Paul l'accesso \"può interagire\" per salvare le etichette.",
     saveErr: (c) => `Salvataggio non riuscito (${c}). Controllate la connessione e salvate di nuovo questa scheda.`, readErr: (c) => `Impossibile leggere le vostre etichette (${c}).`,
-    trErr: "La traduzione non è disponibile al momento.", untitled: "(senza titolo)", cards: (n) => `${n} schede`,
+    trErr: "La traduzione non è disponibile al momento.", nowin: "La nostra estrazione non ha trovato passaggi su AWS nel testo letto. Apri l'articolo con il link qui sopra e cerca \"AWS\" e \"Amazon\". Se gli autori hanno usato AWS, dati aperti AWS o crediti AWS, scegli U, D o C; altrimenti scegli M (motivo X se AWS non compare affatto).", untitled: "(senza titolo)", cards: (n) => `${n} schede`,
     sec: { body: "Testo", acknowledgements: "Ringraziamenti", references: "Bibliografia", references_uncertain: "Zona bibliografia (didascalia?)", after_references: "Dopo la bibliografia" },
     R: { P: "elenco di fornitori cloud", R: "riferimento, descrizione di un servizio", S: "esempio di architettura", K: "confronto o prezzo di riferimento", F: "lavori futuri, raccomandazione", E: "AWS come azienda, mercato, Mechanical Turk", D: "dataset citato ma non usato", X: "falso amico (meteo, saldatura…)", N: "nessuna menzione di AWS rimasta", A: "affiliazione, dipendente AWS", W: "usato da un lavoro citato" } },
   es: { h1: "Gold set AWS", sub: "Leed los pasajes y decid si los autores usaron realmente AWS. Decidid a partir de las frases, nunca del título. Las etiquetas de la IA y de vuestra pareja están ocultas.",
@@ -215,7 +215,7 @@ const T = {
     readOnly: "Solo lectura", noStore: "La página no consigue acceder al almacenamiento. Abridla en claude.ai con la sesión iniciada.",
     noAccess: "Iniciad sesión en claude.ai y pedid a Léo-Paul acceso \"puede interactuar\" para guardar vuestras etiquetas.",
     saveErr: (c) => `No se pudo guardar (${c}). Comprobad la conexión y guardad esta ficha de nuevo.`, readErr: (c) => `No se pudieron leer vuestras etiquetas (${c}).`,
-    trErr: "La traducción no está disponible ahora.", untitled: "(sin título)", cards: (n) => `${n} fichas`,
+    trErr: "La traducción no está disponible ahora.", nowin: "Nuestra extracción no encontró ningún pasaje sobre AWS en el texto leído. Abre el artículo con el enlace de arriba y busca \"AWS\" y \"Amazon\". Si los autores usaron AWS, datos abiertos de AWS o créditos de AWS, elige U, D o C; si no, elige M (motivo X si AWS no aparece).", untitled: "(sin título)", cards: (n) => `${n} fichas`,
     sec: { body: "Cuerpo del texto", acknowledgements: "Agradecimientos", references: "Bibliografía", references_uncertain: "Zona de bibliografía (¿leyenda?)", after_references: "Después de la bibliografía" },
     R: { P: "lista de proveedores cloud", R: "referencia, descripción de un servicio", S: "ejemplo de arquitectura", K: "comparación o precio de referencia", F: "trabajo futuro, recomendación", E: "AWS como empresa, mercado, Mechanical Turk", D: "dataset citado pero no usado", X: "falso amigo (meteorología, soldadura…)", N: "ya no queda mención de AWS", A: "afiliación, empleado de AWS", W: "usado por un trabajo citado" } },
 };
@@ -380,7 +380,7 @@ function render(scroll = true) {
   $("title").textContent = c.t || t().untitled;
   $("trBtn").hidden = !sample || lang === "en" || !!tr;
   $("trBtn").textContent = t().translate;
-  $("wins").innerHTML = c.w.map((w, k) =>
+  $("wins").innerHTML = !c.w.length ? `<div class="win"><p class="txt">${esc(t().nowin)}</p></div>` : c.w.map((w, k) =>
     `<div class="win" data-s="${esc(w.s)}"><span class="sec">${esc(t().sec[w.s] || w.s)}</span>` +
     `<p class="txt">${esc(w.x).replace(HL, "<mark>$1</mark>")}</p>` +
     (tr && tr[k] ? `<p class="tr" lang="${lang}">${esc(tr[k])}</p>` : "") + `</div>`).join("");
