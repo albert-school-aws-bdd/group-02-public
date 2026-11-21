@@ -1,7 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { z } from "zod";
-import { filterShape, getPaper, groupKeys, method, searchPapers, stats } from "@/lib/mcp-tools";
+import { OPP_SECTIONS, filterShape, getPaper, groupKeys, method, opportunities, searchPapers, stats } from "@/lib/mcp-tools";
 
 // Stateless, read-only MCP endpoint (Streamable HTTP, JSON responses). Always dynamic, never prerendered.
 export const dynamic = "force-dynamic";
@@ -87,6 +87,18 @@ function buildServer() {
       annotations: READ_ONLY,
     },
     async () => text(method()),
+  );
+
+  server.registerTool(
+    "opportunities",
+    {
+      title: "Opportunities for AWS",
+      description:
+        "Where research use of AWS is low, growing or close to converting: penetration per field and country (papers per 10,000 published works), institutions to target and rising ones, credits and what follows them, Amazon Research Award conversion, generative AI on AWS (models named), adoption delay of new services, other clouds named next to AWS, reused open datasets, and prospects (AWS as future work, comparisons, compute limits). Call without a section for the list and a summary.",
+      inputSchema: { section: z.enum(OPP_SECTIONS).optional().describe("One section; omit for the list of sections and a summary") },
+      annotations: READ_ONLY,
+    },
+    async (a) => text(opportunities(a.section)),
   );
 
   return server;

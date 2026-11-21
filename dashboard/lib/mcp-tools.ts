@@ -329,3 +329,19 @@ export function method() {
     full_inventory: `All ${T.candidates.toLocaleString("en-US")} candidates with 31 fields are in the GitHub repository (data/papers.parquet and data/csv/).`,
   };
 }
+
+/** Opportunities for AWS (code/opportunities.py): one section, or the list of sections. */
+export const OPP_SECTIONS = ["fields", "countries", "institutions", "credits", "research_award", "genai", "adoption", "competitors", "open_data", "prospects"] as const;
+export function opportunities(section?: (typeof OPP_SECTIONS)[number]) {
+  const o = readOr<Record<string, unknown> | null>("opportunities.json", null);
+  if (!o) return { error: "Opportunity analyses not available yet." };
+  const head = {
+    page_url: `${SITE_URL}/opportunities${section ? `#${section === "research_award" ? "award" : section === "open_data" ? "opendata" : section}` : ""}`,
+    generated: o.generated,
+    periods: o.periods,
+    how_to_read:
+      "Counts of confirmed papers. Field and country rates are confirmed AWS papers per 10,000 works published (OpenAlex totals, same document types), fields corrected for the share of open texts read; growth = recent rate / early rate. Credits follow-up matches author names (lower bound). Prospects are papers that mention AWS without using it; compute_limit and hpc signals come from keyword rules, not AI reading. 2026 is partial.",
+  };
+  if (!section) return { ...head, sections: OPP_SECTIONS, summary: { confirmed: o.confirmed, research_award: o.research_award, credits_followed_by_use: (o.credits as { followed_by_use: unknown }).followed_by_use } };
+  return { ...head, section, data: o[section] };
+}

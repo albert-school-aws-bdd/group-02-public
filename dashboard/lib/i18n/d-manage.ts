@@ -2,6 +2,8 @@
 type E = readonly [string, string, string];
 export const dictManage = {
   "Manage": ["Gestion", "Gestión", "Gestione"],
+  "Opportunities": ["Opportunités", "Oportunidades", "Opportunità"],
+  "Opportunities for AWS": ["Opportunités pour AWS", "Oportunidades para AWS", "Opportunità per AWS"],
   "Alerts for AWS teams, the weekly data refresh and the tools to plug this data into your own work.": ["Les alertes pour les équipes AWS, la mise à jour hebdomadaire des données et les outils pour brancher ces données sur votre propre travail.", "Las alertas para los equipos de AWS, la actualización semanal de los datos y las herramientas para conectar estos datos a tu propio trabajo.", "Gli avvisi per i team AWS, l’aggiornamento settimanale dei dati e gli strumenti per collegare questi dati al tuo lavoro."],
   "Theme alerts": ["Alertes par thème", "Alertas por tema", "Avvisi per tema"],
   "Once a week, receive the new papers confirmed on your themes, each with the sentence that proves the use of AWS.": ["Une fois par semaine, recevez les nouveaux articles confirmés sur vos thèmes, chacun avec la phrase qui prouve l’usage d’AWS.", "Una vez por semana, recibe los nuevos artículos confirmados sobre tus temas, cada uno con la frase que prueba el uso de AWS.", "Una volta alla settimana, ricevi i nuovi articoli confermati sui tuoi temi, ciascuno con la frase che prova l’uso di AWS."],

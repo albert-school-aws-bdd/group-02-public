@@ -135,3 +135,12 @@ export function getRefresh(): RefreshState {
     return { last_run: null };
   }
 }
+
+/** Opportunities for AWS (written by code/opportunities.py). */
+export function getOpportunities(): import("./opps").Opps | null {
+  try {
+    return readJson<import("./opps").Opps>("opportunities.json");
+  } catch {
+    return null;
+  }
+}

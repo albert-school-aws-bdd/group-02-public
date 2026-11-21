@@ -167,7 +167,7 @@ export default function McpPanel() {
           <li key={q}>{q}</li>
         ))}
       </ul>
-      <p className="exp-note">Four tools: <code>search_papers</code>, <code>get_paper</code>, <code>stats</code>, <code>method</code>.</p>
+      <p className="exp-note">Five tools: <code>search_papers</code>, <code>get_paper</code>, <code>stats</code>, <code>method</code>, <code>opportunities</code>.</p>
     </div>
   );
 }

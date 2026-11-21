@@ -79,6 +79,7 @@ const TITLES: Record<string, import("@/lib/i18n").Key> = {
   "/check": "Check a paper",
   "/compare": "Compare",
   "/manage": "Manage",
+  "/opportunities": "Opportunities for AWS",
 };
 
 const CATS: Cat[] = ["", "U", "D", "C", "D!", "C!"];
@@ -176,7 +177,7 @@ function Inner({ funnel, meta, gold, releases, children }: { funnel: Funnel[]; m
   const isMethod = pathname === "/method";
   const isPaperPage = /^\/papers\/[^/]+/.test(pathname);
   const isReleases = pathname === "/releases";
-  const isTool = pathname === "/check" || pathname === "/compare" || pathname === "/manage";
+  const isTool = pathname === "/check" || pathname === "/compare" || pathname === "/manage" || pathname === "/opportunities";
 
   const [papers, setPapers] = useState<Paper[] | null>(() => cachedPapers());
   const [failed, setFailed] = useState(false);

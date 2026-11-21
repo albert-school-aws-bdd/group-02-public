@@ -63,6 +63,7 @@ export default function Nav({
           <Link className="nav-link" href="/check">{t("Check")}</Link>
           <Link className="nav-link" href="/compare">{t("Compare")}</Link>
           <Link className="nav-link" href={methodHref}>{t("Method")}</Link>
+          <Link className="nav-link" href="/opportunities">{t("Opportunities")}</Link>
           <Link className="nav-link" href="/manage">{t("Manage")}</Link>
           <button type="button" className="nav-link" onClick={onExport} aria-haspopup="dialog">{t("Data")}</button>
           <button type="button" className="nav-link" onClick={onMcp} aria-haspopup="dialog">{t("MCP")}</button>
@@ -109,6 +110,7 @@ export default function Nav({
         <Link className="sheet-link" href="/check" onClick={() => setMenu(false)}>{t("Check a paper")}</Link>
         <Link className="sheet-link" href="/compare" onClick={() => setMenu(false)}>{t("Compare")}</Link>
         <Link className="sheet-link" href={methodHref} onClick={() => setMenu(false)}>{t("Method")}</Link>
+        <Link className="sheet-link" href="/opportunities" onClick={() => setMenu(false)}>{t("Opportunities for AWS")}</Link>
         <Link className="sheet-link" href="/manage" onClick={() => setMenu(false)}>{t("Manage")}</Link>
         <button type="button" className="sheet-link" onClick={go(onExport)}>{t("Data")}</button>
         <button type="button" className="sheet-link" onClick={go(onMcp)}>{t("MCP")}</button>

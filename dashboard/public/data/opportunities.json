@@ -1,0 +1,3140 @@
+{
+ "generated": "2026-11-21",
+ "periods": {
+  "early": [
+   2016,
+   2019
+  ],
+  "recent": [
+   2022,
+   2025
+  ]
+ },
+ "openalex_totals_date": "2026-11-21",
+ "confirmed": 17201,
+ "fields": {
+  "overall_rate": 4.15,
+  "rows": [
+   {
+    "field": "Computer Science",
+    "early_confirmed": 1771,
+    "early_works": 1361795,
+    "early_coverage": 0.615,
+    "early_rate": 21.14,
+    "recent_confirmed": 5171,
+    "recent_works": 2016707,
+    "recent_coverage": 0.741,
+    "recent_rate": 34.63,
+    "growth": 1.64,
+    "headroom_per_year": 0
+   },
+   {
+    "field": "Health Professions",
+    "early_confirmed": 38,
+    "early_works": 315991,
+    "early_coverage": 0.636,
+    "early_rate": 1.89,
+    "recent_confirmed": 207,
+    "recent_works": 381144,
+    "recent_coverage": 0.787,
+    "recent_rate": 6.9,
+    "growth": 3.65,
+    "headroom_per_year": 0
+   },
+   {
+    "field": "Decision Sciences",
+    "early_confirmed": 70,
+    "early_works": 236403,
+    "early_coverage": 0.751,
+    "early_rate": 3.94,
+    "recent_confirmed": 149,
+    "recent_works": 307144,
+    "recent_coverage": 0.782,
+    "recent_rate": 6.2,
+    "growth": 1.57,
+    "headroom_per_year": 0
+   },
+   {
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "early_confirmed": 206,
+    "early_works": 801940,
+    "early_coverage": 0.819,
+    "early_rate": 3.14,
+    "recent_confirmed": 387,
+    "recent_works": 807310,
+    "recent_coverage": 0.914,
+    "recent_rate": 5.25,
+    "growth": 1.67,
+    "headroom_per_year": 0
+   },
+   {
+    "field": "Earth and Planetary Sciences",
+    "early_confirmed": 16,
+    "early_works": 464923,
+    "early_coverage": 0.49,
+    "early_rate": 0.7,
+    "recent_confirmed": 80,
+    "recent_works": 416501,
+    "recent_coverage": 0.604,
+    "recent_rate": 3.18,
+    "growth": 4.54,
+    "headroom_per_year": 10
+   },
+   {
+    "field": "Physics and Astronomy",
+    "early_confirmed": 45,
+    "early_works": 703042,
+    "early_coverage": 0.642,
+    "early_rate": 1.0,
+    "recent_confirmed": 167,
+    "recent_works": 708717,
+    "recent_coverage": 0.845,
+    "recent_rate": 2.79,
+    "growth": 2.79,
+    "headroom_per_year": 24
+   },
+   {
+    "field": "Environmental Science",
+    "early_confirmed": 50,
+    "early_works": 932084,
+    "early_coverage": 0.548,
+    "early_rate": 0.98,
+    "recent_confirmed": 200,
+    "recent_works": 1123343,
+    "recent_coverage": 0.644,
+    "recent_rate": 2.76,
+    "growth": 2.82,
+    "headroom_per_year": 39
+   },
+   {
+    "field": "Engineering",
+    "early_confirmed": 138,
+    "early_works": 2859651,
+    "early_coverage": 0.513,
+    "early_rate": 0.94,
+    "recent_confirmed": 575,
+    "recent_works": 3343332,
+    "recent_coverage": 0.694,
+    "recent_rate": 2.48,
+    "growth": 2.64,
+    "headroom_per_year": 139
+   },
+   {
+    "field": "Neuroscience",
+    "early_confirmed": 30,
+    "early_works": 290007,
+    "early_coverage": 0.774,
+    "early_rate": 1.34,
+    "recent_confirmed": 66,
+    "recent_works": 308791,
+    "recent_coverage": 0.873,
+    "recent_rate": 2.45,
+    "growth": 1.83,
+    "headroom_per_year": 13
+   },
+   {
+    "field": "Psychology",
+    "early_confirmed": 23,
+    "early_works": 694918,
+    "early_coverage": 0.65,
+    "early_rate": 0.51,
+    "recent_confirmed": 147,
+    "recent_works": 853469,
+    "recent_coverage": 0.755,
+    "recent_rate": 2.28,
+    "growth": 4.47,
+    "headroom_per_year": 39
+   },
+   {
+    "field": "Mathematics",
+    "early_confirmed": 33,
+    "early_works": 374000,
+    "early_coverage": 0.805,
+    "early_rate": 1.1,
+    "recent_confirmed": 74,
+    "recent_works": 437473,
+    "recent_coverage": 0.854,
+    "recent_rate": 1.98,
+    "growth": 1.8,
+    "headroom_per_year": 23
+   },
+   {
+    "field": "Business, Management and Accounting",
+    "early_confirmed": 23,
+    "early_works": 1073047,
+    "early_coverage": 0.557,
+    "early_rate": 0.38,
+    "recent_confirmed": 170,
+    "recent_works": 1438783,
+    "recent_coverage": 0.772,
+    "recent_rate": 1.53,
+    "growth": 4.03,
+    "headroom_per_year": 94
+   },
+   {
+    "field": "Agricultural and Biological Sciences",
+    "early_confirmed": 27,
+    "early_works": 1271451,
+    "early_coverage": 0.44,
+    "early_rate": 0.48,
+    "recent_confirmed": 138,
+    "recent_works": 1441294,
+    "recent_coverage": 0.649,
+    "recent_rate": 1.47,
+    "growth": 3.06,
+    "headroom_per_year": 96
+   },
+   {
+    "field": "Medicine",
+    "early_confirmed": 79,
+    "early_works": 4242479,
+    "early_coverage": 0.625,
+    "early_rate": 0.3,
+    "recent_confirmed": 558,
+    "recent_works": 4917263,
+    "recent_coverage": 0.805,
+    "recent_rate": 1.41,
+    "growth": 4.7,
+    "headroom_per_year": 336
+   },
+   {
+    "field": "Social Sciences",
+    "early_confirmed": 84,
+    "early_works": 4182100,
+    "early_coverage": 0.564,
+    "early_rate": 0.36,
+    "recent_confirmed": 363,
+    "recent_works": 4615305,
+    "recent_coverage": 0.736,
+    "recent_rate": 1.07,
+    "growth": 2.97,
+    "headroom_per_year": 355
+   },
+   {
+    "field": "Immunology and Microbiology",
+    "early_confirmed": 9,
+    "early_works": 234478,
+    "early_coverage": 0.778,
+    "early_rate": 0.49,
+    "recent_confirmed": 24,
+    "recent_works": 247250,
+    "recent_coverage": 0.947,
+    "recent_rate": 1.02,
+    "growth": 2.08,
+    "headroom_per_year": 19
+   },
+   {
+    "field": "Energy",
+    "early_confirmed": 2,
+    "early_works": 327094,
+    "early_coverage": 0.429,
+    "early_rate": 0.14,
+    "recent_confirmed": 26,
+    "recent_works": 434468,
+    "recent_coverage": 0.65,
+    "recent_rate": 0.92,
+    "growth": 6.57,
+    "headroom_per_year": 35
+   },
+   {
+    "field": "Economics, Econometrics and Finance",
+    "early_confirmed": 10,
+    "early_works": 679212,
+    "early_coverage": 0.59,
+    "early_rate": 0.25,
+    "recent_confirmed": 30,
+    "recent_works": 695339,
+    "recent_coverage": 0.785,
+    "recent_rate": 0.55,
+    "growth": 2.2,
+    "headroom_per_year": 62
+   },
+   {
+    "field": "Chemistry",
+    "early_confirmed": 7,
+    "early_works": 457891,
+    "early_coverage": 0.458,
+    "early_rate": 0.33,
+    "recent_confirmed": 15,
+    "recent_works": 422120,
+    "recent_coverage": 0.767,
+    "recent_rate": 0.46,
+    "growth": 1.39,
+    "headroom_per_year": 38
+   },
+   {
+    "field": "Arts and Humanities",
+    "early_confirmed": 8,
+    "early_works": 1980410,
+    "early_coverage": 0.54,
+    "early_rate": 0.07,
+    "recent_confirmed": 50,
+    "recent_works": 1784458,
+    "recent_coverage": 0.718,
+    "recent_rate": 0.39,
+    "growth": 5.57,
+    "headroom_per_year": 167
+   },
+   {
+    "field": "Materials Science",
+    "early_confirmed": 6,
+    "early_works": 801255,
+    "early_coverage": 0.533,
+    "early_rate": 0.14,
+    "recent_confirmed": 20,
+    "recent_works": 870369,
+    "recent_coverage": 0.671,
+    "recent_rate": 0.34,
+    "growth": 2.43,
+    "headroom_per_year": 82
+   },
+   {
+    "field": "Dentistry",
+    "early_confirmed": 1,
+    "early_works": 174480,
+    "early_coverage": 0.75,
+    "early_rate": 0.08,
+    "recent_confirmed": 3,
+    "recent_works": 210774,
+    "recent_coverage": 0.619,
+    "recent_rate": 0.23,
+    "growth": 2.88,
+    "headroom_per_year": 20
+   }
+  ]
+ },
+ "countries": {
+  "rows": [
+   {
+    "country": "China",
+    "code": "CN",
+    "early_confirmed": 74,
+    "early_works": 2118651,
+    "early_rate": 0.35,
+    "recent_confirmed": 222,
+    "recent_works": 4328133,
+    "recent_rate": 0.51,
+    "growth": 1.46
+   },
+   {
+    "country": "United States",
+    "code": "US",
+    "early_confirmed": 1169,
+    "early_works": 2736045,
+    "early_rate": 4.27,
+    "recent_confirmed": 2782,
+    "recent_works": 2981968,
+    "recent_rate": 9.33,
+    "growth": 2.19
+   },
+   {
+    "country": "Indonesia",
+    "code": "ID",
+    "early_confirmed": 12,
+    "early_works": 624254,
+    "early_rate": 0.19,
+    "recent_confirmed": 140,
+    "recent_works": 2267113,
+    "recent_rate": 0.62,
+    "growth": 3.26
+   },
+   {
+    "country": "India",
+    "code": "IN",
+    "early_confirmed": 76,
+    "early_works": 732857,
+    "early_rate": 1.04,
+    "recent_confirmed": 571,
+    "recent_works": 1458239,
+    "recent_rate": 3.92,
+    "growth": 3.77
+   },
+   {
+    "country": "United Kingdom",
+    "code": "GB",
+    "early_confirmed": 207,
+    "early_works": 814657,
+    "early_rate": 2.54,
+    "recent_confirmed": 441,
+    "recent_works": 940794,
+    "recent_rate": 4.69,
+    "growth": 1.85
+   },
+   {
+    "country": "Brazil",
+    "code": "BR",
+    "early_confirmed": 58,
+    "early_works": 727057,
+    "early_rate": 0.8,
+    "recent_confirmed": 240,
+    "recent_works": 881306,
+    "recent_rate": 2.72,
+    "growth": 3.4
+   },
+   {
+    "country": "Germany",
+    "code": "DE",
+    "early_confirmed": 88,
+    "early_works": 716158,
+    "early_rate": 1.23,
+    "recent_confirmed": 285,
+    "recent_works": 803923,
+    "recent_rate": 3.55,
+    "growth": 2.89
+   },
+   {
+    "country": "Russian Federation",
+    "code": "RU",
+    "early_confirmed": 11,
+    "early_works": 568070,
+    "early_rate": 0.19,
+    "recent_confirmed": 20,
+    "recent_works": 713631,
+    "recent_rate": 0.28,
+    "growth": 1.47
+   },
+   {
+    "country": "France",
+    "code": "FR",
+    "early_confirmed": 50,
+    "early_works": 729614,
+    "early_rate": 0.69,
+    "recent_confirmed": 100,
+    "recent_works": 708046,
+    "recent_rate": 1.41,
+    "growth": 2.04
+   },
+   {
+    "country": "Japan",
+    "code": "JP",
+    "early_confirmed": 56,
+    "early_works": 674858,
+    "early_rate": 0.83,
+    "recent_confirmed": 143,
+    "recent_works": 669588,
+    "recent_rate": 2.14,
+    "growth": 2.58
+   },
+   {
+    "country": "Italy",
+    "code": "IT",
+    "early_confirmed": 65,
+    "early_works": 451526,
+    "early_rate": 1.44,
+    "recent_confirmed": 159,
+    "recent_works": 584098,
+    "recent_rate": 2.72,
+    "growth": 1.89
+   },
+   {
+    "country": "Türkiye",
+    "code": "TR",
+    "early_confirmed": 5,
+    "early_works": 280103,
+    "early_rate": 0.18,
+    "recent_confirmed": 52,
+    "recent_works": 535219,
+    "recent_rate": 0.97,
+    "growth": 5.39
+   },
+   {
+    "country": "Spain",
+    "code": "ES",
+    "early_confirmed": 60,
+    "early_works": 441658,
+    "early_rate": 1.36,
+    "recent_confirmed": 174,
+    "recent_works": 534808,
+    "recent_rate": 3.25,
+    "growth": 2.39
+   },
+   {
+    "country": "Canada",
+    "code": "CA",
+    "early_confirmed": 76,
+    "early_works": 439148,
+    "early_rate": 1.73,
+    "recent_confirmed": 205,
+    "recent_works": 506539,
+    "recent_rate": 4.05,
+    "growth": 2.34
+   },
+   {
+    "country": "Australia",
+    "code": "AU",
+    "early_confirmed": 79,
+    "early_works": 395936,
+    "early_rate": 2.0,
+    "recent_confirmed": 230,
+    "recent_works": 446691,
+    "recent_rate": 5.15,
+    "growth": 2.58
+   },
+   {
+    "country": "South Korea",
+    "code": "KR",
+    "early_confirmed": 32,
+    "early_works": 364867,
+    "early_rate": 0.88,
+    "recent_confirmed": 106,
+    "recent_works": 431258,
+    "recent_rate": 2.46,
+    "growth": 2.8
+   },
+   {
+    "country": "Ukraine",
+    "code": "UA",
+    "early_confirmed": 13,
+    "early_works": 186294,
+    "early_rate": 0.7,
+    "recent_confirmed": 182,
+    "recent_works": 354547,
+    "recent_rate": 5.13,
+    "growth": 7.33
+   },
+   {
+    "country": "Iran",
+    "code": "IR",
+    "early_confirmed": 2,
+    "early_works": 430548,
+    "early_rate": 0.05,
+    "recent_confirmed": 9,
+    "recent_works": 311842,
+    "recent_rate": 0.29,
+    "growth": 5.8
+   },
+   {
+    "country": "Poland",
+    "code": "PL",
+    "early_confirmed": 12,
+    "early_works": 316874,
+    "early_rate": 0.38,
+    "recent_confirmed": 44,
+    "recent_works": 299784,
+    "recent_rate": 1.47,
+    "growth": 3.87
+   },
+   {
+    "country": "Saudi Arabia",
+    "code": "SA",
+    "early_confirmed": 13,
+    "early_works": 108811,
+    "early_rate": 1.19,
+    "recent_confirmed": 52,
+    "recent_works": 294851,
+    "recent_rate": 1.76,
+    "growth": 1.48
+   },
+   {
+    "country": "Netherlands",
+    "code": "NL",
+    "early_confirmed": 30,
+    "early_works": 244196,
+    "early_rate": 1.23,
+    "recent_confirmed": 94,
+    "recent_works": 283949,
+    "recent_rate": 3.31,
+    "growth": 2.69
+   },
+   {
+    "country": "Egypt",
+    "code": "EG",
+    "early_confirmed": 10,
+    "early_works": 144847,
+    "early_rate": 0.69,
+    "recent_confirmed": 21,
+    "recent_works": 281379,
+    "recent_rate": 0.75,
+    "growth": 1.09
+   },
+   {
+    "country": "Pakistan",
+    "code": "PK",
+    "early_confirmed": 13,
+    "early_works": 93280,
+    "early_rate": 1.39,
+    "recent_confirmed": 39,
+    "recent_works": 259107,
+    "recent_rate": 1.51,
+    "growth": 1.09
+   },
+   {
+    "country": "Malaysia",
+    "code": "MY",
+    "early_confirmed": 4,
+    "early_works": 145413,
+    "early_rate": 0.28,
+    "recent_confirmed": 40,
+    "recent_works": 254981,
+    "recent_rate": 1.57,
+    "growth": 5.61
+   },
+   {
+    "country": "Switzerland",
+    "code": "CH",
+    "early_confirmed": 60,
+    "early_works": 192992,
+    "early_rate": 3.11,
+    "recent_confirmed": 106,
+    "recent_works": 230264,
+    "recent_rate": 4.6,
+    "growth": 1.48
+   },
+   {
+    "country": "Thailand",
+    "code": "TH",
+    "early_confirmed": 6,
+    "early_works": 109062,
+    "early_rate": 0.55,
+    "recent_confirmed": 17,
+    "recent_works": 218371,
+    "recent_rate": 0.78,
+    "growth": 1.42
+   },
+   {
+    "country": "Mexico",
+    "code": "MX",
+    "early_confirmed": 7,
+    "early_works": 155161,
+    "early_rate": 0.45,
+    "recent_confirmed": 29,
+    "recent_works": 206962,
+    "recent_rate": 1.4,
+    "growth": 3.11
+   },
+   {
+    "country": "Nigeria",
+    "code": "NG",
+    "early_confirmed": 2,
+    "early_works": 86899,
+    "early_rate": 0.23,
+    "recent_confirmed": 34,
+    "recent_works": 200256,
+    "recent_rate": 1.7,
+    "growth": 7.39
+   },
+   {
+    "country": "Sweden",
+    "code": "SE",
+    "early_confirmed": 26,
+    "early_works": 169049,
+    "early_rate": 1.54,
+    "recent_confirmed": 40,
+    "recent_works": 194072,
+    "recent_rate": 2.06,
+    "growth": 1.34
+   },
+   {
+    "country": "Iraq",
+    "code": "IQ",
+    "early_confirmed": 1,
+    "early_works": 47609,
+    "early_rate": 0.21,
+    "recent_confirmed": 28,
+    "recent_works": 183671,
+    "recent_rate": 1.52,
+    "growth": 7.24
+   },
+   {
+    "country": "Taiwan",
+    "code": "TW",
+    "early_confirmed": 8,
+    "early_works": 149196,
+    "early_rate": 0.54,
+    "recent_confirmed": 35,
+    "recent_works": 183531,
+    "recent_rate": 1.91,
+    "growth": 3.54
+   },
+   {
+    "country": "Belgium",
+    "code": "BE",
+    "early_confirmed": 19,
+    "early_works": 158874,
+    "early_rate": 1.2,
+    "recent_confirmed": 35,
+    "recent_works": 169921,
+    "recent_rate": 2.06,
+    "growth": 1.72
+   },
+   {
+    "country": "Hong Kong",
+    "code": "HK",
+    "early_confirmed": 6,
+    "early_works": 88878,
+    "early_rate": 0.68,
+    "recent_confirmed": 32,
+    "recent_works": 163021,
+    "recent_rate": 1.96,
+    "growth": 2.88
+   },
+   {
+    "country": "Uzbekistan",
+    "code": "UZ",
+    "early_confirmed": 0,
+    "early_works": 6910,
+    "early_rate": 0.0,
+    "recent_confirmed": 2,
+    "recent_works": 160181,
+    "recent_rate": 0.12,
+    "growth": null
+   },
+   {
+    "country": "Portugal",
+    "code": "PT",
+    "early_confirmed": 17,
+    "early_works": 127162,
+    "early_rate": 1.34,
+    "recent_confirmed": 21,
+    "recent_works": 159709,
+    "recent_rate": 1.31,
+    "growth": 0.98
+   },
+   {
+    "country": "Denmark",
+    "code": "DK",
+    "early_confirmed": 17,
+    "early_works": 146176,
+    "early_rate": 1.16,
+    "recent_confirmed": 50,
+    "recent_works": 150824,
+    "recent_rate": 3.32,
+    "growth": 2.86
+   },
+   {
+    "country": "South Africa",
+    "code": "ZA",
+    "early_confirmed": 6,
+    "early_works": 105589,
+    "early_rate": 0.57,
+    "recent_confirmed": 20,
+    "recent_works": 146976,
+    "recent_rate": 1.36,
+    "growth": 2.39
+   },
+   {
+    "country": "Vietnam",
+    "code": "VN",
+    "early_confirmed": 3,
+    "early_works": 42133,
+    "early_rate": 0.71,
+    "recent_confirmed": 9,
+    "recent_works": 133038,
+    "recent_rate": 0.68,
+    "growth": 0.96
+   },
+   {
+    "country": "Austria",
+    "code": "AT",
+    "early_confirmed": 19,
+    "early_works": 106316,
+    "early_rate": 1.79,
+    "recent_confirmed": 77,
+    "recent_works": 132339,
+    "recent_rate": 5.82,
+    "growth": 3.25
+   },
+   {
+    "country": "Norway",
+    "code": "NO",
+    "early_confirmed": 6,
+    "early_works": 93755,
+    "early_rate": 0.64,
+    "recent_confirmed": 20,
+    "recent_works": 119651,
+    "recent_rate": 1.67,
+    "growth": 2.61
+   },
+   {
+    "country": "Singapore",
+    "code": "SG",
+    "early_confirmed": 16,
+    "early_works": 87677,
+    "early_rate": 1.82,
+    "recent_confirmed": 76,
+    "recent_works": 117562,
+    "recent_rate": 6.46,
+    "growth": 3.55
+   },
+   {
+    "country": "Colombia",
+    "code": "CO",
+    "early_confirmed": 9,
+    "early_works": 97962,
+    "early_rate": 0.92,
+    "recent_confirmed": 35,
+    "recent_works": 114020,
+    "recent_rate": 3.07,
+    "growth": 3.34
+   },
+   {
+    "country": "Argentina",
+    "code": "AR",
+    "early_confirmed": 9,
+    "early_works": 92062,
+    "early_rate": 0.98,
+    "recent_confirmed": 20,
+    "recent_works": 108268,
+    "recent_rate": 1.85,
+    "growth": 1.89
+   },
+   {
+    "country": "Czechia",
+    "code": "CZ",
+    "early_confirmed": 2,
+    "early_works": 95676,
+    "early_rate": 0.21,
+    "recent_confirmed": 7,
+    "recent_works": 107150,
+    "recent_rate": 0.65,
+    "growth": 3.1
+   },
+   {
+    "country": "Greece",
+    "code": "GR",
+    "early_confirmed": 7,
+    "early_works": 78539,
+    "early_rate": 0.89,
+    "recent_confirmed": 42,
+    "recent_works": 106405,
+    "recent_rate": 3.95,
+    "growth": 4.44
+   }
+  ],
+  "note": "papers with a first or last author in the country, per 10,000 works with at least one author there"
+ },
+ "institutions": {
+  "top": [
+   {
+    "name": "Amazon (United States)",
+    "papers": 277,
+    "country": "United States",
+    "type": "Company"
+   },
+   {
+    "name": "Stanford University",
+    "papers": 199,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "University of California, Berkeley",
+    "papers": 143,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "Harvard University",
+    "papers": 129,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "Carnegie Mellon University",
+    "papers": 126,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "University of Washington",
+    "papers": 125,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "University of California San Diego",
+    "papers": 105,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "University of Southern California",
+    "papers": 90,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "University of Illinois Urbana-Champaign",
+    "papers": 84,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "University of California, Los Angeles",
+    "papers": 81,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "Georgia Institute of Technology",
+    "papers": 78,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "Massachusetts Institute of Technology",
+    "papers": 76,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "Johns Hopkins University",
+    "papers": 75,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "The University of Texas at Austin",
+    "papers": 73,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "University of Wisconsin–Madison",
+    "papers": 67,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "University College London",
+    "papers": 67,
+    "country": "United Kingdom",
+    "type": "University / education"
+   },
+   {
+    "name": "Cornell University",
+    "papers": 65,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "University of Oxford",
+    "papers": 65,
+    "country": "United Kingdom",
+    "type": "University / education"
+   },
+   {
+    "name": "University of Pennsylvania",
+    "papers": 65,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "ETH Zurich",
+    "papers": 64,
+    "country": "Switzerland",
+    "type": "University / education"
+   },
+   {
+    "name": "Columbia University",
+    "papers": 62,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "California Institute of Technology",
+    "papers": 61,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "Emory University",
+    "papers": 57,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "University of Michigan",
+    "papers": 57,
+    "country": "United States",
+    "type": "University / education"
+   },
+   {
+    "name": "Imperial College London",
+    "papers": 56,
+    "country": "United Kingdom",
+    "type": "University / education"
+   }
+  ],
+  "rising": [
+   {
+    "name": "Lviv Polytechnic National University",
+    "before": 3,
+    "after": 24,
+    "gain": 21
+   },
+   {
+    "name": "RMIT University",
+    "before": 4,
+    "after": 20,
+    "gain": 16
+   },
+   {
+    "name": "Arizona State University",
+    "before": 5,
+    "after": 20,
+    "gain": 15
+   },
+   {
+    "name": "Koneru Lakshmaiah Education Foundation",
+    "before": 0,
+    "after": 13,
+    "gain": 13
+   },
+   {
+    "name": "National Technical University of Athens",
+    "before": 0,
+    "after": 13,
+    "gain": 13
+   },
+   {
+    "name": "Northeastern University",
+    "before": 8,
+    "after": 20,
+    "gain": 12
+   },
+   {
+    "name": "University of Cambridge",
+    "before": 5,
+    "after": 17,
+    "gain": 12
+   },
+   {
+    "name": "University of Washington",
+    "before": 18,
+    "after": 29,
+    "gain": 11
+   },
+   {
+    "name": "The University of Sydney",
+    "before": 10,
+    "after": 20,
+    "gain": 10
+   },
+   {
+    "name": "Commonwealth Scientific and Industrial Research Organisation",
+    "before": 2,
+    "after": 12,
+    "gain": 10
+   },
+   {
+    "name": "State University of Information and Communication Technologies",
+    "before": 1,
+    "after": 11,
+    "gain": 10
+   },
+   {
+    "name": "Harvard University",
+    "before": 23,
+    "after": 32,
+    "gain": 9
+   },
+   {
+    "name": "National Institutes of Health",
+    "before": 4,
+    "after": 13,
+    "gain": 9
+   },
+   {
+    "name": "Peruvian University of Applied Sciences",
+    "before": 2,
+    "after": 11,
+    "gain": 9
+   },
+   {
+    "name": "University of California, Santa Cruz",
+    "before": 8,
+    "after": 16,
+    "gain": 8
+   },
+   {
+    "name": "Centre National de la Recherche Scientifique",
+    "before": 6,
+    "after": 14,
+    "gain": 8
+   },
+   {
+    "name": "University of North Carolina at Chapel Hill",
+    "before": 5,
+    "after": 13,
+    "gain": 8
+   },
+   {
+    "name": "Queen Mary University of London",
+    "before": 2,
+    "after": 10,
+    "gain": 8
+   },
+   {
+    "name": "University of Arizona",
+    "before": 1,
+    "after": 9,
+    "gain": 8
+   },
+   {
+    "name": "Michigan State University",
+    "before": 0,
+    "after": 8,
+    "gain": 8
+   }
+  ],
+  "n_institutions": 3375,
+  "newcomers_2025_2026": 800,
+  "companies": [
+   {
+    "name": "IBM (United States)",
+    "papers": 16
+   },
+   {
+    "name": "Microsoft (United States)",
+    "papers": 15
+   },
+   {
+    "name": "JPMorgan Chase & Co (United States)",
+    "papers": 15
+   },
+   {
+    "name": "Google (United States)",
+    "papers": 13
+   },
+   {
+    "name": "Intel (United States)",
+    "papers": 11
+   },
+   {
+    "name": "BMW (Germany)",
+    "papers": 11
+   },
+   {
+    "name": "Adobe Systems (United States)",
+    "papers": 10
+   },
+   {
+    "name": "Vanguard (United States)",
+    "papers": 9
+   },
+   {
+    "name": "Deloitte (United States)",
+    "papers": 8
+   },
+   {
+    "name": "Bristol-Myers Squibb (United States)",
+    "papers": 8
+   },
+   {
+    "name": "Salesforce (United States)",
+    "papers": 7
+   },
+   {
+    "name": "Apple (United States)",
+    "papers": 7
+   }
+  ],
+  "by_type": {
+   "University / education": 10314,
+   "Unknown": 4305,
+   "Company": 896,
+   "Research facility / institute": 688,
+   "Government": 351,
+   "Non-profit": 274,
+   "Hospital / healthcare": 265,
+   "Other": 108
+  },
+  "amazon_authored": 288,
+  "share_top25": 13.6
+ },
+ "credits": {
+  "papers": 1677,
+  "by_year": [
+   {
+    "y": 2016,
+    "credits": 56,
+    "confirmed": 483
+   },
+   {
+    "y": 2017,
+    "credits": 89,
+    "confirmed": 561
+   },
+   {
+    "y": 2018,
+    "credits": 116,
+    "confirmed": 745
+   },
+   {
+    "y": 2019,
+    "credits": 141,
+    "confirmed": 901
+   },
+   {
+    "y": 2020,
+    "credits": 181,
+    "confirmed": 1297
+   },
+   {
+    "y": 2021,
+    "credits": 197,
+    "confirmed": 1541
+   },
+   {
+    "y": 2022,
+    "credits": 151,
+    "confirmed": 1650
+   },
+   {
+    "y": 2023,
+    "credits": 140,
+    "confirmed": 1820
+   },
+   {
+    "y": 2024,
+    "credits": 183,
+    "confirmed": 2241
+   },
+   {
+    "y": 2025,
+    "credits": 181,
+    "confirmed": 2959
+   },
+   {
+    "y": 2026,
+    "credits": 242,
+    "confirmed": 3003
+   }
+  ],
+  "also_use_same_paper": 50.4,
+  "followed_by_use": {
+   "eligible": 1254,
+   "followed": 419,
+   "share": 33.4,
+   "median_lag_years": 1
+  },
+  "by_field": [
+   {
+    "field": "Physics and Astronomy",
+    "confirmed": 313,
+    "credits": 155,
+    "share": 49.5
+   },
+   {
+    "field": "Mathematics",
+    "confirmed": 177,
+    "credits": 36,
+    "share": 20.3
+   },
+   {
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "confirmed": 836,
+    "credits": 153,
+    "share": 18.3
+   },
+   {
+    "field": "Medicine",
+    "confirmed": 952,
+    "credits": 159,
+    "share": 16.7
+   },
+   {
+    "field": "Decision Sciences",
+    "confirmed": 322,
+    "credits": 36,
+    "share": 11.2
+   },
+   {
+    "field": "Earth and Planetary Sciences",
+    "confirmed": 177,
+    "credits": 15,
+    "share": 8.5
+   },
+   {
+    "field": "Computer Science",
+    "confirmed": 10615,
+    "credits": 884,
+    "share": 8.3
+   },
+   {
+    "field": "Environmental Science",
+    "confirmed": 412,
+    "credits": 33,
+    "share": 8.0
+   },
+   {
+    "field": "Social Sciences",
+    "confirmed": 693,
+    "credits": 48,
+    "share": 6.9
+   },
+   {
+    "field": "Psychology",
+    "confirmed": 243,
+    "credits": 13,
+    "share": 5.3
+   },
+   {
+    "field": "Engineering",
+    "confirmed": 1036,
+    "credits": 44,
+    "share": 4.2
+   },
+   {
+    "field": "Agricultural and Biological Sciences",
+    "confirmed": 244,
+    "credits": 6,
+    "share": 2.5
+   },
+   {
+    "field": "Health Professions",
+    "confirmed": 342,
+    "credits": 6,
+    "share": 1.8
+   },
+   {
+    "field": "Business, Management and Accounting",
+    "confirmed": 283,
+    "credits": 4,
+    "share": 1.4
+   }
+  ],
+  "by_country": [
+   {
+    "country": "United States",
+    "credits": 854,
+    "confirmed": 5397,
+    "share": 15.8
+   },
+   {
+    "country": "United Kingdom",
+    "credits": 109,
+    "confirmed": 766,
+    "share": 14.2
+   },
+   {
+    "country": "Brazil",
+    "credits": 66,
+    "confirmed": 424,
+    "share": 15.6
+   },
+   {
+    "country": "Australia",
+    "credits": 58,
+    "confirmed": 371,
+    "share": 15.6
+   },
+   {
+    "country": "Germany",
+    "credits": 57,
+    "confirmed": 438,
+    "share": 13.0
+   },
+   {
+    "country": "Canada",
+    "credits": 39,
+    "confirmed": 330,
+    "share": 11.8
+   },
+   {
+    "country": "Switzerland",
+    "credits": 30,
+    "confirmed": 188,
+    "share": 16.0
+   },
+   {
+    "country": "France",
+    "credits": 26,
+    "confirmed": 153,
+    "share": 17.0
+   },
+   {
+    "country": "India",
+    "credits": 26,
+    "confirmed": 843,
+    "share": 3.1
+   },
+   {
+    "country": "Italy",
+    "credits": 23,
+    "confirmed": 255,
+    "share": 9.0
+   },
+   {
+    "country": "Spain",
+    "credits": 22,
+    "confirmed": 272,
+    "share": 8.1
+   },
+   {
+    "country": "China",
+    "credits": 21,
+    "confirmed": 347,
+    "share": 6.1
+   }
+  ]
+ },
+ "research_award": {
+  "papers": 1691,
+  "with_aws_use": 174,
+  "share": 10.3,
+  "by_year": [
+   {
+    "y": 2016,
+    "papers": 1,
+    "use": 0
+   },
+   {
+    "y": 2017,
+    "papers": 10,
+    "use": 4
+   },
+   {
+    "y": 2018,
+    "papers": 39,
+    "use": 9
+   },
+   {
+    "y": 2019,
+    "papers": 82,
+    "use": 14
+   },
+   {
+    "y": 2020,
+    "papers": 126,
+    "use": 23
+   },
+   {
+    "y": 2021,
+    "papers": 168,
+    "use": 21
+   },
+   {
+    "y": 2022,
+    "papers": 162,
+    "use": 12
+   },
+   {
+    "y": 2023,
+    "papers": 285,
+    "use": 22
+   },
+   {
+    "y": 2024,
+    "papers": 294,
+    "use": 23
+   },
+   {
+    "y": 2025,
+    "papers": 267,
+    "use": 22
+   },
+   {
+    "y": 2026,
+    "papers": 257,
+    "use": 24
+   }
+  ]
+ },
+ "competitors": {
+  "by_year": [
+   {
+    "y": 2016,
+    "share": 15.7,
+    "azure": 53,
+    "gcp": 43,
+    "n": 483
+   },
+   {
+    "y": 2017,
+    "share": 15.3,
+    "azure": 65,
+    "gcp": 46,
+    "n": 561
+   },
+   {
+    "y": 2018,
+    "share": 16.9,
+    "azure": 106,
+    "gcp": 59,
+    "n": 745
+   },
+   {
+    "y": 2019,
+    "share": 16.3,
+    "azure": 95,
+    "gcp": 103,
+    "n": 901
+   },
+   {
+    "y": 2020,
+    "share": 18.7,
+    "azure": 185,
+    "gcp": 160,
+    "n": 1297
+   },
+   {
+    "y": 2021,
+    "share": 17.5,
+    "azure": 192,
+    "gcp": 189,
+    "n": 1541
+   },
+   {
+    "y": 2022,
+    "share": 16.0,
+    "azure": 202,
+    "gcp": 187,
+    "n": 1650
+   },
+   {
+    "y": 2023,
+    "share": 16.2,
+    "azure": 228,
+    "gcp": 214,
+    "n": 1820
+   },
+   {
+    "y": 2024,
+    "share": 19.6,
+    "azure": 351,
+    "gcp": 326,
+    "n": 2241
+   },
+   {
+    "y": 2025,
+    "share": 23.7,
+    "azure": 554,
+    "gcp": 497,
+    "n": 2959
+   },
+   {
+    "y": 2026,
+    "share": 17.9,
+    "azure": 400,
+    "gcp": 360,
+    "n": 3003
+   }
+  ],
+  "providers": {
+   "Microsoft Azure": 2431,
+   "Google Cloud": 2184,
+   "IBM Cloud": 161,
+   "Alibaba Cloud": 98,
+   "Oracle Cloud": 86,
+   "DigitalOcean": 38
+  },
+  "by_field": [
+   {
+    "field": "Computer Science",
+    "n": 10615,
+    "share": 23.9
+   },
+   {
+    "field": "Decision Sciences",
+    "n": 322,
+    "share": 22.7
+   },
+   {
+    "field": "Business, Management and Accounting",
+    "n": 283,
+    "share": 17.3
+   },
+   {
+    "field": "Health Professions",
+    "n": 342,
+    "share": 14.6
+   },
+   {
+    "field": "Engineering",
+    "n": 1036,
+    "share": 12.7
+   },
+   {
+    "field": "Social Sciences",
+    "n": 693,
+    "share": 11.1
+   },
+   {
+    "field": "Agricultural and Biological Sciences",
+    "n": 244,
+    "share": 9.4
+   },
+   {
+    "field": "Earth and Planetary Sciences",
+    "n": 177,
+    "share": 7.9
+   },
+   {
+    "field": "Biochemistry, Genetics and Molecular Biology",
+    "n": 836,
+    "share": 7.5
+   },
+   {
+    "field": "Psychology",
+    "n": 243,
+    "share": 6.2
+   },
+   {
+    "field": "Medicine",
+    "n": 952,
+    "share": 6.1
+   },
+   {
+    "field": "Environmental Science",
+    "n": 412,
+    "share": 5.6
+   },
+   {
+    "field": "Physics and Astronomy",
+    "n": 313,
+    "share": 5.1
+   },
+   {
+    "field": "Mathematics",
+    "n": 177,
+    "share": 4.5
+   }
+  ]
+ },
+ "adoption": [
+  {
+   "service": "Amazon SageMaker",
+   "launch": 2017,
+   "first": 2017,
+   "lag": 0,
+   "papers": 709,
+   "first3": 17,
+   "by_year": [
+    {
+     "y": 2017,
+     "n": 1
+    },
+    {
+     "y": 2018,
+     "n": 3
+    },
+    {
+     "y": 2019,
+     "n": 13
+    },
+    {
+     "y": 2020,
+     "n": 35
+    },
+    {
+     "y": 2021,
+     "n": 56
+    },
+    {
+     "y": 2022,
+     "n": 66
+    },
+    {
+     "y": 2023,
+     "n": 100
+    },
+    {
+     "y": 2024,
+     "n": 127
+    },
+    {
+     "y": 2025,
+     "n": 178
+    },
+    {
+     "y": 2026,
+     "n": 130
+    }
+   ]
+  },
+  {
+   "service": "Amazon Bedrock",
+   "launch": 2023,
+   "first": 2023,
+   "lag": 0,
+   "papers": 562,
+   "first3": 211,
+   "by_year": [
+    {
+     "y": 2023,
+     "n": 6
+    },
+    {
+     "y": 2024,
+     "n": 50
+    },
+    {
+     "y": 2025,
+     "n": 155
+    },
+    {
+     "y": 2026,
+     "n": 351
+    }
+   ]
+  },
+  {
+   "service": "Amazon Rekognition",
+   "launch": 2016,
+   "first": 2017,
+   "lag": 1,
+   "papers": 250,
+   "first3": 10,
+   "by_year": [
+    {
+     "y": 2016,
+     "n": 0
+    },
+    {
+     "y": 2017,
+     "n": 2
+    },
+    {
+     "y": 2018,
+     "n": 8
+    },
+    {
+     "y": 2019,
+     "n": 19
+    },
+    {
+     "y": 2020,
+     "n": 24
+    },
+    {
+     "y": 2021,
+     "n": 31
+    },
+    {
+     "y": 2022,
+     "n": 28
+    },
+    {
+     "y": 2023,
+     "n": 35
+    },
+    {
+     "y": 2024,
+     "n": 36
+    },
+    {
+     "y": 2025,
+     "n": 37
+    },
+    {
+     "y": 2026,
+     "n": 30
+    }
+   ]
+  },
+  {
+   "service": "Amazon EKS",
+   "launch": 2017,
+   "first": 2018,
+   "lag": 1,
+   "papers": 246,
+   "first3": 3,
+   "by_year": [
+    {
+     "y": 2017,
+     "n": 0
+    },
+    {
+     "y": 2018,
+     "n": 1
+    },
+    {
+     "y": 2019,
+     "n": 2
+    },
+    {
+     "y": 2020,
+     "n": 8
+    },
+    {
+     "y": 2021,
+     "n": 10
+    },
+    {
+     "y": 2022,
+     "n": 19
+    },
+    {
+     "y": 2023,
+     "n": 25
+    },
+    {
+     "y": 2024,
+     "n": 40
+    },
+    {
+     "y": 2025,
+     "n": 59
+    },
+    {
+     "y": 2026,
+     "n": 82
+    }
+   ]
+  },
+  {
+   "service": "Amazon Polly",
+   "launch": 2016,
+   "first": 2017,
+   "lag": 1,
+   "papers": 203,
+   "first3": 7,
+   "by_year": [
+    {
+     "y": 2016,
+     "n": 0
+    },
+    {
+     "y": 2017,
+     "n": 2
+    },
+    {
+     "y": 2018,
+     "n": 5
+    },
+    {
+     "y": 2019,
+     "n": 8
+    },
+    {
+     "y": 2020,
+     "n": 9
+    },
+    {
+     "y": 2021,
+     "n": 16
+    },
+    {
+     "y": 2022,
+     "n": 22
+    },
+    {
+     "y": 2023,
+     "n": 23
+    },
+    {
+     "y": 2024,
+     "n": 40
+    },
+    {
+     "y": 2025,
+     "n": 48
+    },
+    {
+     "y": 2026,
+     "n": 30
+    }
+   ]
+  },
+  {
+   "service": "Amazon Braket",
+   "launch": 2019,
+   "first": 2020,
+   "lag": 1,
+   "papers": 200,
+   "first3": 10,
+   "by_year": [
+    {
+     "y": 2019,
+     "n": 0
+    },
+    {
+     "y": 2020,
+     "n": 1
+    },
+    {
+     "y": 2021,
+     "n": 9
+    },
+    {
+     "y": 2022,
+     "n": 24
+    },
+    {
+     "y": 2023,
+     "n": 24
+    },
+    {
+     "y": 2024,
+     "n": 34
+    },
+    {
+     "y": 2025,
+     "n": 36
+    },
+    {
+     "y": 2026,
+     "n": 72
+    }
+   ]
+  },
+  {
+   "service": "Amazon Transcribe",
+   "launch": 2017,
+   "first": 2019,
+   "lag": 2,
+   "papers": 184,
+   "first3": 3,
+   "by_year": [
+    {
+     "y": 2017,
+     "n": 0
+    },
+    {
+     "y": 2018,
+     "n": 0
+    },
+    {
+     "y": 2019,
+     "n": 3
+    },
+    {
+     "y": 2020,
+     "n": 9
+    },
+    {
+     "y": 2021,
+     "n": 24
+    },
+    {
+     "y": 2022,
+     "n": 29
+    },
+    {
+     "y": 2023,
+     "n": 22
+    },
+    {
+     "y": 2024,
+     "n": 30
+    },
+    {
+     "y": 2025,
+     "n": 32
+    },
+    {
+     "y": 2026,
+     "n": 35
+    }
+   ]
+  },
+  {
+   "service": "AWS Glue",
+   "launch": 2016,
+   "first": 2018,
+   "lag": 2,
+   "papers": 127,
+   "first3": 1,
+   "by_year": [
+    {
+     "y": 2016,
+     "n": 0
+    },
+    {
+     "y": 2017,
+     "n": 0
+    },
+    {
+     "y": 2018,
+     "n": 1
+    },
+    {
+     "y": 2019,
+     "n": 1
+    },
+    {
+     "y": 2020,
+     "n": 5
+    },
+    {
+     "y": 2021,
+     "n": 6
+    },
+    {
+     "y": 2022,
+     "n": 10
+    },
+    {
+     "y": 2023,
+     "n": 24
+    },
+    {
+     "y": 2024,
+     "n": 21
+    },
+    {
+     "y": 2025,
+     "n": 36
+    },
+    {
+     "y": 2026,
+     "n": 23
+    }
+   ]
+  },
+  {
+   "service": "AWS Batch",
+   "launch": 2016,
+   "first": 2017,
+   "lag": 1,
+   "papers": 114,
+   "first3": 4,
+   "by_year": [
+    {
+     "y": 2016,
+     "n": 0
+    },
+    {
+     "y": 2017,
+     "n": 2
+    },
+    {
+     "y": 2018,
+     "n": 2
+    },
+    {
+     "y": 2019,
+     "n": 4
+    },
+    {
+     "y": 2020,
+     "n": 14
+    },
+    {
+     "y": 2021,
+     "n": 13
+    },
+    {
+     "y": 2022,
+     "n": 11
+    },
+    {
+     "y": 2023,
+     "n": 15
+    },
+    {
+     "y": 2024,
+     "n": 14
+    },
+    {
+     "y": 2025,
+     "n": 20
+    },
+    {
+     "y": 2026,
+     "n": 19
+    }
+   ]
+  },
+  {
+   "service": "Amazon Athena",
+   "launch": 2016,
+   "first": 2018,
+   "lag": 2,
+   "papers": 113,
+   "first3": 3,
+   "by_year": [
+    {
+     "y": 2016,
+     "n": 0
+    },
+    {
+     "y": 2017,
+     "n": 0
+    },
+    {
+     "y": 2018,
+     "n": 3
+    },
+    {
+     "y": 2019,
+     "n": 3
+    },
+    {
+     "y": 2020,
+     "n": 4
+    },
+    {
+     "y": 2021,
+     "n": 9
+    },
+    {
+     "y": 2022,
+     "n": 9
+    },
+    {
+     "y": 2023,
+     "n": 18
+    },
+    {
+     "y": 2024,
+     "n": 15
+    },
+    {
+     "y": 2025,
+     "n": 27
+    },
+    {
+     "y": 2026,
+     "n": 25
+    }
+   ]
+  },
+  {
+   "service": "AWS Fargate",
+   "launch": 2017,
+   "first": 2019,
+   "lag": 2,
+   "papers": 99,
+   "first3": 1,
+   "by_year": [
+    {
+     "y": 2017,
+     "n": 0
+    },
+    {
+     "y": 2018,
+     "n": 0
+    },
+    {
+     "y": 2019,
+     "n": 1
+    },
+    {
+     "y": 2020,
+     "n": 3
+    },
+    {
+     "y": 2021,
+     "n": 7
+    },
+    {
+     "y": 2022,
+     "n": 3
+    },
+    {
+     "y": 2023,
+     "n": 8
+    },
+    {
+     "y": 2024,
+     "n": 25
+    },
+    {
+     "y": 2025,
+     "n": 21
+    },
+    {
+     "y": 2026,
+     "n": 31
+    }
+   ]
+  },
+  {
+   "service": "Amazon Comprehend",
+   "launch": 2017,
+   "first": 2019,
+   "lag": 2,
+   "papers": 91,
+   "first3": 4,
+   "by_year": [
+    {
+     "y": 2017,
+     "n": 0
+    },
+    {
+     "y": 2018,
+     "n": 0
+    },
+    {
+     "y": 2019,
+     "n": 4
+    },
+    {
+     "y": 2020,
+     "n": 7
+    },
+    {
+     "y": 2021,
+     "n": 11
+    },
+    {
+     "y": 2022,
+     "n": 11
+    },
+    {
+     "y": 2023,
+     "n": 11
+    },
+    {
+     "y": 2024,
+     "n": 16
+    },
+    {
+     "y": 2025,
+     "n": 22
+    },
+    {
+     "y": 2026,
+     "n": 9
+    }
+   ]
+  },
+  {
+   "service": "Amazon Textract",
+   "launch": 2018,
+   "first": 2019,
+   "lag": 1,
+   "papers": 88,
+   "first3": 6,
+   "by_year": [
+    {
+     "y": 2018,
+     "n": 0
+    },
+    {
+     "y": 2019,
+     "n": 3
+    },
+    {
+     "y": 2020,
+     "n": 3
+    },
+    {
+     "y": 2021,
+     "n": 8
+    },
+    {
+     "y": 2022,
+     "n": 4
+    },
+    {
+     "y": 2023,
+     "n": 7
+    },
+    {
+     "y": 2024,
+     "n": 13
+    },
+    {
+     "y": 2025,
+     "n": 25
+    },
+    {
+     "y": 2026,
+     "n": 25
+    }
+   ]
+  },
+  {
+   "service": "Amazon Translate",
+   "launch": 2017,
+   "first": 2019,
+   "lag": 2,
+   "papers": 64,
+   "first3": 1,
+   "by_year": [
+    {
+     "y": 2017,
+     "n": 0
+    },
+    {
+     "y": 2018,
+     "n": 0
+    },
+    {
+     "y": 2019,
+     "n": 1
+    },
+    {
+     "y": 2020,
+     "n": 8
+    },
+    {
+     "y": 2021,
+     "n": 9
+    },
+    {
+     "y": 2022,
+     "n": 8
+    },
+    {
+     "y": 2023,
+     "n": 8
+    },
+    {
+     "y": 2024,
+     "n": 11
+    },
+    {
+     "y": 2025,
+     "n": 13
+    },
+    {
+     "y": 2026,
+     "n": 6
+    }
+   ]
+  },
+  {
+   "service": "Amazon Lex",
+   "launch": 2016,
+   "first": 2017,
+   "lag": 1,
+   "papers": 44,
+   "first3": 3,
+   "by_year": [
+    {
+     "y": 2016,
+     "n": 0
+    },
+    {
+     "y": 2017,
+     "n": 2
+    },
+    {
+     "y": 2018,
+     "n": 1
+    },
+    {
+     "y": 2019,
+     "n": 3
+    },
+    {
+     "y": 2020,
+     "n": 4
+    },
+    {
+     "y": 2021,
+     "n": 4
+    },
+    {
+     "y": 2022,
+     "n": 6
+    },
+    {
+     "y": 2023,
+     "n": 6
+    },
+    {
+     "y": 2024,
+     "n": 6
+    },
+    {
+     "y": 2025,
+     "n": 9
+    },
+    {
+     "y": 2026,
+     "n": 3
+    }
+   ]
+  },
+  {
+   "service": "AWS ParallelCluster",
+   "launch": 2018,
+   "first": 2018,
+   "lag": 0,
+   "papers": 43,
+   "first3": 4,
+   "by_year": [
+    {
+     "y": 2018,
+     "n": 1
+    },
+    {
+     "y": 2019,
+     "n": 1
+    },
+    {
+     "y": 2020,
+     "n": 2
+    },
+    {
+     "y": 2021,
+     "n": 4
+    },
+    {
+     "y": 2022,
+     "n": 6
+    },
+    {
+     "y": 2023,
+     "n": 7
+    },
+    {
+     "y": 2024,
+     "n": 11
+    },
+    {
+     "y": 2025,
+     "n": 9
+    },
+    {
+     "y": 2026,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "service": "AWS IoT Greengrass",
+   "launch": 2017,
+   "first": 2019,
+   "lag": 2,
+   "papers": 41,
+   "first3": 1,
+   "by_year": [
+    {
+     "y": 2017,
+     "n": 0
+    },
+    {
+     "y": 2018,
+     "n": 0
+    },
+    {
+     "y": 2019,
+     "n": 1
+    },
+    {
+     "y": 2020,
+     "n": 7
+    },
+    {
+     "y": 2021,
+     "n": 6
+    },
+    {
+     "y": 2022,
+     "n": 5
+    },
+    {
+     "y": 2023,
+     "n": 5
+    },
+    {
+     "y": 2024,
+     "n": 3
+    },
+    {
+     "y": 2025,
+     "n": 10
+    },
+    {
+     "y": 2026,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "service": "Amazon Comprehend Medical",
+   "launch": 2018,
+   "first": 2019,
+   "lag": 1,
+   "papers": 40,
+   "first3": 7,
+   "by_year": [
+    {
+     "y": 2018,
+     "n": 0
+    },
+    {
+     "y": 2019,
+     "n": 2
+    },
+    {
+     "y": 2020,
+     "n": 5
+    },
+    {
+     "y": 2021,
+     "n": 4
+    },
+    {
+     "y": 2022,
+     "n": 8
+    },
+    {
+     "y": 2023,
+     "n": 4
+    },
+    {
+     "y": 2024,
+     "n": 2
+    },
+    {
+     "y": 2025,
+     "n": 7
+    },
+    {
+     "y": 2026,
+     "n": 8
+    }
+   ]
+  },
+  {
+   "service": "Amazon SageMaker Ground Truth",
+   "launch": 2018,
+   "first": 2020,
+   "lag": 2,
+   "papers": 27,
+   "first3": 2,
+   "by_year": [
+    {
+     "y": 2018,
+     "n": 0
+    },
+    {
+     "y": 2019,
+     "n": 0
+    },
+    {
+     "y": 2020,
+     "n": 2
+    },
+    {
+     "y": 2021,
+     "n": 3
+    },
+    {
+     "y": 2022,
+     "n": 5
+    },
+    {
+     "y": 2023,
+     "n": 4
+    },
+    {
+     "y": 2024,
+     "n": 6
+    },
+    {
+     "y": 2025,
+     "n": 3
+    },
+    {
+     "y": 2026,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "service": "Amazon Timestream",
+   "launch": 2018,
+   "first": 2019,
+   "lag": 1,
+   "papers": 25,
+   "first3": 1,
+   "by_year": [
+    {
+     "y": 2018,
+     "n": 0
+    },
+    {
+     "y": 2019,
+     "n": 1
+    },
+    {
+     "y": 2020,
+     "n": 0
+    },
+    {
+     "y": 2021,
+     "n": 1
+    },
+    {
+     "y": 2022,
+     "n": 0
+    },
+    {
+     "y": 2023,
+     "n": 4
+    },
+    {
+     "y": 2024,
+     "n": 8
+    },
+    {
+     "y": 2025,
+     "n": 7
+    },
+    {
+     "y": 2026,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "service": "Amazon Neptune",
+   "launch": 2017,
+   "first": 2020,
+   "lag": 3,
+   "papers": 22,
+   "first3": 0,
+   "by_year": [
+    {
+     "y": 2017,
+     "n": 0
+    },
+    {
+     "y": 2018,
+     "n": 0
+    },
+    {
+     "y": 2019,
+     "n": 0
+    },
+    {
+     "y": 2020,
+     "n": 1
+    },
+    {
+     "y": 2021,
+     "n": 3
+    },
+    {
+     "y": 2022,
+     "n": 1
+    },
+    {
+     "y": 2023,
+     "n": 3
+    },
+    {
+     "y": 2024,
+     "n": 3
+    },
+    {
+     "y": 2025,
+     "n": 7
+    },
+    {
+     "y": 2026,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "service": "Amazon Nova",
+   "launch": 2024,
+   "first": 2025,
+   "lag": 1,
+   "papers": 22,
+   "first3": 22,
+   "by_year": [
+    {
+     "y": 2024,
+     "n": 0
+    },
+    {
+     "y": 2025,
+     "n": 4
+    },
+    {
+     "y": 2026,
+     "n": 18
+    }
+   ]
+  },
+  {
+   "service": "AWS Trainium",
+   "launch": 2020,
+   "first": 2024,
+   "lag": 4,
+   "papers": 14,
+   "first3": 0,
+   "by_year": [
+    {
+     "y": 2020,
+     "n": 0
+    },
+    {
+     "y": 2021,
+     "n": 0
+    },
+    {
+     "y": 2022,
+     "n": 0
+    },
+    {
+     "y": 2023,
+     "n": 0
+    },
+    {
+     "y": 2024,
+     "n": 2
+    },
+    {
+     "y": 2025,
+     "n": 5
+    },
+    {
+     "y": 2026,
+     "n": 7
+    }
+   ]
+  }
+ ],
+ "open_data": {
+  "papers": 811,
+  "named_datasets": 155,
+  "top": [
+   {
+    "name": "NOAA GOES satellites",
+    "papers": 55,
+    "early": 2,
+    "recent": 30,
+    "fields": [
+     "Earth and Planetary Sciences",
+     "Environmental Science"
+    ]
+   },
+   {
+    "name": "Terrain Tiles elevation",
+    "papers": 51,
+    "early": 1,
+    "recent": 28,
+    "fields": [
+     "Environmental Science",
+     "Agricultural and Biological Sciences"
+    ]
+   },
+   {
+    "name": "Sentinel-2 imagery",
+    "papers": 37,
+    "early": 4,
+    "recent": 13,
+    "fields": [
+     "Environmental Science",
+     "Computer Science"
+    ]
+   },
+   {
+    "name": "NOAA NEXRAD weather radar",
+    "papers": 36,
+    "early": 4,
+    "recent": 23,
+    "fields": [
+     "Earth and Planetary Sciences",
+     "Environmental Science"
+    ]
+   },
+   {
+    "name": "NOAA HRRR forecasts",
+    "papers": 31,
+    "early": 0,
+    "recent": 18,
+    "fields": [
+     "Earth and Planetary Sciences",
+     "Environmental Science"
+    ]
+   },
+   {
+    "name": "Cell Painting Gallery",
+    "papers": 26,
+    "early": 1,
+    "recent": 23,
+    "fields": [
+     "Biochemistry, Genetics and Molecular Biology",
+     "Pharmacology, Toxicology and Pharmaceutics"
+    ]
+   },
+   {
+    "name": "Landsat imagery",
+    "papers": 25,
+    "early": 4,
+    "recent": 7,
+    "fields": [
+     "Environmental Science",
+     "Computer Science"
+    ]
+   },
+   {
+    "name": "NCBI SRA mirror",
+    "papers": 23,
+    "early": 1,
+    "recent": 17,
+    "fields": [
+     "Biochemistry, Genetics and Molecular Biology",
+     "Computer Science"
+    ]
+   },
+   {
+    "name": "CSE-CIC-IDS2018 cyber defence",
+    "papers": 23,
+    "early": 1,
+    "recent": 16,
+    "fields": [
+     "Computer Science",
+     "Physics and Astronomy"
+    ]
+   },
+   {
+    "name": "Human Connectome Project",
+    "papers": 20,
+    "early": 1,
+    "recent": 10,
+    "fields": [
+     "Neuroscience",
+     "Medicine"
+    ]
+   },
+   {
+    "name": "1000 Genomes",
+    "papers": 19,
+    "early": 2,
+    "recent": 8,
+    "fields": [
+     "Biochemistry, Genetics and Molecular Biology",
+     "Computer Science"
+    ]
+   },
+   {
+    "name": "ERA5 reanalysis",
+    "papers": 19,
+    "early": 0,
+    "recent": 10,
+    "fields": [
+     "Environmental Science",
+     "Earth and Planetary Sciences"
+    ]
+   },
+   {
+    "name": "Human Pangenome (HPRC)",
+    "papers": 12,
+    "early": 0,
+    "recent": 8,
+    "fields": [
+     "Biochemistry, Genetics and Molecular Biology",
+     "Medicine"
+    ]
+   },
+   {
+    "name": "NOAA National Water Model",
+    "papers": 10,
+    "early": 0,
+    "recent": 5,
+    "fields": [
+     "Environmental Science",
+     "Earth and Planetary Sciences"
+    ]
+   },
+   {
+    "name": "NOAA GEFS reforecasts",
+    "papers": 10,
+    "early": 0,
+    "recent": 5,
+    "fields": [
+     "Earth and Planetary Sciences",
+     "Environmental Science"
+    ]
+   },
+   {
+    "name": "FCP-INDI / Healthy Brain Network",
+    "papers": 10,
+    "early": 0,
+    "recent": 8,
+    "fields": [
+     "Neuroscience",
+     "Medicine"
+    ]
+   },
+   {
+    "name": "Tabula Muris",
+    "papers": 9,
+    "early": 0,
+    "recent": 6,
+    "fields": [
+     "Biochemistry, Genetics and Molecular Biology",
+     "Immunology and Microbiology"
+    ]
+   },
+   {
+    "name": "WUS-D3 downscaled climate",
+    "papers": 7,
+    "early": 0,
+    "recent": 5,
+    "fields": [
+     "Environmental Science",
+     "Earth and Planetary Sciences"
+    ]
+   },
+   {
+    "name": "NOAA MRMS radar mosaic",
+    "papers": 7,
+    "early": 0,
+    "recent": 5,
+    "fields": [
+     "Earth and Planetary Sciences"
+    ]
+   },
+   {
+    "name": "sentinel 2",
+    "papers": 6,
+    "early": 1,
+    "recent": 3,
+    "fields": [
+     "Earth and Planetary Sciences",
+     "Agricultural and Biological Sciences"
+    ]
+   }
+  ],
+  "unnamed": 304,
+  "by_year": [
+   {
+    "y": 2016,
+    "n": 8
+   },
+   {
+    "y": 2017,
+    "n": 11
+   },
+   {
+    "y": 2018,
+    "n": 19
+   },
+   {
+    "y": 2019,
+    "n": 26
+   },
+   {
+    "y": 2020,
+    "n": 34
+   },
+   {
+    "y": 2021,
+    "n": 54
+   },
+   {
+    "y": 2022,
+    "n": 84
+   },
+   {
+    "y": 2023,
+    "n": 101
+   },
+   {
+    "y": 2024,
+    "n": 112
+   },
+   {
+    "y": 2025,
+    "n": 144
+   },
+   {
+    "y": 2026,
+    "n": 218
+   }
+  ]
+ },
+ "genai": {
+  "papers": 644,
+  "by_year": [
+   {
+    "y": 2022,
+    "n": 0
+   },
+   {
+    "y": 2023,
+    "n": 7
+   },
+   {
+    "y": 2024,
+    "n": 53
+   },
+   {
+    "y": 2025,
+    "n": 176
+   },
+   {
+    "y": 2026,
+    "n": 408
+   }
+  ],
+  "models": {
+   "Anthropic Claude": 182,
+   "Amazon Nova": 72,
+   "Meta Llama": 57,
+   "Amazon Titan": 39,
+   "Mistral": 22,
+   "DeepSeek": 19,
+   "Cohere": 10,
+   "AI21 Jurassic / Jamba": 2,
+   "Stable Diffusion": 1
+  },
+  "fields": {
+   "Computer Science": 502,
+   "Medicine": 39,
+   "Social Sciences": 39,
+   "Decision Sciences": 16,
+   "Business, Management and Accounting": 10,
+   "Health Professions": 10,
+   "Engineering": 6,
+   "Biochemistry, Genetics and Molecular Biology": 4,
+   "Economics, Econometrics and Finance": 3,
+   "Psychology": 3
+  },
+  "countries": {
+   "United States": 239,
+   "United Kingdom": 21,
+   "Canada": 15,
+   "Brazil": 13,
+   "Germany": 13,
+   "South Korea": 10,
+   "Greece": 9,
+   "Italy": 9,
+   "Australia": 9,
+   "Japan": 9
+  },
+  "sagemaker_by_year": [
+   {
+    "y": 2022,
+    "n": 66
+   },
+   {
+    "y": 2023,
+    "n": 100
+   },
+   {
+    "y": 2024,
+    "n": 127
+   },
+   {
+    "y": 2025,
+    "n": 178
+   },
+   {
+    "y": 2026,
+    "n": 130
+   }
+  ]
+ },
+ "prospects": {
+  "mention_only": 29432,
+  "reasons": {
+   "future": 1443,
+   "compare": 2146,
+   "list": 6135,
+   "platform": 287,
+   "award": 1756,
+   "cited": 2715
+  },
+  "by_year": [
+   {
+    "y": 2016,
+    "future": 35,
+    "compare": 77,
+    "list": 163,
+    "platform": 8,
+    "award": 8,
+    "cited": 96
+   },
+   {
+    "y": 2017,
+    "future": 35,
+    "compare": 78,
+    "list": 198,
+    "platform": 4,
+    "award": 15,
+    "cited": 104
+   },
+   {
+    "y": 2018,
+    "future": 52,
+    "compare": 101,
+    "list": 283,
+    "platform": 10,
+    "award": 46,
+    "cited": 124
+   },
+   {
+    "y": 2019,
+    "future": 45,
+    "compare": 122,
+    "list": 309,
+    "platform": 15,
+    "award": 86,
+    "cited": 122
+   },
+   {
+    "y": 2020,
+    "future": 74,
+    "compare": 146,
+    "list": 368,
+    "platform": 25,
+    "award": 135,
+    "cited": 162
+   },
+   {
+    "y": 2021,
+    "future": 74,
+    "compare": 148,
+    "list": 405,
+    "platform": 23,
+    "award": 196,
+    "cited": 229
+   },
+   {
+    "y": 2022,
+    "future": 77,
+    "compare": 157,
+    "list": 525,
+    "platform": 22,
+    "award": 176,
+    "cited": 241
+   },
+   {
+    "y": 2023,
+    "future": 132,
+    "compare": 256,
+    "list": 700,
+    "platform": 43,
+    "award": 275,
+    "cited": 311
+   },
+   {
+    "y": 2024,
+    "future": 191,
+    "compare": 259,
+    "list": 1025,
+    "platform": 36,
+    "award": 281,
+    "cited": 397
+   },
+   {
+    "y": 2025,
+    "future": 379,
+    "compare": 401,
+    "list": 1294,
+    "platform": 48,
+    "award": 276,
+    "cited": 526
+   },
+   {
+    "y": 2026,
+    "future": 349,
+    "compare": 401,
+    "list": 865,
+    "platform": 53,
+    "award": 262,
+    "cited": 403
+   }
+  ],
+  "future_by_field": {
+   "Computer Science": 783,
+   "Engineering": 139,
+   "Social Sciences": 89,
+   "Business, Management and Accounting": 82,
+   "Medicine": 53,
+   "Decision Sciences": 53,
+   "Biochemistry, Genetics and Molecular Biology": 49,
+   "Agricultural and Biological Sciences": 35
+  },
+  "compute_limit": 2920,
+  "compute_limit_not_aws": 1898,
+  "hpc_not_aws": 3891,
+  "unnamed_service": 835
+ }
+}

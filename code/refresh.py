@@ -140,6 +140,7 @@ def main() -> None:
     # 5. website data, numbers, quality
     run(PY, "code/export_dashboard.py", env={"RELEASE_NOTE": f"Weekly refresh {today}: {len(new):,} new works from OpenAlex."})
     run(PY, "code/insights.py")
+    run(PY, "code/opportunities.py")
     run(PY, "code/quality_report.py")
 
     # 6. alerts
