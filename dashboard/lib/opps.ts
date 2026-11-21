@@ -23,13 +23,15 @@ export type Opps = {
     papers: number;
     by_year: { y: number; credits: number; confirmed: number }[];
     also_use_same_paper: number;
-    followed_by_use: { eligible: number; followed: number; share: number | null; median_lag_years: number | null };
+    followed_by_use: { eligible: number; followed: number; share: number | null; median_lag_years: number | null; baseline_share: number | null; credits_only_share: number | null };
+    credits_only: number;
     by_field: { field: string; confirmed: number; credits: number; share: number }[];
     by_country: { country: string; credits: number; confirmed: number; share: number }[];
   };
   research_award: { papers: number; with_aws_use: number; share: number | null; by_year: { y: number; papers: number; use: number }[] };
   competitors: { by_year: { y: number; share: number; azure: number; gcp: number; n: number }[]; providers: Record<string, number>; by_field: { field: string; n: number; share: number }[] };
-  adoption: { service: string; launch: number; first: number; lag: number; papers: number; first3: number; by_year: { y: number; n: number }[] }[];
+  adoption_median_lag: number | null;
+  adoption: { service: string; launch: number; first: number; steady: number | null; lag: number | null; papers: number; first3: number; by_year: { y: number; n: number }[] }[];
   open_data: { papers: number; named_datasets: number; unnamed: number; top: { name: string; papers: number; early: number; recent: number; fields: string[] }[]; by_year: { y: number; n: number }[] };
   genai: { papers: number; by_year: { y: number; n: number }[]; models: Record<string, number>; fields: Record<string, number>; countries: Record<string, number>; sagemaker_by_year: { y: number; n: number }[] };
   prospects: {
@@ -37,6 +39,7 @@ export type Opps = {
     reasons: { future: number; compare: number; list: number; platform: number; award: number; cited: number };
     by_year: { y: number; future: number; compare: number; list: number; platform: number; award: number; cited: number }[];
     future_by_field: Record<string, number>;
+    leads_union: number;
     compute_limit: number;
     compute_limit_not_aws: number;
     hpc_not_aws: number;

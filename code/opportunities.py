@@ -32,7 +32,7 @@ LAUNCH = {
     "Amazon Athena": 2016, "Amazon Rekognition": 2016, "Amazon Polly": 2016, "Amazon Lex": 2016,
     "AWS Glue": 2016, "AWS Batch": 2016, "Amazon SageMaker": 2017, "Amazon Comprehend": 2017,
     "Amazon Transcribe": 2017, "Amazon Translate": 2017, "AWS Fargate": 2017, "Amazon EKS": 2017,
-    "Amazon Neptune": 2017, "AWS IoT Greengrass": 2017, "Amazon SageMaker Ground Truth": 2018,
+    "Amazon Neptune": 2017, "AWS IoT Greengrass": 2016, "Amazon SageMaker Ground Truth": 2018,
     "Amazon Textract": 2018, "Amazon Timestream": 2018, "Amazon Comprehend Medical": 2018,
     "AWS ParallelCluster": 2018, "Amazon Braket": 2019, "AWS Trainium": 2020,
     "Amazon Bedrock": 2023, "Amazon Nova": 2024,
@@ -166,15 +166,17 @@ def main() -> None:
             for n in (p["fa"], p["la"]):
                 if n and len(n.split()) >= 2:
                     names_later[n.lower()].append(p["y"])
-    follow, lags, eligible = 0, [], 0
-    for p in cred.itertuples():
-        if p.y > 2024:
-            continue  # too recent to see a later paper
-        eligible += 1
-        ys = [y for n in (p.fa, p.la) if n and len(n.split()) >= 2 for y in names_later.get(n.lower(), []) if y > p.y]
-        if ys:
-            follow += 1
-            lags.append(min(ys) - p.y)
+    def later(p) -> list[int]:
+        return [y for n in (p.fa, p.la) if isinstance(n, str) and len(n.split()) >= 2 for y in names_later.get(n.lower(), []) if y > p.y]
+
+    def follow_rate(df):
+        el = df[df.y <= 2024]  # later years: too recent to see a later paper
+        hits = [later(p) for p in el.itertuples()]
+        n = sum(1 for h in hits if h)
+        return len(el), n, [min(h) - p.y for h, p in zip(hits, el.itertuples()) if h]
+    eligible, follow, lags = follow_rate(cred)
+    b_el, b_n, _ = follow_rate(d[d.isU & ~d.isC])   # baseline: AWS users without credits
+    o_el, o_n, _ = follow_rate(cred[~cred.isU])     # credits papers that do not describe a use
     by_field = d.groupby("fld").agg(conf=("id", "size"), credits=("isC", "sum")).query("conf >= 150")
     by_field["credit_share"] = (100 * by_field.credits / by_field.conf).round(1)
     by_cty = collections.Counter(c for p in P if "C" in p["cat"] for c in p["cty"][:1])
@@ -184,7 +186,10 @@ def main() -> None:
         "by_year": [{"y": int(y), "credits": int(g.isC.sum()), "confirmed": int(len(g))} for y, g in d.groupby("y")],
         "also_use_same_paper": r1(100 * (cred.isU.sum()) / len(cred)),
         "followed_by_use": {"eligible": eligible, "followed": follow, "share": r1(100 * follow / eligible) if eligible else None,
-                            "median_lag_years": statistics.median(lags) if lags else None},
+                            "median_lag_years": statistics.median(lags) if lags else None,
+                            "baseline_share": r1(100 * b_n / b_el) if b_el else None,
+                            "credits_only_share": r1(100 * o_n / o_el) if o_el else None},
+        "credits_only": int((~cred.isU).sum()),
         "by_field": [{"field": f, "confirmed": int(v.conf), "credits": int(v.credits), "share": float(v.credit_share)}
                      for f, v in by_field.sort_values("credit_share", ascending=False).iterrows()],
         "by_country": [{"country": c, "credits": n, "confirmed": all_cty[c], "share": r1(100 * n / all_cty[c])}
@@ -212,11 +217,14 @@ def main() -> None:
         if not ys:
             continue
         cnt = collections.Counter(ys)
-        adopt.append({"service": s, "launch": ly, "first": ys[0], "lag": ys[0] - ly, "papers": len(ys),
+        steady = next((y for y in years if y >= ly and cnt.get(y, 0) >= 3), None)
+        adopt.append({"service": s, "launch": ly, "first": ys[0], "steady": steady, "lag": (steady - ly) if steady else None, "papers": len(ys),
                       "first3": sum(cnt[y] for y in range(ly, ly + 3)),
                       "by_year": [{"y": int(y), "n": cnt.get(y, 0)} for y in years if y >= ly]})
     adopt.sort(key=lambda r: (-r["papers"]))
+    lags = [r["lag"] for r in adopt if r["lag"] is not None]
     out["adoption"] = adopt
+    out["adoption_median_lag"] = statistics.median(lags) if lags else None
 
     # ------------------------------------------------------------ 7. open data
     od = collections.Counter()
@@ -266,12 +274,13 @@ def main() -> None:
         "reasons": {k: int((mo[how] == v).sum()) for k, v in pro.items()},
         "by_year": [{"y": int(y), **{k: int((g[how] == v).sum()) for k, v in pro.items()}} for y, g in mo.groupby("year")],
         "future_by_field": dict(collections.Counter(mo.loc[mo[how] == pro["future"], "fld"]).most_common(8)),
+        "leads_union": int(((inv[how] == pro["future"]) | ((inv.compute_limit == "yes") & ~inv.is_confirmed)).sum()),
         "compute_limit": int((inv.compute_limit == "yes").sum()),
         "compute_limit_not_aws": int(((inv.compute_limit == "yes") & ~inv.is_confirmed).sum()),
         "hpc_not_aws": int(((inv.hpc_use == "yes") & ~inv.is_confirmed).sum()),
         "unnamed_service": int((d.use == "AWS named without a specific service").sum()),
     }
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=lambda x: x.item() if hasattr(x, "item") else str(x)), encoding="utf-8")
     print(f"opportunities -> {OUT} ({OUT.stat().st_size // 1024} KB)")
 
 

@@ -1207,8 +1207,11 @@
    "eligible": 1254,
    "followed": 419,
    "share": 33.4,
-   "median_lag_years": 1
+   "median_lag_years": 1,
+   "baseline_share": 27.0,
+   "credits_only_share": 28.4
   },
+  "credits_only": 832,
   "by_field": [
    {
     "field": "Physics and Astronomy",
@@ -1598,7 +1601,8 @@
    "service": "Amazon SageMaker",
    "launch": 2017,
    "first": 2017,
-   "lag": 0,
+   "steady": 2018,
+   "lag": 1,
    "papers": 709,
    "first3": 17,
    "by_year": [
@@ -1648,6 +1652,7 @@
    "service": "Amazon Bedrock",
    "launch": 2023,
    "first": 2023,
+   "steady": 2023,
    "lag": 0,
    "papers": 562,
    "first3": 211,
@@ -1674,7 +1679,8 @@
    "service": "Amazon Rekognition",
    "launch": 2016,
    "first": 2017,
-   "lag": 1,
+   "steady": 2018,
+   "lag": 2,
    "papers": 250,
    "first3": 10,
    "by_year": [
@@ -1728,7 +1734,8 @@
    "service": "Amazon EKS",
    "launch": 2017,
    "first": 2018,
-   "lag": 1,
+   "steady": 2020,
+   "lag": 3,
    "papers": 246,
    "first3": 3,
    "by_year": [
@@ -1778,7 +1785,8 @@
    "service": "Amazon Polly",
    "launch": 2016,
    "first": 2017,
-   "lag": 1,
+   "steady": 2018,
+   "lag": 2,
    "papers": 203,
    "first3": 7,
    "by_year": [
@@ -1832,7 +1840,8 @@
    "service": "Amazon Braket",
    "launch": 2019,
    "first": 2020,
-   "lag": 1,
+   "steady": 2021,
+   "lag": 2,
    "papers": 200,
    "first3": 10,
    "by_year": [
@@ -1874,6 +1883,7 @@
    "service": "Amazon Transcribe",
    "launch": 2017,
    "first": 2019,
+   "steady": 2019,
    "lag": 2,
    "papers": 184,
    "first3": 3,
@@ -1924,7 +1934,8 @@
    "service": "AWS Glue",
    "launch": 2016,
    "first": 2018,
-   "lag": 2,
+   "steady": 2020,
+   "lag": 4,
    "papers": 127,
    "first3": 1,
    "by_year": [
@@ -1978,7 +1989,8 @@
    "service": "AWS Batch",
    "launch": 2016,
    "first": 2017,
-   "lag": 1,
+   "steady": 2019,
+   "lag": 3,
    "papers": 114,
    "first3": 4,
    "by_year": [
@@ -2032,6 +2044,7 @@
    "service": "Amazon Athena",
    "launch": 2016,
    "first": 2018,
+   "steady": 2018,
    "lag": 2,
    "papers": 113,
    "first3": 3,
@@ -2086,7 +2099,8 @@
    "service": "AWS Fargate",
    "launch": 2017,
    "first": 2019,
-   "lag": 2,
+   "steady": 2020,
+   "lag": 3,
    "papers": 99,
    "first3": 1,
    "by_year": [
@@ -2136,6 +2150,7 @@
    "service": "Amazon Comprehend",
    "launch": 2017,
    "first": 2019,
+   "steady": 2019,
    "lag": 2,
    "papers": 91,
    "first3": 4,
@@ -2186,6 +2201,7 @@
    "service": "Amazon Textract",
    "launch": 2018,
    "first": 2019,
+   "steady": 2019,
    "lag": 1,
    "papers": 88,
    "first3": 6,
@@ -2232,7 +2248,8 @@
    "service": "Amazon Translate",
    "launch": 2017,
    "first": 2019,
-   "lag": 2,
+   "steady": 2020,
+   "lag": 3,
    "papers": 64,
    "first3": 1,
    "by_year": [
@@ -2282,7 +2299,8 @@
    "service": "Amazon Lex",
    "launch": 2016,
    "first": 2017,
-   "lag": 1,
+   "steady": 2019,
+   "lag": 3,
    "papers": 44,
    "first3": 3,
    "by_year": [
@@ -2336,7 +2354,8 @@
    "service": "AWS ParallelCluster",
    "launch": 2018,
    "first": 2018,
-   "lag": 0,
+   "steady": 2021,
+   "lag": 3,
    "papers": 43,
    "first3": 4,
    "by_year": [
@@ -2380,12 +2399,17 @@
   },
   {
    "service": "AWS IoT Greengrass",
-   "launch": 2017,
+   "launch": 2016,
    "first": 2019,
-   "lag": 2,
+   "steady": 2020,
+   "lag": 4,
    "papers": 41,
-   "first3": 1,
+   "first3": 0,
    "by_year": [
+    {
+     "y": 2016,
+     "n": 0
+    },
     {
      "y": 2017,
      "n": 0
@@ -2432,7 +2456,8 @@
    "service": "Amazon Comprehend Medical",
    "launch": 2018,
    "first": 2019,
-   "lag": 1,
+   "steady": 2020,
+   "lag": 2,
    "papers": 40,
    "first3": 7,
    "by_year": [
@@ -2478,7 +2503,8 @@
    "service": "Amazon SageMaker Ground Truth",
    "launch": 2018,
    "first": 2020,
-   "lag": 2,
+   "steady": 2021,
+   "lag": 3,
    "papers": 27,
    "first3": 2,
    "by_year": [
@@ -2524,7 +2550,8 @@
    "service": "Amazon Timestream",
    "launch": 2018,
    "first": 2019,
-   "lag": 1,
+   "steady": 2023,
+   "lag": 5,
    "papers": 25,
    "first3": 1,
    "by_year": [
@@ -2570,7 +2597,8 @@
    "service": "Amazon Neptune",
    "launch": 2017,
    "first": 2020,
-   "lag": 3,
+   "steady": 2021,
+   "lag": 4,
    "papers": 22,
    "first3": 0,
    "by_year": [
@@ -2620,6 +2648,7 @@
    "service": "Amazon Nova",
    "launch": 2024,
    "first": 2025,
+   "steady": 2025,
    "lag": 1,
    "papers": 22,
    "first3": 22,
@@ -2642,7 +2671,8 @@
    "service": "AWS Trainium",
    "launch": 2020,
    "first": 2024,
-   "lag": 4,
+   "steady": 2025,
+   "lag": 5,
    "papers": 14,
    "first3": 0,
    "by_year": [
@@ -2677,6 +2707,7 @@
    ]
   }
  ],
+ "adoption_median_lag": 3,
  "open_data": {
   "papers": 811,
   "named_datasets": 155,
@@ -3132,6 +3163,7 @@
    "Biochemistry, Genetics and Molecular Biology": 49,
    "Agricultural and Biological Sciences": 35
   },
+  "leads_union": 3227,
   "compute_limit": 2920,
   "compute_limit_not_aws": 1898,
   "hpc_not_aws": 3891,

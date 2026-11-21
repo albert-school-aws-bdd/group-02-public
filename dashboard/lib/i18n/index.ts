@@ -3,6 +3,7 @@ import { dictTools } from "./d-tools";
 import { dictCharts } from "./d-charts";
 import { dictPanels } from "./d-panels";
 import { dictManage } from "./d-manage";
+import { dictData } from "./d-data";
 
 export type Lang = "en" | "fr" | "es" | "it";
 export const LANGS: { code: Lang; label: string; name: string; locale: string }[] = [
@@ -15,7 +16,7 @@ export const isLang = (v: unknown): v is Lang => v === "en" || v === "fr" || v =
 export const localeOf = (l: Lang) => LANGS.find((x) => x.code === l)!.locale;
 
 /** Every interface string: the English text is the key, the three translations follow as [fr, es, it]. */
-export const dict = { ...dictChrome, ...dictTools, ...dictCharts, ...dictPanels, ...dictManage } as const;
+export const dict = { ...dictChrome, ...dictTools, ...dictCharts, ...dictPanels, ...dictManage, ...dictData } as const;
 export type Key = keyof typeof dict;
 export type Vars = Record<string, string | number>;
 export type T = ((key: Key, vars?: Vars) => string) & {
