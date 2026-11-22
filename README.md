@@ -24,9 +24,19 @@
 
 These scores measure the AI reading of papers with an AWS passage in an open full text, with the answers produced under the rules in force before AWS's rulings; the recall of the whole pipeline (papers never found or without an open text) is not measured, coverage is reported instead. Every confirmed paper keeps its evidence sentence verbatim inside its own passage in the mentions table (checked by `code/build_tables.py`).
 
-AWS's rulings of 15 Nov 2026 (e-mail recorded in `docs/questions_for_mentor.md`: Mechanical Turk counts; AWS-based platforms alone do not; Amazon authors on their own systems count; an Amazon Research Award alone is not credits) are applied: 5,165 papers were read again. Mechanical Turk papers that do not mention AWS (56,542 in OpenAlex) could not be harvested before the deadline and are reported separately.
+AWS's rulings of 15 Nov 2026 (e-mail recorded in `docs/questions_for_mentor.md`: Mechanical Turk counts; AWS-based platforms alone do not; Amazon authors on their own systems count; an Amazon Research Award alone is not credits) are applied: 5,165 papers were read again. Mechanical Turk papers that do not mention AWS are being added after the deadline: 59,040 works harvested from OpenAlex, split into six slices; the slices read so far add 2,626 confirmed papers (`docs/mturk_addendum.md`). They are in the full build (`python code/build_tables.py`) but not yet in release v0.3 (`G02_MTURK=0 python code/build_tables.py`), which the website, notes and quality report use.
 
 Deliverables: inventory `data/papers.parquet` (+ CSV per year in `data/csv/`, dictionary in `data/data_dictionary.md`), mentions table `data/mentions.parquet`, human gold set `gold_set/gold_labels.csv` and `gold_set/agreement.md` (kit format; raw files `labels_human.csv`, `assignment.csv`, `adjudication.csv`), quality report `quality/quality_report.md`, insights `docs/insights.pdf` (source `docs/analysis_note.md`), methods note `docs/methods_note.pdf` (source `docs/methods_note.md`), dashboard `dashboard/` (live link above).
+
+## Added for the final (21-23 Nov 2026)
+
+- **Opportunities for AWS** (`/opportunities`, MCP tool `opportunities`, `code/opportunities.py`): AWS use per 10,000 published works by field and country (OpenAlex totals), institutions to target, credits and what follows them, Amazon Research Award conversion, generative AI on AWS, adoption delay of new services, other clouds, reused open data, prospects; five recommendations, each with its number.
+- **Weekly automatic refresh** (`.github/workflows/refresh.yml`, `code/refresh.py`): every Monday, the works OpenAlex added are harvested, their open texts read, AI-read with the same method, the inventory rebuilt, a data release published and the site redeployed. Waiting for GitHub Actions to be enabled on the organisation.
+- **Theme alerts and Manage page** (`/manage`, `code/alerts.py`, `/api/alerts/*`): AWS teams subscribe to themes (Bedrock, SageMaker, credits, health...) with double opt-in and get a weekly e-mail of the new confirmed papers with their sentence; addresses are kept only by the e-mail service.
+- **Real fill rate**: no placeholder text in the inventory; fill rate per field in `quality/quality_report.md` (82 % on average over the 31 fields).
+- **2026 normalised**: confirmed papers divided by the share of texts read, 2026 annualised as a projection (`docs/insights_numbers.md`).
+- **Gold set wave 2**: 210 more papers drawn across every pipeline outcome (confirmed, mention only, references only, no AWS term) to measure the whole pipeline (`code/gold_extend.py`); labelling in progress, scored separately from the 323 papers of wave 1.
+- **Presentation brief**: `docs/presentation_brief.md`.
 
 ## Where to find what (for reviewers)
 
@@ -35,6 +45,7 @@ Deliverables: inventory `data/papers.parquet` (+ CSV per year in `data/csv/`, di
 | Any number on the site, down to the papers behind it | Click the chart, bar, map country or matrix cell: it opens the list of papers; each paper page shows its verbatim sentence, the link to the text read and the date read (e.g. `/papers`, `/papers/<OpenAlex id>`) |
 | How we count, accuracy of the AI reading, gold set | `/method` on the site; `docs/methods_note.md`; `quality/quality_report.md` |
 | Data releases | `/releases` on the site; `data/releases.json` |
+| Opportunities for AWS, alerts, refresh | `/opportunities`, `/manage`; `code/opportunities.py`, `code/refresh.py`, `code/alerts.py`, `.github/workflows/refresh.yml` |
 | Screens | `/growth` (by year), `/services`, `/stack` (services used together), `/fields`, `/countries` (world map), `/usage` (type of use, other clouds), `/funding` and `/credits`, `/open-data`, `/compare`, `/check` (check any paper by DOI or PDF) |
 | The inventory and the mentions table | `data/papers.parquet`, `data/mentions.parquet` (CSV per year in `data/csv/`); every column is described in `data/data_dictionary.md` |
 | The 31 fields of the kit (doc 03) | the first 31 columns of `data/papers.parquet`, in the kit's order (from `DOI / link` to `Open-access status`), then the required `year`, `source`, `method_version`, `date_read`; our extra columns come after |
