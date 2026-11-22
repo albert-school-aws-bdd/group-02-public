@@ -87,6 +87,7 @@ THESES_SAMPLE_PER_YEAR = 91  # dissertations: sample of about 1,000 (team decisi
 # Mechanical Turk: kept in its own query family and column (team decision),
 # never mixed into the AWS counts.
 MTURK_PHRASES = ["Mechanical Turk", "MTurk"]
+MTURK_PASS_DATE = "2026-11-22"  # first AI readings of the Mechanical Turk pass (release v0.4)
 
 # "Amazon Web Services" funder in OpenAlex (Crossref Funder ID 100008536),
 # plus "Amazon Research Awards" (F2471752397) and "Amazon" (F2070178989).
@@ -102,7 +103,8 @@ def load_candidates(processed_ids: set | None = None):
     import pandas as pd
     c = pd.read_parquet(DATA / "candidates" / "candidates_2016_2026.parquet")
     f = DATA / "candidates" / "candidates_mturk.parquet"
-    if f.exists():
+    import os
+    if f.exists() and os.environ.get("G02_MTURK", "1") != "0":  # G02_MTURK=0 rebuilds release v0.3 (no MTurk pass)
         mt = pd.read_parquet(f)
         mt = mt[~mt.openalex_id.isin(c.openalex_id)]
         if processed_ids is not None:

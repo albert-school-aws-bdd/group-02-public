@@ -18,6 +18,7 @@ Usage:
 """
 
 import difflib
+import os
 import json
 import re
 
@@ -241,6 +242,8 @@ def load_readings(m: pd.DataFrame) -> pd.DataFrame:
     if not files:
         return pd.DataFrame()
     r = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+    if os.environ.get("G02_MTURK", "1") == "0":  # release v0.3: readings made before the Mechanical Turk pass
+        r = r[r.date_read.astype(str).str[:10] < config.MTURK_PASS_DATE]
     r["edge_rule"] = r.get("edge_rule", pd.Series("", index=r.index)).fillna("").replace("none", "")
     ids = set(m.mention_id) | {x.rsplit(".", 1)[0] for x in m.mention_id if "." in x} if len(m) else set()
     ok = r.evidence_mention_id.isin(ids) | ((r.categories == "M") & r.openalex_id.isin(set(m.openalex_id) if len(m) else set()))
@@ -575,6 +578,7 @@ def main() -> None:
         f.unlink()
     for y, g in kit.groupby("year"):
         g.to_csv(out / f"papers_{y}.csv", index=False, encoding="utf-8-sig")
+    mt = mt[mt.year.notna()].astype({"year": int}) if len(mt) else mt  # passages of works outside this build's candidates
     for y, g in (mt.groupby("year") if len(mt) else []):
         g.to_csv(out / f"mentions_{y}.csv", index=False, encoding="utf-8-sig")
     dups.to_csv(DATA / "duplicates.csv", index=False)

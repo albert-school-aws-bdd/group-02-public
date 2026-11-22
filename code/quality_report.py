@@ -47,6 +47,8 @@ def counted(s: frozenset) -> bool:
 
 def load_gold():
     a = pd.read_csv(config.ROOT / "gold_set" / "assignment.csv")
+    if "wave" in a.columns:  # wave 2 (whole-pipeline sample) is scored separately once labelled
+        a = a[a.wave.astype(str).isin(["1", "1.0"])]
     lab = pd.read_csv(config.ROOT / "gold_set" / "labels_human.csv")
     L = {(r.openalex_id, r.annotator): cats(r.categories) for r in lab.itertuples()}
     rows = []
