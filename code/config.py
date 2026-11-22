@@ -91,3 +91,21 @@ MTURK_PHRASES = ["Mechanical Turk", "MTurk"]
 # "Amazon Web Services" funder in OpenAlex (Crossref Funder ID 100008536),
 # plus "Amazon Research Awards" (F2471752397) and "Amazon" (F2070178989).
 AWS_FUNDER_IDS = ["F4320310598", "F2471752397", "F2070178989"]
+
+
+def load_candidates(processed_ids: set | None = None):
+    """All candidates: the AWS families, plus the Mechanical Turk works (AWS ruling of 15 Nov 2026).
+
+    Mechanical Turk works are added only once their slice has been downloaded (an id in `processed_ids`,
+    i.e. a fetch log entry), so that slices still running do not show up as unread candidates.
+    """
+    import pandas as pd
+    c = pd.read_parquet(DATA / "candidates" / "candidates_2016_2026.parquet")
+    f = DATA / "candidates" / "candidates_mturk.parquet"
+    if f.exists():
+        mt = pd.read_parquet(f)
+        mt = mt[~mt.openalex_id.isin(c.openalex_id)]
+        if processed_ids is not None:
+            mt = mt[mt.openalex_id.isin(processed_ids)]
+        c = pd.concat([c, mt[[x for x in c.columns if x in mt.columns]]], ignore_index=True)
+    return c

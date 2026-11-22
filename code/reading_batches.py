@@ -40,7 +40,7 @@ def make(stem: str) -> None:
     if stem == "all":  # the merged team tables built by code/build_tables.py (long passages already cut)
         m = pd.read_parquet(config.DATA / "mentions.parquet").rename(columns={"sentence": "window"})
         m["is_mturk"] = m.kind.eq("Mechanical Turk")
-        c = pd.read_parquet(config.DATA / "candidates" / "candidates_2016_2026.parquet")
+        c = config.load_candidates()
         papers = pd.read_parquet(config.DATA / "papers.parquet", columns=["openalex_id", "Method"])
         done = set(papers.loc[papers.Method == "Read by AI", "openalex_id"])
         # Read each paper once: its main row (merged versions are skipped unless the main row has no text).
@@ -51,8 +51,9 @@ def make(stem: str) -> None:
         m = pd.read_parquet(config.DATA / "interim" / f"mentions_{stem}.parquet")
         c = pd.read_parquet(config.DATA / "interim" / f"{stem}.parquet")
     aws = m[~m.is_mturk]
-    # MTurk windows only for papers that also mention AWS, and never twice the same passage.
-    mt = m[m.is_mturk & m.openalex_id.isin(aws.openalex_id)]
+    # Mechanical Turk counts as AWS use (AWS ruling, 15 Nov 2026): MTurk passages are read too,
+    # including papers that never name AWS, but never twice the same passage.
+    mt = m[m.is_mturk]
     near = mt.merge(aws[["openalex_id", "char_pos"]], on="openalex_id", suffixes=("", "_a"))
     dup = near.loc[(near.char_pos - near.char_pos_a).abs() < 700, "mention_id"]
     m = pd.concat([aws, mt[~mt.mention_id.isin(dup)]])

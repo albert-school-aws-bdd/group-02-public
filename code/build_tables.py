@@ -519,9 +519,9 @@ def mentions_table(m: pd.DataFrame, c: pd.DataFrame, log: pd.DataFrame, papers: 
 
 
 def main() -> None:
-    c = pd.read_parquet(DATA / "candidates" / "candidates_2016_2026.parquet")
-    c["sample_weight"] = sample_weights(c)
     log = load_logs()
+    c = config.load_candidates(set(log.openalex_id))
+    c["sample_weight"] = sample_weights(c)
     m0 = load_mentions(log, split=False)
     m = split_long(m0) if len(m0) else m0
     rules = load_parquets("*/rules.parquet", "rules_*.parquet")
