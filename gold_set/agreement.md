@@ -43,6 +43,6 @@ Wave 1 was drawn among papers with an AWS passage in their body, so it measures 
 | Same "counted or not", different categories | 8 | 3.8 % |
 | Different "counted or not" | 29 | 13.8 % |
 
-The same rules as wave 1 set `label_final` (`code/gold_wave2.py`). The 29 disagreements on "counted or not" were settled by an independent reading (Claude Opus 5.5), blind to the pipeline's decision and to the AI answer, applying `skills/aws-paper-reader/SKILL.md` and opening the open text when the passages were not enough (`adjudication_wave2.csv`: decision, evidence and one-sentence reason; it sided with the first label 18 times, the second 6 times, neither 5 times).
+The same rules as wave 1 set `label_final` (`code/gold_wave2.py`). The 29 disagreements on "counted or not" were settled by an independent reading (Claude Opus 5.5), blind to the pipeline's decision and to the AI answer, applying `skills/aws-paper-reader/SKILL.md` and opening the open text when the passages were not enough (`adjudication_wave2.csv`: decision, evidence and one-sentence reason; it sided with the first label 18 times, the second 6 times, neither 5 times). A team member (Léo-Paul Kerrinckx) then reviewed all 29 decisions with their passages and reached the same decisions.
 
 The labelling guide predates AWS's rulings of 15 Nov 2026 (it listed an Amazon Research Award as credits); the quality report scores wave 2 with and without the 4 sampled papers the pipeline set aside under a ruling. End-to-end precision and recall, per stratum: `quality/quality_report.md`, "Whole pipeline".

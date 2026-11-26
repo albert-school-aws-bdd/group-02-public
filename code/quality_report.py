@@ -342,7 +342,8 @@ def main() -> None:
         w(f"{WP['papers']} more papers, drawn at random among every candidate whose open text we read and stratified by what the "
           f"pipeline decided, each labelled blind by two team members ({WP['labels']} labels; agreement on \"counted or not\" "
           f"{WP['agreement']:.0%}). The {WP['adjudicated']} disagreements were settled by an independent reading (Claude Opus 5.5) "
-          "blind to the pipeline's decision, applying the same written method (`gold_set/adjudication_wave2.csv`). Unlike wave 1, "
+          "blind to the pipeline's decision, applying the same written method, then reviewed by a team member who reached the same "
+          "decisions (`gold_set/adjudication_wave2.csv`). Unlike wave 1, "
           "this sample includes papers the pipeline did not count, so it measures what the pipeline misses, not only how it reads.")
         w("")
         w("| Pipeline outcome | Papers drawn | Counted by humans | Share [95 % CI] | Stratum weight | Estimated counted papers in the stratum |")

@@ -79,7 +79,7 @@ About 30 gold papers per year: the intervals are wide and differences between ye
 
 ### Whole pipeline (gold set wave 2)
 
-210 more papers, drawn at random among every candidate whose open text we read and stratified by what the pipeline decided, each labelled blind by two team members (420 labels; agreement on "counted or not" 86%). The 29 disagreements were settled by an independent reading (Claude Opus 5.5) blind to the pipeline's decision, applying the same written method (`gold_set/adjudication_wave2.csv`). Unlike wave 1, this sample includes papers the pipeline did not count, so it measures what the pipeline misses, not only how it reads.
+210 more papers, drawn at random among every candidate whose open text we read and stratified by what the pipeline decided, each labelled blind by two team members (420 labels; agreement on "counted or not" 86%). The 29 disagreements were settled by an independent reading (Claude Opus 5.5) blind to the pipeline's decision, applying the same written method, then reviewed by a team member who reached the same decisions (`gold_set/adjudication_wave2.csv`). Unlike wave 1, this sample includes papers the pipeline did not count, so it measures what the pipeline misses, not only how it reads.
 
 | Pipeline outcome | Papers drawn | Counted by humans | Share [95 % CI] | Stratum weight | Estimated counted papers in the stratum |
 |---|---|---|---|---|---|
