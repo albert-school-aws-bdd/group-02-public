@@ -264,7 +264,7 @@ function FoundCard({ f, total, hrefTo, t }: { f: Found; total?: number; hrefTo: 
     return (
       <div className="chk-box">
         <p>
-          <b>{t("Not in our {n} candidates.", { n: total ? fmt(total) : "72,863" })}</b> {t("Our search only collects papers whose text mentions AWS, 2016 to 2026. This one is not in that list, so we know nothing about it ({what}).", { what: f.what })}
+          <b>{t("Not in our {n} candidates.", { n: total ? fmt(total) : "130,209" })}</b> {t("Our search only collects papers whose text mentions AWS, 2016 to 2026. This one is not in that list, so we know nothing about it ({what}).", { what: f.what })}
         </p>
       </div>
     );

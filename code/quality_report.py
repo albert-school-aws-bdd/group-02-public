@@ -365,6 +365,17 @@ def main() -> None:
         w("")
         js["whole_pipeline"] = {"papers": WP["papers"], "precision": WP["precision"], "recall": WP["recall"]}
         (Q / "gold_scores.json").write_text(json.dumps(js, indent=1), encoding="utf-8")
+    sc = Q / "mturk_spotcheck.csv"
+    if sc.exists():
+        m = pd.read_csv(sc)
+        y, n = int((m.answer == "yes").sum()), int(m.answer.isin(["yes", "no"]).sum())
+        w("### Mechanical Turk papers (spot-check)")
+        w("")
+        w(f"The human gold set predates the Mechanical Turk pass (release v0.4), so papers whose only AWS use is Mechanical Turk are "
+          f"not in it. {len(m)} of them, drawn at random, were re-read blind by an independent AI reader (Claude Opus 5.5) from their "
+          f"passages: {y} of the {n} decidable papers show the authors' own use of Mechanical Turk, a precision of {fmt(wilson(y, n))}; "
+          f"{len(m) - n} could not be decided from the passages (`quality/mturk_spotcheck.csv`). This is an AI check, not a human one.")
+        w("")
     w("## 4. Strict and broad counts")
     w("")
     w("Some decisions depend on an edge-case rule (written in `skills/aws-paper-reader/SKILL.md`). Each confirmed paper records the "

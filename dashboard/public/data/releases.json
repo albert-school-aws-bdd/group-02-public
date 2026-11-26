@@ -31,5 +31,16 @@
   "gold_set": "scored",
   "version": "0.3",
   "note": "Method g02-0.5 after AWS's rulings of 15 Nov (Mechanical Turk counts; AWS-based platforms alone do not; Amazon authors on their own systems count; Amazon Research Award alone is not credits): 5,165 papers re-read; gold-set disagreements adjudicated; every evidence sentence checked verbatim in its passage."
+ },
+ {
+  "date": "2026-11-26",
+  "method_version": "g02-0.5",
+  "candidates": 130209,
+  "text_read": 88489,
+  "confirmed": 32494,
+  "share_read": 0.6796,
+  "gold_set": "scored",
+  "version": "0.4",
+  "note": "Mechanical Turk pass: Mechanical Turk papers that do not name AWS added after AWS's ruling of 15 Nov 2026 (six slices; 337 works left unread in the arXiv queue)."
  }
 ]

@@ -202,11 +202,13 @@ def main() -> None:
 
     # ------------------------------------------------------------ 5. other clouds named next to AWS
     d["oc_any"] = d.oc.map(bool)
+    d["mturk_only"] = d.svc.map(lambda x: list(x) == ["Amazon Mechanical Turk"])
+    dc = d[~d.mturk_only]  # cloud comparisons: papers whose only AWS use is Mechanical Turk are left out
     comp = {"by_year": [{"y": int(y), "share": r1(100 * g.oc_any.mean()), "azure": int(g.oc.map(lambda o: "Microsoft Azure" in o).sum()),
-                         "gcp": int(g.oc.map(lambda o: "Google Cloud" in o).sum()), "n": int(len(g))} for y, g in d.groupby("y")],
-            "providers": dict(collections.Counter(o for p in P for o in p["oc"]).most_common(8)),
+                         "gcp": int(g.oc.map(lambda o: "Google Cloud" in o).sum()), "n": int(len(g))} for y, g in dc.groupby("y")],
+            "providers": dict(collections.Counter(o for x in dc.oc for o in x).most_common(8)),
             "by_field": [{"field": f, "n": int(len(g)), "share": r1(100 * g.oc_any.mean())}
-                         for f, g in d.groupby("fld") if len(g) >= 150]}
+                         for f, g in dc.groupby("fld") if len(g) >= 150]}
     comp["by_field"].sort(key=lambda r: -r["share"])
     out["competitors"] = comp
 

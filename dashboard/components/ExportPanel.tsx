@@ -137,7 +137,7 @@ export default function ExportPanel({ open }: { open: boolean }) {
         </button>
         <p className="exp-done" role="status">{done}</p>
         <p className="exp-note">
-          The full inventory (all 72,863 candidates, 31 fields) lives in the GitHub repository, in <code>data/papers.parquet</code> and <code>data/csv/</code>.
+          The full inventory (all 130,209 candidates, 31 fields) lives in the GitHub repository, in <code>data/papers.parquet</code> and <code>data/csv/</code>.
         </p>
       </div>
     </div>
