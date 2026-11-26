@@ -22,7 +22,8 @@ def main() -> None:
     for d in sorted((config.DATA / "shared").glob("mturk_*")):
         log = pd.read_json(d / "fetch_log.jsonl", lines=True).drop_duplicates("openalex_id", keep="last")
         slices.append({"slice": d.name.replace("mturk_", ""), "works": len(log),
-                       "texts": int(log.status.isin(["ok", "text_without_aws"]).sum())})
+                       "texts": int(log.status.isin(["ok", "text_without_aws"]).sum()),
+                       "pending": int((log.status == "pending_arxiv").sum())})
     r = pd.read_parquet(config.DATA / "reading" / "readings_all.parquet")
     r = r[r.date_read.astype(str).str[:10] >= config.MTURK_PASS_DATE].drop_duplicates("openalex_id", keep="last")
     conf = r[r.categories.fillna("").str.contains("U|D|C")]
