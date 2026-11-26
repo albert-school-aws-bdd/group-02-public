@@ -1,20 +1,18 @@
-# Mechanical Turk pass: addendum to release v0.3
+# Mechanical Turk pass (release v0.4)
 
-AWS ruled on 15 Nov 2026 that Amazon Mechanical Turk counts as AWS use. OpenAlex lists 58,202 works 2016-2026 that mention Mechanical Turk and were not already among our candidates. They were split into six slices, downloaded on the team's computers with the same rules (legal open texts only, robots.txt, no text stored), and their Mechanical Turk passages read by AI with the same method (g02-0.5, verbatim check).
+AWS ruled on 15 Nov 2026 that Amazon Mechanical Turk counts as AWS use. On 21 Nov we harvested from OpenAlex every work of 2016-2026 that mentions Mechanical Turk: 59,040 works, of which 58,202 were not already among our AWS candidates. After merging preprints with their published versions, 57,348 new candidates joined the inventory. They were split into six slices, downloaded on the team's computers with the same rules (legal open texts only, robots.txt, no text stored), and their Mechanical Turk passages were read by AI with the same method (g02-0.5, verbatim check).
 
-Slices downloaded so far: 6 of 6.
+| Slice | Works processed | Open texts read | Left in the arXiv queue |
+|---|---|---|---|
+| slice1of6 | 9,868 | 6,038 | 336 |
+| slice2of6 | 9,634 | 6,212 | 0 |
+| slice3of6 | 9,730 | 6,208 | 0 |
+| slice4of6 | 9,635 | 5,778 | 0 |
+| slice5of6 | 9,696 | 6,152 | 0 |
+| slice6of6 | 9,635 | 6,115 | 0 |
 
-| Slice | Works processed | Open texts read |
-|---|---|---|
-| slice1of6 | 9,868 | 6,038 |
-| slice2of6 | 9,634 | 6,212 |
-| slice3of6 | 9,730 | 6,208 |
-| slice4of6 | 9,635 | 5,778 |
-| slice5of6 | 9,696 | 6,152 |
-| slice6of6 | 9,635 | 6,115 |
+327 works were left unread: arXiv allows one request every 15 seconds per computer, and the arXiv queue of slice 1 was stopped on 26 Nov to keep the release on time (one more work in slice 5 was skipped after its download hung). They count as not read, never guessed, and the weekly refresh can read them later.
 
-Papers read by AI in this pass: 25,777; confirmed: **15,293**, of which 15,278 come from the Mechanical Turk works and 15 are earlier candidates whose only passage was about Mechanical Turk.
+**Result.** 15,388 confirmed papers have Amazon Mechanical Turk as their only AWS service (44 of them also thank AWS credits). By year: 2016: 709, 2017: 912, 2018: 1,108, 2019: 1,369, 2020: 1,796, 2021: 2,198, 2022: 2,051, 2023: 1,958, 2024: 1,563, 2025: 1,064, 2026: 660. Mechanical Turk papers peaked in 2021 and have fallen since; 2026 is partial.
 
-Confirmed papers from the Mechanical Turk works, by year: 2016: 703, 2017: 911, 2018: 1,095, 2019: 1,359, 2020: 1,780, 2021: 2,184, 2022: 2,027, 2023: 1,943, 2024: 1,549, 2025: 1,069, 2026: 658.
-
-These papers are in the repository's full build (`python code/build_tables.py`) but not in release v0.3, the figures of the website, the notes and the quality report; they will join the next release once every slice is read. They are a lower bound for the same reasons as the rest of the inventory.
+**Accuracy.** The human gold set predates this pass. An independent AI reader re-read 100 of these papers at random, blind: see `quality/mturk_spotcheck.csv` and the quality report. A human check is the next step.

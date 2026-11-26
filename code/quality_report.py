@@ -416,12 +416,14 @@ def main() -> None:
       f"or award rule, was read again with the new rules ({n_reread:,} papers). "
       f"{ara:,} papers name an Amazon Research Award (column `amazon_research_award`).")
     w("")
-    w(f"**Mechanical Turk coverage.** Our harvest searched AWS terms, so it contains only the Mechanical Turk papers that also mention AWS "
-      f"({len(mt_read):,} read by AI; {len(mt_used):,} confirmed as Mechanical Turk use, share {fmt(share)}). OpenAlex lists "
-      f"{int(mt.iloc[:, 1].sum()):,} papers mentioning Mechanical Turk in 2016-2026 (`data/sizing/mturk_population.csv`). AWS's ruling "
-      "arrived on 15 Nov, the day of the deadline, too late to download and read them; they are reported as a separate population, not "
-      "added to the inventory. The pipeline handles them as one more query family (`mturk` in `code/harvest_openalex.py`): with more "
-      "time, the same steps (download on the team's computers, passages, AI reading) would add them.")
+    mt_cand = pd.read_parquet(config.DATA / "candidates" / "candidates_mturk.parquet", columns=["openalex_id"])
+    mt_inv = p[p.openalex_id.isin(mt_cand.openalex_id)]
+    w(f"**Mechanical Turk pass (release v0.4).** After the ruling, every OpenAlex work of 2016-2026 that mentions Mechanical Turk was "
+      f"harvested (59,040 works), downloaded in six "
+      f"slices on the team's computers and read by AI with the same method. {len(mt_inv):,} of them are new candidates in the inventory "
+      f"(the others were already AWS candidates); {int((mt_inv.full_text_status == 'pending_arxiv').sum()):,} were left unread in the "
+      f"arXiv queue. Confirmed papers whose only AWS service is Mechanical Turk: "
+      f"{int((p.is_confirmed & p['AWS services'].fillna('').isin(['Amazon Mechanical Turk', 'AWS credits / support, Amazon Mechanical Turk'])).sum()):,} (`docs/mturk_addendum.md`).")
     w("")
     w("## 6. Fill rate of the 31 kit fields (confirmed papers)")
     w("")
@@ -444,11 +446,11 @@ def main() -> None:
     w("- Only open full texts can be read (PubMed Central, publishers' open-access PDFs, Unpaywall, Semantic Scholar, repositories, "
       "arXiv, CORE). Papers behind a paywall are counted as \"no open full text\", never guessed.")
     w("- Downloads that failed (bot protection, broken links) are listed per paper in the logs with the reason.")
-    w("- The gold set is smaller than the ~500 papers the kit suggests and was labelled with the method's first rules (before the AWS "
-      "rulings of 15 Nov); the AI answers it is compared with were also produced with those rules (g02-0.4). It was not re-scored "
-      "after the rulings, which change edge cases that are rare in the gold set.")
-    w("- The gold set measures the AI reading step only (papers with an AWS passage in an open text). The recall of the whole pipeline "
-      "(papers never found, never downloaded, or without an open text) is not measured; coverage is reported instead (section 2).")
+    w("- Wave 1 of the gold set (323 papers) was labelled with the method's first rules (before the AWS rulings of 15 Nov) and compared "
+      "with AI answers produced under those rules (g02-0.4); the rulings change edge cases that are rare in it. Wave 2 (210 papers) "
+      "measures the whole pipeline among papers with an open text; papers never found or without an open text are covered by the "
+      "coverage figures (section 2), not by the gold set.")
+    w("- Papers whose only AWS use is Mechanical Turk were added after the gold set; they are checked by an AI spot-check, not by humans.")
     w("- Precision and recall are unweighted (the gold draw was stratified by search family and keyword signal).")
     w("- No weekly control of ~100 rows was run during the week: the gold set replaced it as the single, larger human check.")
     w("- 2026 is partial; OpenAlex indexing of recent papers lags.")

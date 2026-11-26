@@ -16,7 +16,7 @@
 | Candidate papers (OpenAlex, 2016-2026; AWS terms + every work mentioning Mechanical Turk) | 130,209 |
 | Open full texts read | 88,489 (68 %) |
 | Papers with an AWS or Mechanical Turk passage in the body, all read by AI | 72,410 |
-| **Confirmed papers** (used AWS, AWS open data or AWS credits) | **32,494**: 17,106 using AWS services, open data or credits + 15,388 using only Amazon Mechanical Turk (strict count, no edge-case rule: 15,979) |
+| **Confirmed papers** (used AWS, AWS open data or AWS credits) | **32,494**: 17,106 using other AWS services, open data or credits + 15,388 whose only AWS service is Amazon Mechanical Turk (44 of them also thank AWS credits) (strict count, no edge-case rule: 15,979) |
 | ... used AWS / AWS open data / AWS credits | 30,985 / 817 / 1,698 |
 | Mention only (not counted) | 39,916 |
 | Human gold set | 533 papers, each labelled blind by two team members (1,066 labels). Wave 1 (323 papers): the 47 disagreements settled by a third team member (`gold_set/adjudication.csv`). Wave 2 (210 papers across every pipeline outcome): 29 disagreements settled by a blind independent reading and reviewed by a team member (`gold_set/adjudication_wave2.csv`) |
@@ -26,7 +26,7 @@
 
 Every confirmed paper keeps its evidence sentence verbatim inside its own passage in the mentions table (checked by `code/build_tables.py`). Papers without an open text are reported as coverage, never guessed.
 
-AWS's rulings of 15 Nov 2026 (e-mail recorded in `docs/questions_for_mentor.md`: Mechanical Turk counts; AWS-based platforms alone do not; Amazon authors on their own systems count; an Amazon Research Award alone is not credits) are applied. After the ruling, the 59,040 OpenAlex works that mention Mechanical Turk were harvested, downloaded in six slices on the team's computers and read by AI (`docs/mturk_addendum.md`); 337 works were left unread in the arXiv queue. Release v0.3 (17,201 papers, before the Mechanical Turk pass) can be rebuilt with `G02_MTURK=0 python code/build_tables.py`.
+AWS's rulings of 15 Nov 2026 (e-mail recorded in `docs/questions_for_mentor.md`: Mechanical Turk counts; AWS-based platforms alone do not; Amazon authors on their own systems count; an Amazon Research Award alone is not credits) are applied. After the ruling, the 59,040 OpenAlex works that mention Mechanical Turk were harvested, downloaded in six slices on the team's computers and read by AI (`docs/mturk_addendum.md`); 327 works were left unread in the arXiv queue. Release v0.3 (17,201 papers, before the Mechanical Turk pass) can be rebuilt with `G02_MTURK=0 python code/build_tables.py`.
 
 Deliverables: inventory `data/papers.parquet` (+ CSV per year in `data/csv/`, dictionary in `data/data_dictionary.md`), mentions table `data/mentions.parquet`, human gold set `gold_set/gold_labels.csv` and `gold_set/agreement.md` (kit format; raw files `labels_human.csv`, `assignment.csv`, `adjudication.csv`), quality report `quality/quality_report.md`, insights `docs/insights.pdf` (source `docs/analysis_note.md`), methods note `docs/methods_note.pdf` (source `docs/methods_note.md`), dashboard `dashboard/` (live link above).
 
@@ -35,7 +35,7 @@ Deliverables: inventory `data/papers.parquet` (+ CSV per year in `data/csv/`, di
 - **Opportunities for AWS** (`/opportunities`, MCP tool `opportunities`, `code/opportunities.py`): AWS use per 10,000 published works by field and country (OpenAlex totals), institutions to target, credits and what follows them, Amazon Research Award conversion, generative AI on AWS, adoption delay of new services, other clouds, reused open data, prospects; five recommendations, each with its number.
 - **Weekly automatic refresh** (`.github/workflows/refresh.yml`, `code/refresh.py`): every Monday, the works OpenAlex added are harvested, their open texts read, AI-read with the same method, the inventory rebuilt, a data release published and the site redeployed. Waiting for GitHub Actions to be enabled on the organisation.
 - **Theme alerts and Manage page** (`/manage`, `code/alerts.py`, `/api/alerts/*`): AWS teams subscribe to themes (Bedrock, SageMaker, credits, health...) with double opt-in and get a weekly e-mail of the new confirmed papers with their sentence; addresses are kept only by the e-mail service.
-- **Real fill rate**: no placeholder text in the inventory; fill rate per field in `quality/quality_report.md` (82 % on average over the 31 fields).
+- **Real fill rate**: no placeholder text in the inventory; fill rate per field in `quality/quality_report.md` (84 % on average over the 31 fields).
 - **2026 normalised**: confirmed papers divided by the share of texts read, 2026 annualised as a projection (`docs/insights_numbers.md`).
 - **Gold set wave 2: the whole pipeline measured**: 210 more papers drawn across every pipeline outcome (confirmed, mention only, references only, no AWS term), labelled blind by two team members each (420 labels; `code/gold_extend.py`, `code/gold_wave2.py`). End-to-end precision 1.00 [0.94-1.00], recall 0.88 [0.80-0.96] among papers with an open text (0.95 [0.90-0.99] without the 4 papers affected by AWS's rulings, which the labelling guide predates). The gold set now has **533 papers** (1,066 labels) in `gold_set/gold_labels.csv`.
 - **Presentation brief**: `docs/presentation_brief.md`.
