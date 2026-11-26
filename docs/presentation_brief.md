@@ -1,4 +1,4 @@
-# Final presentation brief (Monday 23 Nov 2026)
+# Final presentation brief (Friday 27 Nov 2026)
 
 12 minutes + 5 minutes of questions. What Yaz asked for: the main message in the first minute (one number with its confidence interval, one trend, one recommendation); three recommendations AWS can act on, each backed by data; 2026 treated as partial; a live demo from a number to the sentence that proves it; several of us answering questions, each able to explain the AI-assisted decisions.
 
