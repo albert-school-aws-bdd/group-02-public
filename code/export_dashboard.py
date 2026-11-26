@@ -216,6 +216,8 @@ def main() -> None:
         gold = {"status": "scored", "n": g["n"], "agreement": g["agreement"], "date": g["date"], "categories": {
             c: {"precision": wilson(v["tp"], v["tp"] + v["fp"]), "recall": wilson(v["tp"], v["tp"] + v["fn"]), **v}
             for c, v in g["categories"].items()}}
+        if g.get("whole_pipeline"):  # wave 2: every pipeline outcome sampled (quality report, "Whole pipeline")
+            gold["whole_pipeline"] = g["whole_pipeline"]
     (OUT / "gold.json").write_text(json.dumps(gold, indent=1), encoding="utf-8")
 
     # Data releases: one entry per change of the published numbers (kept in the repository, appended here)

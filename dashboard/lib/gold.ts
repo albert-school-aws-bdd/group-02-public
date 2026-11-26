@@ -5,7 +5,7 @@ export type Interval = [number, number, number]; // value, low, high (Wilson 95 
 export type GoldCat = { precision: Interval; recall: Interval; tp: number; fp: number; fn: number };
 export type Gold =
   | { status: "pending"; note?: string }
-  | { status: "scored"; n: number; agreement: number; date: string; categories: Partial<Record<"U" | "D" | "C", GoldCat>>; note?: string };
+  | { status: "scored"; n: number; agreement: number; date: string; categories: Partial<Record<"U" | "D" | "C", GoldCat>>; note?: string; whole_pipeline?: { papers: number; precision: Interval; recall: Interval } };
 
 export type Release = {
   version: string;

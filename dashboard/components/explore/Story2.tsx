@@ -1,4 +1,6 @@
 "use client";
+import { useLang } from "@/lib/i18n/react";
+import { frenchTypo } from "@/lib/i18n";
 
 import { useT } from "@/lib/i18n/react";
 import { line } from "d3-shape";
@@ -340,6 +342,7 @@ function Accuracy({ gold }: { gold: Gold }) {
             </table>
           </div>
           <p className="note">Numbers of papers in the gold set: {fmt(gold.n)} in all. The Growth screen can show an estimated range around each yearly count, built from these intervals.</p>
+          {gold.whole_pipeline ? <WholePipeline wp={gold.whole_pipeline} first={gold.n} /> : null}
         </>
       ) : (
         <>
@@ -364,5 +367,23 @@ function Accuracy({ gold }: { gold: Gold }) {
         </>
       )}
     </section>
+  );
+}
+
+function WholePipeline({ wp, first }: { wp: { papers: number; precision: [number, number, number]; recall: [number, number, number] }; first: number }) {
+  const { lang } = useLang();
+  const L = (v: Record<"en" | "fr" | "es" | "it", string>) => (lang === "fr" ? frenchTypo(v.fr) : v[lang as "en" | "es" | "it"] ?? v.en);
+  return (
+    <div className="acc-wp">
+      <h4 className="blk-t">{L({ en: "Accuracy of the whole pipeline", fr: "Précision du pipeline entier", es: "Precisión de todo el pipeline", it: "Accuratezza dell’intera pipeline" })}</h4>
+      <p className="body-p">
+        {L({
+          en: `The ${fmt(first)} papers above measure the AI reading. ${fmt(wp.papers)} more papers were drawn among every paper whose open text we read, including those the pipeline did not count, and labelled blind by two people each. Of the papers we confirm, ${rangeTxt(wp.precision)} really used AWS; of the papers that really used AWS, we find ${rangeTxt(wp.recall)}. Papers without an open text are not covered: they are reported, never guessed.`,
+          fr: `Les ${fmt(first)} articles ci-dessus mesurent la lecture par l’IA. ${fmt(wp.papers)} articles de plus ont été tirés parmi tous les articles dont nous avons lu le texte ouvert, y compris ceux que le pipeline n’a pas comptés, et étiquetés à l’aveugle par deux personnes chacun. Parmi les articles que nous confirmons, ${rangeTxt(wp.precision)} ont vraiment utilisé AWS ; parmi les articles qui ont vraiment utilisé AWS, nous en trouvons ${rangeTxt(wp.recall)}. Les articles sans texte ouvert ne sont pas couverts : ils sont signalés, jamais devinés.`,
+          es: `Los ${fmt(first)} artículos de arriba miden la lectura por IA. Se sortearon ${fmt(wp.papers)} artículos más entre todos los artículos cuyo texto abierto leímos, incluidos los que el pipeline no contó, y dos personas etiquetaron cada uno a ciegas. De los artículos que confirmamos, ${rangeTxt(wp.precision)} usaron AWS de verdad; de los que usaron AWS de verdad, encontramos ${rangeTxt(wp.recall)}. Los artículos sin texto abierto no están cubiertos: se señalan, nunca se adivinan.`,
+          it: `I ${fmt(first)} articoli qui sopra misurano la lettura dell’IA. Altri ${fmt(wp.papers)} articoli sono stati estratti tra tutti quelli di cui abbiamo letto il testo aperto, compresi quelli che la pipeline non ha contato, ed etichettati alla cieca da due persone ciascuno. Tra gli articoli che confermiamo, il ${rangeTxt(wp.precision)} ha davvero usato AWS; tra quelli che hanno davvero usato AWS, ne troviamo il ${rangeTxt(wp.recall)}. Gli articoli senza testo aperto non sono coperti: sono segnalati, mai indovinati.`,
+        })}
+      </p>
+    </div>
   );
 }
