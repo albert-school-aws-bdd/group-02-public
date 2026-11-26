@@ -37,6 +37,20 @@ def main() -> None:
     for r in fun.itertuples():
         w(f"| {r.y} | {r.confirmed:,} | {r.used:,} | {r.open_data:,} | {r.credits:,} | {r.text_read:,} | {share(r.confirmed, r.text_read)} |")
     w("")
+    # Mechanical Turk (AWS ruling, 15 Nov): papers whose only AWS service is Mechanical Turk, apart from the rest.
+    d["mturk_only"] = d.svc.map(lambda s: list(s) == ["Amazon Mechanical Turk"])
+    if d.mturk_only.any():
+        w("### Mechanical Turk apart from the other AWS uses")
+        w("")
+        w("Confirmed papers whose only AWS service is Amazon Mechanical Turk (counted as AWS use following AWS's ruling of 15 Nov 2026) "
+          "and all other confirmed papers. The Mechanical Turk works were harvested on 21 Nov, so their 2026 runs a little longer than the rest.")
+        w("")
+        w("| Year | Mechanical Turk only | Other AWS uses | Mechanical Turk share |")
+        w("|---|---|---|---|")
+        for y, g in d.groupby("y"):
+            w(f"| {y} | {int(g.mturk_only.sum()):,} | {int((~g.mturk_only).sum()):,} | {share(g.mturk_only.sum(), len(g))} |")
+        w(f"| All | {int(d.mturk_only.sum()):,} | {int((~d.mturk_only).sum()):,} | {share(d.mturk_only.sum(), len(d))} |")
+        w("")
     # Normalised view (Yaz, 21 Nov): divide by the share of candidates read, and annualise the partial year.
     cut = dt.date(2026, 11, 9)
     frac26 = (cut - dt.date(2026, 1, 1)).days / 365
