@@ -35,7 +35,7 @@ Deliverables: inventory `data/papers.parquet` (+ CSV per year in `data/csv/`, di
 - **Theme alerts and Manage page** (`/manage`, `code/alerts.py`, `/api/alerts/*`): AWS teams subscribe to themes (Bedrock, SageMaker, credits, health...) with double opt-in and get a weekly e-mail of the new confirmed papers with their sentence; addresses are kept only by the e-mail service.
 - **Real fill rate**: no placeholder text in the inventory; fill rate per field in `quality/quality_report.md` (82 % on average over the 31 fields).
 - **2026 normalised**: confirmed papers divided by the share of texts read, 2026 annualised as a projection (`docs/insights_numbers.md`).
-- **Gold set wave 2**: 210 more papers drawn across every pipeline outcome (confirmed, mention only, references only, no AWS term) to measure the whole pipeline (`code/gold_extend.py`); labelling in progress, scored separately from the 323 papers of wave 1.
+- **Gold set wave 2: the whole pipeline measured**: 210 more papers drawn across every pipeline outcome (confirmed, mention only, references only, no AWS term), labelled blind by two team members each (420 labels; `code/gold_extend.py`, `code/gold_wave2.py`). End-to-end precision 1.00 [0.94-1.00], recall 0.88 [0.80-0.96] among papers with an open text (0.95 [0.90-0.99] without the 4 papers affected by AWS's rulings, which the labelling guide predates). The gold set now has **533 papers** (1,066 labels) in `gold_set/gold_labels.csv`.
 - **Presentation brief**: `docs/presentation_brief.md`.
 
 ## Where to find what (for reviewers)

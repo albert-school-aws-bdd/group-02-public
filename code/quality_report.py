@@ -105,6 +105,72 @@ def score(g: pd.DataFrame, ai: dict, f, mode: str) -> dict:
     return {"tp": tp, "fp": fp, "fn": fn, "precision": wilson(tp, tp + fp), "recall": wilson(tp, tp + fn)}
 
 
+def whole_pipeline(seed: int = 7, reps: int = 4000, exclude_ruled: bool = False) -> dict | None:
+    """Gold set wave 2: every pipeline outcome sampled by stratum, so false negatives are measured too.
+
+    Pipeline positive = stratum "confirmed" (release v0.3). Human truth = the two labels when they agree on
+    "counted or not", else the blind third reading (gold_set/adjudication_wave2.csv); same "counted or not"
+    with different categories counts as counted. Population estimates weight each stratum by stratum size /
+    papers drawn; intervals: Wilson for the per-stratum shares, stratified bootstrap for recall.
+    """
+    a = pd.read_csv(config.ROOT / "gold_set" / "assignment.csv")
+    if "wave" not in a.columns:
+        return None
+    a = a[a.wave.astype(str).isin(["2", "2.0"])]
+    lab = pd.read_csv(config.ROOT / "gold_set" / "labels_human.csv")
+    L = {(r.openalex_id, r.annotator): cats(r.categories) for r in lab.itertuples()}
+    adj_f = config.ROOT / "gold_set" / "adjudication_wave2.csv"
+    adj = {r.openalex_id: cats(r.adjudicated_categories) for r in pd.read_csv(adj_f).itertuples()} if adj_f.exists() else {}
+    rows = []
+    for x in a.itertuples():
+        l1, l2 = L.get((x.openalex_id, x.annotator_1)), L.get((x.openalex_id, x.annotator_2))
+        if l1 is None or l2 is None:
+            continue
+        if counted(l1) == counted(l2):
+            truth, how = counted(l1), "agreed"
+        elif x.openalex_id in adj:
+            truth, how = counted(adj[x.openalex_id]), "adjudicated"
+        else:
+            continue
+        rows.append({"id": x.openalex_id, "stratum": x.stratum, "weight": float(x.weight), "truth": truth, "how": how,
+                     "agree": counted(l1) == counted(l2)})
+    d = pd.DataFrame(rows)
+    if d.empty:
+        return None
+    # The labelling guide predates AWS's rulings (it showed an Amazon Research Award as credits); papers the
+    # pipeline set aside under a ruling (reason G: award only, T: AWS-based platform only) are scored apart.
+    inv = pd.read_parquet(config.DATA / "papers.parquet", columns=["openalex_id", "reason_letter_if_mention"])
+    ruled = set(inv[inv.reason_letter_if_mention.isin(["G", "T"])].openalex_id)
+    d["ruling"] = d.id.isin(ruled)
+    if exclude_ruled:
+        d = d[~d.ruling]
+    strata = {}
+    for st, g in d.groupby("stratum"):
+        strata[st] = {"n": int(len(g)), "human_counted": int(g.truth.sum()), "weight": round(float(g.weight.iloc[0]), 2),
+                      "share": wilson(int(g.truth.sum()), len(g)),
+                      "est_counted_in_stratum": round(float(g.weight.iloc[0] * g.truth.sum()), 1)}
+
+    def est(df: pd.DataFrame) -> tuple[float, float]:
+        tp = sum(df[df.stratum == "confirmed"].truth * df[df.stratum == "confirmed"].weight)
+        fn = sum(df[df.stratum != "confirmed"].truth * df[df.stratum != "confirmed"].weight)
+        conf = df[df.stratum == "confirmed"]
+        prec = conf.truth.mean() if len(conf) else float("nan")
+        return prec, (tp / (tp + fn) if tp + fn else float("nan"))
+
+    prec, rec = est(d)
+    rng = __import__("numpy").random.default_rng(seed)
+    boots = []
+    for _ in range(reps):
+        parts = [g.sample(len(g), replace=True, random_state=int(rng.integers(1 << 31))) for _, g in d.groupby("stratum")]
+        boots.append(est(pd.concat(parts))[1])
+    boots = sorted(b for b in boots if b == b)
+    lo, hi = boots[int(0.025 * len(boots))], boots[int(0.975 * len(boots)) - 1]
+    c = d[d.stratum == "confirmed"]
+    return {"papers": int(len(d)), "labels": int(2 * len(d)), "agreement": round(float(d.agree.mean()), 4),
+            "adjudicated": int((d.how == "adjudicated").sum()), "strata": strata, "ruled": int(d.ruling.sum()),
+            "precision": wilson(int(c.truth.sum()), len(c)), "recall": (rec, lo, hi)}
+
+
 def main() -> None:
     Q.mkdir(exist_ok=True)
     p = pd.read_parquet(config.DATA / "papers.parquet")
@@ -267,6 +333,37 @@ def main() -> None:
     w("")
     w("About 30 gold papers per year: the intervals are wide and differences between years are not significant.")
     w("")
+    WP = whole_pipeline()
+    if WP:
+        names = {"confirmed": "Confirmed by the pipeline", "mention_only": "Mention only (not counted)",
+                 "references_only": "AWS only in the reference list", "no_aws_term": "No AWS term found in the open text"}
+        w("### Whole pipeline (gold set wave 2)")
+        w("")
+        w(f"{WP['papers']} more papers, drawn at random among every candidate whose open text we read and stratified by what the "
+          f"pipeline decided, each labelled blind by two team members ({WP['labels']} labels; agreement on \"counted or not\" "
+          f"{WP['agreement']:.0%}). The {WP['adjudicated']} disagreements were settled by an independent reading (Claude Opus 5.5) "
+          "blind to the pipeline's decision, applying the same written method (`gold_set/adjudication_wave2.csv`). Unlike wave 1, "
+          "this sample includes papers the pipeline did not count, so it measures what the pipeline misses, not only how it reads.")
+        w("")
+        w("| Pipeline outcome | Papers drawn | Counted by humans | Share [95 % CI] | Stratum weight | Estimated counted papers in the stratum |")
+        w("|---|---|---|---|---|---|")
+        for st in ("confirmed", "mention_only", "references_only", "no_aws_term"):
+            if st in WP["strata"]:
+                x = WP["strata"][st]
+                w(f"| {names[st]} | {x['n']} | {x['human_counted']} | {fmt(x['share'])} | {x['weight']:,.0f} | {x['est_counted_in_stratum']:,.0f} |")
+        w("")
+        W2 = whole_pipeline(exclude_ruled=True)
+        w(f"**End-to-end precision** (confirmed papers that humans count): {fmt(WP['precision'])}. "
+          f"**End-to-end recall** among papers with an open text (counted papers that the pipeline confirmed, weighted by stratum): "
+          f"{fmt(WP['recall'])} (stratified bootstrap interval).")
+        w("")
+        w(f"The labelling guide used by the annotators predates AWS's rulings of 15 Nov 2026 (it listed an Amazon Research Award as "
+          f"credits). Leaving out the {WP['ruled']} sampled papers that the pipeline set aside under a ruling (award only, or "
+          f"AWS-based platform only): precision {fmt(W2['precision'])}, recall {fmt(W2['recall'])}. Papers without an open text are "
+          "outside this measure: they are reported as coverage, never guessed.")
+        w("")
+        js["whole_pipeline"] = {"papers": WP["papers"], "precision": WP["precision"], "recall": WP["recall"]}
+        (Q / "gold_scores.json").write_text(json.dumps(js, indent=1), encoding="utf-8")
     w("## 4. Strict and broad counts")
     w("")
     w("Some decisions depend on an edge-case rule (written in `skills/aws-paper-reader/SKILL.md`). Each confirmed paper records the "

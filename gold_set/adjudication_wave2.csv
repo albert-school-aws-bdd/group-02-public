@@ -1,0 +1,30 @@
+openalex_id,adjudicated_categories,mention_reason,sides_with,evidence,rationale
+W2272201970,C,,B,This work has also been made possible thanks to computer resources provided by XRAC award TG-MCB090174 and an Amazon Computing Award.,"Open text (no passage): acknowledgement of computer resources from an Amazon Computing Award is AWS compute support, i.e. credits."
+W2795606813,U,,A,The web based application was hosted on the Amazon Web Service at http://54.238.49.81:8081.,Open text (no passage; via publisher PDF after DOI redirect): the authors hosted their tool on AWS.
+W2963040451,D,,neither,W2963040451-aws-0,"The authors publish their own corpus through AWS (it is on the Registry of Open Data), which is D by rule 2, not U and not a mere reference."
+W2970172799,D,,A,We selected and used the WorldView-3 satellite image dataset from SpaceNet Challenge dataset [26].,"Open text: the training data come from SpaceNet, cited as 'SpaceNet on Amazon Web Services', whose primary host is AWS Open Data (Medium confidence)."
+W2991075663,M,D,B,These WorldView-3 images were originally provided as part of the MVS Challenge [7] and are now available from the SpaceNet dataset [3].,"Open text: the images were originally obtained from the MVS Challenge and the AWS-hosted SpaceNet copy is only cited as an alternative source, so no access to the AWS copy is stated."
+W3179537354,M,E,A,W3179537354-aws-1,"AWS appears only as a skill and certification demanded in the job ads being analysed (text not openable, passages sufficient)."
+W4285370932,M,N,A,W4285370932-aws-0,Open text checked: AWS appears only in a cited reference title.
+W4312515865,M,N,A,W4312515865-aws-0,Open text checked: AWS appears only in a cited reference title; no cloud provider is named for the authors' experiments.
+W4388144070,U,,A,The OntoPortal virtual appliance is mainly made available as an OVF file (Open Virtualization Format) to deploy on a server. Amazon Machine Instances are also available.,No passage and the HAL link was bot-blocked; an alternative open copy (iris.cnr.it) shows the authors distribute their appliance as Amazon Machine Images on AWS (Medium confidence).
+W4394595280,M,R,A,W4394595280-aws-0,"AWS CloudHSM/KMS documentation is cited only as a technical reference; the open text could not be opened (Cloudflare block), decided from passages."
+W4401417667,U,,A,W4401417667-aws-5.1,"The authors built and ran their own cross-cloud storage application on AWS S3 (via boto3) and AWS Cognito/STS alongside Azure and GCP (rule 5, list in setup)."
+W4402848048,M,N,A,W4402848048-aws-0,Open text checked: the only hit is a reference whose URL is hosted on an S3 bucket by a third party.
+W4403045811,M,K,A,W4403045811-aws-1.0,"Open text checked: EC2 is described generically with price tables, but the authors never state they ran their Hadoop cluster on EC2 (nodes are on an ethernet switch), so no clear use."
+W4403111403,U,,neither,W4403111403-aws-0,"The authors state their PTCA implementation transferred tasks to the AWS cloud infrastructure (Low-Medium confidence since experiments are mostly simulated); there is no open-data use, so D is wrong."
+W4403582508,U,,A,"All experiments are conducted on Amazon Web Service, employing a single V100 GPU with 16GB of memory.",Open text (no passage): all experiments ran on AWS.
+W4404518646,M,E,A,W4404518646-aws-2,"AWS is discussed only as a company/cloud provider distributing foundation models and its acceptable use policy; no use by the authors (text not openable, passages sufficient)."
+W4406938264,M,N,A,W4406938264-aws-0,Open text checked: Amazon appears only in a cited reference title (Amazon Kinesis); MIMIC-IV access via AWS is not mentioned.
+W4412888664,U,,A,W4412888664-aws-1,The authors called Claude through Amazon Bedrock in their experiments.
+W4414454149,M,P,A,W4414454149-aws-0,Open text checked: AWS KMS appears only in a background list of cloud providers' key management services.
+W4415800597,M,G,neither,W4415800597-aws-0,"An Amazon Research Award alone, with no credits or use, is M reason G (AWS ruling), not C and not E."
+W4416371167,M,N,B,W4416371167-aws-0,Open text checked: Amazon appears only in a cited reference title (Amazon Redshift); no open data or use.
+W7124828511,M,N,neither,W7124828511-aws-0,"Open text checked: AWS appears only in a cited reference title, so reason N (only in references) rather than W."
+W7124960112,M,N,A,W7124960112-aws-0,Open text checked: SageMaker appears only in a cited blog reference.
+W7162990744,U,,A,"The experimental data were stored in S3 buckets containing 1,000 objects with a total size of approximately 2.0 TB.","Open text (no passage): the authors' compute-resources appendix lists S3 buckets as their storage, i.e. Amazon S3 (Medium confidence; 'S3' is not a false positive here)."
+W7164587258,U,,A,W7164587258-aws-0,"In their 'Technical Implementation' section the authors' framework uses AWS CloudWatch, AWS Lambda, DynamoDB and Route 53 (Medium confidence)."
+W7166303889,M,N,neither,W7166303889-aws-0,"Open text checked: Amazon EKS appears only in a cited reference title, so reason N; cloud integration is only future work."
+W7215315684,U,,B,W7215315684-aws-0,"In describing their own Concerto installation the authors warn that AWS registration requires a card, implying they deployed the platform on AWS (Medium confidence)."
+W7216773195,M,W,B,W7216773195-aws-0,"AWS P3 is used only by a cited prior study (Ren et al.), not by the authors."
+W7222827260,M,P,B,W7222827260-aws-0,"AWS appears only in lists of cloud providers (AWS, Azure, Google Cloud) in a descriptive text."
