@@ -8,20 +8,23 @@ Every number below comes from the repository (release v0.4, method g02-0.5) and 
 
 > Between 2016 and 2026, **at least 32,494 research papers actually used AWS**: we read their open full text and kept the sentence that proves it. Against two blind human readers, our pipeline has a **precision of 1.00 (95 % interval 0.94-1.00) and a recall of 0.88 (0.80-0.96)**. Papers using AWS services grew **six-fold** from 2016 to 2025, while Mechanical Turk, almost half of the total, peaked in 2021. Our first recommendation: **go after medicine**, the largest pool of research where AWS is still rare.
 
-## Slide plan (about 10 slides)
+## Slide plan (13 slides, `docs/final_presentation.pdf`; spoken text in `docs/pitch_script.md`)
 
-| # | Time | Slide | Content and source |
-|---|---|---|---|
-| 1 | 0:00-1:00 | The answer | The message above. 32,494 confirmed papers: 17,106 using AWS services, open data or credits, 15,388 whose only AWS service is Mechanical Turk (`README.md`). |
-| 2 | 1:00-2:00 | The question and why counting mentions is wrong | 130,209 candidates, 72,410 with an AWS or Mechanical Turk passage read by AI, only 32,494 actual uses; 39,916 papers only mention AWS (`README.md`). |
-| 3 | 2:00-3:30 | How we did it, in one picture | OpenAlex search -> legal open full texts (68 % read) -> passages around AWS terms -> AI reading with one written method -> verbatim check -> human gold set. AWS's ruling on Mechanical Turk applied: 59,040 works added, downloaded on our six computers. Same pipeline runs every Monday (GitHub Actions). |
-| 4 | 3:30-4:30 | Can you trust it? | Gold set of 533 papers, 1,066 blind human labels. Wave 1 (323): AI reading precision 0.98 [0.94-0.99], recall 0.96 [0.92-0.98]. Wave 2 (210, every pipeline outcome): whole pipeline precision 1.00 [0.94-1.00], recall 0.88 [0.80-0.96]. Mechanical Turk papers: AI spot-check 0.97 [0.91-0.99], not yet human (`quality/quality_report.md`). |
-| 5 | 4:30-6:00 | Two trends, 2026 partial | AWS services: 478 (2016) -> 2,963 (2025). Mechanical Turk: 709 -> peak 2,198 (2021) -> 1,064 (2025). 2026 shown hatched, annualised as a projection (`docs/insights_numbers.md`). |
-| 6 | 6:00-7:00 | What changed | EC2 named in 59 % of AWS-service papers in 2016-2019, 37 % in 2022-2025; Lambda 4 % -> 11 %, SageMaker 0.6 % -> 5.5 %; generative AI on AWS 54 (2024) -> 181 (2025) -> 409 (2026 so far) (`docs/analysis_note.md`, Opportunities page). |
-| 7 | 7:00-9:30 | Three recommendations | See below. One slide, three blocks, each with its number. |
-| 8 | 9:30-11:00 | Live demo | See below. |
-| 9 | 11:00-11:40 | Limits | Open texts only (32 % of candidates unread, reported, never guessed); 2026 partial; Mechanical Turk papers checked by AI, not yet by humans; 327 Mechanical Turk works left unread in the arXiv queue; field and country rates are lower bounds. |
-| 10 | 11:40-12:00 | Thank you | Website, MCP server, repository. |
+| # | Time | Slide |
+|---|---|---|
+| 1 | 0:00-0:50 | Cover: 32,494 papers, precision 1.00, recall 0.88, AWS services ×6 |
+| 2 | 0:50-1:40 | We counted uses, not mentions: 130,209 → 88,489 → 72,410 → 32,494; 39,916 mentions only |
+| 3 | 1:40-2:20 | Beyond the pilot (839 papers, 2026, 32 % without country) and coverage per year |
+| 4 | 2:20-3:10 | Pipeline in six steps, sources and their limits, misleading search words |
+| 5 | 3:10-3:55 | Cleaning rules with counts (`docs/cleaning_rules.md`) and one real false positive |
+| 6 | 3:55-4:45 | Gold set: whole pipeline 1.00 / 0.88, precision and recall per category |
+| 7 | 4:45-5:30 | How we used AI, and where it went wrong |
+| 8 | 5:30-6:20 | Trend: AWS services ×6, Mechanical Turk peak in 2021 |
+| 9 | 6:20-7:00 | Recommendation 1: medicine |
+| 10 | 7:00-7:50 | Recommendations 2 and 3: Research Awards, credits |
+| 11 | 7:50-9:50 | Live demo (`docs/demo_script.md`) |
+| 12 | 9:50-10:50 | 2030 view, limits, ethics |
+| 13 | 10:50-11:10 | Thank you, links |
 
 ## The three recommendations (Opportunities page, `/opportunities`)
 
@@ -31,14 +34,9 @@ Every number below comes from the repository (release v0.4, method g02-0.5) and 
 
 Backup recommendations if asked: make Bedrock the default for research generative AI (409 papers in 2026 so far, against 130 for SageMaker); a ready-to-use list of 3,925 leads (papers naming AWS as future work or reporting a computing limit); Mechanical Turk's decline as an opening for Bedrock (hypothesis).
 
-## Live demo (90 seconds, rehearse it)
+## Live demo
 
-1. Home page: the 32,494 number. Click it -> the list of papers.
-2. Open one paper: the verbatim sentence, the link to the text we read, the date read. Open the link: the sentence is in the paper.
-3. Opportunities page: click "Medicine" in the fields chart -> the medicine papers behind the 2.5.
-4. Optional: in Claude or ChatGPT connected to our MCP server, ask "How many papers used Amazon Bedrock in 2025? Quote the evidence." It answers with sentences and links.
-
-Have a backup: screenshots of each step in case the Wi-Fi fails.
+See `docs/demo_script.md` (2 minutes, with timings and backup).
 
 ## Questions to prepare (each of us should be able to answer)
 
