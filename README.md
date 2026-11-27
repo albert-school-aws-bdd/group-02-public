@@ -38,7 +38,7 @@ Deliverables: inventory `data/papers.parquet` (+ CSV per year in `data/csv/`, di
 - **Real fill rate**: no placeholder text in the inventory; fill rate per field in `quality/quality_report.md` (84 % on average over the 31 fields).
 - **2026 normalised**: confirmed papers divided by the share of texts read, 2026 annualised as a projection (`docs/insights_numbers.md`).
 - **Gold set wave 2: the whole pipeline measured**: 210 more papers drawn across every pipeline outcome (confirmed, mention only, references only, no AWS term), labelled blind by two team members each (420 labels; `code/gold_extend.py`, `code/gold_wave2.py`). End-to-end precision 1.00 [0.94-1.00], recall 0.88 [0.80-0.96] among papers with an open text (0.95 [0.90-0.99] without the 4 papers affected by AWS's rulings, which the labelling guide predates). The gold set now has **533 papers** (1,066 labels) in `gold_set/gold_labels.csv`.
-- **Final presentation**: `docs/final_presentation.pdf`, speaker script `docs/pitch_script.md`, demo script `docs/demo_script.md`, brief `docs/presentation_brief.md`.
+- **Final presentation**: `docs/final_presentation.pdf` (team deck), speaker script `docs/pitch_script.md` and `docs/presentation_script_v04.pdf`, live demo script `docs/demo_script.md`, brief `docs/presentation_brief.md`; alternative deck `docs/final_presentation_alt.pdf`.
 
 ## Where to find what (for reviewers)
 

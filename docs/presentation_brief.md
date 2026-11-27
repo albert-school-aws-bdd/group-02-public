@@ -8,23 +8,20 @@ Every number below comes from the repository (release v0.4, method g02-0.5) and 
 
 > Between 2016 and 2026, **at least 32,494 research papers actually used AWS**: we read their open full text and kept the sentence that proves it. Against two blind human readers, our pipeline has a **precision of 1.00 (95 % interval 0.94-1.00) and a recall of 0.88 (0.80-0.96)**. Papers using AWS services grew **six-fold** from 2016 to 2025, while Mechanical Turk, almost half of the total, peaked in 2021. Our first recommendation: **go after medicine**, the largest pool of research where AWS is still rare.
 
-## Slide plan (13 slides, `docs/final_presentation.pdf`; spoken text in `docs/pitch_script.md`)
+## Slide plan (10 slides, `docs/final_presentation.pdf`; spoken text in `docs/pitch_script.md`)
 
 | # | Time | Slide |
 |---|---|---|
-| 1 | 0:00-0:50 | Cover: 32,494 papers, precision 1.00, recall 0.88, AWS services ×6 |
-| 2 | 0:50-1:40 | We counted uses, not mentions: 130,209 → 88,489 → 72,410 → 32,494; 39,916 mentions only |
-| 3 | 1:40-2:20 | Beyond the pilot (839 papers, 2026, 32 % without country) and coverage per year |
-| 4 | 2:20-3:10 | Pipeline in six steps, sources and their limits, misleading search words |
-| 5 | 3:10-3:55 | Cleaning rules with counts (`docs/cleaning_rules.md`) and one real false positive |
-| 6 | 3:55-4:45 | Gold set: whole pipeline 1.00 / 0.88, precision and recall per category |
-| 7 | 4:45-5:30 | How we used AI, and where it went wrong |
-| 8 | 5:30-6:20 | Trend: AWS services ×6, Mechanical Turk peak in 2021 |
-| 9 | 6:20-7:00 | Recommendation 1: medicine |
-| 10 | 7:00-7:50 | Recommendations 2 and 3: Research Awards, credits |
-| 11 | 7:50-9:50 | Live demo (`docs/demo_script.md`) |
-| 12 | 9:50-10:50 | 2030 view, limits, ethics |
-| 13 | 10:50-11:10 | Thank you, links |
+| 1 | 0:00-0:15 | Research Cloud Footprint (cover) |
+| 2 | 0:15-1:15 | Who actually used AWS? 32,494 papers (17,106 AWS services, open data, credits + 15,388 Mechanical Turk) |
+| 3 | 1:15-2:15 | Mention ≠ Use: 72,410 papers with an AWS passage, 39,916 mentions only |
+| 4 | 2:15-3:45 | Method: 130,209 candidates → 88,489 open texts → 72,410 passages → 32,494 confirmed |
+| 5 | 3:45-5:30 | Accuracy: precision 1.00 [0.94-1.00], recall 0.88 [0.80-0.96], 533-paper gold set |
+| 6 | 5:30-7:45 | Three shifts: up the stack, generative AI, new users |
+| 7 | 7:45-9:45 | Recommendations: credits onboarding (49 %), compute wall (2,273), make use citable |
+| 8 | 9:45-10:25 | Mechanical Turk ruling: 59,040 works harvested, 15,388 papers added |
+| 9 | 10:25-12:25 | Live demo (`docs/demo_script.md`) |
+| 10 | 12:25-12:55 | Conclusion and questions |
 
 ## The three recommendations (Opportunities page, `/opportunities`)
 

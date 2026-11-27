@@ -1,89 +1,103 @@
 # Final pitch: speaker script (27 Nov 2026)
 
-Spoken text for each slide of `docs/final_presentation.pdf` (release v0.4, method g02-0.5). About 11 minutes including the 2-minute live demo (`docs/demo_script.md`).
+Spoken text for each slide of `docs/final_presentation.pdf` (team deck, release v0.4, method g02-0.5). Same text as a formatted PDF: `docs/presentation_script_v04.pdf`. Live demo in detail: `docs/demo_script.md`. An alternative 13-slide deck with the same numbers: `docs/final_presentation_alt.pdf`.
 
-## 1. Cover
+## 1. Research Cloud Footprint
 
-[0:00–0:50] Good afternoon. Our question was simple: how many research papers actually used AWS? Not mentioned it — used it. Our answer: between 2016 and 2026, at least 32,494 papers. And for each one we kept the exact sentence from the paper that proves it, with a link and the date we read it.
+[P1] Good afternoon. We are Group 2. AWS gave us one question: who actually used AWS in ten years of research papers? Here is our answer, how we got it, and why you can trust it.
 
-Can you trust that number? We checked it against two people reading blind: precision 1.00, with a 95 % interval from 0.94 to 1.00, and a recall of 0.88. So when we say a paper used AWS, it did; and we find almost nine in ten of the real uses among the papers we can read.
+## 2. Who actually used AWS?
 
-One trend: papers using AWS services grew six-fold, from 478 in 2016 to 2,963 in 2025. One recommendation: go after medicine, the largest pool of research where AWS is still rare. (The drawing on the right: one layer per year, each as thick as the papers that used AWS that year.)
+~1 MIN. Tens of thousands of research papers mention AWS. The harder question AWS gave us: how many actually used it? We read the papers to find out.
 
-## 2. We counted uses, not mentions.
+Our headline: between 2016 and 2026, at least 32,494 papers used AWS — ran code, stored data, trained models, used AWS open data, received credits, or, following AWS's ruling of 15 November, ran studies on Amazon Mechanical Turk. 17,106 use AWS services, open data or credits; 15,388 use Mechanical Turk. It is a floor, not an estimate: 32 % of candidate papers had no open text, and we never guess.
 
-[0:50–1:40] Why is this hard? Because "AWS" appears in a lot of papers that never used it. We started from 130,209 candidates in OpenAlex: every paper with an AWS term, plus — after AWS ruled that Mechanical Turk counts — every paper that mentions Mechanical Turk. We could legally read the open full text of 88,489 of them, 68 %. 72,410 had an AWS passage in the body, and every one of those was read by AI. Only 32,494 describe an actual use: 17,106 with AWS services, open data or credits, and 15,388 with Mechanical Turk.
+One trend: researchers moved from renting raw machines to building on managed services and generative AI. One recommendation we'll come to: follow credits with onboarding — half the papers that thank AWS for credits never say what ran on AWS.
 
-The 39,916 others only mention AWS — in a list of providers, a citation, a price comparison, or "future work". If you count mentions, you more than double the answer. That is the whole point of the project.
+And this isn't a one-off study — the whole pipeline is one command, scheduled to re-read new papers every week. Every number I give you today is one click from a verbatim sentence in a real paper. Here's how.
 
-## 3. From one year of papers to eleven.
+IF ASKED for a strict count: 15,979 papers need no edge-case rule at all (docs/cleaning_rules.md).
 
-[1:40–2:20] Compared with the pilot: the pilot had 839 papers, for 2026 only, and 32 % had no country. We cover eleven years, 2016 to 2026, with 32,494 confirmed papers, and only 17 % of them miss the first author's country. We added Mechanical Turk after AWS's ruling, a human gold set to measure accuracy, and for every paper the sentence, the link and the date we read it.
+## 3. Mention ≠ Use
 
-On the right, coverage per year: the share of candidates whose open text we could read goes from 58 % for 2016 to 77 % for 2026 (in orange: a partial year). We never guess the rest: it is reported as coverage, year by year, and every count is a lower bound.
+~1 MIN. A paper can list "AWS, Azure, Google Cloud" in a related-work line, cite an AWS paper, or say "in future work we could deploy on AWS" — none of that is usage.
 
-## 4. One pipeline, one command per step.
+Count keywords and you overstate reality.
 
-[2:20–3:10] The pipeline has six steps, each one a single command. One: find candidates in OpenAlex with full-text search, year by year. Two: fetch only legal open copies — PubMed Central, Unpaywall, publishers, arXiv, Semantic Scholar, CORE — respecting robots.txt. We split the downloads across our six computers. Three: cut a passage of about 350 characters around each AWS term, and note whether it is in the body or the references. Four: AI reads every passage following one written, versioned method. Five: a script rejects any answer whose evidence sentence is not copied word for word from the paper. Six: we publish the tables, the website and an MCP server, as a versioned data release.
+Our definition is strict: use = ran, stored, trained, hosted or deployed on AWS, used AWS open data, received AWS credits, or used Mechanical Turk. A bare mention doesn't count. Of 72,410 papers with an AWS or Mechanical Turk passage in the body — each read by an AI against one written method — 39,916 were mentions only. We threw them out, each with its reason: technical references, work done by a cited paper, lists of providers, price comparisons, and 660 false positives where AWS means something else, like an automatic weather station. That discipline is the whole project.
 
-Two traps. Sources: OpenAlex leaves fields and countries empty for some papers, and 31,901 downloads failed — each logged with its reason. Search words: "AWS" is also an automatic weather station or the American Welding Society, and S3 or Lambda are everyday words. So we search exact phrases and keep a list of false friends. The whole pipeline is scheduled to rerun every Monday on GitHub Actions.
+## 4. 130,209 in. 32,494 proven.
 
-## 5. Every rule has a count.
+~1 MIN 30. Four steps. Find candidates on OpenAlex, year by year — 130,209 papers, including every paper that mentions Mechanical Turk. Get the text: only legal open copies — PubMed Central, open PDFs, Unpaywall, arXiv with a 15-second delay — across our six laptops: 88,489 full texts, 68 %. We never store a PDF — only the passages around each AWS term. Extract every AWS passage with its section: 72,410 papers have one in the body. Read: an AI reads each paper against one written method — category, services, type of use, and a verbatim evidence sentence. 32,494 are real uses.
 
-[3:10–3:55] Every cleaning rule has a count, and every paper keeps its class and its reason, so you can open any of them. On the left, what we count: 15,597 papers ran or stored something on AWS services, 15,388 used Mechanical Turk, 817 used AWS open data and 1,698 received AWS credits — 32,494 papers in all, since a paper can have several uses. We also merged 1,255 duplicates, a preprint and its published version, and 41,720 papers could not be verified because no open text was available: we report them, we never guess.
+A script rejects any answer whose sentence isn't copied exactly from the paper. That's our guarantee against hallucination.
 
-In the middle, the 39,916 mentions we excluded, with the reason for each: technical references, work done by a cited paper, lists of providers, and so on.
+And the whole pipeline is one command per step, scheduled on GitHub Actions to run every week: new papers in, texts read, inventory and website rebuilt. (If asked: the workflow is ready but has not run yet — the organisation's free Actions minutes are used up until 1 December.)
 
-And one real false positive: a 2016 glaciology paper, "The setup consisted of one Automatic Weather Station (AWS)". AWS means a weather station here — 660 papers like this one were caught and set aside.
+→ Hand over to [P2].
 
-## 6. Two people, blind, on 533 papers.
+## 5. Proven, not promised.
 
-[3:55–4:45] How do we know it is right? Two of us labelled each of 533 papers, blind, in a page that hides the AI's answer — 1,066 labels, in rotating pairs, with a kappa of 0.71; disagreements were settled by a third person.
+~1 MIN 45. A number you can't check is worthless. So we built a human gold set of 533 papers, each labelled blind by two of us — 1,066 labels, in a page that hides the AI's answer. Disagreements were settled by a third reader.
 
-The second wave drew 210 papers across everything the pipeline decided, including what it threw away. That measures the whole pipeline: precision 1.00 — every paper we count, humans count too — and recall 0.88: we find about 88 % of the real uses among papers with an open text.
+The second wave, 210 papers, was drawn across everything the pipeline decided — including what it threw away. That measures the whole pipeline: precision 1.00, 95 % interval 0.94–1.00 — every paper we count, humans count too — and recall 0.88, interval 0.80–0.96: we find almost nine real uses in ten among papers with an open text. On the first wave, the AI reading alone reaches 0.98 precision and 0.96 recall.
 
-By category, on the first 323 papers: 0.97 and 0.95 for direct use, 0.96 and 1.00 for credits. Open data is too rare in the sample to measure. One honest caveat: the Mechanical Turk papers came after the gold set; an independent AI re-read 100 of them and agreed on 0.97. A human check is the next step.
+On the models: we didn't pick by reputation, we measured. We ran Haiku, Sonnet and Opus on the same gold set; their precision and recall are the same within the confidence intervals. So Haiku read about 95 % of the confirmed papers — three times cheaper for the same measured accuracy. Every paper records which model read it.
 
-## 7. AI reads, rules decide, humans check.
+Honest caveat: the 15,388 Mechanical Turk papers came after the gold set. An independent AI re-read 100 of them: 0.97 agreement. A human check is the next step.
 
-[4:45–5:30] How did we use AI? Three ways. First, Claude Haiku read the AWS passages of 72,410 papers, following one written method — the same method for every paper. On our gold set, Haiku, Sonnet and Opus have the same accuracy within the intervals, and Haiku is about three times cheaper, so it did the bulk.
+## 6. 3 shifts AWS can’t ignore
 
-Second, rules keep it honest. Here is a real example from our data: a 2025 red-teaming paper, "target models on Amazon Bedrock" — classified as a use of Amazon Bedrock, and the sentence is found word for word in the paper. If the AI quotes something that is not in the paper, the answer is rejected.
+~2 MIN 15. Three shifts, Mechanical Turk set apart.
 
-Third, we used Claude as a coding assistant to build the pipeline and the website, and we reviewed it.
+1. From renting machines to building on services. Amazon EC2 fell from 59 % of the papers using AWS services in 2016–2019 to 37 % in 2022–2025. Over the same window Lambda went from 4 % to 11 %, S3 from 13 % to 18 %, SageMaker from under 1 % to 5.5 %. Deploying an application is now the most common use, 29 %. Research is going up the stack, exactly like industry.
 
-And where it went wrong: it counted a few papers that only reused a dataset other people had collected on Mechanical Turk — 3 out of 92 in our spot-check — and it read some real uses as mere mentions: 4 of the 60 "mentions" we sampled were actually uses. That is exactly why our recall is 0.88 and not 1, and we publish it.
+2. Generative AI is the fastest-growing use. Papers calling a language model on AWS, through Bedrock or Nova: 7 in 2023, 54 in 2024, 181 in 2025 — and 409 in 2026 so far, against 130 for SageMaker. We can see it only because we read the text.
 
-## 8. Two stories behind a flat total.
+3. Use is spreading. Computer science is still 62 %, but health sciences doubled, from 4 % to 9 %. By first-author country, the United States fell from 48 % to 39 %, India rose from 3 % to 8 %, Brazil from 2 % to 4 %. The next users are in new fields and new regions.
 
-[5:30–6:20] Now the findings. The total looks flat since 2021, at around 3,700 to 4,000 papers a year — but it hides two opposite stories. In orange, papers using AWS services, open data or credits: they grew six-fold, from 478 in 2016 to 2,963 in 2025. In blue, Mechanical Turk: it peaked in 2021 with 2,198 papers and halved by 2025. Our hypothesis, not tested here, is that surveys and labelling are moving to other platforms and to language models.
+And the total: AWS-service papers grew six-fold, 478 in 2016 to 2,963 in 2025, while Mechanical Turk peaked in 2021 and halved since.
 
-So the composition changed: in 2025, 74 % of confirmed papers use AWS services, against 40 % in 2016–2019. And inside AWS services, research moved from renting machines to building on services: EC2 went from 59 % of these papers to 37 %, while Lambda and SageMaker grew. 2026 is shown faded: it only runs to November.
+→ Hand over to [P3].
 
-## 9. Medicine publishes the most, and uses AWS the least.
+## 7. Where AWS wins next
 
-[6:20–7:00] First finding and first recommendation. We divided confirmed AWS papers by all the works each field published, using OpenAlex totals. Computer science: 50.7 AWS papers per 10,000 works. The average across fields: 7.7. Medicine: 2.5 — although medicine published 4.9 million works in those four years, more than any other field. Its rate did double since 2016–2019, so the interest is there.
+~2 MIN. Three recommendations, each backed by a number from our data.
 
-Our recommendation: go after medicine. Ready-made templates for medical research — compliant storage, imaging and genomics pipelines, Bedrock for clinical text — and credits earmarked for medical teams. It is the largest pool of research where AWS is still rare.
+One — follow credits with onboarding. 1,698 papers thank AWS for credits, and 834 of them, 49 %, never say what ran on AWS. Their authors do not publish a later AWS paper more often than other AWS users: 38 % against 42 %. Ship credits with ready-made templates, a check-in after a year, and track the follow-through with this pipeline.
 
-## 10. Amazon’s own funding rarely shows up as AWS use.
+Two — go after the researchers who need compute but aren't on AWS yet. 2,273 papers explicitly hit a computing limit and don't use AWS. That's a ready market, sitting in the literature. And medicine: 2.5 AWS papers per 10,000 works, against 50.7 in computer science, in the field that publishes the most — the largest pool of research where AWS is still rare.
 
-[7:00–7:50] Findings two and three are about money Amazon already spends. 1,704 papers thank an Amazon Research Award — but only 186 of them, 10.9 %, describe any use of AWS. Recommendation two: attach credits and a named solutions architect to every award, and track the papers that follow. Amazon is already funding these teams; it should turn that into usage.
+Three — make real use easy to cite. Many papers say "the cloud" without naming the service. Give researchers a standard acknowledgement sentence for credits, Bedrock and open data. It turns invisible use into measurable, citable use.
 
-Credits: 1,698 papers thank AWS for credits, and half of them, 834, never say what ran on AWS. And their authors do not publish a later AWS paper more often than other AWS users: 38 % against 42 %. Recommendation three: pair credits with onboarding — a session in month one, a check-in in month twelve, and a standard acknowledgement sentence that names the services, so the use becomes visible.
+WATCH OUT: credits count as use in our definition. Say "never say what ran on AWS", not "didn't use AWS".
 
-## 11. Demo
+## 8. You rule. We re-run.
 
-[7:50–9:50] Léo-Paul — live demo, 2 minutes. See the demo path we prepared. If the Wi-Fi fails, use the backup screenshots.
+~40 S. This is a measurement AWS can own and re-run. On the 15th of November your team told us that Mechanical Turk counts as use. We went back to OpenAlex and harvested every work that mentions Mechanical Turk — 59,040 works, most of which never name AWS — downloaded them on our six laptops, read them with the same method, and released a new version of the data. 15,388 papers joined the inventory. A ruling comes in, we re-run, the inventory updates. That's the difference between a slide and a system.
 
-## 12. Research in 2030, and what our data cannot say.
+IF ASKED: 327 Mechanical Turk works were left unread in the arXiv queue; they are reported, not guessed.
 
-[9:50–10:50] Looking ahead. The fastest-growing use in our data is generative AI on AWS: 7 papers in 2023, 54 in 2024, 181 in 2025 and already 409 in 2026. Our view for 2030 — an expectation, not a measurement — is that researchers will call managed AI services rather than rent machines; EC2 already fell from 59 % to 37 % of AWS-service papers. Today, 509 of these 651 papers are in computer science; medicine and the social sciences are next.
+## 9. Don’t trust us. Click. (live demo)
 
-What our data cannot say: we only read open full texts, so 32 % of candidates are unread, reported year by year. 2026 is partial. A paper that uses AWS without naming it is invisible to us. The Mechanical Turk papers were checked by AI, not yet by humans, and 327 works were left unread. And this is not a market share: we only collected papers that mention AWS.
+~2 MIN — Léo-Paul. Everything we've claimed is one click from its proof.
 
-Ethics: legal open copies only, robots.txt respected, no PDF or full text stored — only short passages, links and dates — author data only as published, and API keys kept in secrets, never in the code.
+1. Home: "Here is the 32,494. Every number is clickable." Click it.
 
-## 13. Close
+2. Papers: filter 2025 and Amazon Bedrock. "From 32,000 papers to what matters to one AWS team, in two clicks."
 
-[10:50–11:10] To sum up: 32,494 papers that actually used AWS, each one with the sentence that proves it, a measured accuracy, and a pipeline built to keep counting every week. Three recommendations: go after medicine, turn Research Awards into use, and pair credits with onboarding. Thank you — we are happy to take your questions.
+3. Open the red-teaming paper: "Here is the verbatim sentence — target models on Amazon Bedrock — the link to the open text we read, the date, the confidence, and the model that read it." Click Share: "One link, and anyone at AWS lands on this exact evidence."
+
+4. Opportunities: click Medicine in the fields chart. "These are the medical papers behind the 2.5 per 10,000."
+
+5. Method: precision 1.00, recall 0.88, and the coverage warning on 2026. "The site tells you what it cannot see."
+
+6. Cmd+K, language switch, Export, Manage: "An AWS team can get the new papers on its topic every week."
+
+7. MCP: "And it's not just for humans: our MCP server lets Claude or ChatGPT query this inventory, and every answer still carries the sentence and the link."
+
+BEFORE PRESENTING: tab open, paper chosen in advance, screenshots ready if the Wi-Fi drops.
+
+## 10. Not mentioned. Used.
+
+~30 S. We built an inventory of real AWS research use: 32,494 papers, every one traceable to a sentence, with a measured precision of 1.00. Not who mentioned AWS — who actually ran their research on it. And it is built to keep running. Thank you — we'll take your questions.
