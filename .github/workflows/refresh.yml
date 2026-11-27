@@ -74,7 +74,7 @@ jobs:
             data/releases.json data/refresh_state.json data/sizing dashboard/public/data docs/insights_numbers.md quality
           git diff --cached --quiet && echo "nothing new" && exit 0
           git commit -m "Weekly refresh $(date -u +%F): $(python -c 'import json;s=json.load(open("data/refresh_state.json"));print(s["new_works"],"new works,",s["new_confirmed"],"new confirmed papers")')"
-          git pull --rebase -q && git push -q
+          git pull --rebase --autostash -q && git push -q
       - name: Deploy the website
         if: env.VERCEL_TOKEN != ''
         working-directory: dashboard
