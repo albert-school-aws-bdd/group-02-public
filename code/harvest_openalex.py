@@ -65,7 +65,9 @@ SAMPLE_ONLY = {"aws_bare": config.BARE_SAMPLE_PER_YEAR, "aws_bare_ff": config.BA
 
 
 def get(params: dict) -> dict:
-    params = {**params, "api_key": config.API_KEY, "mailto": config.MAILTO}
+    params = {**params, "mailto": config.MAILTO}
+    if config.API_KEY:
+        params["api_key"] = config.API_KEY
     last = ""
     for attempt in range(8):
         try:
@@ -77,6 +79,11 @@ def get(params: dict) -> dict:
         if r.status_code in (429, 500, 502, 503, 504):
             last = f"{r.status_code} {r.text[:200]}"
             time.sleep(min(120, 2 ** attempt))
+            continue
+        if r.status_code == 401 and "api_key" in params:
+            # A key OpenAlex rejects (expired, mistyped secret): the free polite pool still answers.
+            print("OpenAlex rejected the API key; continuing without it", flush=True)
+            params.pop("api_key")
             continue
         r.raise_for_status()
         return r.json()
